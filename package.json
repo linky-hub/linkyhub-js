@@ -9,7 +9,7 @@
   "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
   "files": ["dist", "README.md", "LICENSE"],
   "engines": { "node": ">=20" },
-  "packageManager": "pnpm@11.2.2",
+  "packageManager": "pnpm@9.15.9",
   "repository": { "type": "git", "url": "git+https://github.com/linky-hub/linkyhub-js.git" },
   "homepage": "https://linkyhub.net/docs",
   "keywords": ["linkyhub", "linky hub", "link-in-bio", "api", "sdk"],
