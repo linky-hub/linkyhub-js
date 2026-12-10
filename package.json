@@ -1,0 +1,30 @@
+{
+  "name": "@linkyhub/sdk",
+  "version": "0.1.0",
+  "description": "Official TypeScript client for the Linky Hub API v3",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "packageManager": "pnpm@11.2.2",
+  "repository": { "type": "git", "url": "git+https://github.com/linky-hub/linkyhub-js.git" },
+  "homepage": "https://linkyhub.net/docs",
+  "keywords": ["linkyhub", "linky hub", "link-in-bio", "api", "sdk"],
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "rm -rf dist && tsc && cp src/schema.d.ts dist/schema.d.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm build && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.0"
+  },
+  "publishConfig": { "access": "public", "provenance": true }
+}

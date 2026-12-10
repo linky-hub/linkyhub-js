@@ -1,0 +1,101 @@
+# @linkyhub/sdk
+
+The official TypeScript client for the [Linky Hub](https://linkyhub.net) API v3.
+
+- Every one of the API's operations, typed from the [OpenAPI spec](https://github.com/linky-hub/linkyhub-openapi) (params, bodies and responses).
+- Resource namespaces named after each `operationId`: `lh.products.list()`, `lh.orders.get()`, `lh.products.files.add()`.
+- Bearer auth with a personal API key (`ak_…`) or an OAuth access token from Atlas.
+- Retries on `429` and `5xx` that honour `Retry-After` (a `POST` is retried on 5xx only when it carries an `Idempotency-Key`).
+- A pagination helper, typed errors, and the `RateLimit-*` headers of the last call.
+- Zero runtime dependencies. ESM. Node 20+, Bun, Deno, Workers.
+
+To verify webhooks, use [`@linkyhub/webhooks`](https://github.com/linky-hub/linkyhub-webhooks-js).
+
+## Install
+
+```bash
+npm install @linkyhub/sdk
+```
+
+> Not on npm yet? Install the release tarball:
+> `npm install https://github.com/linky-hub/linkyhub-js/releases/download/v0.1.0/linkyhub-sdk-0.1.0.tgz`
+
+## Use
+
+```ts
+import { LinkyHub } from "@linkyhub/sdk";
+
+const lh = new LinkyHub({ token: process.env.LINKYHUB_API_KEY }); // or an OAuth access token
+
+const me = await lh.profile.get();
+
+const { data: products, nextCursor } = await lh.products.list({ query: { limit: 50 } });
+
+const product = await lh.products.get({ path: { productId: products[0]!.id } });
+
+const created = await lh.products.create({
+  body: { name: "Sticker pack", priceCents: 500 },
+  headers: { "Idempotency-Key": crypto.randomUUID() }, // a retry returns the first product
+});
+```
+
+Every method takes one object: `path`, `query`, `body`, `headers` and `signal`, each typed for that operation. Methods mirror the `operationId`s in the [API reference](https://linkyhub.net/docs); `lh.request("products.list", {...})` calls any of them by id.
+
+### Pagination
+
+```ts
+for await (const product of lh.paginate("products.list", { query: { updatedSince: "2026-01-01T00:00:00Z" } })) {
+  console.log(product.id, product.name);
+}
+```
+
+### Errors
+
+```ts
+import { LinkyHubError } from "@linkyhub/sdk";
+
+try {
+  await lh.products.get({ path: { productId: "nope" } });
+} catch (err) {
+  if (err instanceof LinkyHubError && err.code === "not_found") { /* … */ }
+  else throw err;
+}
+```
+
+`LinkyHubError` carries `status`, `code` (`unauthorized`, `invalid_token`, `insufficient_scope`, `invalid_request`, `not_found`, `conflict`, `rate_limited`, `server_error`), `message`, `headers` and `body`. Network failures throw `LinkyHubConnectionError`.
+
+### Rate limits
+
+600 requests a minute per app and creator. After any call, `lh.rateLimit` holds `{ limit, remaining, reset }`.
+
+### Options
+
+| Option | Default | |
+| --- | --- | --- |
+| `token` | `process.env.LINKYHUB_API_KEY` | Personal API key or OAuth access token |
+| `baseUrl` | `https://linkyhub.net/api/v3` | |
+| `maxRetries` | `2` | For 429, 5xx and network errors |
+| `timeout` | `30000` | Per attempt, ms |
+| `fetch` | global `fetch` | |
+| `headers` | | Sent with every request |
+
+## Regenerate from the spec
+
+```bash
+pnpm generate            # linky-hub/linkyhub-openapi, falling back to https://linkyhub.net/api/v3/openapi.json
+pnpm generate ./openapi.json
+```
+
+This rewrites `openapi.json`, `src/schema.d.ts` (openapi-typescript) and `src/operations.ts`.
+
+## Develop
+
+```bash
+pnpm install && pnpm typecheck && pnpm build && pnpm test
+```
+
+Releases: publish a GitHub release tagged `vX.Y.Z` (matching `package.json`) and the Release workflow publishes to npm using the `NPM_TOKEN` secret.
+
+## License
+
+MIT
