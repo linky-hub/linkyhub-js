@@ -35,7 +35,18 @@ const OPTS = {
   yes: { type: "boolean", short: "y" }, json: { type: "boolean" }, platform: { type: "string" }, path: { type: "string" }, write: { type: "string" },
 };
 
-const pageId = async (v) => v ?? (await api("GET", "/page"))?.id ?? die("Could not find your page; pass --page <id>.");
+// GET /page answers { page: { id } } for the account's main page; fall back to the page list.
+async function pageId(v) {
+  if (v) return v;
+  const main = await lh().raw("GET", "/page").catch(() => null);
+  const id = main?.page?.id ?? main?.id;
+  if (id) return id;
+  const list = await api("GET", "/pages");
+  const pages = list?.data ?? list?.pages ?? [];
+  if (pages.length === 1) return pages[0].id;
+  if (!pages.length) die("This account has no page yet; create one in the dashboard first.");
+  die(`This account has ${pages.length} pages; pass --page <id>:\n` + pages.map((p) => `  ${p.id}  ${p.slug ?? ""} ${p.status ?? ""}`).join("\n"));
+}
 function readSpec(f) {
   if (!f) die("Pass -f page.json");
   try { return JSON.parse(readFileSync(f, "utf8")); } catch (e) { die(`${f}: ${e.message}`); }

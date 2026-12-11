@@ -1,6 +1,6 @@
 {
   "name": "@linkyhub/cli",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Linky Hub from the terminal: page as code (pull/plan/apply), proxy setup, and every API call.",
   "bin": {
     "linkyhub": "index.js"
