@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { uploadMethod, renderPlan, renderWarnings, appliedLine, videoFlags, openCache, uploadLocalFiles, sha256, checkProxy } from "../lib.js";
+import { uploadMethod, renderPlan, renderWarnings, appliedLine, videoFlags, openCache, uploadLocalFiles, sha256, checkProxy, stripVideoOptions, rateLimitLine, prepareVideo, MAX_VIDEO_BYTES } from "../lib.js";
+import { validateSpec } from "@linkyhub/sdk";
 
 const plain = new Proxy({}, { get: () => (s) => String(s) });
 
@@ -166,4 +167,47 @@ test("videoFlags keeps only given flags", () => {
 test("renderWarnings prints look warnings and draft left-outs", () => {
   const out = renderWarnings([{ code: "title_truncated", key: "shop", width: 390, message: "ends in …" }, { path: "site", message: "Not saved" }], plain);
   assert.equal(out, "! title_truncated shop @390px: ends in …\n! site: Not saved");
+});
+
+test("videoOptions in VIDEO_REELS items: stripped before validation, used per file, part of the cache key", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "lh-vo-"));
+  writeFileSync(join(dir, "a.mp4"), "A");
+  const spec = { blocks: [{ key: "r", type: "VIDEO_REELS", settings: { items: [
+    { videoUrl: "./a.mp4", videoOptions: { start: 2, duration: 5 } },
+    { videoUrl: "./a.mp4", videoOptions: { mute: true } },
+  ] } }], profile: { coverVideoUrl: "./a.mp4", videoOptions: { width: 480 } } };
+  const clean = stripVideoOptions(spec);
+  assert.equal(JSON.stringify(clean).includes("videoOptions"), false);
+  assert.deepEqual(validateSpec(clean).filter((e) => e.includes("videoOptions")), []);
+  const seen = [];
+  const out = await uploadLocalFiles(spec, { base: dir, cache: openCache(dir), upload: async (p, o) => (seen.push(o), `https://cdn/${seen.length}`) });
+  assert.deepEqual(seen, [{ start: 2, duration: 5 }, { mute: true }, { width: 480 }]);
+  assert.equal(JSON.stringify(out).includes("videoOptions"), false);
+  assert.deepEqual(out.blocks[0].settings.items.map((i) => i.videoUrl), ["https://cdn/1", "https://cdn/2"]);
+});
+
+test("rateLimitLine names the limit and the wait", () => {
+  assert.equal(
+    rateLimitLine({ limit: { max: 10, windowSeconds: 3600, scope: "video uploads" } }, 1520),
+    "Rate limited: 10 video uploads per hour; waiting 1520s (Ctrl-C to stop, re-run later resumes from cache)",
+  );
+});
+
+test("prepareVideo trims locally only with ffmpeg, and only when needed", async () => {
+  const calls = [];
+  const run = async (cmd, args) => calls.push([cmd, args]);
+  const yes = async () => true, no = async () => false;
+  assert.deepEqual(await prepareVideo("a.mp4", { start: 1 }, { size: 10, has: no, run, tmp: "/t" }), { path: "a.mp4", opts: { start: 1 } });
+  assert.deepEqual(await prepareVideo("a.mp4", { width: 480 }, { size: 10, has: yes, run, tmp: "/t" }), { path: "a.mp4", opts: { width: 480 } });
+  assert.equal(calls.length, 0);
+  const r = await prepareVideo("a.mp4", { start: 1, duration: 4, mute: true, width: 480 }, { size: 10, has: yes, run, tmp: "/t" });
+  assert.deepEqual(r.opts, { width: 480 });
+  assert.ok(r.path.startsWith("/t/") && r.path.endsWith(".mp4"));
+  const args = calls[0][1];
+  assert.equal(calls[0][0], "ffmpeg");
+  assert.deepEqual(args.slice(args.indexOf("-ss"), args.indexOf("-ss") + 2), ["-ss", "1"]);
+  assert.deepEqual(args.slice(args.indexOf("-t"), args.indexOf("-t") + 2), ["-t", "4"]);
+  assert.ok(args.includes("-an"));
+  await prepareVideo("big.mp4", {}, { size: MAX_VIDEO_BYTES + 1, has: yes, run, tmp: "/t" });
+  assert.equal(calls.length, 2);
 });

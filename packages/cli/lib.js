@@ -139,6 +139,42 @@ export async function uploadLocalFiles(spec, { base, cache, upload, log = () => 
   return out;
 }
 
+/** The spec without any `videoOptions` (at any depth): what validation and the server see. */
+export function stripVideoOptions(v) {
+  if (Array.isArray(v)) return v.map(stripVideoOptions);
+  if (!v || typeof v !== "object") return v;
+  return Object.fromEntries(Object.entries(v).filter(([k]) => k !== "videoOptions").map(([k, x]) => [k, stripVideoOptions(x)]));
+}
+
+/** The line printed while waiting out a long 429: "Rate limited: 10 video uploads per hour; waiting 1520s (…)". */
+export function rateLimitLine(body, retryAfter) {
+  const l = body?.limit;
+  const w = l?.windowSeconds;
+  const per = w === 3600 ? "hour" : w === 60 ? "minute" : w ? `${w}s` : null;
+  const what = l ? `${l.max} ${l.scope}${per ? ` per ${per}` : ""}` : "too many requests";
+  return `Rate limited: ${what}; waiting ${retryAfter}s (Ctrl-C to stop, re-run later resumes from cache)`;
+}
+
+/** Server cap for one video upload (POST /media/videos). */
+export const MAX_VIDEO_BYTES = 200 * 1024 * 1024;
+
+/**
+ * Trim/scale a video locally with ffmpeg when it is over the server cap or has trim options, so less is sent.
+ * Only with ffmpeg on PATH (`has()`); otherwise the original goes up and the server applies the options.
+ * Returns the file to upload and the options still to send (only width once trimmed here, so the server keeps that size).
+ */
+export async function prepareVideo(path, opts = {}, { size, has, run, tmp }) {
+  const trim = opts.start != null || opts.duration != null;
+  if (!(size > MAX_VIDEO_BYTES || trim) || !(await has())) return { path, opts };
+  const out = join(tmp, `${sha256(path + JSON.stringify(opts))}.mp4`);
+  const w = opts.width ?? 720;
+  const args = ["-y", "-v", "error", ...(opts.start != null ? ["-ss", String(opts.start)] : []), "-i", path, ...(opts.duration != null ? ["-t", String(opts.duration)] : []),
+    "-vf", `scale='if(gt(iw,ih),min(${w},iw),-2)':'if(gt(iw,ih),-2,min(${w},ih))'`, ...(opts.mute ? ["-an"] : ["-c:a", "aac"]),
+    "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out];
+  await run("ffmpeg", args);
+  return { path: out, opts: opts.width ? { width: opts.width } : {} };
+}
+
 /** Client-side checks of a proxied page: redirects that leave the path, cookies, canonical. */
 export async function checkProxy(url, fetchImpl = fetch) {
   const u = new URL(url);

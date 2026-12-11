@@ -9,6 +9,8 @@ export interface LinkyHubOptions {
   baseUrl?: string;
   /** Retries for 429, 5xx and network errors. Default 2. */
   maxRetries?: number;
+  /** Longest `Retry-After` (ms) waited for automatically; a longer one throws the 429 (with `retryAfter`) so you can decide. Default 60000. */
+  maxRetryWait?: number;
   /** Per-attempt timeout in ms. Default 30000. */
   timeout?: number;
   fetch?: typeof fetch;
@@ -22,7 +24,7 @@ export interface RateLimit {
   reset: number | null;
 }
 
-const VERSION = "0.4.0";
+const VERSION = "0.5.0";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const num = (v: string | null) => (v == null || v === "" ? null : Number(v));
 
@@ -80,7 +82,7 @@ export class LinkyHub {
       ...p.headers,
     };
     let body: BodyInit | undefined;
-    if (p.body instanceof FormData) body = p.body;
+    if (p.body instanceof FormData || p.body instanceof Blob) body = p.body;
     else if (p.body !== undefined) {
       body = JSON.stringify(p.body);
       headers["content-type"] = "application/json";
@@ -120,9 +122,11 @@ export class LinkyHub {
         const text = await res.text();
         return (text ? JSON.parse(text) : undefined) as T;
       }
-      if (replayable && (res.status === 429 || res.status >= 500) && attempt < maxRetries) {
+      // Same Idempotency-Key on the retry: the server never keeps an error, so the retry runs fresh.
+      const wait = retryDelay(res.headers.get("retry-after"), attempt, Date.now(), Infinity);
+      if (replayable && (res.status === 429 || res.status >= 500) && attempt < maxRetries && wait <= (this.opts.maxRetryWait ?? 60_000)) {
         await res.body?.cancel();
-        await sleep(retryDelay(res.headers.get("retry-after"), attempt));
+        await sleep(wait);
         continue;
       }
       const text = await res.text();
@@ -135,24 +139,31 @@ export class LinkyHub {
   }
 
   /** Upload an image (a Blob/File, Buffer/Uint8Array, or a file path in Node) and get back `{ url, … }` for block settings. */
-  async uploadMedia(file: Uploadable, opts: { signal?: AbortSignal } = {}): Promise<{ url: string; [k: string]: unknown }> {
-    return this.raw("POST", "/media", { body: await toForm(file), signal: opts.signal });
+  async uploadMedia(file: Uploadable, opts: UploadOptions = {}): Promise<{ url: string; [k: string]: unknown }> {
+    return this.raw("POST", "/media", { body: await toForm(file), ...uploadParams(opts) });
   }
 
   /** Upload a font (woff2, woff, ttf, otf) for theme typography. */
-  async uploadFont(file: Uploadable, opts: { signal?: AbortSignal } = {}): Promise<{ url: string; family?: string; format: string }> {
-    return this.raw("POST", "/media/fonts", { body: await toForm(file), signal: opts.signal });
+  async uploadFont(file: Uploadable, opts: UploadOptions = {}): Promise<{ url: string; family?: string; format: string }> {
+    return this.raw("POST", "/media/fonts", { body: await toForm(file), ...uploadParams(opts) });
   }
 
-  /** Upload a video (mp4 or webm, up to 25 MB; Pro) for block settings or backgrounds. Trim/resize options are sent as form fields when given. */
-  async uploadVideo(file: Uploadable, opts: VideoOptions & { signal?: AbortSignal } = {}): Promise<{ url: string; mime: string; bytes: number; posterUrl?: string }> {
-    const { signal, ...fields } = opts;
-    return this.raw("POST", "/media/videos", { body: await toForm(file, fields), signal });
+  /**
+   * Upload a video (mp4, webm or mov, up to 200 MB; Pro) for block settings or backgrounds. Trim/resize options go with it.
+   * A large file with a known video type is sent as the raw body (the server streams it to disk) instead of multipart.
+   */
+  async uploadVideo(file: Uploadable, opts: VideoOptions & UploadOptions = {}): Promise<{ url: string; mime: string; bytes: number; posterUrl?: string }> {
+    const { signal, idempotencyKey, ...fields } = opts;
+    const blob = await toBlob(file);
+    if (blob.size > RAW_VIDEO_BYTES && /^video\/(mp4|webm|quicktime)$/.test(blob.type)) {
+      return this.raw("POST", "/media/videos", { body: blob, query: fields, headers: { "content-type": blob.type }, ...uploadParams({ signal, idempotencyKey }) });
+    }
+    return this.raw("POST", "/media/videos", { body: await toForm(blob, fields), ...uploadParams({ signal, idempotencyKey }) });
   }
 
   /** Replace the profile avatar with an image (Blob/File, Buffer/Uint8Array, or a file path in Node). */
-  async uploadAvatar(file: Uploadable, opts: { signal?: AbortSignal } = {}): Promise<Record<string, unknown>> {
-    return this.raw("POST", "/me/avatar", { body: await toForm(file), signal: opts.signal });
+  async uploadAvatar(file: Uploadable, opts: UploadOptions = {}): Promise<Record<string, unknown>> {
+    return this.raw("POST", "/me/avatar", { body: await toForm(file), ...uploadParams(opts) });
   }
 
   /**
@@ -212,30 +223,46 @@ export function canRetry(method: string, headers: Record<string, string> = {}): 
   return Object.keys(headers).some((h) => h.toLowerCase() === "idempotency-key");
 }
 
-/** Wait for a retry: `Retry-After` (seconds or an HTTP date) when given, else exponential backoff with jitter. */
-export function retryDelay(retryAfter: string | null, attempt: number, now = Date.now()): number {
+/** Wait for a retry: `Retry-After` (seconds or an HTTP date) when given, else exponential backoff with jitter. Capped at `max` ms. */
+export function retryDelay(retryAfter: string | null, attempt: number, now = Date.now(), max = 60_000): number {
   if (retryAfter) {
     const secs = Number(retryAfter);
-    if (Number.isFinite(secs) && secs >= 0) return Math.min(secs * 1000, 60_000);
+    if (Number.isFinite(secs) && secs >= 0) return Math.min(secs * 1000, max);
     const at = Date.parse(retryAfter);
-    if (!Number.isNaN(at)) return Math.min(Math.max(at - now, 0), 60_000);
+    if (!Number.isNaN(at)) return Math.min(Math.max(at - now, 0), max);
   }
   return backoff(attempt);
 }
 
+export interface UploadOptions {
+  signal?: AbortSignal;
+  /** Reuse one key when you retry an upload yourself (say after a long 429), so it can never be stored twice. */
+  idempotencyKey?: string;
+}
+const uploadParams = ({ signal, idempotencyKey }: UploadOptions) => ({ signal, ...(idempotencyKey ? { headers: { "idempotency-key": idempotencyKey } } : {}) });
+
+/** Videos past this go as the raw body (streamed server-side) rather than multipart. */
+const RAW_VIDEO_BYTES = 8 * 1024 * 1024;
+
 export type Uploadable = Blob | ArrayBuffer | Uint8Array | string;
-const MIME: Record<string, string> = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", avif: "image/avif", svg: "image/svg+xml", mp4: "video/mp4", webm: "video/webm", woff2: "font/woff2", woff: "font/woff", ttf: "font/ttf", otf: "font/otf" };
+const MIME: Record<string, string> = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", avif: "image/avif", svg: "image/svg+xml", mp4: "video/mp4", webm: "video/webm", mov: "video/quicktime", woff2: "font/woff2", woff: "font/woff", ttf: "font/ttf", otf: "font/otf" };
+
+/** A path becomes a disk-backed File (not read into memory), so a 200 MB video can be sent, and re-sent on a retry. */
+async function toBlob(file: Uploadable): Promise<Blob> {
+  if (typeof file === "string") {
+    const { openAsBlob } = await import("node:fs");
+    const name = file.split(/[\\/]/).pop()!;
+    const type = MIME[name.split(".").pop()!.toLowerCase()] ?? "application/octet-stream";
+    return new File([await openAsBlob(file)], name, { type });
+  }
+  return file instanceof Blob ? file : new Blob([file as BlobPart]);
+}
 
 async function toForm(file: Uploadable, fields: Record<string, unknown> = {}): Promise<FormData> {
   const form = new FormData();
   for (const [k, v] of Object.entries(fields)) if (v != null) form.append(k, String(v));
-  if (typeof file === "string") {
-    const { readFile } = await import("node:fs/promises");
-    const name = file.split(/[\\/]/).pop()!;
-    const type = MIME[name.split(".").pop()!.toLowerCase()] ?? "application/octet-stream";
-    form.append("file", new Blob([await readFile(file)], { type }), name);
-  } else if (file instanceof Blob) form.append("file", file, (file as File).name ?? "upload");
-  else form.append("file", new Blob([file as BlobPart]), "upload");
+  const blob = await toBlob(file);
+  form.append("file", blob, (blob as File).name ?? "upload");
   return form;
 }
 

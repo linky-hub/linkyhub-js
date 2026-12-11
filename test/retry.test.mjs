@@ -79,3 +79,26 @@ test("uploadVideo sends trim options as form fields; pages.render returns bytes"
   assert.equal(calls[1].url.search, "?draft=true&width=390&height=full&scheme=dark&freeze=false");
   assert.equal(typeof lh.pages.list, "function");
 });
+
+test("429 within maxRetryWait is retried with the same key; a longer Retry-After throws with retryAfter", async () => {
+  const m = mock({ status: 429, headers: { "retry-after": "0" } }, { body: { url: "v" } });
+  const lh = new LinkyHub({ token: "t", fetch: m.fetch });
+  assert.equal((await lh.uploadVideo(Buffer.from("mp4"), { idempotencyKey: "fixed" })).url, "v");
+  assert.deepEqual(m.calls.map((c) => c.init.headers["idempotency-key"]), ["fixed", "fixed"]);
+
+  const long = mock({ status: 429, headers: { "retry-after": "1520" }, body: { error: "rate_limited", limit: { max: 10, windowSeconds: 3600, scope: "video uploads" }, retryAfter: 1520 } });
+  const lh2 = new LinkyHub({ token: "t", fetch: long.fetch });
+  await assert.rejects(lh2.uploadVideo(Buffer.from("mp4")), (e) => e.status === 429 && e.retryAfter === 1520 && e.body.limit.max === 10);
+  assert.equal(long.calls.length, 1);
+});
+
+test("a large video goes as the raw body with options in the query", async () => {
+  const m = mock({ body: { url: "v" } });
+  const lh = new LinkyHub({ token: "t", fetch: m.fetch });
+  const big = new File([new Uint8Array(9 * 1024 * 1024)], "a.mp4", { type: "video/mp4" });
+  await lh.uploadVideo(big, { start: 1, mute: true });
+  const { url, init } = m.calls[0];
+  assert.ok(init.body instanceof Blob && !(init.body instanceof FormData));
+  assert.equal(init.headers["content-type"], "video/mp4");
+  assert.equal(new URL(url).search, "?start=1&mute=true");
+});

@@ -80,6 +80,8 @@ export function checkSchema(s: Schema, v: unknown, path = ""): string[] {
     const o = v as Record<string, unknown>;
     for (const k of s.required ?? []) if (o[k] === undefined) errs.push(`${path ? path + "." : ""}${k}: required`);
     for (const [k, x] of Object.entries(o)) {
+      // `videoOptions` beside a video is a per-file upload setting the CLI reads and strips before sending.
+      if (k === "videoOptions" && !s.properties?.[k]) continue;
       const p = path ? `${path}.${k}` : k;
       const sub = s.properties?.[k] ?? (typeof s.additionalProperties === "object" ? s.additionalProperties : undefined);
       if (sub) errs.push(...checkSchema(sub, x, p));

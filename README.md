@@ -112,7 +112,7 @@ validateSpec(page); // [] when valid, else ["blocks[0] (shop).settings.title: re
 const { url } = await lh.uploadMedia("./hero.jpg");   // path (Node), Buffer/Uint8Array, Blob or File
 await lh.uploadAvatar(buffer);
 const font = await lh.uploadFont("./Brand.woff2");     // woff2, woff, ttf, otf → { url, family?, format }
-const video = await lh.uploadVideo("./intro.mp4");     // mp4, webm up to 25 MB (Pro) → { url, mime, bytes }
+const video = await lh.uploadVideo("./intro.mp4");     // mp4, webm, mov up to 200 MB (Pro; large files stream as the raw body) → { url, mime, bytes }
 ```
 
 These call `POST /media`, `POST /me/avatar`, `POST /media/fonts` and `POST /media/videos`, with the same retry rules as every other call.

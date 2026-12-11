@@ -33,3 +33,7 @@ test("null clears an optional setting, but a required one must be set", () => {
   assert.ok(validateSpec({ blocks: [{ key: "a", type: "LINK", settings: { title: null } }] }).some((e) => e.includes("title")));
   assert.deepEqual(validateSpec({ blocks: [{ key: "s", type: "SOCIAL", settings: { wrap: "single-row" } }] }), []);
 });
+
+test("videoOptions beside a video is not an unknown setting", () => {
+  assert.deepEqual(validateSpec({ blocks: [{ key: "r", type: "VIDEO_REELS", settings: { items: [{ videoUrl: "./a.mp4", videoOptions: { start: 1 } }] } }] }).filter((e) => e.includes("videoOptions")), []);
+});

@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 // linkyhub <command>. Key from LINKYHUB_API_KEY or `linkyhub login`.
-import { readFileSync, writeFileSync, mkdirSync, chmodSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, chmodSync, statSync } from "node:fs";
+import { execFile } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { tmpdir } from "node:os";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { createInterface } from "node:readline/promises";
 import { LinkyHub, LinkyHubError, validateSpec, blockTypes } from "@linkyhub/sdk";
-import { c, uploadMethod, renderPlan, renderWarnings, appliedLine, openCache, uploadLocalFiles, videoFlags, checkProxy } from "./lib.js";
+import { c, uploadMethod, renderPlan, renderWarnings, appliedLine, openCache, uploadLocalFiles, videoFlags, checkProxy, rateLimitLine, prepareVideo, stripVideoOptions } from "./lib.js";
 
 const BASE = (process.env.LINKYHUB_API_URL ?? "https://linkyhub.net/api/v3").replace(/\/$/, "");
 const dir = join(homedir(), ".config", "linkyhub");
@@ -56,14 +59,36 @@ function readSpec(f) {
 }
 // Validate offline, then swap local file paths for uploaded URLs (cached by content hash).
 // Upload a local file to the endpoint its type needs; video options pass through.
+const sh = (cmd, args) => new Promise((ok, fail) => execFile(cmd, args, { maxBuffer: 4 << 20 }, (e, so) => (e ? fail(e) : ok(so))));
+let ffmpeg;
+const hasFfmpeg = () => (ffmpeg ??= sh("ffmpeg", ["-version"]).then(() => true, () => false));
+// A long 429 (an hourly upload limit) is waited out with the same Idempotency-Key; short ones the SDK retries itself.
+// Each finished upload is already in .linkyhub/cache.json, so Ctrl-C and a later re-run resume where this stopped.
 async function uploadFile(p, video) {
-  try { return (await lh()[uploadMethod(p)](p, video)).url ?? die(`Upload of ${p} returned no url`); }
-  catch (e) { if (e instanceof LinkyHubError) { out(e.body ?? e.message); process.exit(1); } die(`${p}: ${e.message}`); }
+  const method = uploadMethod(p);
+  let file = p, opts = video;
+  if (method === "uploadVideo") {
+    try { ({ path: file, opts } = await prepareVideo(p, video ?? {}, { size: statSync(p).size, has: hasFfmpeg, run: sh, tmp: tmpdir() })); }
+    catch (e) { process.stderr.write(c.yellow(`ffmpeg could not prepare ${p} (${e.message.split("\n")[0]}); uploading the original.`) + "\n"); }
+  }
+  const idempotencyKey = randomUUID();
+  for (;;) {
+    try { return (await lh()[method](file, { ...opts, idempotencyKey })).url ?? die(`Upload of ${p} returned no url`); }
+    catch (e) {
+      if (e instanceof LinkyHubError && e.status === 429 && e.retryAfter != null) {
+        process.stderr.write(c.yellow(rateLimitLine(e.body, e.retryAfter)) + "\n");
+        await new Promise((r) => setTimeout(r, e.retryAfter * 1000));
+        continue;
+      }
+      if (e instanceof LinkyHubError) { out(e.body ?? e.message); process.exit(1); }
+      die(`${p}: ${e.message}`);
+    }
+  }
 }
 // dryRun (plan): nothing is uploaded; cache hits are used and the rest are reported.
 async function prepare(f, json, dryRun = false) {
   const spec = readSpec(f);
-  const errs = validateSpec(spec);
+  const errs = validateSpec(stripVideoOptions(spec));
   if (errs.length) die(`${f} is not valid:\n  ${errs.join("\n  ")}`);
   const base = dirname(resolve(f));
   const pending = [];
@@ -117,6 +142,9 @@ Page as code
         [--video-start s --video-duration s --video-width px --mute]   options for local videos in the spec
                                      Local files (./a.png, img/a.png, fonts, videos) in url/image/src/... fields are uploaded on apply,
                                      cached by content in .linkyhub/cache.json; a "videoOptions" object next to a video sets its options
+                                     ({ start, duration, width, mute }, at any depth: reels items, link/cover videos, backgrounds).
+                                     With ffmpeg on PATH, trims and videos over 200 MB are cut/scaled locally first.
+                                     A long rate limit (e.g. 10 video uploads an hour) is waited out; Ctrl-C and re-run resumes.
   preview [--draft] [--page id] --out page.png [--width 390] [--height full|px] [--scheme light|dark] [--format png|webp] [--no-freeze]
   media upload <files…> [--json] [--video-*] [--mute]   upload files and print their URLs
   types [TYPE]                       list block types, or show one's settings schema
@@ -162,7 +190,7 @@ switch (cmd) {
   case "pull": out(await api("GET", `/pages/${encodeURIComponent(await pageId(values.page))}/export`)); break;
 
   case "validate": {
-    const errs = validateSpec(readSpec(values.file));
+    const errs = validateSpec(stripVideoOptions(readSpec(values.file)));
     if (values.json) out({ valid: !errs.length, errors: errs });
     else out(errs.length ? c.red(`${errs.length} problem(s):\n  `) + errs.join("\n  ") : c.green("Valid."));
     if (errs.length) process.exit(1);
