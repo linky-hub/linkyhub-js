@@ -1,6 +1,6 @@
 {
   "name": "@linkyhub/sdk",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Official TypeScript client for the Linky Hub API v3",
   "license": "MIT",
   "type": "module",
@@ -40,9 +40,10 @@
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "build": "rm -rf dist && tsc && cp src/schema.d.ts dist/schema.d.ts",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "prepublishOnly": "pnpm build && pnpm test"
+    "typecheck": "tsc --noEmit && tsc -p test/tsconfig.json",
+    "test": "vitest run .test.ts && pnpm build && node --test test/*.test.mjs packages/cli/test/*.test.mjs",
+    "prepublishOnly": "pnpm build && pnpm test",
+    "generate:blocks": "node scripts/generate-blocks.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

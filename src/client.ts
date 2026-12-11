@@ -22,7 +22,7 @@ export interface RateLimit {
   reset: number | null;
 }
 
-const VERSION = "0.1.0";
+const VERSION = "0.2.0";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const num = (v: string | null) => (v == null || v === "" ? null : Number(v));
 
@@ -51,13 +51,19 @@ export class LinkyHub {
   /** Call any operation by its OpenAPI `operationId`. */
   async request<K extends OperationId>(id: K, params: Params<K> = {} as Params<K>): Promise<Data<K>> {
     const [method, template] = operations[id];
-    const p = params as { path?: Record<string, string>; query?: Record<string, unknown>; body?: unknown; headers?: Record<string, string>; signal?: AbortSignal };
+    const p = params as RawParams & { path?: Record<string, string> };
     const path = template.replace(/\{(\w+)\}/g, (_, k: string) => {
       const v = p.path?.[k];
       if (v == null) throw new TypeError(`${id}: missing path parameter "${k}"`);
       return encodeURIComponent(String(v));
     });
-    const url = new URL(this.baseUrl + path);
+    return this.raw(method, path, p) as Promise<Data<K>>;
+  }
+
+  /** Call any path under the base URL, with the same auth, retries and errors (for endpoints newer than this SDK). */
+  async raw<T = any>(method: string, path: string, p: RawParams = {}): Promise<T> {
+    method = method.toUpperCase();
+    const url = new URL(this.baseUrl + (path.startsWith("/") ? path : "/" + path));
     for (const [k, v] of Object.entries(p.query ?? {})) {
       if (v == null) continue;
       for (const x of Array.isArray(v) ? v : [v]) url.searchParams.append(k, x instanceof Date ? x.toISOString() : String(x));
@@ -80,7 +86,7 @@ export class LinkyHub {
     if (method !== "GET" && !Object.keys(headers).some((h) => h.toLowerCase() === "idempotency-key")) {
       headers["idempotency-key"] = crypto.randomUUID();
     }
-    const replayable = true;
+    const replayable = canRetry(method, headers);
     const maxRetries = this.opts.maxRetries ?? 2;
 
     for (let attempt = 0; ; attempt++) {
@@ -107,13 +113,11 @@ export class LinkyHub {
       };
       if (res.ok) {
         const text = await res.text();
-        return (text ? JSON.parse(text) : undefined) as Data<K>;
+        return (text ? JSON.parse(text) : undefined) as T;
       }
-      const retry = res.status === 429 || (res.status >= 500 && replayable);
-      if (retry && attempt < maxRetries) {
+      if (replayable && (res.status === 429 || res.status >= 500) && attempt < maxRetries) {
         await res.body?.cancel();
-        const after = Number(res.headers.get("retry-after"));
-        await sleep(Number.isFinite(after) && after > 0 ? after * 1000 : backoff(attempt));
+        await sleep(retryDelay(res.headers.get("retry-after"), attempt));
         continue;
       }
       const text = await res.text();
@@ -123,6 +127,16 @@ export class LinkyHub {
       } catch {}
       throw new LinkyHubError(res.status, json?.error ?? "unknown_error", json?.message ?? (text || res.statusText), res.headers, json);
     }
+  }
+
+  /** Upload an image (a Blob/File, Buffer/Uint8Array, or a file path in Node) and get back `{ url, … }` for block settings. */
+  async uploadMedia(file: Uploadable, opts: { signal?: AbortSignal } = {}): Promise<{ url: string; [k: string]: unknown }> {
+    return this.raw("POST", "/media", { body: await toForm(file), signal: opts.signal });
+  }
+
+  /** Replace the profile avatar with an image (Blob/File, Buffer/Uint8Array, or a file path in Node). */
+  async uploadAvatar(file: Uploadable, opts: { signal?: AbortSignal } = {}): Promise<Record<string, unknown>> {
+    return this.raw("POST", "/me/avatar", { body: await toForm(file), signal: opts.signal });
   }
 
   /**
@@ -144,5 +158,44 @@ export class LinkyHub {
 }
 
 const backoff = (attempt: number) => Math.min(500 * 2 ** attempt, 8000) * (0.75 + Math.random() * 0.5);
+
+export interface RawParams {
+  query?: Record<string, unknown>;
+  body?: unknown;
+  headers?: Record<string, string>;
+  signal?: AbortSignal;
+}
+
+/** Safe to send twice: reads, idempotent verbs, and any write carrying an Idempotency-Key. */
+export function canRetry(method: string, headers: Record<string, string> = {}): boolean {
+  if (["GET", "HEAD", "PUT", "DELETE"].includes(method.toUpperCase())) return true;
+  return Object.keys(headers).some((h) => h.toLowerCase() === "idempotency-key");
+}
+
+/** Wait for a retry: `Retry-After` (seconds or an HTTP date) when given, else exponential backoff with jitter. */
+export function retryDelay(retryAfter: string | null, attempt: number, now = Date.now()): number {
+  if (retryAfter) {
+    const secs = Number(retryAfter);
+    if (Number.isFinite(secs) && secs >= 0) return Math.min(secs * 1000, 60_000);
+    const at = Date.parse(retryAfter);
+    if (!Number.isNaN(at)) return Math.min(Math.max(at - now, 0), 60_000);
+  }
+  return backoff(attempt);
+}
+
+export type Uploadable = Blob | ArrayBuffer | Uint8Array | string;
+const MIME: Record<string, string> = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", avif: "image/avif", svg: "image/svg+xml", mp4: "video/mp4", webm: "video/webm" };
+
+async function toForm(file: Uploadable): Promise<FormData> {
+  const form = new FormData();
+  if (typeof file === "string") {
+    const { readFile } = await import("node:fs/promises");
+    const name = file.split(/[\\/]/).pop()!;
+    const type = MIME[name.split(".").pop()!.toLowerCase()] ?? "application/octet-stream";
+    form.append("file", new Blob([await readFile(file)], { type }), name);
+  } else if (file instanceof Blob) form.append("file", file, (file as File).name ?? "upload");
+  else form.append("file", new Blob([file as BlobPart]), "upload");
+  return form;
+}
 
 export interface LinkyHub extends Resources {}

@@ -7,3 +7,5 @@ Linky Hub's tools (pages, links, products, analytics, domains…) in any MCP cli
 ```
 
 Get a key in **Dashboard → Developers → API keys**. Clients that speak remote MCP can skip this package and use `https://linkyhub.net/api/mcp` directly (OAuth).
+
+This package is a stdio bridge to the hosted endpoint, so new tools (such as `pages_export`, `pages_plan` and `pages_apply`) appear as soon as the server offers them, with no update here.

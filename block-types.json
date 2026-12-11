@@ -1,0 +1,4286 @@
+{
+  "types": [
+    {
+      "type": "PROFILE_HEADER",
+      "label": "Profile header",
+      "description": "Avatar, name and bio pulled from your profile.",
+      "group": "core",
+      "pro": false,
+      "singleton": true,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "showAvatar": {
+            "type": "boolean"
+          },
+          "showDisplayName": {
+            "type": "boolean"
+          },
+          "showBio": {
+            "type": "boolean"
+          },
+          "avatarShape": {
+            "type": "string",
+            "enum": [
+              "circle",
+              "rounded",
+              "square",
+              "squircle",
+              "hexagon",
+              "blob"
+            ]
+          },
+          "alignment": {
+            "type": "string",
+            "enum": [
+              "left",
+              "center"
+            ]
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "centered",
+              "left",
+              "cover",
+              "split",
+              "immersive"
+            ]
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "coverVideoUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "coverOverlay": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 90
+          },
+          "avatarSize": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "avatarRing": {
+            "type": "string",
+            "enum": [
+              "none",
+              "solid",
+              "gradient",
+              "animated",
+              "live"
+            ]
+          },
+          "avatarVideoUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "avatarHoverUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "nameImageUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "nameSize": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl"
+            ]
+          },
+          "nameWeight": {
+            "type": "string",
+            "enum": [
+              "400",
+              "500",
+              "600",
+              "700",
+              "800",
+              "900"
+            ]
+          },
+          "nameLetterSpacing": {
+            "type": "integer",
+            "minimum": -10,
+            "maximum": 40
+          },
+          "nameEffect": {
+            "type": "string",
+            "enum": [
+              "none",
+              "gradient",
+              "shimmer",
+              "typewriter",
+              "gradient-sweep"
+            ]
+          },
+          "bio": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "taglines": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "taglineAnimation": {
+            "type": "string",
+            "enum": [
+              "fade",
+              "slide",
+              "flip",
+              "typewriter"
+            ]
+          },
+          "chips": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "icon": {
+                  "type": "string",
+                  "enum": [
+                    "INSTAGRAM",
+                    "TIKTOK",
+                    "YOUTUBE",
+                    "TWITTER",
+                    "DISCORD",
+                    "GITHUB",
+                    "LINKEDIN",
+                    "SPOTIFY",
+                    "TWITCH",
+                    "FACEBOOK",
+                    "THREADS",
+                    "SNAPCHAT",
+                    "PINTEREST",
+                    "REDDIT",
+                    "TUMBLR",
+                    "BLUESKY",
+                    "MASTODON",
+                    "WHATSAPP",
+                    "TELEGRAM",
+                    "SIGNAL",
+                    "APPLE_MUSIC",
+                    "SOUNDCLOUD",
+                    "BANDCAMP",
+                    "AUDIOMACK",
+                    "DEEZER",
+                    "TIDAL",
+                    "PATREON",
+                    "KOFI",
+                    "BUYMEACOFFEE",
+                    "SUBSTACK",
+                    "MEDIUM",
+                    "BEHANCE",
+                    "DRIBBBLE",
+                    "ETSY",
+                    "SHOPIFY",
+                    "AMAZON",
+                    "KICKSTARTER",
+                    "VIMEO",
+                    "RUMBLE",
+                    "KICK",
+                    "STEAM",
+                    "XBOX",
+                    "PLAYSTATION",
+                    "ROBLOX",
+                    "STRAVA",
+                    "GOODREADS",
+                    "IMDB",
+                    "CAMEO",
+                    "CALENDLY",
+                    "WHOP",
+                    "APP_STORE",
+                    "GOOGLE_PLAY",
+                    "CHROME_EXTENSION",
+                    "EDGE_ADDON",
+                    "FIREFOX_ADDON",
+                    "EMAIL",
+                    "PHONE",
+                    "WEBSITE",
+                    "none"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "ctaLabel": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "ctaUrl": {
+            "type": "string",
+            "maxLength": 2048
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "showAvatar": true,
+        "showDisplayName": true,
+        "showBio": true,
+        "avatarShape": "circle",
+        "alignment": "center",
+        "layout": "centered",
+        "coverOverlay": 35,
+        "avatarSize": "md",
+        "avatarRing": "none",
+        "verified": false,
+        "nameSize": "md",
+        "nameWeight": "600",
+        "nameLetterSpacing": 0,
+        "nameEffect": "none",
+        "taglines": [],
+        "taglineAnimation": "fade",
+        "chips": []
+      }
+    },
+    {
+      "type": "LINK",
+      "label": "Link",
+      "description": "A tappable button pointing anywhere.",
+      "group": "core",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "thumbnailUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "icon": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "badge": {
+            "type": "string",
+            "maxLength": 24
+          },
+          "buttonStyle": {
+            "type": "string",
+            "enum": [
+              "fill",
+              "outline",
+              "soft",
+              "shadow",
+              "glass"
+            ]
+          },
+          "buttonShape": {
+            "type": "string",
+            "enum": [
+              "rounded",
+              "pill",
+              "square"
+            ]
+          },
+          "animation": {
+            "type": "string",
+            "enum": [
+              "none",
+              "pulse",
+              "shake",
+              "bounce",
+              "glow",
+              "shimmer",
+              "wiggle",
+              "heartbeat",
+              "breathe"
+            ]
+          },
+          "passwordProtected": {
+            "type": "boolean"
+          },
+          "iconMode": {
+            "type": "string",
+            "enum": [
+              "none",
+              "auto",
+              "builtin",
+              "emoji",
+              "image"
+            ]
+          },
+          "iconImageUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "iconPlacement": {
+            "type": "string",
+            "enum": [
+              "left",
+              "right",
+              "above"
+            ]
+          },
+          "media": {
+            "type": "string",
+            "enum": [
+              "thumbnail",
+              "background"
+            ]
+          },
+          "thumbnailShape": {
+            "type": "string",
+            "enum": [
+              "rounded",
+              "square",
+              "circle"
+            ]
+          },
+          "overlay": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 90
+          },
+          "videoUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "videoMode": {
+            "type": "string",
+            "enum": [
+              "background",
+              "thumbnail"
+            ]
+          },
+          "videoPlay": {
+            "type": "string",
+            "enum": [
+              "inView",
+              "hover"
+            ]
+          },
+          "fontWeight": {
+            "type": "string",
+            "enum": [
+              "default",
+              "400",
+              "500",
+              "600",
+              "700",
+              "800"
+            ]
+          },
+          "fontSize": {
+            "type": "string",
+            "enum": [
+              "default",
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "textCase": {
+            "type": "string",
+            "enum": [
+              "none",
+              "uppercase",
+              "lowercase",
+              "capitalize"
+            ]
+          },
+          "textAlign": {
+            "type": "string",
+            "enum": [
+              "left",
+              "center"
+            ]
+          },
+          "badgeColor": {
+            "type": "string"
+          },
+          "badgePulse": {
+            "type": "boolean"
+          },
+          "affordance": {
+            "type": "string",
+            "enum": [
+              "none",
+              "arrow",
+              "chevron",
+              "external",
+              "price"
+            ]
+          },
+          "priceLabel": {
+            "type": "string",
+            "maxLength": 16
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "hero"
+            ]
+          },
+          "featuredUntil": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "radius": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 64
+          },
+          "borderWidth": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "borderColor": {
+            "type": "string"
+          },
+          "borderStyle": {
+            "type": "string",
+            "enum": [
+              "solid",
+              "dashed",
+              "dotted",
+              "double"
+            ]
+          },
+          "animatedBorder": {
+            "type": "boolean"
+          },
+          "shadow": {
+            "type": "string",
+            "enum": [
+              "none",
+              "soft",
+              "lifted",
+              "layered",
+              "glow",
+              "hard"
+            ]
+          },
+          "fill": {
+            "type": "string",
+            "enum": [
+              "style",
+              "solid",
+              "gradient",
+              "glass",
+              "outline",
+              "neumorphic"
+            ]
+          },
+          "gradientType": {
+            "type": "string",
+            "enum": [
+              "linear",
+              "radial",
+              "conic"
+            ]
+          },
+          "gradientFrom": {
+            "type": "string"
+          },
+          "gradientTo": {
+            "type": "string"
+          },
+          "gradientAngle": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 360
+          },
+          "gradientAnimated": {
+            "type": "boolean"
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "textColor": {
+            "type": "string"
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "stack",
+              "grid2",
+              "grid3",
+              "carousel"
+            ]
+          },
+          "entrance": {
+            "type": "string",
+            "enum": [
+              "none",
+              "fade",
+              "rise",
+              "scale",
+              "slide",
+              "blur",
+              "flip",
+              "typewriter"
+            ]
+          },
+          "entranceDelay": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000
+          },
+          "entranceDuration": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 3000
+          },
+          "entranceEasing": {
+            "type": "string",
+            "enum": [
+              "ease-out",
+              "ease-in-out",
+              "linear",
+              "spring"
+            ]
+          },
+          "entranceStagger": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "idleEvery": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "hover": {
+            "type": "string",
+            "enum": [
+              "none",
+              "lift",
+              "scale",
+              "tilt",
+              "magnetic",
+              "spotlight",
+              "color",
+              "iconSlide"
+            ]
+          },
+          "press": {
+            "type": "string",
+            "enum": [
+              "none",
+              "shrink",
+              "ripple"
+            ]
+          },
+          "haptic": {
+            "type": "boolean"
+          },
+          "clickEffect": {
+            "type": "string",
+            "enum": [
+              "none",
+              "confetti",
+              "emoji",
+              "check"
+            ]
+          },
+          "clickEmoji": {
+            "type": "string",
+            "maxLength": 16
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "link",
+              "accordion",
+              "copy",
+              "share",
+              "vcard",
+              "download",
+              "email",
+              "sms",
+              "whatsapp",
+              "call"
+            ]
+          },
+          "actionValue": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "actionMessage": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "subLinks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "title",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "openIn": {
+            "type": "string",
+            "enum": [
+              "newTab",
+              "sameTab",
+              "modal"
+            ]
+          },
+          "deepLink": {
+            "type": "boolean"
+          },
+          "countdownTo": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "countdownMode": {
+            "type": "string",
+            "enum": [
+              "unlock",
+              "ends"
+            ]
+          },
+          "utmSource": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "utmMedium": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "utmCampaign": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "utmContent": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "routing": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "direct",
+              "tracked"
+            ]
+          },
+          "relFollow": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "follow",
+              "nofollow"
+            ]
+          },
+          "relSponsored": {
+            "type": "boolean"
+          },
+          "relUgc": {
+            "type": "boolean"
+          },
+          "relNoopener": {
+            "type": "boolean"
+          },
+          "relNoreferrer": {
+            "type": "boolean"
+          },
+          "referrerPolicy": {
+            "type": "string",
+            "enum": [
+              "default",
+              "no-referrer",
+              "origin",
+              "strict-origin-when-cross-origin",
+              "unsafe-url"
+            ]
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "defaults": {
+        "title": "New link",
+        "url": "https://example.com",
+        "buttonStyle": "fill",
+        "buttonShape": "rounded",
+        "animation": "none",
+        "passwordProtected": false,
+        "iconMode": "none",
+        "iconPlacement": "left",
+        "media": "thumbnail",
+        "thumbnailShape": "rounded",
+        "overlay": 40,
+        "videoMode": "background",
+        "videoPlay": "inView",
+        "fontWeight": "default",
+        "fontSize": "default",
+        "textCase": "none",
+        "textAlign": "left",
+        "badgePulse": false,
+        "affordance": "none",
+        "size": "md",
+        "borderWidth": 0,
+        "borderStyle": "solid",
+        "animatedBorder": false,
+        "shadow": "none",
+        "fill": "style",
+        "gradientType": "linear",
+        "gradientAngle": 135,
+        "gradientAnimated": false,
+        "layout": "stack",
+        "entrance": "none",
+        "entranceDelay": 0,
+        "entranceDuration": 600,
+        "entranceEasing": "ease-out",
+        "entranceStagger": 80,
+        "idleEvery": 0,
+        "hover": "scale",
+        "press": "none",
+        "haptic": false,
+        "clickEffect": "none",
+        "action": "link",
+        "subLinks": [],
+        "openIn": "newTab",
+        "deepLink": false,
+        "countdownMode": "unlock",
+        "routing": "auto",
+        "relFollow": "auto",
+        "relUgc": false,
+        "relNoopener": true,
+        "relNoreferrer": true,
+        "referrerPolicy": "default"
+      }
+    },
+    {
+      "type": "SOCIAL",
+      "label": "Social icons",
+      "description": "A row of icons linking to your other profiles.",
+      "group": "core",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "platform": {
+                  "type": "string",
+                  "enum": [
+                    "INSTAGRAM",
+                    "TIKTOK",
+                    "YOUTUBE",
+                    "TWITTER",
+                    "DISCORD",
+                    "GITHUB",
+                    "LINKEDIN",
+                    "SPOTIFY",
+                    "TWITCH",
+                    "FACEBOOK",
+                    "THREADS",
+                    "SNAPCHAT",
+                    "PINTEREST",
+                    "REDDIT",
+                    "TUMBLR",
+                    "BLUESKY",
+                    "MASTODON",
+                    "WHATSAPP",
+                    "TELEGRAM",
+                    "SIGNAL",
+                    "APPLE_MUSIC",
+                    "SOUNDCLOUD",
+                    "BANDCAMP",
+                    "AUDIOMACK",
+                    "DEEZER",
+                    "TIDAL",
+                    "PATREON",
+                    "KOFI",
+                    "BUYMEACOFFEE",
+                    "SUBSTACK",
+                    "MEDIUM",
+                    "BEHANCE",
+                    "DRIBBBLE",
+                    "ETSY",
+                    "SHOPIFY",
+                    "AMAZON",
+                    "KICKSTARTER",
+                    "VIMEO",
+                    "RUMBLE",
+                    "KICK",
+                    "STEAM",
+                    "XBOX",
+                    "PLAYSTATION",
+                    "ROBLOX",
+                    "STRAVA",
+                    "GOODREADS",
+                    "IMDB",
+                    "CAMEO",
+                    "CALENDLY",
+                    "WHOP",
+                    "APP_STORE",
+                    "GOOGLE_PLAY",
+                    "CHROME_EXTENSION",
+                    "EDGE_ADDON",
+                    "FIREFOX_ADDON",
+                    "EMAIL",
+                    "PHONE",
+                    "WEBSITE"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "platform",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "plain",
+              "filled",
+              "outline",
+              "glass"
+            ]
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "alignment": {
+            "type": "string",
+            "enum": [
+              "left",
+              "center",
+              "right"
+            ]
+          },
+          "display": {
+            "type": "string",
+            "enum": [
+              "icons",
+              "names",
+              "both"
+            ]
+          },
+          "color": {
+            "type": "string",
+            "enum": [
+              "theme",
+              "brand"
+            ]
+          },
+          "position": {
+            "type": "string",
+            "enum": [
+              "inline",
+              "hero",
+              "top-right",
+              "bottom",
+              "dock"
+            ]
+          },
+          "spacing": {
+            "type": "string",
+            "enum": [
+              "tight",
+              "normal",
+              "loose"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "items": [],
+        "style": "plain",
+        "size": "md",
+        "alignment": "center",
+        "display": "icons",
+        "color": "theme",
+        "position": "inline",
+        "spacing": "normal"
+      }
+    },
+    {
+      "type": "TEXT",
+      "label": "Text",
+      "description": "A heading or paragraph.",
+      "group": "core",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "heading",
+              "subheading",
+              "paragraph"
+            ]
+          },
+          "alignment": {
+            "type": "string",
+            "enum": [
+              "left",
+              "center",
+              "right"
+            ]
+          },
+          "color": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "content": "",
+        "variant": "paragraph",
+        "alignment": "center"
+      }
+    },
+    {
+      "type": "IMAGE",
+      "label": "Image",
+      "description": "A picture, optionally linking somewhere.",
+      "group": "media",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "alt": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "linkUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "aspectRatio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "1:1",
+              "4:3",
+              "16:9"
+            ]
+          },
+          "cornerRadius": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 64
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "defaults": {
+        "url": "https://example.com/image.jpg",
+        "alt": "",
+        "aspectRatio": "auto",
+        "cornerRadius": 12
+      }
+    },
+    {
+      "type": "VIDEO",
+      "label": "Video",
+      "description": "YouTube, Vimeo, or an uploaded clip.",
+      "group": "media",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "youtube",
+              "vimeo",
+              "upload"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "autoplay": {
+            "type": "boolean"
+          },
+          "loop": {
+            "type": "boolean"
+          },
+          "muted": {
+            "type": "boolean"
+          },
+          "controls": {
+            "type": "boolean"
+          },
+          "aspectRatio": {
+            "type": "string",
+            "enum": [
+              "16:9",
+              "9:16",
+              "4:3",
+              "1:1"
+            ]
+          }
+        },
+        "required": [
+          "provider",
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "defaults": {
+        "provider": "youtube",
+        "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "autoplay": false,
+        "loop": false,
+        "muted": true,
+        "controls": true,
+        "aspectRatio": "16:9"
+      }
+    },
+    {
+      "type": "NEWSLETTER",
+      "label": "Newsletter",
+      "description": "Collect email addresses from visitors.",
+      "group": "growth",
+      "pro": true,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "buttonText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "NATIVE",
+              "MAILCHIMP",
+              "CONVERTKIT",
+              "BEEHIIV",
+              "WEBHOOK"
+            ]
+          },
+          "collectName": {
+            "type": "boolean"
+          },
+          "successMessage": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "consentText": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "display": {
+            "type": "string",
+            "enum": [
+              "card",
+              "inline",
+              "compact",
+              "popup",
+              "slide-in",
+              "sticky-bar"
+            ]
+          },
+          "trigger": {
+            "type": "string",
+            "enum": [
+              "timer",
+              "scroll",
+              "exit"
+            ]
+          },
+          "triggerDelaySeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 120
+          },
+          "triggerScrollPercent": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "title": "Join the newsletter",
+        "buttonText": "Subscribe",
+        "provider": "NATIVE",
+        "collectName": false,
+        "successMessage": "Thanks — check your inbox.",
+        "display": "card",
+        "trigger": "timer",
+        "triggerDelaySeconds": 8,
+        "triggerScrollPercent": 50
+      }
+    },
+    {
+      "type": "PRODUCT",
+      "label": "Product",
+      "description": "Sell a file or item. 0% platform fee.",
+      "group": "commerce",
+      "pro": true,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "maxLength": 2048
+                },
+                "alt": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "priceCents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3
+          },
+          "compareAtCents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "ctaText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "ctaUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "soldOut": {
+            "type": "boolean"
+          },
+          "allowCustomAmount": {
+            "type": "boolean"
+          },
+          "minimumCents": {
+            "type": "integer",
+            "minimum": 50,
+            "maximum": 100000000
+          },
+          "sellVia": {
+            "type": "string",
+            "enum": [
+              "native",
+              "external"
+            ]
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "stack",
+              "grid2",
+              "grid3",
+              "carousel"
+            ]
+          },
+          "quickView": {
+            "type": "boolean"
+          },
+          "showSteps": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "priceCents"
+        ],
+        "additionalProperties": false
+      },
+      "defaults": {
+        "name": "New product",
+        "images": [],
+        "priceCents": 1000,
+        "currency": "USD",
+        "ctaText": "Buy now",
+        "soldOut": false,
+        "allowCustomAmount": false,
+        "sellVia": "native",
+        "layout": "stack",
+        "quickView": false,
+        "showSteps": false
+      }
+    },
+    {
+      "type": "TIP_JAR",
+      "label": "Tip jar",
+      "description": "Let people send you any amount they like.",
+      "group": "commerce",
+      "pro": true,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3
+          },
+          "presetCents": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 50,
+              "maximum": 100000000
+            }
+          },
+          "allowCustomAmount": {
+            "type": "boolean"
+          },
+          "minimumCents": {
+            "type": "integer",
+            "minimum": 50,
+            "maximum": 100000000
+          },
+          "buttonText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "thankYouMessage": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "collectMessage": {
+            "type": "boolean"
+          },
+          "amountPicker": {
+            "type": "string",
+            "enum": [
+              "chips",
+              "slider",
+              "dropdown",
+              "stepper"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "title": "Buy me a coffee",
+        "currency": "USD",
+        "presetCents": [
+          300,
+          500,
+          1000
+        ],
+        "allowCustomAmount": true,
+        "minimumCents": 100,
+        "buttonText": "Send a tip",
+        "thankYouMessage": "Thank you — it genuinely helps.",
+        "collectMessage": true,
+        "amountPicker": "chips"
+      }
+    },
+    {
+      "type": "BOOKING",
+      "label": "Booking",
+      "description": "Sell time slots from your own calendar.",
+      "group": "commerce",
+      "pro": true,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "durationMinutes": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 480
+          },
+          "priceCents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3
+          },
+          "buttonText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "timezone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "horizonDays": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120
+          },
+          "leadTimeHours": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 720
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "slotPicker": {
+            "type": "string",
+            "enum": [
+              "chips",
+              "calendar",
+              "week",
+              "dropdown",
+              "list"
+            ]
+          },
+          "timezoneSwitch": {
+            "type": "boolean"
+          },
+          "showSteps": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "defaults": {
+        "title": "Book a call",
+        "durationMinutes": 30,
+        "priceCents": 0,
+        "currency": "USD",
+        "buttonText": "Book a time",
+        "timezone": "UTC",
+        "horizonDays": 30,
+        "leadTimeHours": 12,
+        "slotPicker": "chips",
+        "timezoneSwitch": false,
+        "showSteps": false
+      }
+    },
+    {
+      "type": "MEMBERSHIP",
+      "label": "Membership",
+      "description": "Recurring support, monthly or yearly. 0% platform fee.",
+      "group": "commerce",
+      "pro": true,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "priceCents": {
+            "type": "integer",
+            "minimum": 50,
+            "maximum": 100000000
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "MONTH",
+              "YEAR"
+            ]
+          },
+          "trialDays": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 90
+          },
+          "buttonText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "perks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "alternatePriceCents": {
+            "type": "integer",
+            "minimum": 50,
+            "maximum": 100000000
+          },
+          "compareRows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "feature": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "free": {
+                  "type": "boolean"
+                },
+                "member": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "feature"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "priceCents"
+        ],
+        "additionalProperties": false
+      },
+      "defaults": {
+        "title": "Join the members",
+        "priceCents": 500,
+        "currency": "USD",
+        "interval": "MONTH",
+        "trialDays": 0,
+        "buttonText": "Become a member",
+        "perks": [],
+        "compareRows": []
+      }
+    },
+    {
+      "type": "EMBED",
+      "label": "Embed",
+      "description": "Spotify, Calendly, Twitch, Google Forms and more.",
+      "group": "media",
+      "pro": true,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "youtube",
+              "vimeo",
+              "tiktok",
+              "instagram",
+              "x",
+              "threads",
+              "facebook",
+              "linkedin",
+              "twitch",
+              "kick",
+              "rumble",
+              "dailymotion",
+              "loom",
+              "wistia",
+              "streamable",
+              "spotify",
+              "apple-music",
+              "apple-podcasts",
+              "soundcloud",
+              "bandcamp",
+              "audiomack",
+              "deezer",
+              "tidal",
+              "mixcloud",
+              "substack",
+              "pinterest",
+              "reddit",
+              "bluesky",
+              "google-maps",
+              "calendly",
+              "cal-com",
+              "typeform",
+              "tally",
+              "google-forms",
+              "figma",
+              "canva",
+              "codepen",
+              "notion",
+              "airtable",
+              "luma",
+              "discord"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "bandcampId": {
+            "type": "string"
+          },
+          "bandcampKind": {
+            "type": "string",
+            "enum": [
+              "album",
+              "track"
+            ]
+          },
+          "preview": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "image": {
+                "type": "string",
+                "maxLength": 2048
+              },
+              "siteName": {
+                "type": "string",
+                "maxLength": 80
+              }
+            },
+            "additionalProperties": false
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 80,
+            "maximum": 1600
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "autoplay": {
+            "type": "boolean"
+          },
+          "loop": {
+            "type": "boolean"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400
+          },
+          "hideControls": {
+            "type": "boolean"
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "default",
+              "dark",
+              "light"
+            ]
+          },
+          "compact": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "defaults": {
+        "provider": "spotify",
+        "url": "https://open.spotify.com/",
+        "height": 400,
+        "theme": "default"
+      }
+    },
+    {
+      "type": "COLLECTION",
+      "label": "Collection",
+      "description": "A titled group of links that can fold away.",
+      "group": "core",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 2048
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "thumbnailUrl": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "title",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "list",
+              "grid",
+              "grid-3",
+              "carousel",
+              "compact"
+            ]
+          },
+          "searchable": {
+            "type": "boolean"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "az"
+            ]
+          },
+          "collapsible": {
+            "type": "boolean"
+          },
+          "startOpen": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "title": "Collection",
+        "items": [
+          {
+            "title": "First link",
+            "url": "https://example.com"
+          }
+        ],
+        "layout": "list",
+        "searchable": false,
+        "sort": "manual",
+        "collapsible": true,
+        "startOpen": false
+      }
+    },
+    {
+      "type": "POLL",
+      "label": "Poll",
+      "description": "Ask a question and show what people chose.",
+      "group": "growth",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                }
+              },
+              "required": [
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "showResults": {
+            "type": "string",
+            "enum": [
+              "after-vote",
+              "always",
+              "never"
+            ]
+          },
+          "buttonText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "thanksMessage": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "bars",
+              "chips",
+              "cards"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "question": "What should I make next?",
+        "options": [
+          {
+            "id": "1v2sbl0exl",
+            "label": "This one"
+          },
+          {
+            "id": "12ymr1q5ww",
+            "label": "That one"
+          }
+        ],
+        "showResults": "after-vote",
+        "buttonText": "Vote",
+        "thanksMessage": "Thanks for voting.",
+        "style": "bars"
+      }
+    },
+    {
+      "type": "FAQ",
+      "label": "FAQ",
+      "description": "Questions and answers that expand.",
+      "group": "core",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "answer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "category": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              },
+              "required": [
+                "question",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "singleOpen": {
+            "type": "boolean"
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "accordion",
+              "two-column",
+              "tabs"
+            ]
+          },
+          "searchable": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "title": "Questions",
+        "items": [
+          {
+            "question": "How does this work?",
+            "answer": "Answer the question here."
+          }
+        ],
+        "singleOpen": true,
+        "layout": "accordion",
+        "searchable": false
+      }
+    },
+    {
+      "type": "GALLERY",
+      "label": "Image gallery",
+      "description": "Several images in a grid or a swipeable row.",
+      "group": "media",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "maxLength": 2048
+                },
+                "alt": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "caption": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "linkUrl": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "grid",
+              "carousel",
+              "masonry"
+            ]
+          },
+          "columns": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "aspectRatio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "1:1",
+              "4:3",
+              "3:4",
+              "16:9"
+            ]
+          },
+          "cornerRadius": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 64
+          },
+          "lightbox": {
+            "type": "boolean"
+          },
+          "autoplay": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "images": [],
+        "layout": "grid",
+        "columns": 2,
+        "aspectRatio": "1:1",
+        "cornerRadius": 12,
+        "lightbox": false,
+        "autoplay": false
+      }
+    },
+    {
+      "type": "RSS",
+      "label": "RSS feed",
+      "description": "Your latest posts, pulled in automatically.",
+      "group": "growth",
+      "pro": true,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "feedUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "maxItems": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "list",
+              "cards",
+              "carousel"
+            ]
+          },
+          "showDates": {
+            "type": "boolean"
+          },
+          "showExcerpts": {
+            "type": "boolean"
+          },
+          "buttonText": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "title": "Latest posts",
+        "maxItems": 5,
+        "layout": "list",
+        "showDates": true,
+        "showExcerpts": true
+      }
+    },
+    {
+      "type": "FOLLOWERS",
+      "label": "Follower counts",
+      "description": "Your audience size across platforms.",
+      "group": "growth",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "platform": {
+                  "type": "string",
+                  "enum": [
+                    "INSTAGRAM",
+                    "TIKTOK",
+                    "YOUTUBE",
+                    "TWITTER",
+                    "DISCORD",
+                    "GITHUB",
+                    "LINKEDIN",
+                    "SPOTIFY",
+                    "TWITCH",
+                    "FACEBOOK",
+                    "THREADS",
+                    "SNAPCHAT",
+                    "PINTEREST",
+                    "REDDIT",
+                    "TUMBLR",
+                    "BLUESKY",
+                    "MASTODON",
+                    "WHATSAPP",
+                    "TELEGRAM",
+                    "SIGNAL",
+                    "APPLE_MUSIC",
+                    "SOUNDCLOUD",
+                    "BANDCAMP",
+                    "AUDIOMACK",
+                    "DEEZER",
+                    "TIDAL",
+                    "PATREON",
+                    "KOFI",
+                    "BUYMEACOFFEE",
+                    "SUBSTACK",
+                    "MEDIUM",
+                    "BEHANCE",
+                    "DRIBBBLE",
+                    "ETSY",
+                    "SHOPIFY",
+                    "AMAZON",
+                    "KICKSTARTER",
+                    "VIMEO",
+                    "RUMBLE",
+                    "KICK",
+                    "STEAM",
+                    "XBOX",
+                    "PLAYSTATION",
+                    "ROBLOX",
+                    "STRAVA",
+                    "GOODREADS",
+                    "IMDB",
+                    "CAMEO",
+                    "CALENDLY",
+                    "WHOP",
+                    "APP_STORE",
+                    "GOOGLE_PLAY",
+                    "CHROME_EXTENSION",
+                    "EDGE_ADDON",
+                    "FIREFOX_ADDON",
+                    "EMAIL",
+                    "PHONE",
+                    "WEBSITE"
+                  ]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000000000
+                },
+                "live": {
+                  "type": "boolean"
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "platform",
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "row",
+              "grid"
+            ]
+          },
+          "showTotal": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "items": [],
+        "layout": "row",
+        "showTotal": false
+      }
+    },
+    {
+      "type": "LATEST_POST",
+      "label": "Latest post",
+      "description": "Your newest post from a connected account.",
+      "group": "growth",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "INSTAGRAM",
+              "TIKTOK",
+              "YOUTUBE",
+              "TWITTER",
+              "DISCORD",
+              "GITHUB",
+              "LINKEDIN",
+              "SPOTIFY",
+              "TWITCH",
+              "FACEBOOK",
+              "THREADS",
+              "SNAPCHAT",
+              "PINTEREST",
+              "REDDIT",
+              "TUMBLR",
+              "BLUESKY",
+              "MASTODON",
+              "WHATSAPP",
+              "TELEGRAM",
+              "SIGNAL",
+              "APPLE_MUSIC",
+              "SOUNDCLOUD",
+              "BANDCAMP",
+              "AUDIOMACK",
+              "DEEZER",
+              "TIDAL",
+              "PATREON",
+              "KOFI",
+              "BUYMEACOFFEE",
+              "SUBSTACK",
+              "MEDIUM",
+              "BEHANCE",
+              "DRIBBBLE",
+              "ETSY",
+              "SHOPIFY",
+              "AMAZON",
+              "KICKSTARTER",
+              "VIMEO",
+              "RUMBLE",
+              "KICK",
+              "STEAM",
+              "XBOX",
+              "PLAYSTATION",
+              "ROBLOX",
+              "STRAVA",
+              "GOODREADS",
+              "IMDB",
+              "CAMEO",
+              "CALENDLY",
+              "WHOP",
+              "APP_STORE",
+              "GOOGLE_PLAY",
+              "CHROME_EXTENSION",
+              "EDGE_ADDON",
+              "FIREFOX_ADDON",
+              "EMAIL",
+              "PHONE",
+              "WEBSITE"
+            ]
+          },
+          "postId": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "card",
+              "compact",
+              "list"
+            ]
+          },
+          "showImage": {
+            "type": "boolean"
+          },
+          "showStats": {
+            "type": "boolean"
+          },
+          "followText": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "platform"
+        ],
+        "additionalProperties": false
+      },
+      "defaults": {
+        "platform": "BLUESKY",
+        "layout": "card",
+        "showImage": true,
+        "showStats": false
+      }
+    },
+    {
+      "type": "POST_EMBED",
+      "label": "Pinned post",
+      "description": "One post from X or TikTok, shown on your page.",
+      "group": "growth",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "x",
+              "tiktok"
+            ]
+          },
+          "canonicalUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "authorName": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "authorUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 800
+          },
+          "thumbnailUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "showThumbnail": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "defaults": {
+        "url": "https://x.com/x/status/1",
+        "showThumbnail": true
+      }
+    },
+    {
+      "type": "CHAT",
+      "label": "Live chat",
+      "description": "Visitors message you; you answer from your own inbox.",
+      "group": "growth",
+      "pro": true,
+      "singleton": true,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "publicId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "label": "Chat with me"
+      }
+    },
+    {
+      "type": "SECTION",
+      "label": "Section",
+      "description": "Groups the blocks below it, with its own background, width and grid, carousel or masonry layout.",
+      "group": "core",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "heading": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "subheading": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "blockCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "list",
+              "grid-2",
+              "grid-3",
+              "carousel",
+              "masonry"
+            ]
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "gradientTo": {
+            "type": "string"
+          },
+          "gradientAngle": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 360
+          },
+          "backgroundImageUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "overlay": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 90
+          },
+          "textColor": {
+            "type": "string"
+          },
+          "padding": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 64
+          },
+          "cornerRadius": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 48
+          },
+          "maxWidth": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1200
+          },
+          "gap": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 48
+          },
+          "collapse": {
+            "type": "string",
+            "enum": [
+              "none",
+              "accordion",
+              "show-more"
+            ]
+          },
+          "startOpen": {
+            "type": "boolean"
+          },
+          "previewCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "anchor": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "blockCount": 3,
+        "layout": "list",
+        "gradientAngle": 180,
+        "overlay": 0,
+        "padding": 16,
+        "cornerRadius": 16,
+        "maxWidth": 0,
+        "gap": 12,
+        "collapse": "none",
+        "startOpen": false,
+        "previewCount": 2,
+        "anchor": false
+      }
+    },
+    {
+      "type": "TABS",
+      "label": "Tabs",
+      "description": "A tab bar that splits the blocks below it into tabs.",
+      "group": "core",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "tabs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "blockCount": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 30
+                }
+              },
+              "required": [
+                "label",
+                "blockCount"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "pills",
+              "underline",
+              "segmented",
+              "dropdown"
+            ]
+          },
+          "sticky": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "tabs": [
+          {
+            "label": "Links",
+            "blockCount": 2
+          },
+          {
+            "label": "Shop",
+            "blockCount": 2
+          }
+        ],
+        "style": "pills",
+        "sticky": true
+      }
+    },
+    {
+      "type": "SPACER",
+      "label": "Spacer",
+      "description": "Empty space between blocks.",
+      "group": "core",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "height": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 240
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "height": 32
+      }
+    },
+    {
+      "type": "DIVIDER",
+      "label": "Divider",
+      "description": "A line, gradient or wave between blocks.",
+      "group": "core",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "style": {
+            "type": "string",
+            "enum": [
+              "solid",
+              "dashed",
+              "dotted",
+              "gradient",
+              "wave",
+              "curve",
+              "zigzag"
+            ]
+          },
+          "color": {
+            "type": "string"
+          },
+          "colorTo": {
+            "type": "string"
+          },
+          "thickness": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 8,
+            "maximum": 160
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 100
+          },
+          "flip": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "style": "solid",
+        "thickness": 1,
+        "height": 32,
+        "width": 100,
+        "flip": false
+      }
+    },
+    {
+      "type": "ANNOUNCEMENT",
+      "label": "Announcement bar",
+      "description": "A dismissible bar across the top of the page, on a schedule if you like.",
+      "group": "core",
+      "pro": false,
+      "singleton": true,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "linkUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "linkText": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "textColor": {
+            "type": "string"
+          },
+          "dismissible": {
+            "type": "boolean"
+          },
+          "sticky": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "defaults": {
+        "text": "New drop this Friday",
+        "dismissible": true,
+        "sticky": false
+      }
+    },
+    {
+      "type": "STICKY_CTA",
+      "label": "Sticky button",
+      "description": "A call to action pinned to the bottom of the screen.",
+      "group": "growth",
+      "pro": false,
+      "singleton": true,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "subtext": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "showOn": {
+            "type": "string",
+            "enum": [
+              "mobile",
+              "all"
+            ]
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "textColor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "defaults": {
+        "label": "Book a call",
+        "url": "https://example.com",
+        "showOn": "mobile"
+      }
+    },
+    {
+      "type": "FAB",
+      "label": "Floating button",
+      "description": "A round button floating in the corner.",
+      "group": "growth",
+      "pro": false,
+      "singleton": true,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "icon": {
+            "type": "string",
+            "enum": [
+              "star",
+              "heart",
+              "zap",
+              "sparkles",
+              "check",
+              "shield",
+              "rocket",
+              "gift",
+              "clock",
+              "calendar",
+              "mail",
+              "phone",
+              "message-circle",
+              "shopping-bag",
+              "music",
+              "camera",
+              "globe",
+              "map-pin",
+              "trophy",
+              "users",
+              "book-open",
+              "coffee",
+              "leaf",
+              "plus"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "position": {
+            "type": "string",
+            "enum": [
+              "right",
+              "left"
+            ]
+          },
+          "showLabel": {
+            "type": "boolean"
+          },
+          "backgroundColor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "defaults": {
+        "icon": "message-circle",
+        "label": "Contact me",
+        "url": "https://example.com",
+        "position": "right",
+        "showLabel": false
+      }
+    },
+    {
+      "type": "PAGE_LAYOUT",
+      "label": "Desktop layout",
+      "description": "Two columns on wide screens, with a sticky image, video or phone mockup; page width and spacing.",
+      "group": "core",
+      "pro": true,
+      "singleton": true,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "desktop": {
+            "type": "string",
+            "enum": [
+              "single",
+              "two-column"
+            ]
+          },
+          "mediaType": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video",
+              "phone-mockup"
+            ]
+          },
+          "mediaUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "mediaSide": {
+            "type": "string",
+            "enum": [
+              "left",
+              "right"
+            ]
+          },
+          "maxWidth": {
+            "type": "integer",
+            "minimum": 320,
+            "maximum": 1200
+          },
+          "sidePadding": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 80
+          },
+          "blockGap": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 64
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "desktop": "single",
+        "mediaType": "image",
+        "mediaSide": "left",
+        "maxWidth": 448,
+        "sidePadding": 20,
+        "blockGap": 16
+      }
+    },
+    {
+      "type": "STATS",
+      "label": "Stats",
+      "description": "Numbers that count up as they scroll into view.",
+      "group": "growth",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000000
+                },
+                "prefix": {
+                  "type": "string",
+                  "maxLength": 8
+                },
+                "suffix": {
+                  "type": "string",
+                  "maxLength": 8
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                }
+              },
+              "required": [
+                "value",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "columns": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "animate": {
+            "type": "boolean"
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 300,
+            "maximum": 5000
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "plain",
+              "cards"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "items": [
+          {
+            "value": 120,
+            "suffix": "k",
+            "label": "Followers"
+          },
+          {
+            "value": 48,
+            "label": "Videos"
+          },
+          {
+            "value": 4.9,
+            "label": "Rating"
+          }
+        ],
+        "columns": 3,
+        "animate": true,
+        "duration": 1600,
+        "style": "cards"
+      }
+    },
+    {
+      "type": "LOGO_MARQUEE",
+      "label": "Logo marquee",
+      "description": "An endless scrolling row of logos.",
+      "group": "media",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "imageUrl": {
+                  "type": "string",
+                  "maxLength": 2048
+                },
+                "platform": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "INSTAGRAM",
+                    "TIKTOK",
+                    "YOUTUBE",
+                    "TWITTER",
+                    "DISCORD",
+                    "GITHUB",
+                    "LINKEDIN",
+                    "SPOTIFY",
+                    "TWITCH",
+                    "FACEBOOK",
+                    "THREADS",
+                    "SNAPCHAT",
+                    "PINTEREST",
+                    "REDDIT",
+                    "TUMBLR",
+                    "BLUESKY",
+                    "MASTODON",
+                    "WHATSAPP",
+                    "TELEGRAM",
+                    "SIGNAL",
+                    "APPLE_MUSIC",
+                    "SOUNDCLOUD",
+                    "BANDCAMP",
+                    "AUDIOMACK",
+                    "DEEZER",
+                    "TIDAL",
+                    "PATREON",
+                    "KOFI",
+                    "BUYMEACOFFEE",
+                    "SUBSTACK",
+                    "MEDIUM",
+                    "BEHANCE",
+                    "DRIBBBLE",
+                    "ETSY",
+                    "SHOPIFY",
+                    "AMAZON",
+                    "KICKSTARTER",
+                    "VIMEO",
+                    "RUMBLE",
+                    "KICK",
+                    "STEAM",
+                    "XBOX",
+                    "PLAYSTATION",
+                    "ROBLOX",
+                    "STRAVA",
+                    "GOODREADS",
+                    "IMDB",
+                    "CAMEO",
+                    "CALENDLY",
+                    "WHOP",
+                    "APP_STORE",
+                    "GOOGLE_PLAY",
+                    "CHROME_EXTENSION",
+                    "EDGE_ADDON",
+                    "FIREFOX_ADDON",
+                    "EMAIL",
+                    "PHONE",
+                    "WEBSITE"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "speed": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 120
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "left",
+              "right"
+            ]
+          },
+          "pauseOnHover": {
+            "type": "boolean"
+          },
+          "grayscale": {
+            "type": "boolean"
+          },
+          "logoHeight": {
+            "type": "integer",
+            "minimum": 16,
+            "maximum": 96
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "items": [
+          {
+            "platform": "YOUTUBE"
+          },
+          {
+            "platform": "INSTAGRAM"
+          },
+          {
+            "platform": "TIKTOK"
+          },
+          {
+            "platform": "SPOTIFY"
+          }
+        ],
+        "speed": 30,
+        "direction": "left",
+        "pauseOnHover": true,
+        "grayscale": true,
+        "logoHeight": 32
+      }
+    },
+    {
+      "type": "TESTIMONIALS",
+      "label": "Testimonials",
+      "description": "Quotes with names, photos and stars.",
+      "group": "growth",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "quote": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "avatarUrl": {
+                  "type": "string",
+                  "maxLength": 2048
+                },
+                "stars": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "source": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              },
+              "required": [
+                "quote",
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "carousel",
+              "stack",
+              "wall",
+              "marquee"
+            ]
+          },
+          "autoplay": {
+            "type": "boolean"
+          },
+          "interval": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 20
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "items": [
+          {
+            "quote": "Changed how I work.",
+            "name": "Sam",
+            "stars": 5
+          }
+        ],
+        "layout": "carousel",
+        "autoplay": true,
+        "interval": 6
+      }
+    },
+    {
+      "type": "FEATURE_CARDS",
+      "label": "Feature cards",
+      "description": "Icon, title and text, in a grid.",
+      "group": "core",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "icon": {
+                  "type": "string",
+                  "enum": [
+                    "star",
+                    "heart",
+                    "zap",
+                    "sparkles",
+                    "check",
+                    "shield",
+                    "rocket",
+                    "gift",
+                    "clock",
+                    "calendar",
+                    "mail",
+                    "phone",
+                    "message-circle",
+                    "shopping-bag",
+                    "music",
+                    "camera",
+                    "globe",
+                    "map-pin",
+                    "trophy",
+                    "users",
+                    "book-open",
+                    "coffee",
+                    "leaf",
+                    "plus"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "columns": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "cards",
+              "plain"
+            ]
+          },
+          "alignment": {
+            "type": "string",
+            "enum": [
+              "left",
+              "center"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "items": [
+          {
+            "icon": "zap",
+            "title": "Fast",
+            "text": "Say why it matters."
+          },
+          {
+            "icon": "heart",
+            "title": "Loved",
+            "text": "Say why it matters."
+          }
+        ],
+        "columns": 2,
+        "style": "cards",
+        "alignment": "left"
+      }
+    },
+    {
+      "type": "PRICING",
+      "label": "Pricing table",
+      "description": "Plans side by side, with features and a button each.",
+      "group": "commerce",
+      "pro": true,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "plans": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                "price": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "period": {
+                  "type": "string",
+                  "maxLength": 20
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "features": {
+                  "type": "string",
+                  "maxLength": 1500
+                },
+                "ctaLabel": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "ctaUrl": {
+                  "type": "string",
+                  "maxLength": 2048
+                },
+                "highlighted": {
+                  "type": "boolean"
+                },
+                "badge": {
+                  "type": "string",
+                  "maxLength": 24
+                }
+              },
+              "required": [
+                "name",
+                "price"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "columns",
+              "stack"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "plans": [
+          {
+            "name": "Basic",
+            "price": "$9",
+            "period": "/mo",
+            "features": "One thing\nAnother thing",
+            "ctaLabel": "Choose",
+            "ctaUrl": "https://example.com",
+            "highlighted": false
+          },
+          {
+            "name": "Pro",
+            "price": "$19",
+            "period": "/mo",
+            "features": "Everything in Basic\nMore",
+            "ctaLabel": "Choose",
+            "ctaUrl": "https://example.com",
+            "highlighted": true,
+            "badge": "Popular"
+          }
+        ],
+        "layout": "columns"
+      }
+    },
+    {
+      "type": "COUNTDOWN",
+      "label": "Countdown",
+      "description": "A timer to a launch or drop: flip, minimal or rings.",
+      "group": "growth",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "target": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "flip",
+              "minimal",
+              "ring"
+            ]
+          },
+          "showSeconds": {
+            "type": "boolean"
+          },
+          "whenDone": {
+            "type": "string",
+            "enum": [
+              "hide",
+              "message"
+            ]
+          },
+          "doneMessage": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "ctaLabel": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "ctaUrl": {
+            "type": "string",
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "additionalProperties": false
+      },
+      "defaults": {
+        "target": "2030-01-01T00:00:00.000Z",
+        "style": "flip",
+        "showSeconds": true,
+        "whenDone": "message",
+        "doneMessage": "It’s live!"
+      }
+    },
+    {
+      "type": "BEFORE_AFTER",
+      "label": "Before / after",
+      "description": "Two images with a slider between them.",
+      "group": "media",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "beforeUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "afterUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "beforeLabel": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "afterLabel": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "alt": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "aspectRatio": {
+            "type": "string",
+            "enum": [
+              "1:1",
+              "4:3",
+              "3:4",
+              "16:9"
+            ]
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "cornerRadius": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 64
+          }
+        },
+        "required": [
+          "beforeUrl",
+          "afterUrl"
+        ],
+        "additionalProperties": false
+      },
+      "defaults": {
+        "beforeUrl": "https://example.com/before.jpg",
+        "afterUrl": "https://example.com/after.jpg",
+        "beforeLabel": "Before",
+        "afterLabel": "After",
+        "alt": "",
+        "aspectRatio": "4:3",
+        "start": 50,
+        "cornerRadius": 12
+      }
+    },
+    {
+      "type": "VIDEO_REELS",
+      "label": "Video reels",
+      "description": "Vertical 9:16 videos in a swipeable row.",
+      "group": "media",
+      "pro": true,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "maxLength": 2048
+                },
+                "posterUrl": {
+                  "type": "string",
+                  "maxLength": 2048
+                },
+                "caption": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "linkUrl": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "cardWidth": {
+            "type": "integer",
+            "minimum": 120,
+            "maximum": 320
+          },
+          "cornerRadius": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 48
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "items": [],
+        "cardWidth": 180,
+        "cornerRadius": 16
+      }
+    },
+    {
+      "type": "LOTTIE",
+      "label": "Lottie animation",
+      "description": "A Lottie animation that plays on load, in view or on hover.",
+      "group": "media",
+      "pro": true,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "trigger": {
+            "type": "string",
+            "enum": [
+              "load",
+              "in-view",
+              "hover"
+            ]
+          },
+          "loop": {
+            "type": "boolean"
+          },
+          "speed": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 3
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 40,
+            "maximum": 600
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "linkUrl": {
+            "type": "string",
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "src"
+        ],
+        "additionalProperties": false
+      },
+      "defaults": {
+        "src": "https://example.com/animation.json",
+        "trigger": "in-view",
+        "loop": true,
+        "speed": 1,
+        "height": 200,
+        "label": ""
+      }
+    },
+    {
+      "type": "MAP",
+      "label": "Map",
+      "description": "A map of a place, with directions.",
+      "group": "core",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "zoom": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 120,
+            "maximum": 600
+          },
+          "cornerRadius": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 48
+          },
+          "showDirections": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "location"
+        ],
+        "additionalProperties": false
+      },
+      "defaults": {
+        "location": "Eiffel Tower, Paris",
+        "zoom": 14,
+        "height": 260,
+        "cornerRadius": 12,
+        "showDirections": true
+      }
+    },
+    {
+      "type": "APP_DOWNLOAD",
+      "label": "App download",
+      "description": "App Store and Google Play badges, with a QR code on desktop.",
+      "group": "growth",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "appName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "iconUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "iosUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "androidUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "showQr": {
+            "type": "boolean"
+          },
+          "detectDevice": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "appName"
+        ],
+        "additionalProperties": false
+      },
+      "defaults": {
+        "appName": "My app",
+        "showQr": true,
+        "detectDevice": true
+      }
+    },
+    {
+      "type": "FORM",
+      "label": "Form",
+      "description": "A contact or application form: your fields, saved here and/or sent to a webhook.",
+      "group": "growth",
+      "pro": true,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "email",
+                    "phone",
+                    "number",
+                    "textarea",
+                    "select",
+                    "checkbox",
+                    "date"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "options": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "placeholder": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              },
+              "required": [
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "submitLabel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "successMessage": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "webhookUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "storeSubmissions": {
+            "type": "boolean"
+          },
+          "perStep": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "fields": [
+          {
+            "label": "Name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true
+          },
+          {
+            "label": "Message",
+            "type": "textarea",
+            "required": false
+          }
+        ],
+        "submitLabel": "Send",
+        "successMessage": "Thanks, I’ll be in touch.",
+        "storeSubmissions": true,
+        "perStep": 0
+      }
+    },
+    {
+      "type": "HTML_EMBED",
+      "label": "HTML embed",
+      "description": "Your own HTML and scripts, run in a sandboxed frame.",
+      "group": "media",
+      "pro": true,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "html": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 40,
+            "maximum": 1200
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "html": "",
+        "height": 300,
+        "title": "Embedded content"
+      }
+    },
+    {
+      "type": "LINK_MENU",
+      "label": "Link menu",
+      "description": "One button that opens a list of links.",
+      "group": "core",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "title",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "startOpen": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "label": "More links",
+        "items": [],
+        "startOpen": false
+      }
+    },
+    {
+      "type": "LINK_SEARCH",
+      "label": "Link search",
+      "description": "A search box that filters the links on your page.",
+      "group": "core",
+      "pro": false,
+      "singleton": true,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "placeholder": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "placeholder": "Search links"
+      }
+    },
+    {
+      "type": "TIMELINE",
+      "label": "Timeline",
+      "description": "Milestones or numbered steps.",
+      "group": "core",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "date": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 400
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "timeline",
+              "stepper"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "items": [
+          {
+            "title": "Step one"
+          },
+          {
+            "title": "Step two"
+          }
+        ],
+        "style": "timeline"
+      }
+    },
+    {
+      "type": "TABLE",
+      "label": "Table",
+      "description": "A simple table: rows and columns.",
+      "group": "core",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 6000
+          },
+          "headerRow": {
+            "type": "boolean"
+          },
+          "striped": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "content": "Plan | Price\nBasic | $5\nPro | $15",
+        "headerRow": true,
+        "striped": true
+      }
+    },
+    {
+      "type": "BACK_TO_TOP",
+      "label": "Back to top",
+      "description": "A button that appears on long pages and scrolls back up.",
+      "group": "core",
+      "pro": false,
+      "singleton": true,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "position": {
+            "type": "string",
+            "enum": [
+              "left",
+              "right"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "label": "Back to top",
+        "position": "right"
+      }
+    },
+    {
+      "type": "APP_BANNER",
+      "label": "Open in app",
+      "description": "A banner pointing visitors to your app.",
+      "group": "growth",
+      "pro": false,
+      "singleton": true,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "appName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "subtitle": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "iconUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "buttonText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "mobileOnly": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "appName": "Our app",
+        "buttonText": "Open",
+        "mobileOnly": true
+      }
+    },
+    {
+      "type": "SHARE_SHEET",
+      "label": "Share sheet",
+      "description": "Share button with a QR code and copy link.",
+      "group": "growth",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "buttonText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "showQr": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "buttonText": "Share this page",
+        "showQr": true
+      }
+    },
+    {
+      "type": "CONTACT_CARD",
+      "label": "Contact card",
+      "description": "Your contact details, saved to phones in one tap.",
+      "group": "core",
+      "pro": false,
+      "singleton": false,
+      "settingsSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "company": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "photoUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "phone": {
+            "type": "string"
+          },
+          "website": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "buttonText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        },
+        "additionalProperties": false
+      },
+      "defaults": {
+        "name": "Your name",
+        "buttonText": "Save contact"
+      }
+    }
+  ]
+}

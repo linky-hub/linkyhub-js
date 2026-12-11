@@ -1,0 +1,19 @@
+{
+  "username": "crossly",
+  "profile": {
+    "displayName": "Crossly",
+    "bio": "Daily crossword and word games. New puzzle every morning.",
+    "avatar": "./avatar.png"
+  },
+  "linkSettings": { "utmSource": "linkyhub", "utmMedium": "bio", "utmContent": "{blockKey}" },
+  "seo": { "title": "Crossly: daily crosswords", "description": "Play today's Crossly puzzle, get the app, join the newsletter." },
+  "blocks": [
+    { "key": "header", "type": "PROFILE_HEADER", "settings": { "layout": "centered", "avatarShape": "squircle", "verified": true } },
+    { "key": "socials", "type": "SOCIAL", "settings": { "items": [{ "platform": "INSTAGRAM", "url": "https://instagram.com/crossly" }, { "platform": "TIKTOK", "url": "https://tiktok.com/@crossly" }] } },
+    { "key": "play", "type": "LINK", "settings": { "title": "Play today's puzzle", "url": "https://crossly.example/today", "badge": "New", "animation": "pulse" } },
+    { "key": "app", "type": "LINK", "settings": { "title": "Get the app", "url": "https://crossly.example/app", "thumbnailUrl": "./avatar.png" } },
+    { "key": "intro", "type": "TEXT", "settings": { "content": "Five minutes, one grid, every day.", "variant": "paragraph", "alignment": "center" } },
+    { "key": "trailer", "type": "VIDEO", "settings": { "provider": "youtube", "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "aspectRatio": "16:9" } },
+    { "key": "newsletter", "type": "NEWSLETTER", "settings": { "title": "Get the weekly hard one", "buttonText": "Subscribe", "provider": "NATIVE" } }
+  ]
+}

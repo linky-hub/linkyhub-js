@@ -1,1 +1,28 @@
-{"name":"create-linkyhub","version":"0.1.0","description":"Start a Linky Hub app: npm create linkyhub","bin":{"create-linkyhub":"index.js"},"type":"module","files":["index.js","README.md"],"engines":{"node":">=18"},"license":"MIT","repository":"github:linky-hub/linkyhub-js","homepage":"https://linkyhub.net/docs","keywords":["linkyhub","create","starter","quickstart"]}
+{
+  "name": "create-linkyhub",
+  "version": "0.1.0",
+  "description": "Start a Linky Hub app: npm create linkyhub",
+  "bin": {
+    "create-linkyhub": "index.js"
+  },
+  "type": "module",
+  "files": [
+    "index.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/linky-hub/linkyhub-js.git"
+  },
+  "homepage": "https://linkyhub.net/docs",
+  "keywords": [
+    "linkyhub",
+    "create",
+    "starter",
+    "quickstart"
+  ]
+}

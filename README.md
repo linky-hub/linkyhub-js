@@ -79,6 +79,50 @@ try {
 | `fetch` | global `fetch` | |
 | `headers` | | Sent with every request |
 
+## Page as code
+
+Keep your page in a file, review changes like a pull request, and apply them from CI.
+
+```bash
+npm i -g @linkyhub/cli
+export LINKYHUB_API_KEY=ak_…
+linkyhub pull > page.json             # today's page as a spec
+linkyhub validate -f page.json        # offline, against every block's schema
+linkyhub plan -f page.json            # coloured diff of what would change
+linkyhub apply -f page.json --draft   # save as a draft, print a preview URL
+linkyhub apply -f page.json --yes     # publish (add --prune to remove blocks not in the file)
+```
+
+Blocks are matched by their `key`. Local paths (`"avatar": "./avatar.png"`, image settings) are uploaded first and cached by content hash in `.linkyhub/cache.json`. See [`examples/page.json`](examples/page.json). `linkSettings.utmSource|utmMedium|utmCampaign|utmContent` accept `{blockKey}`, `{blockId}` and `{title}` placeholders.
+
+In TypeScript the spec is typed per block, so `settings` is checked at compile time:
+
+```ts
+import { definePage, validateSpec } from "@linkyhub/sdk";
+
+const page = definePage({
+  blocks: [{ key: "shop", type: "LINK", settings: { title: "Shop", url: "https://example.com" } }],
+});
+validateSpec(page); // [] when valid, else ["blocks[0] (shop).settings.title: required", …]
+```
+
+### Uploads
+
+```ts
+const { url } = await lh.uploadMedia("./hero.jpg");   // path (Node), Buffer/Uint8Array, Blob or File
+await lh.uploadAvatar(buffer);
+```
+
+These call `POST /media` and `POST /me/avatar` (images). Fonts and video uploads are not in API v3 yet.
+
+### Calling newer endpoints
+
+`lh.raw("POST", "/pages/p1/plan", { body })` calls any path with the same auth, retries and errors.
+
+### Retries
+
+Retried on 429, 5xx and network errors, waiting for `Retry-After` (seconds or a date) or backing off exponentially: only for `GET`/`PUT`/`DELETE` and writes carrying an `Idempotency-Key`. The SDK adds a key to every write (or uses yours), so a retried `POST` is replayed by the server rather than run twice.
+
 ## Regenerate from the spec
 
 ```bash
@@ -87,6 +131,8 @@ pnpm generate ./openapi.json
 ```
 
 This rewrites `openapi.json`, `src/schema.d.ts` (openapi-typescript) and `src/operations.ts`.
+
+Block types: `LINKYHUB_API_KEY=ak_… pnpm generate:blocks` (live `GET /block-types`) or `pnpm generate:blocks block-types.json` rewrites `block-types.json` and `src/blocks.ts`.
 
 ## Develop
 

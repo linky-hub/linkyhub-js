@@ -22,6 +22,14 @@ export const operations = {
     "GET",
     "/page"
   ],
+  "blocks.types": [
+    "GET",
+    "/block-types"
+  ],
+  "themes.schema": [
+    "GET",
+    "/theme-schema"
+  ],
   "blocks.create": [
     "POST",
     "/pages/{pageId}/blocks"
@@ -654,6 +662,14 @@ export const operations = {
     "DELETE",
     "/page/translations/{locale}"
   ],
+  "translations.getBlock": [
+    "GET",
+    "/page/translations/{locale}/blocks/{blockId}"
+  ],
+  "translations.setBlock": [
+    "PUT",
+    "/page/translations/{locale}/blocks/{blockId}"
+  ],
   "qr.get": [
     "GET",
     "/qr"
@@ -714,6 +730,14 @@ export const operations = {
     "DELETE",
     "/domains/{domainId}"
   ],
+  "site.get": [
+    "GET",
+    "/site"
+  ],
+  "site.update": [
+    "PUT",
+    "/site"
+  ],
   "pixels.list": [
     "GET",
     "/pixels"
@@ -725,6 +749,62 @@ export const operations = {
   "pixels.delete": [
     "DELETE",
     "/pixels/{provider}"
+  ],
+  "drafts.get": [
+    "GET",
+    "/pages/{pageId}/draft"
+  ],
+  "drafts.save": [
+    "PUT",
+    "/pages/{pageId}/draft"
+  ],
+  "drafts.discard": [
+    "DELETE",
+    "/pages/{pageId}/draft"
+  ],
+  "drafts.publish": [
+    "POST",
+    "/pages/{pageId}/draft/publish"
+  ],
+  "drafts.preview": [
+    "GET",
+    "/pages/{pageId}/draft/preview"
+  ],
+  "revisions.list": [
+    "GET",
+    "/pages/{pageId}/revisions"
+  ],
+  "revisions.get": [
+    "GET",
+    "/pages/{pageId}/revisions/{revisionId}"
+  ],
+  "revisions.diff": [
+    "GET",
+    "/pages/{pageId}/revisions/{revisionId}/diff"
+  ],
+  "revisions.restore": [
+    "POST",
+    "/pages/{pageId}/revisions/{revisionId}/restore"
+  ],
+  "themes.export": [
+    "GET",
+    "/pages/{pageId}/theme/export"
+  ],
+  "themes.import": [
+    "POST",
+    "/pages/{pageId}/theme/import"
+  ],
+  "blocks.style": [
+    "PUT",
+    "/blocks/{blockId}/style"
+  ],
+  "pages.motion": [
+    "PUT",
+    "/pages/{pageId}/motion"
+  ],
+  "pages.responsive": [
+    "PUT",
+    "/pages/{pageId}/responsive"
   ],
   "apps.webhook.get": [
     "GET",
@@ -790,8 +870,11 @@ export interface Resources {
     settings: Call<"pages.settings">;
     lock: Call<"pages.lock">;
     applyTemplate: Call<"pages.applyTemplate">;
+    motion: Call<"pages.motion">;
+    responsive: Call<"pages.responsive">;
   };
   blocks: {
+    types: Call<"blocks.types">;
     create: Call<"blocks.create">;
     update: Call<"blocks.update">;
     delete: Call<"blocks.delete">;
@@ -800,6 +883,12 @@ export interface Resources {
     audience: Call<"blocks.audience">;
     password: Call<"blocks.password">;
     connectChat: Call<"blocks.connectChat">;
+    style: Call<"blocks.style">;
+  };
+  themes: {
+    schema: Call<"themes.schema">;
+    export: Call<"themes.export">;
+    import: Call<"themes.import">;
   };
   links: {
     list: Call<"links.list">;
@@ -1022,6 +1111,8 @@ export interface Resources {
     setDefault: Call<"translations.setDefault">;
     save: Call<"translations.save">;
     delete: Call<"translations.delete">;
+    getBlock: Call<"translations.getBlock">;
+    setBlock: Call<"translations.setBlock">;
   };
   qr: {
     get: Call<"qr.get">;
@@ -1046,10 +1137,27 @@ export interface Resources {
     verify: Call<"domains.verify">;
     delete: Call<"domains.delete">;
   };
+  site: {
+    get: Call<"site.get">;
+    update: Call<"site.update">;
+  };
   pixels: {
     list: Call<"pixels.list">;
     set: Call<"pixels.set">;
     delete: Call<"pixels.delete">;
+  };
+  drafts: {
+    get: Call<"drafts.get">;
+    save: Call<"drafts.save">;
+    discard: Call<"drafts.discard">;
+    publish: Call<"drafts.publish">;
+    preview: Call<"drafts.preview">;
+  };
+  revisions: {
+    list: Call<"revisions.list">;
+    get: Call<"revisions.get">;
+    diff: Call<"revisions.diff">;
+    restore: Call<"revisions.restore">;
   };
   test: {
     orders: {
