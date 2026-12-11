@@ -39,6 +39,21 @@ test("local files are uploaded once per content hash and cached on disk", async 
   assert.equal(uploads.length, 1);
 });
 
+test("local SVG icons in icon slots (items, chips, click burst) are uploaded as media", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "lh-"));
+  mkdirSync(join(dir, "icons"));
+  writeFileSync(join(dir, "icons/ebay.svg"), "<svg/>");
+  const uploads = [];
+  const upload = async (p) => (uploads.push(p), "https://cdn/ebay.svg");
+  const spec = { blocks: [{ settings: { items: [{ title: "eBay", icon: "./icons/ebay.svg" }, { title: "Star", icon: "star" }], clickEmoji: "./icons/ebay.svg" } }] };
+  const out = await uploadLocalFiles(spec, { base: dir, cache: openCache(dir), upload });
+  assert.equal(uploadMethod("icons/ebay.svg"), "uploadMedia");
+  assert.equal(out.blocks[0].settings.items[0].icon, "https://cdn/ebay.svg");
+  assert.equal(out.blocks[0].settings.items[1].icon, "star");
+  assert.equal(out.blocks[0].settings.clickEmoji, "https://cdn/ebay.svg");
+  assert.equal(uploads.length, 1);
+});
+
 test("checkProxy flags redirects off the path, cookies and a wrong canonical", async () => {
   const fake = async (url) => url.endsWith("/")
     ? new Response(null, { status: 308, headers: { location: "https://acme.linkyhub.net/" } })

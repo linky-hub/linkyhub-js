@@ -107,12 +107,12 @@ export function videoFlags(v) {
 }
 
 /**
- * Replace local file paths in file/URL fields (keys ending url, src, image, avatar, poster, font, file, logo, icon) of the spec with uploaded URLs. `upload(path, videoOptions) → url` is only called for
+ * Replace local file paths in file/URL fields (keys ending url, src, image, avatar, poster, font, file, logo, icon, emoji; .svg icons included) of the spec with uploaded URLs. `upload(path, videoOptions) → url` is only called for
  * content not already in the cache. Video options come from a sibling `videoOptions` object (dropped from the output) over `video`.
  * With `dryRun`, nothing is uploaded: cache hits are swapped, the rest become placeholder URLs and are returned in `pending`.
  */
 // Only fields whose key names a file or URL can hold a local path; a title "logo.png" stays text.
-const FILE_KEY = /(url|Url|src|image|Image|avatar|poster|Poster|font|Font|file|File|logo|Logo|icon|Icon)$/;
+const FILE_KEY = /(url|Url|src|image|Image|avatar|poster|Poster|font|Font|file|File|logo|Logo|icon|Icon|Emoji)$/
 
 export async function uploadLocalFiles(spec, { base, cache, upload, log = () => {}, dryRun = false, video = {}, pending = [] }) {
   const walk = async (v, opts, key = "") => {
