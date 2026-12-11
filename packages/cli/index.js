@@ -109,7 +109,7 @@ Page as code
                                      make the page match (--draft: save as a draft and print a preview URL)
         [--screenshot out.png]       with --draft: also save a rendered image of the draft
         [--video-start s --video-duration s --video-width px --mute]   options for local videos in the spec
-                                     Local files (./a.png, img/a.png, fonts, videos) anywhere in the spec are uploaded on apply,
+                                     Local files (./a.png, img/a.png, fonts, videos) in url/image/src/... fields are uploaded on apply,
                                      cached by content in .linkyhub/cache.json; a "videoOptions" object next to a video sets its options
   preview [--draft] [--page id] --out page.png [--width 390] [--height full|px] [--scheme light|dark] [--format png|webp] [--no-freeze]
   media upload <files…> [--json] [--video-*] [--mute]   upload files and print their URLs

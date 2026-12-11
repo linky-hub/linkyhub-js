@@ -98,20 +98,23 @@ export function videoFlags(v) {
 }
 
 /**
- * Replace local file paths in any string field of the spec with uploaded URLs. `upload(path, videoOptions) → url` is only called for
+ * Replace local file paths in file/URL fields (keys ending url, src, image, avatar, poster, font, file, logo, icon) of the spec with uploaded URLs. `upload(path, videoOptions) → url` is only called for
  * content not already in the cache. Video options come from a sibling `videoOptions` object (dropped from the output) over `video`.
  * With `dryRun`, nothing is uploaded: cache hits are swapped, the rest become placeholder URLs and are returned in `pending`.
  */
+// Only fields whose key names a file or URL can hold a local path; a title "logo.png" stays text.
+const FILE_KEY = /(url|Url|src|image|Image|avatar|poster|Poster|font|Font|file|File|logo|Logo|icon|Icon)$/;
+
 export async function uploadLocalFiles(spec, { base, cache, upload, log = () => {}, dryRun = false, video = {}, pending = [] }) {
-  const walk = async (v, opts) => {
-    if (Array.isArray(v)) { const out = []; for (const x of v) out.push(await walk(x, opts)); return out; }
+  const walk = async (v, opts, key = "") => {
+    if (Array.isArray(v)) { const out = []; for (const x of v) out.push(await walk(x, opts, key)); return out; }
     if (v && typeof v === "object") {
       const o = v.videoOptions && typeof v.videoOptions === "object" ? { ...opts, ...v.videoOptions } : opts;
       const out = {};
-      for (const [k, x] of Object.entries(v)) if (k !== "videoOptions" || o === opts) out[k] = await walk(x, o);
+      for (const [k, x] of Object.entries(v)) if (k !== "videoOptions" || o === opts) out[k] = await walk(x, o, k);
       return out;
     }
-    const p = localFile(v, base);
+    const p = FILE_KEY.test(key) && localFile(v, base);
     if (!p) return v;
     const isVideo = uploadMethod(p) === "uploadVideo";
     const hash = sha256(readFileSync(p)) + (isVideo && Object.keys(opts).length ? ":" + JSON.stringify(opts) : "");

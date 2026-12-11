@@ -122,6 +122,13 @@ test("bare and nested relative paths in any field upload; urls, plain text and n
   assert.equal("videoOptions" in s, false);
 });
 
+test("a text field naming an existing file stays text", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "lh-"));
+  writeFileSync(join(dir, "logo.png"), "L");
+  const out = await uploadLocalFiles({ title: "logo.png", logo: "logo.png", note: "./logo.png" }, { base: dir, cache: openCache(dir), upload: async () => "https://cdn/l" });
+  assert.deepEqual(out, { title: "logo.png", logo: "https://cdn/l", note: "./logo.png" });
+});
+
 test("dryRun uploads nothing, uses cache hits and lists the rest", async () => {
   const dir = mkdtempSync(join(tmpdir(), "lh-"));
   writeFileSync(join(dir, "a.png"), "A");
@@ -129,10 +136,10 @@ test("dryRun uploads nothing, uses cache hits and lists the rest", async () => {
   const cache = openCache(dir);
   cache.set(sha256("A"), "https://cdn/a");
   const pending = [];
-  const out = await uploadLocalFiles({ x: "a.png", y: "./b.png", z: "b.png" }, { base: dir, cache, dryRun: true, pending, upload: () => assert.fail("uploaded") });
-  assert.equal(out.x, "https://cdn/a");
+  const out = await uploadLocalFiles({ imageUrl: "a.png", posterUrl: "./b.png", src: "b.png" }, { base: dir, cache, dryRun: true, pending, upload: () => assert.fail("uploaded") });
+  assert.equal(out.imageUrl, "https://cdn/a");
   assert.deepEqual(pending, [join(dir, "b.png")]);
-  assert.match(out.y, /pending-upload\/b\.png$/);
+  assert.match(out.posterUrl, /pending-upload\/b\.png$/);
 });
 
 test("videoFlags keeps only given flags", () => {
