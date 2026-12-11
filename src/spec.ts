@@ -1,4 +1,5 @@
 import { blockTypes, type BlockSettingsMap, type BlockType } from "./blocks.js";
+import { COLOR_HELP, isColor } from "./color.js";
 
 export type { BlockSettingsMap, BlockType } from "./blocks.js";
 export { blockTypes } from "./blocks.js";
@@ -54,6 +55,7 @@ type Schema = {
   maxLength?: number;
   minimum?: number;
   maximum?: number;
+  format?: string;
 };
 
 /** Validate a value against the JSON Schema subset the block schemas use. Returns `path: message` strings. */
@@ -70,6 +72,7 @@ export function checkSchema(s: Schema, v: unknown, path = ""): string[] {
   if (typeof v === "string") {
     if (s.minLength != null && v.length < s.minLength) errs.push(`${at}: at least ${s.minLength} characters`);
     if (s.maxLength != null && v.length > s.maxLength) errs.push(`${at}: at most ${s.maxLength} characters`);
+    if (s.format === "color" && !isColor(v)) errs.push(`${at}: ${COLOR_HELP}`);
   }
   if (typeof v === "number") {
     if (s.minimum != null && v < s.minimum) errs.push(`${at}: at least ${s.minimum}`);

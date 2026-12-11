@@ -15,6 +15,7 @@ export type ProfileHeaderSettings = {
   avatarRing?: "none" | "solid" | "gradient" | "animated" | "live" | null;
   avatarVideoUrl?: string | null;
   avatarHoverUrl?: string | null;
+  autoPosters?: Record<string, string> | null;
   verified?: boolean | null;
   nameImageUrl?: string | null;
   nameSize?: "sm" | "md" | "lg" | "xl" | "2xl" | null;
@@ -26,15 +27,19 @@ export type ProfileHeaderSettings = {
   taglineAnimation?: "fade" | "slide" | "flip" | "typewriter" | null;
   chips?: Array<{
     label: string;
-    icon?: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "DAILYMOTION" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE" | "none";
+    icon?: unknown;
     url?: string;
   }> | null;
+  iconTint?: "original" | "text" | "accent" | "custom" | null;
+  iconColor?: string | null;
   ctaLabel?: string | null;
   ctaUrl?: string | null;
 };
 
 /** Link: A tappable button pointing anywhere. */
 export type LinkSettings = {
+  endsInText?: string | null;
+  dropInText?: string | null;
   title: string;
   url?: string | null;
   description?: string | null;
@@ -48,10 +53,13 @@ export type LinkSettings = {
   iconMode?: "none" | "auto" | "builtin" | "emoji" | "image" | null;
   iconImageUrl?: string | null;
   iconPlacement?: "left" | "right" | "above" | null;
+  iconTint?: "original" | "text" | "accent" | "custom" | null;
+  iconColor?: string | null;
   media?: "thumbnail" | "background" | null;
   thumbnailShape?: "rounded" | "square" | "circle" | null;
   overlay?: number | null;
   videoUrl?: string | null;
+  autoPosters?: Record<string, string> | null;
   videoMode?: "background" | "thumbnail" | null;
   videoPlay?: "inView" | "hover" | null;
   fontWeight?: "default" | "400" | "500" | "600" | "700" | "800" | null;
@@ -90,7 +98,7 @@ export type LinkSettings = {
   press?: "none" | "shrink" | "ripple" | null;
   haptic?: boolean | null;
   clickEffect?: "none" | "confetti" | "emoji" | "check" | null;
-  clickEmoji?: string | null;
+  clickEmoji?: unknown | null;
   action?: "link" | "accordion" | "copy" | "share" | "vcard" | "download" | "email" | "sms" | "whatsapp" | "call" | null;
   actionValue?: string | null;
   actionMessage?: string | null;
@@ -120,7 +128,10 @@ export type SocialSettings = {
   items?: Array<{
     platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "DAILYMOTION" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE";
     url: string;
+    icon?: unknown;
   }> | null;
+  iconTint?: "original" | "text" | "accent" | "custom" | null;
+  iconColor?: string | null;
   style?: "plain" | "filled" | "outline" | "glass" | null;
   size?: "sm" | "md" | "lg" | null;
   alignment?: "left" | "center" | "right" | null;
@@ -152,6 +163,7 @@ export type ImageSettings = {
 
 /** Video: YouTube, Vimeo, or an uploaded clip. */
 export type VideoSettings = {
+  frameTitle?: string | null;
   provider: "youtube" | "vimeo" | "upload";
   url: string;
   autoplay?: boolean | null;
@@ -159,10 +171,19 @@ export type VideoSettings = {
   muted?: boolean | null;
   controls?: boolean | null;
   aspectRatio?: "16:9" | "9:16" | "4:3" | "1:1" | null;
+  autoPosters?: Record<string, string> | null;
 };
 
 /** Newsletter: Collect email addresses from visitors. */
 export type NewsletterSettings = {
+  namePlaceholder?: string | null;
+  inboxLabel?: string | null;
+  inboxPlaceholder?: string | null;
+  sendingText?: string | null;
+  errorText?: string | null;
+  offlineText?: string | null;
+  closeLabel?: string | null;
+  dialogLabel?: string | null;
   title?: string | null;
   description?: string | null;
   buttonText?: string | null;
@@ -178,6 +199,28 @@ export type NewsletterSettings = {
 
 /** Product: Sell a file or item. 0% platform fee. */
 export type ProductSettings = {
+  readMoreText?: string | null;
+  showLessText?: string | null;
+  inboxLabel?: string | null;
+  inboxPlaceholder?: string | null;
+  noteLabel?: string | null;
+  notePlaceholder?: string | null;
+  sumLabel?: string | null;
+  otherSumLabel?: string | null;
+  otherChipText?: string | null;
+  minText?: string | null;
+  tipGroupLabel?: string | null;
+  lessLabel?: string | null;
+  moreLabel?: string | null;
+  payWithText?: string | null;
+  cardText?: string | null;
+  secureText?: string | null;
+  stepChooseText?: string | null;
+  stepDetailsText?: string | null;
+  stepPayText?: string | null;
+  redirectingText?: string | null;
+  errorText?: string | null;
+  offlineText?: string | null;
   name: string;
   description?: string | null;
   images?: Array<{
@@ -200,6 +243,26 @@ export type ProductSettings = {
 
 /** Tip jar: Let people send you any amount they like. */
 export type TipJarSettings = {
+  inboxLabel?: string | null;
+  inboxPlaceholder?: string | null;
+  noteLabel?: string | null;
+  notePlaceholder?: string | null;
+  sumLabel?: string | null;
+  otherSumLabel?: string | null;
+  otherChipText?: string | null;
+  minText?: string | null;
+  tipGroupLabel?: string | null;
+  lessLabel?: string | null;
+  moreLabel?: string | null;
+  payWithText?: string | null;
+  cardText?: string | null;
+  secureText?: string | null;
+  stepChooseText?: string | null;
+  stepDetailsText?: string | null;
+  stepPayText?: string | null;
+  redirectingText?: string | null;
+  errorText?: string | null;
+  offlineText?: string | null;
   title?: string | null;
   description?: string | null;
   currency?: string | null;
@@ -214,6 +277,42 @@ export type TipJarSettings = {
 
 /** Booking: Sell time slots from your own calendar. */
 export type BookingSettings = {
+  loadingText?: string | null;
+  emptyText?: string | null;
+  loadErrorText?: string | null;
+  dayLabel?: string | null;
+  timeLabel?: string | null;
+  choosePlaceholder?: string | null;
+  showMoreText?: string | null;
+  zoneText?: string | null;
+  yourZoneText?: string | null;
+  ownZoneText?: string | null;
+  freeText?: string | null;
+  stepPickText?: string | null;
+  previewText?: string | null;
+  timesOnLabel?: string | null;
+  prevMonthLabel?: string | null;
+  nextMonthLabel?: string | null;
+  inboxLabel?: string | null;
+  inboxPlaceholder?: string | null;
+  noteLabel?: string | null;
+  notePlaceholder?: string | null;
+  sumLabel?: string | null;
+  otherSumLabel?: string | null;
+  otherChipText?: string | null;
+  minText?: string | null;
+  tipGroupLabel?: string | null;
+  lessLabel?: string | null;
+  moreLabel?: string | null;
+  payWithText?: string | null;
+  cardText?: string | null;
+  secureText?: string | null;
+  stepChooseText?: string | null;
+  stepDetailsText?: string | null;
+  stepPayText?: string | null;
+  redirectingText?: string | null;
+  errorText?: string | null;
+  offlineText?: string | null;
   title: string;
   description?: string | null;
   durationMinutes?: number | null;
@@ -231,6 +330,19 @@ export type BookingSettings = {
 
 /** Membership: Recurring support, monthly or yearly. 0% platform fee. */
 export type MembershipSettings = {
+  featureColumn?: string | null;
+  freeColumn?: string | null;
+  membersColumn?: string | null;
+  includedText?: string | null;
+  notIncludedText?: string | null;
+  monthlyText?: string | null;
+  yearlyText?: string | null;
+  billingPeriodLabel?: string | null;
+  inboxLabel?: string | null;
+  inboxPlaceholder?: string | null;
+  redirectingText?: string | null;
+  errorText?: string | null;
+  offlineText?: string | null;
   title?: string | null;
   description?: string | null;
   priceCents: number;
@@ -271,6 +383,8 @@ export type EmbedSettings = {
 
 /** Collection: A titled group of links that can fold away. */
 export type CollectionSettings = {
+  searchPlaceholder?: string | null;
+  searchLabel?: string | null;
   title?: string | null;
   description?: string | null;
   items?: Array<{
@@ -288,6 +402,9 @@ export type CollectionSettings = {
 
 /** Poll: Ask a question and show what people chose. */
 export type PollSettings = {
+  yourVoteText?: string | null;
+  sendingText?: string | null;
+  errorText?: string | null;
   question?: string | null;
   options?: Array<{
     id?: string;
@@ -301,6 +418,8 @@ export type PollSettings = {
 
 /** FAQ: Questions and answers that expand. */
 export type FaqSettings = {
+  searchPlaceholder?: string | null;
+  searchLabel?: string | null;
   title?: string | null;
   items?: Array<{
     question: string;
@@ -314,6 +433,7 @@ export type FaqSettings = {
 
 /** Image gallery: Several images in a grid or a swipeable row. */
 export type GallerySettings = {
+  closeLabel?: string | null;
   title?: string | null;
   images?: Array<{
     url: string;
@@ -385,6 +505,8 @@ export type ChatSettings = {
 
 /** Section: Groups the blocks below it, with its own background, width and grid, carousel or masonry layout. */
 export type SectionSettings = {
+  showMoreText?: string | null;
+  showLessText?: string | null;
   heading?: string | null;
   subheading?: string | null;
   blockCount?: number | null;
@@ -407,6 +529,7 @@ export type SectionSettings = {
 
 /** Tabs: A tab bar that splits the blocks below it into tabs. */
 export type TabsSettings = {
+  pickerLabel?: string | null;
   tabs?: Array<{
     label: string;
     blockCount: number;
@@ -433,6 +556,9 @@ export type DividerSettings = {
 
 /** Announcement bar: A dismissible bar across the top of the page, on a schedule if you like. */
 export type AnnouncementSettings = {
+  moreText?: string | null;
+  regionLabel?: string | null;
+  closeLabel?: string | null;
   text: string;
   linkUrl?: string | null;
   linkText?: string | null;
@@ -454,7 +580,9 @@ export type StickyCtaSettings = {
 
 /** Floating button: A round button floating in the corner. */
 export type FabSettings = {
-  icon?: "star" | "heart" | "zap" | "sparkles" | "check" | "shield" | "rocket" | "gift" | "clock" | "calendar" | "mail" | "phone" | "message-circle" | "shopping-bag" | "music" | "camera" | "globe" | "map-pin" | "trophy" | "users" | "book-open" | "coffee" | "leaf" | "plus" | null;
+  icon?: unknown | null;
+  iconTint?: "original" | "text" | "accent" | "custom" | null;
+  iconColor?: string | null;
   label?: string | null;
   url: string;
   position?: "right" | "left" | null;
@@ -464,9 +592,11 @@ export type FabSettings = {
 
 /** Desktop layout: Two columns on wide screens, with a sticky image, video or phone mockup; page width and spacing. */
 export type PageLayoutSettings = {
+  frameTitle?: string | null;
   desktop?: "single" | "two-column" | null;
   mediaType?: "image" | "video" | "phone-mockup" | null;
   mediaUrl?: string | null;
+  autoPosters?: Record<string, string> | null;
   mediaSide?: "left" | "right" | null;
   maxWidth?: number | null;
   sidePadding?: number | null;
@@ -481,7 +611,10 @@ export type StatsSettings = {
     prefix?: string;
     suffix?: string;
     label: string;
+    icon?: unknown;
   }> | null;
+  iconTint?: "original" | "text" | "accent" | "custom" | null;
+  iconColor?: string | null;
   columns?: number | null;
   animate?: boolean | null;
   duration?: number | null;
@@ -506,6 +639,8 @@ export type LogoMarqueeSettings = {
 
 /** Testimonials: Quotes with names, photos and stars. */
 export type TestimonialsSettings = {
+  previousLabel?: string | null;
+  nextLabel?: string | null;
   title?: string | null;
   items?: Array<{
     quote: string;
@@ -523,14 +658,20 @@ export type TestimonialsSettings = {
 export type FeatureCardsSettings = {
   title?: string | null;
   items?: Array<{
-    icon?: "star" | "heart" | "zap" | "sparkles" | "check" | "shield" | "rocket" | "gift" | "clock" | "calendar" | "mail" | "phone" | "message-circle" | "shopping-bag" | "music" | "camera" | "globe" | "map-pin" | "trophy" | "users" | "book-open" | "coffee" | "leaf" | "plus";
+    icon?: unknown;
     title: string;
     text?: string;
     url?: string;
   }> | null;
+  iconTint?: "original" | "text" | "accent" | "custom" | null;
+  iconColor?: string | null;
   columns?: number | null;
-  style?: "cards" | "plain" | null;
+  style?: "cards" | "filled" | "plain" | null;
   alignment?: "left" | "center" | null;
+  iconTile?: "soft" | "solid" | "outline" | "none" | null;
+  iconSize?: "sm" | "md" | "lg" | null;
+  titleSize?: "sm" | "base" | "lg" | null;
+  textSize?: "xs" | "sm" | "base" | null;
 };
 
 /** Pricing table: Plans side by side, with features and a button each. */
@@ -583,6 +724,7 @@ export type VideoReelsSettings = {
     caption?: string;
     linkUrl?: string;
   }> | null;
+  autoPosters?: Record<string, string> | null;
   cardWidth?: number | null;
   cornerRadius?: number | null;
 };
@@ -610,6 +752,12 @@ export type MapSettings = {
 
 /** App download: App Store and Google Play badges, with a QR code on desktop. */
 export type AppDownloadSettings = {
+  iosKicker?: string | null;
+  iosStore?: string | null;
+  androidKicker?: string | null;
+  androidStore?: string | null;
+  scanText?: string | null;
+  qrAlt?: string | null;
   appName: string;
   iconUrl?: string | null;
   description?: string | null;
@@ -621,6 +769,12 @@ export type AppDownloadSettings = {
 
 /** Form: A contact or application form: your fields, saved here and/or sent to a webhook. */
 export type FormSettings = {
+  nextText?: string | null;
+  backText?: string | null;
+  sendingText?: string | null;
+  choosePlaceholder?: string | null;
+  errorText?: string | null;
+  offlineText?: string | null;
   title?: string | null;
   description?: string | null;
   fields?: Array<{
@@ -650,7 +804,10 @@ export type LinkMenuSettings = {
   items?: Array<{
     title: string;
     url: string;
+    icon?: unknown;
   }> | null;
+  iconTint?: "original" | "text" | "accent" | "custom" | null;
+  iconColor?: string | null;
   startOpen?: boolean | null;
 };
 
@@ -666,7 +823,10 @@ export type TimelineSettings = {
     title: string;
     date?: string;
     description?: string;
+    icon?: unknown;
   }> | null;
+  iconTint?: "original" | "text" | "accent" | "custom" | null;
+  iconColor?: string | null;
   style?: "timeline" | "stepper" | null;
 };
 
@@ -686,6 +846,8 @@ export type BackToTopSettings = {
 
 /** Open in app: A banner pointing visitors to your app. */
 export type AppBannerSettings = {
+  regionLabel?: string | null;
+  closeLabel?: string | null;
   appName?: string | null;
   subtitle?: string | null;
   iconUrl?: string | null;
@@ -696,12 +858,21 @@ export type AppBannerSettings = {
 
 /** Share sheet: Share button with a QR code and copy link. */
 export type ShareSheetSettings = {
+  copyText?: string | null;
+  copiedText?: string | null;
+  moreText?: string | null;
+  qrAlt?: string | null;
+  closeLabel?: string | null;
   buttonText?: string | null;
   showQr?: boolean | null;
 };
 
 /** Contact card: Your contact details, saved to phones in one tap. */
 export type ContactCardSettings = {
+  mailLabel?: string | null;
+  callLabel?: string | null;
+  siteLabel?: string | null;
+  addressLabel?: string | null;
   name?: string | null;
   role?: string | null;
   company?: string | null;
@@ -856,6 +1027,15 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 2048
         },
+        "autoPosters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048
+          },
+          "description": "Server-filled: generated posters for external videos, by video URL. Ignored on input."
+        },
         "verified": {
           "type": "boolean"
         },
@@ -931,74 +1111,93 @@ export const blockTypes = [
                 "maxLength": 32
               },
               "icon": {
-                "type": "string",
-                "enum": [
-                  "INSTAGRAM",
-                  "TIKTOK",
-                  "YOUTUBE",
-                  "TWITTER",
-                  "DISCORD",
-                  "GITHUB",
-                  "LINKEDIN",
-                  "SPOTIFY",
-                  "TWITCH",
-                  "FACEBOOK",
-                  "THREADS",
-                  "SNAPCHAT",
-                  "PINTEREST",
-                  "REDDIT",
-                  "TUMBLR",
-                  "DAILYMOTION",
-                  "BLUESKY",
-                  "MASTODON",
-                  "WHATSAPP",
-                  "TELEGRAM",
-                  "SIGNAL",
-                  "APPLE_MUSIC",
-                  "SOUNDCLOUD",
-                  "BANDCAMP",
-                  "AUDIOMACK",
-                  "DEEZER",
-                  "TIDAL",
-                  "PATREON",
-                  "KOFI",
-                  "BUYMEACOFFEE",
-                  "SUBSTACK",
-                  "MEDIUM",
-                  "BEHANCE",
-                  "DRIBBBLE",
-                  "ETSY",
-                  "SHOPIFY",
-                  "AMAZON",
-                  "KICKSTARTER",
-                  "EBAY",
-                  "POSHMARK",
-                  "MERCARI",
-                  "DEPOP",
-                  "GRAILED",
-                  "VINTED",
-                  "VIMEO",
-                  "RUMBLE",
-                  "KICK",
-                  "STEAM",
-                  "XBOX",
-                  "PLAYSTATION",
-                  "ROBLOX",
-                  "STRAVA",
-                  "GOODREADS",
-                  "IMDB",
-                  "CAMEO",
-                  "CALENDLY",
-                  "WHOP",
-                  "APP_STORE",
-                  "GOOGLE_PLAY",
-                  "CHROME_EXTENSION",
-                  "EDGE_ADDON",
-                  "FIREFOX_ADDON",
-                  "EMAIL",
-                  "PHONE",
-                  "WEBSITE",
-                  "none"
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "INSTAGRAM",
+                      "TIKTOK",
+                      "YOUTUBE",
+                      "TWITTER",
+                      "DISCORD",
+                      "GITHUB",
+                      "LINKEDIN",
+                      "SPOTIFY",
+                      "TWITCH",
+                      "FACEBOOK",
+                      "THREADS",
+                      "SNAPCHAT",
+                      "PINTEREST",
+                      "REDDIT",
+                      "TUMBLR",
+                      "DAILYMOTION",
+                      "BLUESKY",
+                      "MASTODON",
+                      "WHATSAPP",
+                      "TELEGRAM",
+                      "SIGNAL",
+                      "APPLE_MUSIC",
+                      "SOUNDCLOUD",
+                      "BANDCAMP",
+                      "AUDIOMACK",
+                      "DEEZER",
+                      "TIDAL",
+                      "PATREON",
+                      "KOFI",
+                      "BUYMEACOFFEE",
+                      "SUBSTACK",
+                      "MEDIUM",
+                      "BEHANCE",
+                      "DRIBBBLE",
+                      "ETSY",
+                      "SHOPIFY",
+                      "AMAZON",
+                      "KICKSTARTER",
+                      "EBAY",
+                      "POSHMARK",
+                      "MERCARI",
+                      "DEPOP",
+                      "GRAILED",
+                      "VINTED",
+                      "VIMEO",
+                      "RUMBLE",
+                      "KICK",
+                      "STEAM",
+                      "XBOX",
+                      "PLAYSTATION",
+                      "ROBLOX",
+                      "STRAVA",
+                      "GOODREADS",
+                      "IMDB",
+                      "CAMEO",
+                      "CALENDLY",
+                      "WHOP",
+                      "APP_STORE",
+                      "GOOGLE_PLAY",
+                      "CHROME_EXTENSION",
+                      "EDGE_ADDON",
+                      "FIREFOX_ADDON",
+                      "EMAIL",
+                      "PHONE",
+                      "WEBSITE"
+                    ]
+                  },
+                  {
+                    "const": "none"
+                  },
+                  {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 2048
+                      },
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      }
+                    ]
+                  }
                 ]
               },
               "url": {
@@ -1011,6 +1210,22 @@ export const blockTypes = [
             ],
             "additionalProperties": false
           }
+        },
+        "iconTint": {
+          "type": "string",
+          "enum": [
+            "original",
+            "text",
+            "accent",
+            "custom"
+          ]
+        },
+        "iconColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "ctaLabel": {
           "type": "string",
@@ -1040,7 +1255,8 @@ export const blockTypes = [
       "nameEffect": "none",
       "taglines": [],
       "taglineAnimation": "fade",
-      "chips": []
+      "chips": [],
+      "iconTint": "original"
     }
   },
   {
@@ -1053,6 +1269,14 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "endsInText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "dropInText": {
+          "type": "string",
+          "maxLength": 80
+        },
         "title": {
           "type": "string",
           "minLength": 1,
@@ -1135,6 +1359,22 @@ export const blockTypes = [
             "above"
           ]
         },
+        "iconTint": {
+          "type": "string",
+          "enum": [
+            "original",
+            "text",
+            "accent",
+            "custom"
+          ]
+        },
+        "iconColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+        },
         "media": {
           "type": "string",
           "enum": [
@@ -1158,6 +1398,15 @@ export const blockTypes = [
         "videoUrl": {
           "type": "string",
           "maxLength": 2048
+        },
+        "autoPosters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048
+          },
+          "description": "Server-filled: generated posters for external videos, by video URL. Ignored on input."
         },
         "videoMode": {
           "type": "string",
@@ -1219,7 +1468,11 @@ export const blockTypes = [
           ]
         },
         "badgeColor": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "badgePulse": {
           "type": "boolean"
@@ -1263,7 +1516,11 @@ export const blockTypes = [
           "maximum": 8
         },
         "borderColor": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "borderStyle": {
           "type": "string",
@@ -1308,10 +1565,18 @@ export const blockTypes = [
           ]
         },
         "gradientFrom": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "gradientTo": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "gradientAngle": {
           "type": "integer",
@@ -1322,10 +1587,18 @@ export const blockTypes = [
           "type": "boolean"
         },
         "backgroundColor": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "textColor": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "layout": {
           "type": "string",
@@ -1412,8 +1685,16 @@ export const blockTypes = [
           ]
         },
         "clickEmoji": {
-          "type": "string",
-          "maxLength": 16
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "type": "string",
+              "maxLength": 16
+            }
+          ]
         },
         "action": {
           "type": "string",
@@ -1551,6 +1832,7 @@ export const blockTypes = [
       "passwordProtected": false,
       "iconMode": "none",
       "iconPlacement": "left",
+      "iconTint": "original",
       "media": "thumbnail",
       "thumbnailShape": "rounded",
       "overlay": 40,
@@ -1684,6 +1966,19 @@ export const blockTypes = [
               "url": {
                 "type": "string",
                 "maxLength": 2048
+              },
+              "icon": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2048
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                ]
               }
             },
             "required": [
@@ -1692,6 +1987,22 @@ export const blockTypes = [
             ],
             "additionalProperties": false
           }
+        },
+        "iconTint": {
+          "type": "string",
+          "enum": [
+            "original",
+            "text",
+            "accent",
+            "custom"
+          ]
+        },
+        "iconColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "style": {
           "type": "string",
@@ -1763,6 +2074,7 @@ export const blockTypes = [
     },
     "defaults": {
       "items": [],
+      "iconTint": "original",
       "style": "plain",
       "size": "md",
       "alignment": "center",
@@ -1804,7 +2116,11 @@ export const blockTypes = [
           ]
         },
         "color": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         }
       },
       "additionalProperties": false
@@ -1884,6 +2200,10 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "frameTitle": {
+          "type": "string",
+          "maxLength": 80
+        },
         "provider": {
           "type": "string",
           "enum": [
@@ -1916,6 +2236,15 @@ export const blockTypes = [
             "4:3",
             "1:1"
           ]
+        },
+        "autoPosters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048
+          },
+          "description": "Server-filled: generated posters for external videos, by video URL. Ignored on input."
         }
       },
       "required": [
@@ -1944,6 +2273,38 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "namePlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "inboxLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "inboxPlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "sendingText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "errorText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "offlineText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "closeLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "dialogLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
         "title": {
           "type": "string",
           "maxLength": 120
@@ -2032,6 +2393,94 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "readMoreText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "showLessText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "inboxLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "inboxPlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "noteLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "notePlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "sumLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "otherSumLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "otherChipText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "minText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "tipGroupLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "lessLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "moreLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "payWithText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "cardText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "secureText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "stepChooseText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "stepDetailsText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "stepPayText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "redirectingText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "errorText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "offlineText": {
+          "type": "string",
+          "maxLength": 80
+        },
         "name": {
           "type": "string",
           "minLength": 1,
@@ -2149,6 +2598,86 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "inboxLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "inboxPlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "noteLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "notePlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "sumLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "otherSumLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "otherChipText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "minText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "tipGroupLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "lessLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "moreLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "payWithText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "cardText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "secureText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "stepChooseText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "stepDetailsText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "stepPayText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "redirectingText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "errorText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "offlineText": {
+          "type": "string",
+          "maxLength": 80
+        },
         "title": {
           "type": "string",
           "minLength": 1,
@@ -2229,6 +2758,150 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "loadingText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "emptyText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "loadErrorText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "dayLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "timeLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "choosePlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "showMoreText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "zoneText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "yourZoneText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "ownZoneText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "freeText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "stepPickText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "previewText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "timesOnLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "prevMonthLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "nextMonthLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "inboxLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "inboxPlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "noteLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "notePlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "sumLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "otherSumLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "otherChipText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "minText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "tipGroupLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "lessLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "moreLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "payWithText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "cardText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "secureText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "stepChooseText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "stepDetailsText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "stepPayText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "redirectingText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "errorText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "offlineText": {
+          "type": "string",
+          "maxLength": 80
+        },
         "title": {
           "type": "string",
           "minLength": 1,
@@ -2323,6 +2996,58 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "featureColumn": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "freeColumn": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "membersColumn": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "includedText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "notIncludedText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "monthlyText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "yearlyText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "billingPeriodLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "inboxLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "inboxPlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "redirectingText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "errorText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "offlineText": {
+          "type": "string",
+          "maxLength": 80
+        },
         "title": {
           "type": "string",
           "minLength": 1,
@@ -2562,6 +3287,14 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "searchPlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "searchLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
         "title": {
           "type": "string",
           "minLength": 1,
@@ -2655,6 +3388,18 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "yourVoteText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "sendingText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "errorText": {
+          "type": "string",
+          "maxLength": 80
+        },
         "question": {
           "type": "string",
           "minLength": 1,
@@ -2714,11 +3459,11 @@ export const blockTypes = [
       "question": "What should I make next?",
       "options": [
         {
-          "id": "lwnmmsnc69",
+          "id": "te53hm0jxy",
           "label": "This one"
         },
         {
-          "id": "itywf13wqa",
+          "id": "ewpwzzh5cl",
           "label": "That one"
         }
       ],
@@ -2738,6 +3483,14 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "searchPlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "searchLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
         "title": {
           "type": "string",
           "maxLength": 120
@@ -2809,6 +3562,10 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "closeLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
         "title": {
           "type": "string",
           "maxLength": 120
@@ -2883,7 +3640,6 @@ export const blockTypes = [
       "layout": "grid",
       "columns": 2,
       "aspectRatio": "1:1",
-      "cornerRadius": 12,
       "lightbox": false,
       "autoplay": false
     }
@@ -3281,6 +4037,14 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "showMoreText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "showLessText": {
+          "type": "string",
+          "maxLength": 80
+        },
         "heading": {
           "type": "string",
           "maxLength": 120
@@ -3305,10 +4069,18 @@ export const blockTypes = [
           ]
         },
         "backgroundColor": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "gradientTo": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "gradientAngle": {
           "type": "integer",
@@ -3325,7 +4097,11 @@ export const blockTypes = [
           "maximum": 90
         },
         "textColor": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "padding": {
           "type": "integer",
@@ -3394,6 +4170,10 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "pickerLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
         "tabs": {
           "type": "array",
           "items": {
@@ -3492,10 +4272,18 @@ export const blockTypes = [
           ]
         },
         "color": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "colorTo": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "thickness": {
           "type": "integer",
@@ -3536,6 +4324,18 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "moreText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "regionLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "closeLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
         "text": {
           "type": "string",
           "minLength": 1,
@@ -3550,10 +4350,18 @@ export const blockTypes = [
           "maxLength": 40
         },
         "backgroundColor": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "textColor": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "dismissible": {
           "type": "boolean"
@@ -3604,10 +4412,18 @@ export const blockTypes = [
           ]
         },
         "backgroundColor": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "textColor": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         }
       },
       "required": [
@@ -3633,33 +4449,33 @@ export const blockTypes = [
       "type": "object",
       "properties": {
         "icon": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          ]
+        },
+        "iconTint": {
           "type": "string",
           "enum": [
-            "star",
-            "heart",
-            "zap",
-            "sparkles",
-            "check",
-            "shield",
-            "rocket",
-            "gift",
-            "clock",
-            "calendar",
-            "mail",
-            "phone",
-            "message-circle",
-            "shopping-bag",
-            "music",
-            "camera",
-            "globe",
-            "map-pin",
-            "trophy",
-            "users",
-            "book-open",
-            "coffee",
-            "leaf",
-            "plus"
+            "original",
+            "text",
+            "accent",
+            "custom"
           ]
+        },
+        "iconColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "label": {
           "type": "string",
@@ -3681,7 +4497,11 @@ export const blockTypes = [
           "type": "boolean"
         },
         "backgroundColor": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         }
       },
       "required": [
@@ -3691,6 +4511,7 @@ export const blockTypes = [
     },
     "defaults": {
       "icon": "message-circle",
+      "iconTint": "original",
       "label": "Contact me",
       "url": "https://example.com",
       "position": "right",
@@ -3707,6 +4528,10 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "frameTitle": {
+          "type": "string",
+          "maxLength": 80
+        },
         "desktop": {
           "type": "string",
           "enum": [
@@ -3725,6 +4550,15 @@ export const blockTypes = [
         "mediaUrl": {
           "type": "string",
           "maxLength": 2048
+        },
+        "autoPosters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048
+          },
+          "description": "Server-filled: generated posters for external videos, by video URL. Ignored on input."
         },
         "mediaSide": {
           "type": "string",
@@ -3796,6 +4630,19 @@ export const blockTypes = [
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 60
+              },
+              "icon": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2048
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                ]
               }
             },
             "required": [
@@ -3804,6 +4651,22 @@ export const blockTypes = [
             ],
             "additionalProperties": false
           }
+        },
+        "iconTint": {
+          "type": "string",
+          "enum": [
+            "original",
+            "text",
+            "accent",
+            "custom"
+          ]
+        },
+        "iconColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "columns": {
           "type": "integer",
@@ -3844,6 +4707,7 @@ export const blockTypes = [
           "label": "Rating"
         }
       ],
+      "iconTint": "original",
       "columns": 3,
       "animate": true,
       "duration": 1600,
@@ -4014,6 +4878,14 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "previousLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "nextLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
         "title": {
           "type": "string",
           "maxLength": 120
@@ -4107,32 +4979,16 @@ export const blockTypes = [
             "type": "object",
             "properties": {
               "icon": {
-                "type": "string",
-                "enum": [
-                  "star",
-                  "heart",
-                  "zap",
-                  "sparkles",
-                  "check",
-                  "shield",
-                  "rocket",
-                  "gift",
-                  "clock",
-                  "calendar",
-                  "mail",
-                  "phone",
-                  "message-circle",
-                  "shopping-bag",
-                  "music",
-                  "camera",
-                  "globe",
-                  "map-pin",
-                  "trophy",
-                  "users",
-                  "book-open",
-                  "coffee",
-                  "leaf",
-                  "plus"
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2048
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
                 ]
               },
               "title": {
@@ -4155,6 +5011,22 @@ export const blockTypes = [
             "additionalProperties": false
           }
         },
+        "iconTint": {
+          "type": "string",
+          "enum": [
+            "original",
+            "text",
+            "accent",
+            "custom"
+          ]
+        },
+        "iconColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+        },
         "columns": {
           "type": "integer",
           "minimum": 1,
@@ -4164,6 +5036,7 @@ export const blockTypes = [
           "type": "string",
           "enum": [
             "cards",
+            "filled",
             "plain"
           ]
         },
@@ -4172,6 +5045,39 @@ export const blockTypes = [
           "enum": [
             "left",
             "center"
+          ]
+        },
+        "iconTile": {
+          "type": "string",
+          "enum": [
+            "soft",
+            "solid",
+            "outline",
+            "none"
+          ]
+        },
+        "iconSize": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "titleSize": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "base",
+            "lg"
+          ]
+        },
+        "textSize": {
+          "type": "string",
+          "enum": [
+            "xs",
+            "sm",
+            "base"
           ]
         }
       },
@@ -4190,9 +5096,14 @@ export const blockTypes = [
           "text": "Say why it matters."
         }
       ],
+      "iconTint": "original",
       "columns": 2,
       "style": "cards",
-      "alignment": "left"
+      "alignment": "left",
+      "iconTile": "soft",
+      "iconSize": "md",
+      "titleSize": "sm",
+      "textSize": "xs"
     }
   },
   {
@@ -4465,6 +5376,15 @@ export const blockTypes = [
             "additionalProperties": false
           }
         },
+        "autoPosters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048
+          },
+          "description": "Server-filled: generated posters for external videos, by video URL. Ignored on input."
+        },
         "cardWidth": {
           "type": "integer",
           "minimum": 120,
@@ -4480,8 +5400,7 @@ export const blockTypes = [
     },
     "defaults": {
       "items": [],
-      "cardWidth": 180,
-      "cornerRadius": 16
+      "cardWidth": 180
     }
   },
   {
@@ -4589,7 +5508,6 @@ export const blockTypes = [
       "location": "Eiffel Tower, Paris",
       "zoom": 14,
       "height": 260,
-      "cornerRadius": 12,
       "showDirections": true
     }
   },
@@ -4603,6 +5521,30 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "iosKicker": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "iosStore": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "androidKicker": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "androidStore": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "scanText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "qrAlt": {
+          "type": "string",
+          "maxLength": 80
+        },
         "appName": {
           "type": "string",
           "minLength": 1,
@@ -4652,6 +5594,30 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "nextText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "backText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "sendingText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "choosePlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "errorText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "offlineText": {
+          "type": "string",
+          "maxLength": 80
+        },
         "title": {
           "type": "string",
           "maxLength": 120
@@ -4810,6 +5776,19 @@ export const blockTypes = [
               "url": {
                 "type": "string",
                 "maxLength": 2048
+              },
+              "icon": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2048
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                ]
               }
             },
             "required": [
@@ -4818,6 +5797,22 @@ export const blockTypes = [
             ],
             "additionalProperties": false
           }
+        },
+        "iconTint": {
+          "type": "string",
+          "enum": [
+            "original",
+            "text",
+            "accent",
+            "custom"
+          ]
+        },
+        "iconColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "startOpen": {
           "type": "boolean"
@@ -4828,6 +5823,7 @@ export const blockTypes = [
     "defaults": {
       "label": "More links",
       "items": [],
+      "iconTint": "original",
       "startOpen": false
     }
   },
@@ -4884,6 +5880,19 @@ export const blockTypes = [
               "description": {
                 "type": "string",
                 "maxLength": 400
+              },
+              "icon": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2048
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                ]
               }
             },
             "required": [
@@ -4891,6 +5900,22 @@ export const blockTypes = [
             ],
             "additionalProperties": false
           }
+        },
+        "iconTint": {
+          "type": "string",
+          "enum": [
+            "original",
+            "text",
+            "accent",
+            "custom"
+          ]
+        },
+        "iconColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
         "style": {
           "type": "string",
@@ -4911,6 +5936,7 @@ export const blockTypes = [
           "title": "Step two"
         }
       ],
+      "iconTint": "original",
       "style": "timeline"
     }
   },
@@ -4987,6 +6013,14 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "regionLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "closeLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
         "appName": {
           "type": "string",
           "minLength": 1,
@@ -5031,6 +6065,26 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "copyText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "copiedText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "moreText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "qrAlt": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "closeLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
         "buttonText": {
           "type": "string",
           "minLength": 1,
@@ -5057,6 +6111,22 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "mailLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "callLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "siteLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "addressLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
         "name": {
           "type": "string",
           "minLength": 1,

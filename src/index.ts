@@ -5,3 +5,4 @@ export type { Params, Data, Item, ListOperationId, Operations } from "./types.js
 export type { paths, operations as OperationTypes } from "./schema.js";
 export { proxyPage, linkyhubWorker, linkyhubMiddleware, PROXY_HEADER, type ProxyOptions } from "./proxy.js";
 export { validateSpec, checkSchema, definePage, blockTypes, type Block, type PageSpec, type LinkSettings, type BlockType, type BlockSettingsMap } from "./spec.js";
+export { isColor, COLOR_HELP, CSS_COLOR_NAMES } from "./color.js";
