@@ -16,7 +16,7 @@ linkyhub types                        # every block type
 linkyhub types LINK                   # its settings schema
 ```
 
-`apply` shows the plan and asks before changing anything (pass `--yes` in CI). `--draft` saves a draft and prints a preview URL. Local file paths in the spec are uploaded first and cached by content hash in `.linkyhub/cache.json` next to the spec. Every command takes `--json`.
+`apply` shows the plan and asks before changing anything (pass `--yes` in CI). `--draft` saves a draft and prints a preview URL. Local file paths in the spec (images, videos and posters, fonts in `theme.typography`) are uploaded to the right endpoint first and cached by content hash in `.linkyhub/cache.json` next to the spec. Every command takes `--json`.
 
 ## Your own domain
 

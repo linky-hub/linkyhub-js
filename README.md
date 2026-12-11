@@ -93,7 +93,7 @@ linkyhub apply -f page.json --draft   # save as a draft, print a preview URL
 linkyhub apply -f page.json --yes     # publish (add --prune to remove blocks not in the file)
 ```
 
-Blocks are matched by their `key`. Local paths (`"avatar": "./avatar.png"`, image settings) are uploaded first and cached by content hash in `.linkyhub/cache.json`. See [`examples/page.json`](examples/page.json). `linkSettings.utmSource|utmMedium|utmCampaign|utmContent` accept `{blockKey}`, `{blockId}` and `{title}` placeholders.
+Blocks are matched by their `key`. Local paths (`"avatar": "./avatar.png"`, images, videos and posters in block settings and backgrounds, fonts in `theme.typography`) are uploaded first and cached by content hash in `.linkyhub/cache.json`. See [`examples/page.json`](examples/page.json). `linkSettings.utmSource|utmMedium|utmCampaign|utmContent` accept `{blockKey}`, `{blockId}` and `{title}` placeholders.
 
 In TypeScript the spec is typed per block, so `settings` is checked at compile time:
 
@@ -111,9 +111,11 @@ validateSpec(page); // [] when valid, else ["blocks[0] (shop).settings.title: re
 ```ts
 const { url } = await lh.uploadMedia("./hero.jpg");   // path (Node), Buffer/Uint8Array, Blob or File
 await lh.uploadAvatar(buffer);
+const font = await lh.uploadFont("./Brand.woff2");     // woff2, woff, ttf, otf → { url, family?, format }
+const video = await lh.uploadVideo("./intro.mp4");     // mp4, webm up to 25 MB (Pro) → { url, mime, bytes }
 ```
 
-These call `POST /media` and `POST /me/avatar` (images). Fonts and video uploads are not in API v3 yet.
+These call `POST /media`, `POST /me/avatar`, `POST /media/fonts` and `POST /media/videos`, with the same retry rules as every other call.
 
 ### Calling newer endpoints
 

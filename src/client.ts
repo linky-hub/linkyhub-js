@@ -134,6 +134,16 @@ export class LinkyHub {
     return this.raw("POST", "/media", { body: await toForm(file), signal: opts.signal });
   }
 
+  /** Upload a font (woff2, woff, ttf, otf) for theme typography. */
+  async uploadFont(file: Uploadable, opts: { signal?: AbortSignal } = {}): Promise<{ url: string; family?: string; format: string }> {
+    return this.raw("POST", "/media/fonts", { body: await toForm(file), signal: opts.signal });
+  }
+
+  /** Upload a video (mp4 or webm, up to 25 MB; Pro) for block settings or backgrounds. */
+  async uploadVideo(file: Uploadable, opts: { signal?: AbortSignal } = {}): Promise<{ url: string; mime: string; bytes: number }> {
+    return this.raw("POST", "/media/videos", { body: await toForm(file), signal: opts.signal });
+  }
+
   /** Replace the profile avatar with an image (Blob/File, Buffer/Uint8Array, or a file path in Node). */
   async uploadAvatar(file: Uploadable, opts: { signal?: AbortSignal } = {}): Promise<Record<string, unknown>> {
     return this.raw("POST", "/me/avatar", { body: await toForm(file), signal: opts.signal });
@@ -184,7 +194,7 @@ export function retryDelay(retryAfter: string | null, attempt: number, now = Dat
 }
 
 export type Uploadable = Blob | ArrayBuffer | Uint8Array | string;
-const MIME: Record<string, string> = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", avif: "image/avif", svg: "image/svg+xml", mp4: "video/mp4", webm: "video/webm" };
+const MIME: Record<string, string> = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", avif: "image/avif", svg: "image/svg+xml", mp4: "video/mp4", webm: "video/webm", woff2: "font/woff2", woff: "font/woff", ttf: "font/ttf", otf: "font/otf" };
 
 async function toForm(file: Uploadable): Promise<FormData> {
   const form = new FormData();

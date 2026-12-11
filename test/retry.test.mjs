@@ -52,3 +52,12 @@ test("uploadMedia sends multipart with the file", async () => {
   assert.ok(m.calls[0].url.endsWith("/media"));
   assert.ok(m.calls[0].init.body instanceof FormData);
 });
+
+test("uploadFont and uploadVideo post multipart to their endpoints, retried with one key", async () => {
+  const m = mock({ status: 503, headers: { "retry-after": "0" } }, { body: { url: "f", format: "woff2" } }, { body: { url: "v", mime: "video/mp4", bytes: 3 } });
+  const lh = new LinkyHub({ token: "t", fetch: m.fetch });
+  assert.equal((await lh.uploadFont(new Blob(["x"]))).format, "woff2");
+  assert.equal((await lh.uploadVideo(Buffer.from("mp4"))).mime, "video/mp4");
+  assert.deepEqual(m.calls.map((c) => new URL(c.url).pathname), ["/api/v3/media/fonts", "/api/v3/media/fonts", "/api/v3/media/videos"]);
+  assert.equal(m.calls[0].init.headers["idempotency-key"], m.calls[1].init.headers["idempotency-key"]);
+});

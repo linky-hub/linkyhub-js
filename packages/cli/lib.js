@@ -60,6 +60,14 @@ export function openCache(dir) {
 }
 export const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
 
+/** Which SDK upload a local file needs, by extension: fonts and videos have their own endpoints. */
+export function uploadMethod(path) {
+  const ext = path.split(".").pop().toLowerCase();
+  if (["woff2", "woff", "ttf", "otf"].includes(ext)) return "uploadFont";
+  if (["mp4", "webm"].includes(ext)) return "uploadVideo";
+  return "uploadMedia";
+}
+
 const LOCAL = /^(\.{1,2}\/|\/|~\/|file:)/;
 function localFile(v, base) {
   if (typeof v !== "string" || !LOCAL.test(v)) return null;
@@ -68,7 +76,7 @@ function localFile(v, base) {
 }
 
 /**
- * Replace local file paths anywhere in the spec (profile.avatar, image settings, theme backgrounds…) with
+ * Replace local file paths anywhere in the spec (profile.avatar, image/video/poster settings, backgrounds, theme.typography fonts) with
  * uploaded URLs. `upload(path) → url` is only called for content not already in the cache.
  */
 export async function uploadLocalFiles(spec, { base, cache, upload, log = () => {} }) {

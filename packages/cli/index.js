@@ -6,7 +6,7 @@ import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { createInterface } from "node:readline/promises";
 import { LinkyHub, LinkyHubError, validateSpec, blockTypes } from "@linkyhub/sdk";
-import { c, renderPlan, openCache, uploadLocalFiles, checkProxy } from "./lib.js";
+import { c, uploadMethod, renderPlan, openCache, uploadLocalFiles, checkProxy } from "./lib.js";
 
 const BASE = (process.env.LINKYHUB_API_URL ?? "https://linkyhub.net/api/v3").replace(/\/$/, "");
 const dir = join(homedir(), ".config", "linkyhub");
@@ -48,7 +48,7 @@ async function prepare(f, json) {
   const base = dirname(resolve(f));
   return uploadLocalFiles(spec, {
     base, cache: openCache(base),
-    upload: async (p) => (await lh().uploadMedia(p)).url ?? die(`Upload of ${p} returned no url`),
+    upload: async (p) => (await lh()[uploadMethod(p)](p)).url ?? die(`Upload of ${p} returned no url`),
     log: (m) => !json && process.stderr.write(c.dim(m) + "\n"),
   });
 }

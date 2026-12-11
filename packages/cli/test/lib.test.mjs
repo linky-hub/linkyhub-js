@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { renderPlan, openCache, uploadLocalFiles, sha256, checkProxy } from "../lib.js";
+import { uploadMethod, renderPlan, openCache, uploadLocalFiles, sha256, checkProxy } from "../lib.js";
 
 const plain = new Proxy({}, { get: () => (s) => String(s) });
 
@@ -52,4 +52,23 @@ test("checkProxy flags redirects off the path, cookies and a wrong canonical", a
     ? new Response(null, { status: 308, headers: { location: "/links" } })
     : new Response('<link rel="canonical" href="https://acme.com/links">', { headers: { "content-type": "text/html" } });
   assert.deepEqual((await checkProxy("https://acme.com/links", good)).problems, []);
+});
+
+test("uploadMethod routes fonts and videos to their endpoints", () => {
+  assert.equal(uploadMethod("/a/Brand.WOFF2"), "uploadFont");
+  assert.equal(uploadMethod("x.otf"), "uploadFont");
+  assert.equal(uploadMethod("clip.mp4"), "uploadVideo");
+  assert.equal(uploadMethod("bg.webm"), "uploadVideo");
+  assert.equal(uploadMethod("poster.jpg"), "uploadMedia");
+});
+
+test("fonts in theme.typography and videos/posters in blocks are found and cached", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "lh-"));
+  for (const f of ["brand.woff2", "clip.mp4", "poster.jpg"]) writeFileSync(join(dir, f), f);
+  const seen = [];
+  const spec = { theme: { typography: { headingFont: { url: "./brand.woff2" } }, background: { videoUrl: "./clip.mp4" } }, blocks: [{ settings: { url: "./clip.mp4", posterUrl: "./poster.jpg" } }] };
+  const out = await uploadLocalFiles(spec, { base: dir, cache: openCache(dir), upload: async (p) => (seen.push(uploadMethod(p)), `https://cdn/${seen.length}`) });
+  assert.deepEqual(seen.sort(), ["uploadFont", "uploadMedia", "uploadVideo"]);
+  assert.match(out.theme.typography.headingFont.url, /^https:\/\/cdn\//);
+  assert.equal(out.theme.background.videoUrl, out.blocks[0].settings.url);
 });
