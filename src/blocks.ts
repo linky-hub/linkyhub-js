@@ -26,7 +26,7 @@ export type ProfileHeaderSettings = {
   taglineAnimation?: "fade" | "slide" | "flip" | "typewriter" | null;
   chips?: Array<{
     label: string;
-    icon?: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE" | "none";
+    icon?: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "DAILYMOTION" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE" | "none";
     url?: string;
   }> | null;
   ctaLabel?: string | null;
@@ -118,7 +118,7 @@ export type LinkSettings = {
 /** Social icons: A row of icons linking to your other profiles. */
 export type SocialSettings = {
   items?: Array<{
-    platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE";
+    platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "DAILYMOTION" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE";
     url: string;
   }> | null;
   style?: "plain" | "filled" | "outline" | "glass" | null;
@@ -344,7 +344,7 @@ export type RssSettings = {
 export type FollowersSettings = {
   title?: string | null;
   items?: Array<{
-    platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE";
+    platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "DAILYMOTION" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE";
     count: number;
     live?: boolean;
     url?: string;
@@ -356,7 +356,7 @@ export type FollowersSettings = {
 /** Latest post: Your newest post from a connected account. */
 export type LatestPostSettings = {
   title?: string | null;
-  platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE";
+  platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "DAILYMOTION" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE";
   postId?: string | null;
   layout?: "card" | "compact" | "list" | null;
   showImage?: boolean | null;
@@ -493,7 +493,7 @@ export type LogoMarqueeSettings = {
   title?: string | null;
   items?: Array<{
     imageUrl?: string;
-    platform?: "none" | "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE";
+    platform?: "none" | "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "DAILYMOTION" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE";
     label?: string;
     url?: string;
   }> | null;
@@ -948,6 +948,7 @@ export const blockTypes = [
                   "PINTEREST",
                   "REDDIT",
                   "TUMBLR",
+                  "DAILYMOTION",
                   "BLUESKY",
                   "MASTODON",
                   "WHATSAPP",
@@ -1628,6 +1629,7 @@ export const blockTypes = [
                   "PINTEREST",
                   "REDDIT",
                   "TUMBLR",
+                  "DAILYMOTION",
                   "BLUESKY",
                   "MASTODON",
                   "WHATSAPP",
@@ -2975,6 +2977,7 @@ export const blockTypes = [
                   "PINTEREST",
                   "REDDIT",
                   "TUMBLR",
+                  "DAILYMOTION",
                   "BLUESKY",
                   "MASTODON",
                   "WHATSAPP",
@@ -3097,6 +3100,7 @@ export const blockTypes = [
             "PINTEREST",
             "REDDIT",
             "TUMBLR",
+            "DAILYMOTION",
             "BLUESKY",
             "MASTODON",
             "WHATSAPP",
@@ -3888,6 +3892,7 @@ export const blockTypes = [
                   "PINTEREST",
                   "REDDIT",
                   "TUMBLR",
+                  "DAILYMOTION",
                   "BLUESKY",
                   "MASTODON",
                   "WHATSAPP",
