@@ -5,7 +5,7 @@ The official TypeScript client for the [Linky Hub](https://linkyhub.net) API v3.
 - Every one of the API's operations, typed from the [OpenAPI spec](https://github.com/linky-hub/linkyhub-openapi) (params, bodies and responses).
 - Resource namespaces named after each `operationId`: `lh.products.list()`, `lh.orders.get()`, `lh.products.files.add()`.
 - Bearer auth with a personal API key (`ak_…`) or an OAuth access token from Atlas.
-- Retries on `429` and `5xx` that honour `Retry-After` (a `POST` is retried on 5xx only when it carries an `Idempotency-Key`).
+- Retries on `429`, `5xx` and network errors, honouring `Retry-After`. Every write carries an `Idempotency-Key` (yours, or a generated UUID), so a retry never acts twice.
 - A pagination helper, typed errors, and the `RateLimit-*` headers of the last call.
 - Zero runtime dependencies. ESM. Node 20+, Bun, Deno, Workers.
 
@@ -99,3 +99,21 @@ Releases: publish a GitHub release tagged `vX.Y.Z` (matching `package.json`) and
 ## License
 
 MIT
+
+## Serve your page on your own site
+
+Show your Linky Hub page at a path on your existing site (e.g. `yoursite.com/links`), with no DNS changes. Search engines treat it as part of your site.
+
+```ts
+// Cloudflare Worker (add a route for yoursite.com/links)
+import { linkyhubWorker } from "@linkyhub/sdk/proxy";
+export default linkyhubWorker({ username: "you" });
+```
+
+```ts
+// Next.js: middleware.ts
+import { linkyhubMiddleware } from "@linkyhub/sdk/proxy";
+export const middleware = linkyhubMiddleware({ username: "you", path: "/links" });
+```
+
+Anything with the Fetch API (Bun, Deno, Hono, a route handler) can call `proxyPage(request, { username: "you" })`. Then set the page's address on your site, `PUT /site { siteUrl: "https://yoursite.com/links" }` or in the dashboard, so search engines credit your site.

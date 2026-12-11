@@ -75,8 +75,12 @@ export class LinkyHub {
       body = JSON.stringify(p.body);
       headers["content-type"] = "application/json";
     }
-    // A POST is only safe to replay when the server has not acted on it: on 429, or with an Idempotency-Key.
-    const replayable = method !== "POST" || Object.keys(headers).some((h) => h.toLowerCase() === "idempotency-key");
+    // Every write carries an Idempotency-Key (yours, or a fresh one), so retrying it can never act twice:
+    // the server replays the first response.
+    if (method !== "GET" && !Object.keys(headers).some((h) => h.toLowerCase() === "idempotency-key")) {
+      headers["idempotency-key"] = crypto.randomUUID();
+    }
+    const replayable = true;
     const maxRetries = this.opts.maxRetries ?? 2;
 
     for (let attempt = 0; ; attempt++) {

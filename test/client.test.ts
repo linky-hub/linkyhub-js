@@ -38,10 +38,19 @@ describe("LinkyHub", () => {
     expect(m.calls).toHaveLength(2);
   });
 
-  it("does not retry a 5xx on a POST without Idempotency-Key", async () => {
-    const m = mockFetch({ status: 500, body: { error: "server_error", message: "boom" } });
-    await expect(client(m.fn).products.create({ body: {} as never })).rejects.toMatchObject({ status: 500, code: "server_error" });
-    expect(m.calls).toHaveLength(1);
+  it("gives every write an Idempotency-Key and retries it with the same key", async () => {
+    const m = mockFetch({ status: 500, body: { error: "server_error", message: "boom" } }, { body: { id: "p1" } });
+    await expect(client(m.fn).products.create({ body: {} as never })).resolves.toMatchObject({ id: "p1" });
+    expect(m.calls).toHaveLength(2);
+    const keys = m.calls.map((c) => new Headers(c.init.headers as HeadersInit).get("idempotency-key"));
+    expect(keys[0]).toMatch(/^[0-9a-f-]{36}$/);
+    expect(keys[1]).toBe(keys[0]);
+  });
+
+  it("keeps a caller's own Idempotency-Key", async () => {
+    const m = mockFetch({ body: {} });
+    await client(m.fn).products.create({ body: {} as never, headers: { "Idempotency-Key": "mine" } });
+    expect(new Headers(m.calls[0]!.init.headers as HeadersInit).get("idempotency-key")).toBe("mine");
   });
 
   it("throws a typed error after retries run out", async () => {

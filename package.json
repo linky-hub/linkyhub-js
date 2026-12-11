@@ -6,13 +6,37 @@
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
-  "files": ["dist", "README.md", "LICENSE"],
-  "engines": { "node": ">=20" },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./proxy": {
+      "types": "./dist/proxy.d.ts",
+      "default": "./dist/proxy.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "packageManager": "pnpm@9.15.9",
-  "repository": { "type": "git", "url": "git+https://github.com/linky-hub/linkyhub-js.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/linky-hub/linkyhub-js.git"
+  },
   "homepage": "https://linkyhub.net/docs",
-  "keywords": ["linkyhub", "linky hub", "link-in-bio", "api", "sdk"],
+  "keywords": [
+    "linkyhub",
+    "linky hub",
+    "link-in-bio",
+    "api",
+    "sdk"
+  ],
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "build": "rm -rf dist && tsc && cp src/schema.d.ts dist/schema.d.ts",
@@ -26,5 +50,8 @@
     "typescript": "^5.9.0",
     "vitest": "^4.1.0"
   },
-  "publishConfig": { "access": "public", "provenance": true }
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }

@@ -1,0 +1,28 @@
+name: regenerate
+on:
+  schedule:
+    - cron: "47 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm generate
+      - run: pnpm typecheck && pnpm test
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: regenerate/openapi
+          commit-message: "Regenerate from the latest OpenAPI spec"
+          title: "Regenerate from the latest OpenAPI spec"
+          body: "The Linky Hub API spec changed. Generated code only; CI runs on this PR."
+          delete-branch: true
