@@ -45,11 +45,20 @@ export function renderPlan({ changes = [] } = {}, col = c) {
 }
 
 /** What to print after apply: the revision the server gave, never a bare "?". */
+// Live: only this apply's own revision and publish time, never the page's older publishedAt.
 export function appliedLine(res = {}, draft = false) {
-  const rev = draft ? res.draftRevision ?? res.draftUpdatedAt ?? res.draftId ?? res.revisionId : res.revisionId ?? res.publishedAt;
-  const what = draft ? "Draft saved" : "Published";
-  if (rev != null) return `${what} (${draft && res.draftUpdatedAt === rev ? "updated" : "revision"} ${rev})`;
-  return res.previewUrl ? `${what}: ${res.previewUrl}` : what;
+  if (!draft) {
+    if (res.revisionId == null) return res.publishedAt ? "Published" : "Nothing changed; nothing published.";
+    return `Applied (revision ${res.revisionId}${res.revisionCreatedAt ? `, created ${res.revisionCreatedAt}` : ""})`;
+  }
+  const rev = res.draftRevision ?? res.draftUpdatedAt ?? res.draftId ?? res.revisionId;
+  if (rev != null) return `Draft saved (${res.draftUpdatedAt === rev ? "updated" : "revision"} ${rev})`;
+  return res.previewUrl ? `Draft saved: ${res.previewUrl}` : "Draft saved";
+}
+
+/** Plan/apply warnings, one line each: look warnings ({code, key, width}) and draft left-outs ({path}). */
+export function renderWarnings(warnings = [], col = c) {
+  return warnings.map((w) => col.yellow(`! ${w.code ? `${w.code} ${w.key ?? ""}${w.width ? ` @${w.width}px` : ""}` : w.path}: ${w.message ?? ""}`)).join("\n");
 }
 
 /** Content-hash cache of uploaded files: `.linkyhub/cache.json` → `{ uploads: { sha256: url } }`. */

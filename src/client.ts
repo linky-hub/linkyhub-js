@@ -22,7 +22,7 @@ export interface RateLimit {
   reset: number | null;
 }
 
-const VERSION = "0.3.0";
+const VERSION = "0.4.0";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const num = (v: string | null) => (v == null || v === "" ? null : Number(v));
 

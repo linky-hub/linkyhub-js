@@ -10,6 +10,7 @@ export type Block = {
     key: string;
     type: T;
     settings: BlockSettingsMap[T];
+    /** null on a field clears it. */
     style?: Record<string, unknown>;
     visible?: boolean;
     responsive?: Record<string, unknown>;
@@ -105,7 +106,10 @@ export function validateSpec(spec: unknown): string[] {
     else keys.add(b.key);
     const schema = byType.get(b.type);
     if (!schema) return void errs.push(`${at}.type: unknown block type ${JSON.stringify(b.type)}`);
-    errs.push(...checkSchema(schema, b.settings ?? {}, "settings").map((e) => `${at}.${e}`));
+    // null on an optional setting clears it on apply (back to the default).
+    const required = new Set(schema.required ?? []);
+    const settings = b.settings && typeof b.settings === "object" ? Object.fromEntries(Object.entries(b.settings).filter(([k, v]) => v !== null || required.has(k))) : (b.settings ?? {});
+    errs.push(...checkSchema(schema, settings, "settings").map((e) => `${at}.${e}`));
   });
   return errs;
 }

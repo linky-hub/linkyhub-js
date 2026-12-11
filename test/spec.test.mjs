@@ -27,3 +27,9 @@ test("blockTypes carries every type with a schema", () => {
   assert.ok(blockTypes.length > 10);
   assert.ok(blockTypes.every((t) => t.settingsSchema.type === "object"));
 });
+
+test("null clears an optional setting, but a required one must be set", () => {
+  assert.deepEqual(validateSpec({ blocks: [{ key: "a", type: "LINK", settings: { title: "x", thumbnailUrl: null, textWrap: "wrap" } }] }), []);
+  assert.ok(validateSpec({ blocks: [{ key: "a", type: "LINK", settings: { title: null } }] }).some((e) => e.includes("title")));
+  assert.deepEqual(validateSpec({ blocks: [{ key: "s", type: "SOCIAL", settings: { wrap: "single-row" } }] }), []);
+});

@@ -10,8 +10,8 @@ linkyhub login ak_…                  # or set LINKYHUB_API_KEY
 ```sh
 linkyhub pull [--page id] > page.json
 linkyhub validate -f page.json        # offline
-linkyhub plan -f page.json [--prune]
-linkyhub apply -f page.json [--prune] [--draft] [--yes]
+linkyhub plan -f page.json [--prune] [--prune-fields]   # warnings (title_truncated, socials_wrap_at_390) print in yellow
+linkyhub apply -f page.json [--prune] [--prune-fields] [--draft] [--yes]   # null on a setting clears it
 linkyhub types                        # every block type
 linkyhub types LINK                   # its settings schema
 ```

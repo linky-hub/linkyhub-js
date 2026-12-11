@@ -201,6 +201,12 @@
                     "SHOPIFY",
                     "AMAZON",
                     "KICKSTARTER",
+                    "EBAY",
+                    "POSHMARK",
+                    "MERCARI",
+                    "DEPOP",
+                    "GRAILED",
+                    "VINTED",
                     "VIMEO",
                     "RUMBLE",
                     "KICK",
@@ -432,6 +438,14 @@
             "enum": [
               "left",
               "center"
+            ]
+          },
+          "textWrap": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "wrap",
+              "truncate"
             ]
           },
           "badgeColor": {
@@ -776,6 +790,7 @@
         "fontSize": "default",
         "textCase": "none",
         "textAlign": "left",
+        "textWrap": "auto",
         "badgePulse": false,
         "affordance": "none",
         "size": "md",
@@ -866,6 +881,12 @@
                     "SHOPIFY",
                     "AMAZON",
                     "KICKSTARTER",
+                    "EBAY",
+                    "POSHMARK",
+                    "MERCARI",
+                    "DEPOP",
+                    "GRAILED",
+                    "VINTED",
                     "VIMEO",
                     "RUMBLE",
                     "KICK",
@@ -958,6 +979,13 @@
               "normal",
               "loose"
             ]
+          },
+          "wrap": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "single-row"
+            ]
           }
         },
         "additionalProperties": false
@@ -970,7 +998,8 @@
         "display": "icons",
         "color": "theme",
         "position": "inline",
-        "spacing": "normal"
+        "spacing": "normal",
+        "wrap": "auto"
       }
     },
     {
@@ -1914,11 +1943,11 @@
         "question": "What should I make next?",
         "options": [
           {
-            "id": "1v2sbl0exl",
+            "id": "lwnmmsnc69",
             "label": "This one"
           },
           {
-            "id": "12ymr1q5ww",
+            "id": "itywf13wqa",
             "label": "That one"
           }
         ],
@@ -2199,6 +2228,12 @@
                     "SHOPIFY",
                     "AMAZON",
                     "KICKSTARTER",
+                    "EBAY",
+                    "POSHMARK",
+                    "MERCARI",
+                    "DEPOP",
+                    "GRAILED",
+                    "VINTED",
                     "VIMEO",
                     "RUMBLE",
                     "KICK",
@@ -2315,6 +2350,12 @@
               "SHOPIFY",
               "AMAZON",
               "KICKSTARTER",
+              "EBAY",
+              "POSHMARK",
+              "MERCARI",
+              "DEPOP",
+              "GRAILED",
+              "VINTED",
               "VIMEO",
               "RUMBLE",
               "KICK",
@@ -3100,6 +3141,12 @@
                     "SHOPIFY",
                     "AMAZON",
                     "KICKSTARTER",
+                    "EBAY",
+                    "POSHMARK",
+                    "MERCARI",
+                    "DEPOP",
+                    "GRAILED",
+                    "VINTED",
                     "VIMEO",
                     "RUMBLE",
                     "KICK",

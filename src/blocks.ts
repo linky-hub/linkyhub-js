@@ -2,405 +2,407 @@
 
 /** Profile header: Avatar, name and bio pulled from your profile. */
 export type ProfileHeaderSettings = {
-  showAvatar?: boolean;
-  showDisplayName?: boolean;
-  showBio?: boolean;
-  avatarShape?: "circle" | "rounded" | "square" | "squircle" | "hexagon" | "blob";
-  alignment?: "left" | "center";
-  layout?: "centered" | "left" | "cover" | "split" | "immersive";
-  coverImageUrl?: string;
-  coverVideoUrl?: string;
-  coverOverlay?: number;
-  avatarSize?: "sm" | "md" | "lg" | "xl";
-  avatarRing?: "none" | "solid" | "gradient" | "animated" | "live";
-  avatarVideoUrl?: string;
-  avatarHoverUrl?: string;
-  verified?: boolean;
-  nameImageUrl?: string;
-  nameSize?: "sm" | "md" | "lg" | "xl" | "2xl";
-  nameWeight?: "400" | "500" | "600" | "700" | "800" | "900";
-  nameLetterSpacing?: number;
-  nameEffect?: "none" | "gradient" | "shimmer" | "typewriter" | "gradient-sweep";
-  bio?: string;
-  taglines?: Array<string>;
-  taglineAnimation?: "fade" | "slide" | "flip" | "typewriter";
+  showAvatar?: boolean | null;
+  showDisplayName?: boolean | null;
+  showBio?: boolean | null;
+  avatarShape?: "circle" | "rounded" | "square" | "squircle" | "hexagon" | "blob" | null;
+  alignment?: "left" | "center" | null;
+  layout?: "centered" | "left" | "cover" | "split" | "immersive" | null;
+  coverImageUrl?: string | null;
+  coverVideoUrl?: string | null;
+  coverOverlay?: number | null;
+  avatarSize?: "sm" | "md" | "lg" | "xl" | null;
+  avatarRing?: "none" | "solid" | "gradient" | "animated" | "live" | null;
+  avatarVideoUrl?: string | null;
+  avatarHoverUrl?: string | null;
+  verified?: boolean | null;
+  nameImageUrl?: string | null;
+  nameSize?: "sm" | "md" | "lg" | "xl" | "2xl" | null;
+  nameWeight?: "400" | "500" | "600" | "700" | "800" | "900" | null;
+  nameLetterSpacing?: number | null;
+  nameEffect?: "none" | "gradient" | "shimmer" | "typewriter" | "gradient-sweep" | null;
+  bio?: string | null;
+  taglines?: Array<string> | null;
+  taglineAnimation?: "fade" | "slide" | "flip" | "typewriter" | null;
   chips?: Array<{
     label: string;
-    icon?: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "none";
+    icon?: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE" | "none";
     url?: string;
-  }>;
-  ctaLabel?: string;
-  ctaUrl?: string;
+  }> | null;
+  ctaLabel?: string | null;
+  ctaUrl?: string | null;
 };
 
 /** Link: A tappable button pointing anywhere. */
 export type LinkSettings = {
   title: string;
-  url?: string;
-  description?: string;
-  thumbnailUrl?: string;
-  icon?: string;
-  badge?: string;
-  buttonStyle?: "fill" | "outline" | "soft" | "shadow" | "glass";
-  buttonShape?: "rounded" | "pill" | "square";
-  animation?: "none" | "pulse" | "shake" | "bounce" | "glow" | "shimmer" | "wiggle" | "heartbeat" | "breathe";
-  passwordProtected?: boolean;
-  iconMode?: "none" | "auto" | "builtin" | "emoji" | "image";
-  iconImageUrl?: string;
-  iconPlacement?: "left" | "right" | "above";
-  media?: "thumbnail" | "background";
-  thumbnailShape?: "rounded" | "square" | "circle";
-  overlay?: number;
-  videoUrl?: string;
-  videoMode?: "background" | "thumbnail";
-  videoPlay?: "inView" | "hover";
-  fontWeight?: "default" | "400" | "500" | "600" | "700" | "800";
-  fontSize?: "default" | "sm" | "md" | "lg" | "xl";
-  textCase?: "none" | "uppercase" | "lowercase" | "capitalize";
-  textAlign?: "left" | "center";
-  badgeColor?: string;
-  badgePulse?: boolean;
-  affordance?: "none" | "arrow" | "chevron" | "external" | "price";
-  priceLabel?: string;
-  size?: "sm" | "md" | "lg" | "xl" | "hero";
-  featuredUntil?: string;
-  radius?: number;
-  borderWidth?: number;
-  borderColor?: string;
-  borderStyle?: "solid" | "dashed" | "dotted" | "double";
-  animatedBorder?: boolean;
-  shadow?: "none" | "soft" | "lifted" | "layered" | "glow" | "hard";
-  fill?: "style" | "solid" | "gradient" | "glass" | "outline" | "neumorphic";
-  gradientType?: "linear" | "radial" | "conic";
-  gradientFrom?: string;
-  gradientTo?: string;
-  gradientAngle?: number;
-  gradientAnimated?: boolean;
-  backgroundColor?: string;
-  textColor?: string;
-  layout?: "stack" | "grid2" | "grid3" | "carousel";
-  entrance?: "none" | "fade" | "rise" | "scale" | "slide" | "blur" | "flip" | "typewriter";
-  entranceDelay?: number;
-  entranceDuration?: number;
-  entranceEasing?: "ease-out" | "ease-in-out" | "linear" | "spring";
-  entranceStagger?: number;
-  idleEvery?: number;
-  hover?: "none" | "lift" | "scale" | "tilt" | "magnetic" | "spotlight" | "color" | "iconSlide";
-  press?: "none" | "shrink" | "ripple";
-  haptic?: boolean;
-  clickEffect?: "none" | "confetti" | "emoji" | "check";
-  clickEmoji?: string;
-  action?: "link" | "accordion" | "copy" | "share" | "vcard" | "download" | "email" | "sms" | "whatsapp" | "call";
-  actionValue?: string;
-  actionMessage?: string;
+  url?: string | null;
+  description?: string | null;
+  thumbnailUrl?: string | null;
+  icon?: string | null;
+  badge?: string | null;
+  buttonStyle?: "fill" | "outline" | "soft" | "shadow" | "glass" | null;
+  buttonShape?: "rounded" | "pill" | "square" | null;
+  animation?: "none" | "pulse" | "shake" | "bounce" | "glow" | "shimmer" | "wiggle" | "heartbeat" | "breathe" | null;
+  passwordProtected?: boolean | null;
+  iconMode?: "none" | "auto" | "builtin" | "emoji" | "image" | null;
+  iconImageUrl?: string | null;
+  iconPlacement?: "left" | "right" | "above" | null;
+  media?: "thumbnail" | "background" | null;
+  thumbnailShape?: "rounded" | "square" | "circle" | null;
+  overlay?: number | null;
+  videoUrl?: string | null;
+  videoMode?: "background" | "thumbnail" | null;
+  videoPlay?: "inView" | "hover" | null;
+  fontWeight?: "default" | "400" | "500" | "600" | "700" | "800" | null;
+  fontSize?: "default" | "sm" | "md" | "lg" | "xl" | null;
+  textCase?: "none" | "uppercase" | "lowercase" | "capitalize" | null;
+  textAlign?: "left" | "center" | null;
+  textWrap?: "auto" | "wrap" | "truncate" | null;
+  badgeColor?: string | null;
+  badgePulse?: boolean | null;
+  affordance?: "none" | "arrow" | "chevron" | "external" | "price" | null;
+  priceLabel?: string | null;
+  size?: "sm" | "md" | "lg" | "xl" | "hero" | null;
+  featuredUntil?: string | null;
+  radius?: number | null;
+  borderWidth?: number | null;
+  borderColor?: string | null;
+  borderStyle?: "solid" | "dashed" | "dotted" | "double" | null;
+  animatedBorder?: boolean | null;
+  shadow?: "none" | "soft" | "lifted" | "layered" | "glow" | "hard" | null;
+  fill?: "style" | "solid" | "gradient" | "glass" | "outline" | "neumorphic" | null;
+  gradientType?: "linear" | "radial" | "conic" | null;
+  gradientFrom?: string | null;
+  gradientTo?: string | null;
+  gradientAngle?: number | null;
+  gradientAnimated?: boolean | null;
+  backgroundColor?: string | null;
+  textColor?: string | null;
+  layout?: "stack" | "grid2" | "grid3" | "carousel" | null;
+  entrance?: "none" | "fade" | "rise" | "scale" | "slide" | "blur" | "flip" | "typewriter" | null;
+  entranceDelay?: number | null;
+  entranceDuration?: number | null;
+  entranceEasing?: "ease-out" | "ease-in-out" | "linear" | "spring" | null;
+  entranceStagger?: number | null;
+  idleEvery?: number | null;
+  hover?: "none" | "lift" | "scale" | "tilt" | "magnetic" | "spotlight" | "color" | "iconSlide" | null;
+  press?: "none" | "shrink" | "ripple" | null;
+  haptic?: boolean | null;
+  clickEffect?: "none" | "confetti" | "emoji" | "check" | null;
+  clickEmoji?: string | null;
+  action?: "link" | "accordion" | "copy" | "share" | "vcard" | "download" | "email" | "sms" | "whatsapp" | "call" | null;
+  actionValue?: string | null;
+  actionMessage?: string | null;
   subLinks?: Array<{
     title: string;
     url: string;
-  }>;
-  openIn?: "newTab" | "sameTab" | "modal";
-  deepLink?: boolean;
-  countdownTo?: string;
-  countdownMode?: "unlock" | "ends";
-  utmSource?: string;
-  utmMedium?: string;
-  utmCampaign?: string;
-  utmContent?: string;
-  routing?: "auto" | "direct" | "tracked";
-  relFollow?: "auto" | "follow" | "nofollow";
-  relSponsored?: boolean;
-  relUgc?: boolean;
-  relNoopener?: boolean;
-  relNoreferrer?: boolean;
-  referrerPolicy?: "default" | "no-referrer" | "origin" | "strict-origin-when-cross-origin" | "unsafe-url";
+  }> | null;
+  openIn?: "newTab" | "sameTab" | "modal" | null;
+  deepLink?: boolean | null;
+  countdownTo?: string | null;
+  countdownMode?: "unlock" | "ends" | null;
+  utmSource?: string | null;
+  utmMedium?: string | null;
+  utmCampaign?: string | null;
+  utmContent?: string | null;
+  routing?: "auto" | "direct" | "tracked" | null;
+  relFollow?: "auto" | "follow" | "nofollow" | null;
+  relSponsored?: boolean | null;
+  relUgc?: boolean | null;
+  relNoopener?: boolean | null;
+  relNoreferrer?: boolean | null;
+  referrerPolicy?: "default" | "no-referrer" | "origin" | "strict-origin-when-cross-origin" | "unsafe-url" | null;
 };
 
 /** Social icons: A row of icons linking to your other profiles. */
 export type SocialSettings = {
   items?: Array<{
-    platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED";
+    platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE";
     url: string;
-  }>;
-  style?: "plain" | "filled" | "outline" | "glass";
-  size?: "sm" | "md" | "lg";
-  alignment?: "left" | "center" | "right";
-  display?: "icons" | "names" | "both";
-  color?: "theme" | "brand";
-  position?: "inline" | "hero" | "top-right" | "bottom" | "dock";
-  spacing?: "tight" | "normal" | "loose";
+  }> | null;
+  style?: "plain" | "filled" | "outline" | "glass" | null;
+  size?: "sm" | "md" | "lg" | null;
+  alignment?: "left" | "center" | "right" | null;
+  display?: "icons" | "names" | "both" | null;
+  color?: "theme" | "brand" | null;
+  position?: "inline" | "hero" | "top-right" | "bottom" | "dock" | null;
+  spacing?: "tight" | "normal" | "loose" | null;
+  wrap?: "auto" | "single-row" | null;
 };
 
 /** Text: A heading or paragraph. */
 export type TextSettings = {
-  content?: string;
-  variant?: "heading" | "subheading" | "paragraph";
-  alignment?: "left" | "center" | "right";
-  color?: string;
+  content?: string | null;
+  variant?: "heading" | "subheading" | "paragraph" | null;
+  alignment?: "left" | "center" | "right" | null;
+  color?: string | null;
 };
 
 /** Image: A picture, optionally linking somewhere. */
 export type ImageSettings = {
   url: string;
-  alt?: string;
-  linkUrl?: string;
-  aspectRatio?: "auto" | "1:1" | "4:3" | "16:9";
-  cornerRadius?: number;
-  width?: number;
-  height?: number;
+  alt?: string | null;
+  linkUrl?: string | null;
+  aspectRatio?: "auto" | "1:1" | "4:3" | "16:9" | null;
+  cornerRadius?: number | null;
+  width?: number | null;
+  height?: number | null;
 };
 
 /** Video: YouTube, Vimeo, or an uploaded clip. */
 export type VideoSettings = {
   provider: "youtube" | "vimeo" | "upload";
   url: string;
-  autoplay?: boolean;
-  loop?: boolean;
-  muted?: boolean;
-  controls?: boolean;
-  aspectRatio?: "16:9" | "9:16" | "4:3" | "1:1";
+  autoplay?: boolean | null;
+  loop?: boolean | null;
+  muted?: boolean | null;
+  controls?: boolean | null;
+  aspectRatio?: "16:9" | "9:16" | "4:3" | "1:1" | null;
 };
 
 /** Newsletter: Collect email addresses from visitors. */
 export type NewsletterSettings = {
-  title?: string;
-  description?: string;
-  buttonText?: string;
-  provider?: "NATIVE" | "MAILCHIMP" | "CONVERTKIT" | "BEEHIIV" | "WEBHOOK";
-  collectName?: boolean;
-  successMessage?: string;
-  consentText?: string;
-  display?: "card" | "inline" | "compact" | "popup" | "slide-in" | "sticky-bar";
-  trigger?: "timer" | "scroll" | "exit";
-  triggerDelaySeconds?: number;
-  triggerScrollPercent?: number;
+  title?: string | null;
+  description?: string | null;
+  buttonText?: string | null;
+  provider?: "NATIVE" | "MAILCHIMP" | "CONVERTKIT" | "BEEHIIV" | "WEBHOOK" | null;
+  collectName?: boolean | null;
+  successMessage?: string | null;
+  consentText?: string | null;
+  display?: "card" | "inline" | "compact" | "popup" | "slide-in" | "sticky-bar" | null;
+  trigger?: "timer" | "scroll" | "exit" | null;
+  triggerDelaySeconds?: number | null;
+  triggerScrollPercent?: number | null;
 };
 
 /** Product: Sell a file or item. 0% platform fee. */
 export type ProductSettings = {
   name: string;
-  description?: string;
+  description?: string | null;
   images?: Array<{
     url: string;
     alt?: string;
-  }>;
+  }> | null;
   priceCents: number;
-  currency?: string;
-  compareAtCents?: number;
-  ctaText?: string;
-  ctaUrl?: string;
-  soldOut?: boolean;
-  allowCustomAmount?: boolean;
-  minimumCents?: number;
-  sellVia?: "native" | "external";
-  layout?: "stack" | "grid2" | "grid3" | "carousel";
-  quickView?: boolean;
-  showSteps?: boolean;
+  currency?: string | null;
+  compareAtCents?: number | null;
+  ctaText?: string | null;
+  ctaUrl?: string | null;
+  soldOut?: boolean | null;
+  allowCustomAmount?: boolean | null;
+  minimumCents?: number | null;
+  sellVia?: "native" | "external" | null;
+  layout?: "stack" | "grid2" | "grid3" | "carousel" | null;
+  quickView?: boolean | null;
+  showSteps?: boolean | null;
 };
 
 /** Tip jar: Let people send you any amount they like. */
 export type TipJarSettings = {
-  title?: string;
-  description?: string;
-  currency?: string;
-  presetCents?: Array<number>;
-  allowCustomAmount?: boolean;
-  minimumCents?: number;
-  buttonText?: string;
-  thankYouMessage?: string;
-  collectMessage?: boolean;
-  amountPicker?: "chips" | "slider" | "dropdown" | "stepper";
+  title?: string | null;
+  description?: string | null;
+  currency?: string | null;
+  presetCents?: Array<number> | null;
+  allowCustomAmount?: boolean | null;
+  minimumCents?: number | null;
+  buttonText?: string | null;
+  thankYouMessage?: string | null;
+  collectMessage?: boolean | null;
+  amountPicker?: "chips" | "slider" | "dropdown" | "stepper" | null;
 };
 
 /** Booking: Sell time slots from your own calendar. */
 export type BookingSettings = {
   title: string;
-  description?: string;
-  durationMinutes?: number;
-  priceCents?: number;
-  currency?: string;
-  buttonText?: string;
-  timezone?: string;
-  horizonDays?: number;
-  leadTimeHours?: number;
-  location?: string;
-  slotPicker?: "chips" | "calendar" | "week" | "dropdown" | "list";
-  timezoneSwitch?: boolean;
-  showSteps?: boolean;
+  description?: string | null;
+  durationMinutes?: number | null;
+  priceCents?: number | null;
+  currency?: string | null;
+  buttonText?: string | null;
+  timezone?: string | null;
+  horizonDays?: number | null;
+  leadTimeHours?: number | null;
+  location?: string | null;
+  slotPicker?: "chips" | "calendar" | "week" | "dropdown" | "list" | null;
+  timezoneSwitch?: boolean | null;
+  showSteps?: boolean | null;
 };
 
 /** Membership: Recurring support, monthly or yearly. 0% platform fee. */
 export type MembershipSettings = {
-  title?: string;
-  description?: string;
+  title?: string | null;
+  description?: string | null;
   priceCents: number;
-  currency?: string;
-  interval?: "MONTH" | "YEAR";
-  trialDays?: number;
-  buttonText?: string;
-  perks?: Array<string>;
-  alternatePriceCents?: number;
+  currency?: string | null;
+  interval?: "MONTH" | "YEAR" | null;
+  trialDays?: number | null;
+  buttonText?: string | null;
+  perks?: Array<string> | null;
+  alternatePriceCents?: number | null;
   compareRows?: Array<{
     feature: string;
     free?: boolean;
     member?: boolean;
-  }>;
+  }> | null;
 };
 
 /** Embed: Spotify, Calendly, Twitch, Google Forms and more. */
 export type EmbedSettings = {
-  provider?: "auto" | "youtube" | "vimeo" | "tiktok" | "instagram" | "x" | "threads" | "facebook" | "linkedin" | "twitch" | "kick" | "rumble" | "dailymotion" | "loom" | "wistia" | "streamable" | "spotify" | "apple-music" | "apple-podcasts" | "soundcloud" | "bandcamp" | "audiomack" | "deezer" | "tidal" | "mixcloud" | "substack" | "pinterest" | "reddit" | "bluesky" | "google-maps" | "calendly" | "cal-com" | "typeform" | "tally" | "google-forms" | "figma" | "canva" | "codepen" | "notion" | "airtable" | "luma" | "discord";
+  provider?: "auto" | "youtube" | "vimeo" | "tiktok" | "instagram" | "x" | "threads" | "facebook" | "linkedin" | "twitch" | "kick" | "rumble" | "dailymotion" | "loom" | "wistia" | "streamable" | "spotify" | "apple-music" | "apple-podcasts" | "soundcloud" | "bandcamp" | "audiomack" | "deezer" | "tidal" | "mixcloud" | "substack" | "pinterest" | "reddit" | "bluesky" | "google-maps" | "calendly" | "cal-com" | "typeform" | "tally" | "google-forms" | "figma" | "canva" | "codepen" | "notion" | "airtable" | "luma" | "discord" | null;
   url: string;
-  bandcampId?: string;
-  bandcampKind?: "album" | "track";
+  bandcampId?: string | null;
+  bandcampKind?: "album" | "track" | null;
   preview?: {
     title?: string;
     description?: string;
     image?: string;
     siteName?: string;
-  };
-  height?: number;
-  title?: string;
-  autoplay?: boolean;
-  loop?: boolean;
-  start?: number;
-  hideControls?: boolean;
-  theme?: "default" | "dark" | "light";
-  compact?: boolean;
+  } | null;
+  height?: number | null;
+  title?: string | null;
+  autoplay?: boolean | null;
+  loop?: boolean | null;
+  start?: number | null;
+  hideControls?: boolean | null;
+  theme?: "default" | "dark" | "light" | null;
+  compact?: boolean | null;
 };
 
 /** Collection: A titled group of links that can fold away. */
 export type CollectionSettings = {
-  title?: string;
-  description?: string;
+  title?: string | null;
+  description?: string | null;
   items?: Array<{
     title: string;
     url: string;
     description?: string;
     thumbnailUrl?: string;
-  }>;
-  layout?: "list" | "grid" | "grid-3" | "carousel" | "compact";
-  searchable?: boolean;
-  sort?: "manual" | "az";
-  collapsible?: boolean;
-  startOpen?: boolean;
+  }> | null;
+  layout?: "list" | "grid" | "grid-3" | "carousel" | "compact" | null;
+  searchable?: boolean | null;
+  sort?: "manual" | "az" | null;
+  collapsible?: boolean | null;
+  startOpen?: boolean | null;
 };
 
 /** Poll: Ask a question and show what people chose. */
 export type PollSettings = {
-  question?: string;
+  question?: string | null;
   options?: Array<{
     id?: string;
     label: string;
-  }>;
-  showResults?: "after-vote" | "always" | "never";
-  buttonText?: string;
-  thanksMessage?: string;
-  style?: "bars" | "chips" | "cards";
+  }> | null;
+  showResults?: "after-vote" | "always" | "never" | null;
+  buttonText?: string | null;
+  thanksMessage?: string | null;
+  style?: "bars" | "chips" | "cards" | null;
 };
 
 /** FAQ: Questions and answers that expand. */
 export type FaqSettings = {
-  title?: string;
+  title?: string | null;
   items?: Array<{
     question: string;
     answer: string;
     category?: string;
-  }>;
-  singleOpen?: boolean;
-  layout?: "accordion" | "two-column" | "tabs";
-  searchable?: boolean;
+  }> | null;
+  singleOpen?: boolean | null;
+  layout?: "accordion" | "two-column" | "tabs" | null;
+  searchable?: boolean | null;
 };
 
 /** Image gallery: Several images in a grid or a swipeable row. */
 export type GallerySettings = {
-  title?: string;
+  title?: string | null;
   images?: Array<{
     url: string;
     alt?: string;
     caption?: string;
     linkUrl?: string;
-  }>;
-  layout?: "grid" | "carousel" | "masonry";
-  columns?: number;
-  aspectRatio?: "auto" | "1:1" | "4:3" | "3:4" | "16:9";
-  cornerRadius?: number;
-  lightbox?: boolean;
-  autoplay?: boolean;
+  }> | null;
+  layout?: "grid" | "carousel" | "masonry" | null;
+  columns?: number | null;
+  aspectRatio?: "auto" | "1:1" | "4:3" | "3:4" | "16:9" | null;
+  cornerRadius?: number | null;
+  lightbox?: boolean | null;
+  autoplay?: boolean | null;
 };
 
 /** RSS feed: Your latest posts, pulled in automatically. */
 export type RssSettings = {
-  title?: string;
-  feedUrl?: string;
-  maxItems?: number;
-  layout?: "list" | "cards" | "carousel";
-  showDates?: boolean;
-  showExcerpts?: boolean;
-  buttonText?: string;
+  title?: string | null;
+  feedUrl?: string | null;
+  maxItems?: number | null;
+  layout?: "list" | "cards" | "carousel" | null;
+  showDates?: boolean | null;
+  showExcerpts?: boolean | null;
+  buttonText?: string | null;
 };
 
 /** Follower counts: Your audience size across platforms. */
 export type FollowersSettings = {
-  title?: string;
+  title?: string | null;
   items?: Array<{
-    platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED";
+    platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE";
     count: number;
     live?: boolean;
     url?: string;
-  }>;
-  layout?: "row" | "grid";
-  showTotal?: boolean;
+  }> | null;
+  layout?: "row" | "grid" | null;
+  showTotal?: boolean | null;
 };
 
 /** Latest post: Your newest post from a connected account. */
 export type LatestPostSettings = {
-  title?: string;
-  platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED";
-  postId?: string;
-  layout?: "card" | "compact" | "list";
-  showImage?: boolean;
-  showStats?: boolean;
-  followText?: string;
+  title?: string | null;
+  platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE";
+  postId?: string | null;
+  layout?: "card" | "compact" | "list" | null;
+  showImage?: boolean | null;
+  showStats?: boolean | null;
+  followText?: string | null;
 };
 
 /** Pinned post: One post from X or TikTok, shown on your page. */
 export type PostEmbedSettings = {
   url: string;
-  provider?: "x" | "tiktok";
-  canonicalUrl?: string;
-  authorName?: string;
-  authorUrl?: string;
-  text?: string;
-  thumbnailUrl?: string;
-  showThumbnail?: boolean;
-  title?: string;
+  provider?: "x" | "tiktok" | null;
+  canonicalUrl?: string | null;
+  authorName?: string | null;
+  authorUrl?: string | null;
+  text?: string | null;
+  thumbnailUrl?: string | null;
+  showThumbnail?: boolean | null;
+  title?: string | null;
 };
 
 /** Live chat: Visitors message you; you answer from your own inbox. */
 export type ChatSettings = {
-  label?: string;
-  publicId?: string;
+  label?: string | null;
+  publicId?: string | null;
 };
 
 /** Section: Groups the blocks below it, with its own background, width and grid, carousel or masonry layout. */
 export type SectionSettings = {
-  heading?: string;
-  subheading?: string;
-  blockCount?: number;
-  layout?: "list" | "grid-2" | "grid-3" | "carousel" | "masonry";
-  backgroundColor?: string;
-  gradientTo?: string;
-  gradientAngle?: number;
-  backgroundImageUrl?: string;
-  overlay?: number;
-  textColor?: string;
-  padding?: number;
-  cornerRadius?: number;
-  maxWidth?: number;
-  gap?: number;
-  collapse?: "none" | "accordion" | "show-more";
-  startOpen?: boolean;
-  previewCount?: number;
-  anchor?: boolean;
+  heading?: string | null;
+  subheading?: string | null;
+  blockCount?: number | null;
+  layout?: "list" | "grid-2" | "grid-3" | "carousel" | "masonry" | null;
+  backgroundColor?: string | null;
+  gradientTo?: string | null;
+  gradientAngle?: number | null;
+  backgroundImageUrl?: string | null;
+  overlay?: number | null;
+  textColor?: string | null;
+  padding?: number | null;
+  cornerRadius?: number | null;
+  maxWidth?: number | null;
+  gap?: number | null;
+  collapse?: "none" | "accordion" | "show-more" | null;
+  startOpen?: boolean | null;
+  previewCount?: number | null;
+  anchor?: boolean | null;
 };
 
 /** Tabs: A tab bar that splits the blocks below it into tabs. */
@@ -408,132 +410,132 @@ export type TabsSettings = {
   tabs?: Array<{
     label: string;
     blockCount: number;
-  }>;
-  style?: "pills" | "underline" | "segmented" | "dropdown";
-  sticky?: boolean;
+  }> | null;
+  style?: "pills" | "underline" | "segmented" | "dropdown" | null;
+  sticky?: boolean | null;
 };
 
 /** Spacer: Empty space between blocks. */
 export type SpacerSettings = {
-  height?: number;
+  height?: number | null;
 };
 
 /** Divider: A line, gradient or wave between blocks. */
 export type DividerSettings = {
-  style?: "solid" | "dashed" | "dotted" | "gradient" | "wave" | "curve" | "zigzag";
-  color?: string;
-  colorTo?: string;
-  thickness?: number;
-  height?: number;
-  width?: number;
-  flip?: boolean;
+  style?: "solid" | "dashed" | "dotted" | "gradient" | "wave" | "curve" | "zigzag" | null;
+  color?: string | null;
+  colorTo?: string | null;
+  thickness?: number | null;
+  height?: number | null;
+  width?: number | null;
+  flip?: boolean | null;
 };
 
 /** Announcement bar: A dismissible bar across the top of the page, on a schedule if you like. */
 export type AnnouncementSettings = {
   text: string;
-  linkUrl?: string;
-  linkText?: string;
-  backgroundColor?: string;
-  textColor?: string;
-  dismissible?: boolean;
-  sticky?: boolean;
+  linkUrl?: string | null;
+  linkText?: string | null;
+  backgroundColor?: string | null;
+  textColor?: string | null;
+  dismissible?: boolean | null;
+  sticky?: boolean | null;
 };
 
 /** Sticky button: A call to action pinned to the bottom of the screen. */
 export type StickyCtaSettings = {
   label: string;
   url: string;
-  subtext?: string;
-  showOn?: "mobile" | "all";
-  backgroundColor?: string;
-  textColor?: string;
+  subtext?: string | null;
+  showOn?: "mobile" | "all" | null;
+  backgroundColor?: string | null;
+  textColor?: string | null;
 };
 
 /** Floating button: A round button floating in the corner. */
 export type FabSettings = {
-  icon?: "star" | "heart" | "zap" | "sparkles" | "check" | "shield" | "rocket" | "gift" | "clock" | "calendar" | "mail" | "phone" | "message-circle" | "shopping-bag" | "music" | "camera" | "globe" | "map-pin" | "trophy" | "users" | "book-open" | "coffee" | "leaf" | "plus";
-  label?: string;
+  icon?: "star" | "heart" | "zap" | "sparkles" | "check" | "shield" | "rocket" | "gift" | "clock" | "calendar" | "mail" | "phone" | "message-circle" | "shopping-bag" | "music" | "camera" | "globe" | "map-pin" | "trophy" | "users" | "book-open" | "coffee" | "leaf" | "plus" | null;
+  label?: string | null;
   url: string;
-  position?: "right" | "left";
-  showLabel?: boolean;
-  backgroundColor?: string;
+  position?: "right" | "left" | null;
+  showLabel?: boolean | null;
+  backgroundColor?: string | null;
 };
 
 /** Desktop layout: Two columns on wide screens, with a sticky image, video or phone mockup; page width and spacing. */
 export type PageLayoutSettings = {
-  desktop?: "single" | "two-column";
-  mediaType?: "image" | "video" | "phone-mockup";
-  mediaUrl?: string;
-  mediaSide?: "left" | "right";
-  maxWidth?: number;
-  sidePadding?: number;
-  blockGap?: number;
+  desktop?: "single" | "two-column" | null;
+  mediaType?: "image" | "video" | "phone-mockup" | null;
+  mediaUrl?: string | null;
+  mediaSide?: "left" | "right" | null;
+  maxWidth?: number | null;
+  sidePadding?: number | null;
+  blockGap?: number | null;
 };
 
 /** Stats: Numbers that count up as they scroll into view. */
 export type StatsSettings = {
-  title?: string;
+  title?: string | null;
   items?: Array<{
     value: number;
     prefix?: string;
     suffix?: string;
     label: string;
-  }>;
-  columns?: number;
-  animate?: boolean;
-  duration?: number;
-  style?: "plain" | "cards";
+  }> | null;
+  columns?: number | null;
+  animate?: boolean | null;
+  duration?: number | null;
+  style?: "plain" | "cards" | null;
 };
 
 /** Logo marquee: An endless scrolling row of logos. */
 export type LogoMarqueeSettings = {
-  title?: string;
+  title?: string | null;
   items?: Array<{
     imageUrl?: string;
-    platform?: "none" | "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED";
+    platform?: "none" | "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE";
     label?: string;
     url?: string;
-  }>;
-  speed?: number;
-  direction?: "left" | "right";
-  pauseOnHover?: boolean;
-  grayscale?: boolean;
-  logoHeight?: number;
+  }> | null;
+  speed?: number | null;
+  direction?: "left" | "right" | null;
+  pauseOnHover?: boolean | null;
+  grayscale?: boolean | null;
+  logoHeight?: number | null;
 };
 
 /** Testimonials: Quotes with names, photos and stars. */
 export type TestimonialsSettings = {
-  title?: string;
+  title?: string | null;
   items?: Array<{
     quote: string;
     name: string;
     avatarUrl?: string;
     stars?: number;
     source?: string;
-  }>;
-  layout?: "carousel" | "stack" | "wall" | "marquee";
-  autoplay?: boolean;
-  interval?: number;
+  }> | null;
+  layout?: "carousel" | "stack" | "wall" | "marquee" | null;
+  autoplay?: boolean | null;
+  interval?: number | null;
 };
 
 /** Feature cards: Icon, title and text, in a grid. */
 export type FeatureCardsSettings = {
-  title?: string;
+  title?: string | null;
   items?: Array<{
     icon?: "star" | "heart" | "zap" | "sparkles" | "check" | "shield" | "rocket" | "gift" | "clock" | "calendar" | "mail" | "phone" | "message-circle" | "shopping-bag" | "music" | "camera" | "globe" | "map-pin" | "trophy" | "users" | "book-open" | "coffee" | "leaf" | "plus";
     title: string;
     text?: string;
     url?: string;
-  }>;
-  columns?: number;
-  style?: "cards" | "plain";
-  alignment?: "left" | "center";
+  }> | null;
+  columns?: number | null;
+  style?: "cards" | "plain" | null;
+  alignment?: "left" | "center" | null;
 };
 
 /** Pricing table: Plans side by side, with features and a button each. */
 export type PricingSettings = {
-  title?: string;
+  title?: string | null;
   plans?: Array<{
     name: string;
     price: string;
@@ -544,171 +546,171 @@ export type PricingSettings = {
     ctaUrl?: string;
     highlighted?: boolean;
     badge?: string;
-  }>;
-  layout?: "columns" | "stack";
+  }> | null;
+  layout?: "columns" | "stack" | null;
 };
 
 /** Countdown: A timer to a launch or drop: flip, minimal or rings. */
 export type CountdownSettings = {
-  title?: string;
+  title?: string | null;
   target: string;
-  style?: "flip" | "minimal" | "ring";
-  showSeconds?: boolean;
-  whenDone?: "hide" | "message";
-  doneMessage?: string;
-  ctaLabel?: string;
-  ctaUrl?: string;
+  style?: "flip" | "minimal" | "ring" | null;
+  showSeconds?: boolean | null;
+  whenDone?: "hide" | "message" | null;
+  doneMessage?: string | null;
+  ctaLabel?: string | null;
+  ctaUrl?: string | null;
 };
 
 /** Before / after: Two images with a slider between them. */
 export type BeforeAfterSettings = {
   beforeUrl: string;
   afterUrl: string;
-  beforeLabel?: string;
-  afterLabel?: string;
-  alt?: string;
-  aspectRatio?: "1:1" | "4:3" | "3:4" | "16:9";
-  start?: number;
-  cornerRadius?: number;
+  beforeLabel?: string | null;
+  afterLabel?: string | null;
+  alt?: string | null;
+  aspectRatio?: "1:1" | "4:3" | "3:4" | "16:9" | null;
+  start?: number | null;
+  cornerRadius?: number | null;
 };
 
 /** Video reels: Vertical 9:16 videos in a swipeable row. */
 export type VideoReelsSettings = {
-  title?: string;
+  title?: string | null;
   items?: Array<{
     url: string;
     posterUrl?: string;
     caption?: string;
     linkUrl?: string;
-  }>;
-  cardWidth?: number;
-  cornerRadius?: number;
+  }> | null;
+  cardWidth?: number | null;
+  cornerRadius?: number | null;
 };
 
 /** Lottie animation: A Lottie animation that plays on load, in view or on hover. */
 export type LottieSettings = {
   src: string;
-  trigger?: "load" | "in-view" | "hover";
-  loop?: boolean;
-  speed?: number;
-  height?: number;
-  label?: string;
-  linkUrl?: string;
+  trigger?: "load" | "in-view" | "hover" | null;
+  loop?: boolean | null;
+  speed?: number | null;
+  height?: number | null;
+  label?: string | null;
+  linkUrl?: string | null;
 };
 
 /** Map: A map of a place, with directions. */
 export type MapSettings = {
-  title?: string;
+  title?: string | null;
   location: string;
-  zoom?: number;
-  height?: number;
-  cornerRadius?: number;
-  showDirections?: boolean;
+  zoom?: number | null;
+  height?: number | null;
+  cornerRadius?: number | null;
+  showDirections?: boolean | null;
 };
 
 /** App download: App Store and Google Play badges, with a QR code on desktop. */
 export type AppDownloadSettings = {
   appName: string;
-  iconUrl?: string;
-  description?: string;
-  iosUrl?: string;
-  androidUrl?: string;
-  showQr?: boolean;
-  detectDevice?: boolean;
+  iconUrl?: string | null;
+  description?: string | null;
+  iosUrl?: string | null;
+  androidUrl?: string | null;
+  showQr?: boolean | null;
+  detectDevice?: boolean | null;
 };
 
 /** Form: A contact or application form: your fields, saved here and/or sent to a webhook. */
 export type FormSettings = {
-  title?: string;
-  description?: string;
+  title?: string | null;
+  description?: string | null;
   fields?: Array<{
     label: string;
     type?: "text" | "email" | "phone" | "number" | "textarea" | "select" | "checkbox" | "date";
     required?: boolean;
     options?: string;
     placeholder?: string;
-  }>;
-  submitLabel?: string;
-  successMessage?: string;
-  webhookUrl?: string;
-  storeSubmissions?: boolean;
-  perStep?: number;
+  }> | null;
+  submitLabel?: string | null;
+  successMessage?: string | null;
+  webhookUrl?: string | null;
+  storeSubmissions?: boolean | null;
+  perStep?: number | null;
 };
 
 /** HTML embed: Your own HTML and scripts, run in a sandboxed frame. */
 export type HtmlEmbedSettings = {
-  html?: string;
-  height?: number;
-  title?: string;
+  html?: string | null;
+  height?: number | null;
+  title?: string | null;
 };
 
 /** Link menu: One button that opens a list of links. */
 export type LinkMenuSettings = {
-  label?: string;
+  label?: string | null;
   items?: Array<{
     title: string;
     url: string;
-  }>;
-  startOpen?: boolean;
+  }> | null;
+  startOpen?: boolean | null;
 };
 
 /** Link search: A search box that filters the links on your page. */
 export type LinkSearchSettings = {
-  placeholder?: string;
+  placeholder?: string | null;
 };
 
 /** Timeline: Milestones or numbered steps. */
 export type TimelineSettings = {
-  title?: string;
+  title?: string | null;
   items?: Array<{
     title: string;
     date?: string;
     description?: string;
-  }>;
-  style?: "timeline" | "stepper";
+  }> | null;
+  style?: "timeline" | "stepper" | null;
 };
 
 /** Table: A simple table: rows and columns. */
 export type TableSettings = {
-  title?: string;
-  content?: string;
-  headerRow?: boolean;
-  striped?: boolean;
+  title?: string | null;
+  content?: string | null;
+  headerRow?: boolean | null;
+  striped?: boolean | null;
 };
 
 /** Back to top: A button that appears on long pages and scrolls back up. */
 export type BackToTopSettings = {
-  label?: string;
-  position?: "left" | "right";
+  label?: string | null;
+  position?: "left" | "right" | null;
 };
 
 /** Open in app: A banner pointing visitors to your app. */
 export type AppBannerSettings = {
-  appName?: string;
-  subtitle?: string;
-  iconUrl?: string;
-  url?: string;
-  buttonText?: string;
-  mobileOnly?: boolean;
+  appName?: string | null;
+  subtitle?: string | null;
+  iconUrl?: string | null;
+  url?: string | null;
+  buttonText?: string | null;
+  mobileOnly?: boolean | null;
 };
 
 /** Share sheet: Share button with a QR code and copy link. */
 export type ShareSheetSettings = {
-  buttonText?: string;
-  showQr?: boolean;
+  buttonText?: string | null;
+  showQr?: boolean | null;
 };
 
 /** Contact card: Your contact details, saved to phones in one tap. */
 export type ContactCardSettings = {
-  name?: string;
-  role?: string;
-  company?: string;
-  photoUrl?: string;
-  email?: string;
-  phone?: string;
-  website?: string;
-  address?: string;
-  buttonText?: string;
+  name?: string | null;
+  role?: string | null;
+  company?: string | null;
+  photoUrl?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  website?: string | null;
+  address?: string | null;
+  buttonText?: string | null;
 };
 
 export interface BlockSettingsMap {
@@ -968,6 +970,12 @@ export const blockTypes = [
                   "SHOPIFY",
                   "AMAZON",
                   "KICKSTARTER",
+                  "EBAY",
+                  "POSHMARK",
+                  "MERCARI",
+                  "DEPOP",
+                  "GRAILED",
+                  "VINTED",
                   "VIMEO",
                   "RUMBLE",
                   "KICK",
@@ -989,12 +997,6 @@ export const blockTypes = [
                   "EMAIL",
                   "PHONE",
                   "WEBSITE",
-                  "EBAY",
-                  "POSHMARK",
-                  "MERCARI",
-                  "DEPOP",
-                  "GRAILED",
-                  "VINTED",
                   "none"
                 ]
               },
@@ -1205,6 +1207,14 @@ export const blockTypes = [
           "enum": [
             "left",
             "center"
+          ]
+        },
+        "textWrap": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "wrap",
+            "truncate"
           ]
         },
         "badgeColor": {
@@ -1549,6 +1559,7 @@ export const blockTypes = [
       "fontSize": "default",
       "textCase": "none",
       "textAlign": "left",
+      "textWrap": "auto",
       "badgePulse": false,
       "affordance": "none",
       "size": "md",
@@ -1639,6 +1650,12 @@ export const blockTypes = [
                   "SHOPIFY",
                   "AMAZON",
                   "KICKSTARTER",
+                  "EBAY",
+                  "POSHMARK",
+                  "MERCARI",
+                  "DEPOP",
+                  "GRAILED",
+                  "VINTED",
                   "VIMEO",
                   "RUMBLE",
                   "KICK",
@@ -1659,13 +1676,7 @@ export const blockTypes = [
                   "FIREFOX_ADDON",
                   "EMAIL",
                   "PHONE",
-                  "WEBSITE",
-                  "EBAY",
-                  "POSHMARK",
-                  "MERCARI",
-                  "DEPOP",
-                  "GRAILED",
-                  "VINTED"
+                  "WEBSITE"
                 ]
               },
               "url": {
@@ -1737,6 +1748,13 @@ export const blockTypes = [
             "normal",
             "loose"
           ]
+        },
+        "wrap": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "single-row"
+          ]
         }
       },
       "additionalProperties": false
@@ -1749,7 +1767,8 @@ export const blockTypes = [
       "display": "icons",
       "color": "theme",
       "position": "inline",
-      "spacing": "normal"
+      "spacing": "normal",
+      "wrap": "auto"
     }
   },
   {
@@ -2693,11 +2712,11 @@ export const blockTypes = [
       "question": "What should I make next?",
       "options": [
         {
-          "id": "1v2sbl0exl",
+          "id": "lwnmmsnc69",
           "label": "This one"
         },
         {
-          "id": "12ymr1q5ww",
+          "id": "itywf13wqa",
           "label": "That one"
         }
       ],
@@ -2978,6 +2997,12 @@ export const blockTypes = [
                   "SHOPIFY",
                   "AMAZON",
                   "KICKSTARTER",
+                  "EBAY",
+                  "POSHMARK",
+                  "MERCARI",
+                  "DEPOP",
+                  "GRAILED",
+                  "VINTED",
                   "VIMEO",
                   "RUMBLE",
                   "KICK",
@@ -2998,13 +3023,7 @@ export const blockTypes = [
                   "FIREFOX_ADDON",
                   "EMAIL",
                   "PHONE",
-                  "WEBSITE",
-                  "EBAY",
-                  "POSHMARK",
-                  "MERCARI",
-                  "DEPOP",
-                  "GRAILED",
-                  "VINTED"
+                  "WEBSITE"
                 ]
               },
               "count": {
@@ -3100,6 +3119,12 @@ export const blockTypes = [
             "SHOPIFY",
             "AMAZON",
             "KICKSTARTER",
+            "EBAY",
+            "POSHMARK",
+            "MERCARI",
+            "DEPOP",
+            "GRAILED",
+            "VINTED",
             "VIMEO",
             "RUMBLE",
             "KICK",
@@ -3120,13 +3145,7 @@ export const blockTypes = [
             "FIREFOX_ADDON",
             "EMAIL",
             "PHONE",
-            "WEBSITE",
-            "EBAY",
-            "POSHMARK",
-            "MERCARI",
-            "DEPOP",
-            "GRAILED",
-            "VINTED"
+            "WEBSITE"
           ]
         },
         "postId": {
@@ -3891,6 +3910,12 @@ export const blockTypes = [
                   "SHOPIFY",
                   "AMAZON",
                   "KICKSTARTER",
+                  "EBAY",
+                  "POSHMARK",
+                  "MERCARI",
+                  "DEPOP",
+                  "GRAILED",
+                  "VINTED",
                   "VIMEO",
                   "RUMBLE",
                   "KICK",
@@ -3911,13 +3936,7 @@ export const blockTypes = [
                   "FIREFOX_ADDON",
                   "EMAIL",
                   "PHONE",
-                  "WEBSITE",
-                  "EBAY",
-                  "POSHMARK",
-                  "MERCARI",
-                  "DEPOP",
-                  "GRAILED",
-                  "VINTED"
+                  "WEBSITE"
                 ]
               },
               "label": {

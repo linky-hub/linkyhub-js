@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { uploadMethod, renderPlan, appliedLine, videoFlags, openCache, uploadLocalFiles, sha256, checkProxy } from "../lib.js";
+import { uploadMethod, renderPlan, renderWarnings, appliedLine, videoFlags, openCache, uploadLocalFiles, sha256, checkProxy } from "../lib.js";
 
 const plain = new Proxy({}, { get: () => (s) => String(s) });
 
@@ -95,7 +95,8 @@ test("appliedLine never prints a bare ?", () => {
   assert.equal(appliedLine({ draftRevision: 7 }, true), "Draft saved (revision 7)");
   assert.equal(appliedLine({ draftUpdatedAt: "2026-12-11T10:00:00Z" }, true), "Draft saved (updated 2026-12-11T10:00:00Z)");
   assert.equal(appliedLine({ previewUrl: "https://p" }, true), "Draft saved: https://p");
-  assert.equal(appliedLine({ revisionId: "r1" }), "Published (revision r1)");
+  assert.equal(appliedLine({ revisionId: "r1", revisionCreatedAt: "2026-12-11T10:00:00Z", publishedAt: "2026-12-11T10:00:00Z" }), "Applied (revision r1, created 2026-12-11T10:00:00Z)");
+  assert.equal(appliedLine({ revisionId: null }), "Nothing changed; nothing published.");
   assert.doesNotMatch(appliedLine({}, true), /\?/);
 });
 
@@ -145,4 +146,9 @@ test("dryRun uploads nothing, uses cache hits and lists the rest", async () => {
 test("videoFlags keeps only given flags", () => {
   assert.deepEqual(videoFlags({ "video-start": "1.5", "video-width": "720", mute: true }), { start: 1.5, width: 720, mute: true });
   assert.deepEqual(videoFlags({}), {});
+});
+
+test("renderWarnings prints look warnings and draft left-outs", () => {
+  const out = renderWarnings([{ code: "title_truncated", key: "shop", width: 390, message: "ends in …" }, { path: "site", message: "Not saved" }], plain);
+  assert.equal(out, "! title_truncated shop @390px: ends in …\n! site: Not saved");
 });

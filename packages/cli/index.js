@@ -6,7 +6,7 @@ import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { createInterface } from "node:readline/promises";
 import { LinkyHub, LinkyHubError, validateSpec, blockTypes } from "@linkyhub/sdk";
-import { c, uploadMethod, renderPlan, appliedLine, openCache, uploadLocalFiles, videoFlags, checkProxy } from "./lib.js";
+import { c, uploadMethod, renderPlan, renderWarnings, appliedLine, openCache, uploadLocalFiles, videoFlags, checkProxy } from "./lib.js";
 
 const BASE = (process.env.LINKYHUB_API_URL ?? "https://linkyhub.net/api/v3").replace(/\/$/, "");
 const dir = join(homedir(), ".config", "linkyhub");
@@ -31,7 +31,7 @@ async function api(method, path, body, query) {
 const parseJson = (s) => { if (s === undefined) return undefined; try { return JSON.parse(s); } catch { die(`Body must be JSON: ${s}`); } };
 
 const OPTS = {
-  page: { type: "string" }, file: { type: "string", short: "f" }, prune: { type: "boolean" }, draft: { type: "boolean" },
+  page: { type: "string" }, file: { type: "string", short: "f" }, prune: { type: "boolean" }, "prune-fields": { type: "boolean" }, draft: { type: "boolean" },
   yes: { type: "boolean", short: "y" }, json: { type: "boolean" }, platform: { type: "string" }, path: { type: "string" }, write: { type: "string" },
   "video-start": { type: "string" }, "video-duration": { type: "string" }, "video-width": { type: "string" }, mute: { type: "boolean" },
   out: { type: "string", short: "o" }, width: { type: "string" }, height: { type: "string" }, scheme: { type: "string" }, format: { type: "string" },
@@ -74,6 +74,10 @@ async function prepare(f, json, dryRun = false) {
   if (pending.length && !json) process.stderr.write(c.yellow(`Will upload ${pending.length} file(s) on apply:`) + "\n" + pending.map((p) => `  ${p}\n`).join(""));
   return res;
 }
+// Query flags for plan: prune (blocks without a key) and pruneFields (settings the file leaves out).
+const pruneQuery = () => (values.prune || values["prune-fields"] ? { ...(values.prune ? { prune: "true" } : {}), ...(values["prune-fields"] ? { pruneFields: "true" } : {}) } : undefined);
+const warn = (res) => { if (res?.warnings?.length) process.stderr.write(renderWarnings(res.warnings) + "\n"); };
+
 function renderQuery(draft) {
   const h = values.height;
   if (h && h !== "full" && !/^\d+$/.test(h)) die("--height is full or a number of pixels");
@@ -104,8 +108,10 @@ const HELP = `linkyhub: Linky Hub from the terminal
 Page as code
   pull [--page id] > page.json       export a page as a spec
   validate -f page.json              check a spec offline against the block schemas
-  plan -f page.json [--prune]        show what apply would change (--prune: remove blocks not in the file)
-  apply -f page.json [--prune] [--draft] [--yes]
+  plan -f page.json [--prune] [--prune-fields]
+                                     show what apply would change (--prune: remove blocks not in the file;
+                                     --prune-fields: clear settings the file leaves out; null on a setting always clears it)
+  apply -f page.json [--prune] [--prune-fields] [--draft] [--yes]
                                      make the page match (--draft: save as a draft and print a preview URL)
         [--screenshot out.png]       with --draft: also save a rendered image of the draft
         [--video-start s --video-duration s --video-width px --mute]   options for local videos in the spec
@@ -166,8 +172,9 @@ switch (cmd) {
   case "plan": {
     const spec = await prepare(values.file, values.json, true);
     const id = encodeURIComponent(await pageId(values.page));
-    const plan = await api("POST", `/pages/${id}/plan`, spec, values.prune ? { prune: "true" } : undefined);
+    const plan = await api("POST", `/pages/${id}/plan`, spec, pruneQuery());
     out(values.json ? plan : renderPlan(plan));
+    if (!values.json) warn(plan);
     break;
   }
 
@@ -176,8 +183,9 @@ switch (cmd) {
     const id = encodeURIComponent(await pageId(values.page));
     if (!values.yes) {
       // Plan before uploading, so cancelling uploads nothing.
-      const plan = await api("POST", `/pages/${id}/plan`, await prepare(values.file, values.json, true), values.prune ? { prune: "true" } : undefined);
+      const plan = await api("POST", `/pages/${id}/plan`, await prepare(values.file, values.json, true), pruneQuery());
       out(renderPlan(plan));
+      warn(plan);
       if (!plan?.changes?.length) break;
       if (!process.stdin.isTTY) die("Not a terminal; pass --yes to apply.");
       const rl = createInterface({ input: process.stdin, output: process.stderr });
@@ -186,13 +194,14 @@ switch (cmd) {
       if (!ok) die("Cancelled.");
     }
     const spec = await prepare(values.file, values.json);
-    const res = await api("POST", `/pages/${id}/apply`, { spec, prune: !!values.prune, draft: !!values.draft, publish: !values.draft });
+    const res = await api("POST", `/pages/${id}/apply`, { spec, prune: !!values.prune, pruneFields: !!values["prune-fields"], draft: !!values.draft, publish: !values.draft });
     const shot = values.screenshot && await saveRender(id, true, values.screenshot);
     if (values.json) { out(shot ? { ...res, screenshot: shot } : res); break; }
-    if (values.yes) out(renderPlan(res));
+    if (values.yes) { out(renderPlan(res)); warn(res); }
     out(c.green(`\n${appliedLine(res ?? {}, !!values.draft)}`));
     if (res?.previewUrl) out(`Preview: ${res.previewUrl}`);
     if (shot) out(`Screenshot: ${shot}`);
+    // The server sends publishedAt only when this apply put something live.
     if (res?.publishedAt) out(`Published at ${res.publishedAt}`);
     break;
   }
