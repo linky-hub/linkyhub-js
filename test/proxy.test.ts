@@ -28,6 +28,13 @@ describe("proxy", () => {
     expect(await res.text()).toBe("<html>page</html>");
   });
 
+  it("keeps a redirect to the page on your own path", async () => {
+    const redirecting = (async () =>
+      new Response(null, { status: 308, headers: { location: "https://linkyhub.net/crossly?lang=fr" } })) as unknown as typeof fetch;
+    const res = await proxyPage(new Request("https://mysite.com/links/"), { username: "crossly", fetch: redirecting });
+    expect(res.headers.get("location")).toBe("/links/?lang=fr");
+  });
+
   it("middleware only answers its own path", async () => {
     const seen: { url?: string } = {};
     const mw = linkyhubMiddleware({ username: "crossly", path: "links/", fetch: fakeFetch(seen) });

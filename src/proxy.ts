@@ -44,6 +44,15 @@ export async function proxyPage(request: Request, opts: ProxyOptions): Promise<R
 
   const out = new Headers(res.headers);
   for (const h of DROP_RESPONSE) out.delete(h);
+  // A redirect to the page itself (e.g. a language switch) stays on your path, not /<username> on your host.
+  const location = out.get("location");
+  if (location) {
+    const to = new URL(location, target);
+    if (to.origin === new URL(origin).origin && to.pathname.replace(/\/+$/, "") === target.pathname) {
+      const here = new URL(request.url);
+      out.set("location", `${here.pathname}${to.search}`);
+    }
+  }
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers: out });
 }
 
