@@ -22,7 +22,7 @@ export interface RateLimit {
   reset: number | null;
 }
 
-const VERSION = "0.2.0";
+const VERSION = "0.3.0";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const num = (v: string | null) => (v == null || v === "" ? null : Number(v));
 
@@ -46,6 +46,10 @@ export class LinkyHub {
       for (const p of parts.slice(0, -1)) node = node[p] ??= {};
       node[parts.at(-1)!] = (params?: Params<typeof id>) => this.request(id, params as never);
     }
+    (this as any).pages.render = (pageId: string, o: RenderOptions = {}) => {
+      const { signal, ...query } = o;
+      return this.raw("GET", `/pages/${encodeURIComponent(pageId)}/render`, { query, signal, binary: true, headers: { accept: "image/*" } });
+    };
   }
 
   /** Call any operation by its OpenAPI `operationId`. */
@@ -112,6 +116,7 @@ export class LinkyHub {
         reset: num(res.headers.get("ratelimit-reset")),
       };
       if (res.ok) {
+        if (p.binary) return new Uint8Array(await res.arrayBuffer()) as T;
         const text = await res.text();
         return (text ? JSON.parse(text) : undefined) as T;
       }
@@ -139,9 +144,10 @@ export class LinkyHub {
     return this.raw("POST", "/media/fonts", { body: await toForm(file), signal: opts.signal });
   }
 
-  /** Upload a video (mp4 or webm, up to 25 MB; Pro) for block settings or backgrounds. */
-  async uploadVideo(file: Uploadable, opts: { signal?: AbortSignal } = {}): Promise<{ url: string; mime: string; bytes: number }> {
-    return this.raw("POST", "/media/videos", { body: await toForm(file), signal: opts.signal });
+  /** Upload a video (mp4 or webm, up to 25 MB; Pro) for block settings or backgrounds. Trim/resize options are sent as form fields when given. */
+  async uploadVideo(file: Uploadable, opts: VideoOptions & { signal?: AbortSignal } = {}): Promise<{ url: string; mime: string; bytes: number; posterUrl?: string }> {
+    const { signal, ...fields } = opts;
+    return this.raw("POST", "/media/videos", { body: await toForm(file, fields), signal });
   }
 
   /** Replace the profile avatar with an image (Blob/File, Buffer/Uint8Array, or a file path in Node). */
@@ -174,6 +180,30 @@ export interface RawParams {
   body?: unknown;
   headers?: Record<string, string>;
   signal?: AbortSignal;
+  /** Return the response body as bytes (images and other non-JSON responses). */
+  binary?: boolean;
+}
+
+export interface VideoOptions {
+  /** Seconds to skip from the start. */
+  start?: number;
+  /** Seconds to keep. */
+  duration?: number;
+  mute?: boolean;
+  /** Output width in px. */
+  width?: number;
+}
+
+export interface RenderOptions {
+  draft?: boolean;
+  width?: number;
+  /** Pixels, or "full" for the whole page. */
+  height?: number | "full";
+  scheme?: "light" | "dark";
+  format?: "png" | "webp";
+  /** false: let animations run instead of freezing them. */
+  freeze?: boolean;
+  signal?: AbortSignal;
 }
 
 /** Safe to send twice: reads, idempotent verbs, and any write carrying an Idempotency-Key. */
@@ -196,8 +226,9 @@ export function retryDelay(retryAfter: string | null, attempt: number, now = Dat
 export type Uploadable = Blob | ArrayBuffer | Uint8Array | string;
 const MIME: Record<string, string> = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", avif: "image/avif", svg: "image/svg+xml", mp4: "video/mp4", webm: "video/webm", woff2: "font/woff2", woff: "font/woff", ttf: "font/ttf", otf: "font/otf" };
 
-async function toForm(file: Uploadable): Promise<FormData> {
+async function toForm(file: Uploadable, fields: Record<string, unknown> = {}): Promise<FormData> {
   const form = new FormData();
+  for (const [k, v] of Object.entries(fields)) if (v != null) form.append(k, String(v));
   if (typeof file === "string") {
     const { readFile } = await import("node:fs/promises");
     const name = file.split(/[\\/]/).pop()!;
@@ -208,4 +239,9 @@ async function toForm(file: Uploadable): Promise<FormData> {
   return form;
 }
 
-export interface LinkyHub extends Resources {}
+export interface LinkyHub extends Resources {
+  pages: Resources["pages"] & {
+    /** Screenshot a page (GET /pages/{id}/render) as image bytes. */
+    render(pageId: string, opts?: RenderOptions): Promise<Uint8Array>;
+  };
+}

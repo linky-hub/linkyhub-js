@@ -16,7 +16,10 @@ linkyhub types                        # every block type
 linkyhub types LINK                   # its settings schema
 ```
 
-`apply` shows the plan and asks before changing anything (pass `--yes` in CI). `--draft` saves a draft and prints a preview URL. Local file paths in the spec (images, videos and posters, fonts in `theme.typography`) are uploaded to the right endpoint first and cached by content hash in `.linkyhub/cache.json` next to the spec. Every command takes `--json`.
+`apply` shows the plan and asks before changing anything (pass `--yes` in CI). `--draft` saves a draft and prints a preview URL. Any string in the spec that names an existing media file (`./a.png`, `img/a.png`, `/abs/clip.mp4`, `~/font.woff2`), resolved against the spec's folder, is uploaded on `apply` to the right endpoint (images `/media`, fonts `/media/fonts`, videos `/media/videos`) and cached by content hash in `.linkyhub/cache.json`. `plan` uploads nothing and says how many files `apply` will upload. Video trim options: a `"videoOptions": { "start", "duration", "width", "mute" }` object next to the video field, or `--video-start/--video-duration/--video-width/--mute`. `apply --draft --screenshot out.png` also saves an image of the draft. Every command takes `--json`.
+
+    linkyhub media upload logo.png clip.mp4 --video-duration 6 --mute   # prints URLs
+    linkyhub preview --draft --out page.png --width 390 --height full --scheme dark
 
 ## Your own domain
 

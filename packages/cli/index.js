@@ -6,7 +6,7 @@ import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { createInterface } from "node:readline/promises";
 import { LinkyHub, LinkyHubError, validateSpec, blockTypes } from "@linkyhub/sdk";
-import { c, uploadMethod, renderPlan, openCache, uploadLocalFiles, checkProxy } from "./lib.js";
+import { c, uploadMethod, renderPlan, appliedLine, openCache, uploadLocalFiles, videoFlags, checkProxy } from "./lib.js";
 
 const BASE = (process.env.LINKYHUB_API_URL ?? "https://linkyhub.net/api/v3").replace(/\/$/, "");
 const dir = join(homedir(), ".config", "linkyhub");
@@ -33,6 +33,9 @@ const parseJson = (s) => { if (s === undefined) return undefined; try { return J
 const OPTS = {
   page: { type: "string" }, file: { type: "string", short: "f" }, prune: { type: "boolean" }, draft: { type: "boolean" },
   yes: { type: "boolean", short: "y" }, json: { type: "boolean" }, platform: { type: "string" }, path: { type: "string" }, write: { type: "string" },
+  "video-start": { type: "string" }, "video-duration": { type: "string" }, "video-width": { type: "string" }, mute: { type: "boolean" },
+  out: { type: "string", short: "o" }, width: { type: "string" }, height: { type: "string" }, scheme: { type: "string" }, format: { type: "string" },
+  "no-freeze": { type: "boolean" }, screenshot: { type: "string" },
 };
 
 // GET /page answers { page: { id } } for the account's main page; fall back to the page list.
@@ -52,16 +55,37 @@ function readSpec(f) {
   try { return JSON.parse(readFileSync(f, "utf8")); } catch (e) { die(`${f}: ${e.message}`); }
 }
 // Validate offline, then swap local file paths for uploaded URLs (cached by content hash).
-async function prepare(f, json) {
+// Upload a local file to the endpoint its type needs; video options pass through.
+async function uploadFile(p, video) {
+  try { return (await lh()[uploadMethod(p)](p, video)).url ?? die(`Upload of ${p} returned no url`); }
+  catch (e) { if (e instanceof LinkyHubError) { out(e.body ?? e.message); process.exit(1); } die(`${p}: ${e.message}`); }
+}
+// dryRun (plan): nothing is uploaded; cache hits are used and the rest are reported.
+async function prepare(f, json, dryRun = false) {
   const spec = readSpec(f);
   const errs = validateSpec(spec);
   if (errs.length) die(`${f} is not valid:\n  ${errs.join("\n  ")}`);
   const base = dirname(resolve(f));
-  return uploadLocalFiles(spec, {
-    base, cache: openCache(base),
-    upload: async (p) => (await lh()[uploadMethod(p)](p)).url ?? die(`Upload of ${p} returned no url`),
+  const pending = [];
+  const res = await uploadLocalFiles(spec, {
+    base, cache: openCache(base), dryRun, pending, video: videoFlags(values), upload: uploadFile,
     log: (m) => !json && process.stderr.write(c.dim(m) + "\n"),
   });
+  if (pending.length && !json) process.stderr.write(c.yellow(`Will upload ${pending.length} file(s) on apply:`) + "\n" + pending.map((p) => `  ${p}\n`).join(""));
+  return res;
+}
+function renderQuery(draft) {
+  const h = values.height;
+  if (h && h !== "full" && !/^\d+$/.test(h)) die("--height is full or a number of pixels");
+  return { draft: draft || undefined, width: values.width ? Number(values.width) : undefined, height: h === "full" ? "full" : h ? Number(h) : undefined,
+    scheme: values.scheme, format: values.format ?? (/\.webp$/i.test(values.out ?? values.screenshot ?? "") ? "webp" : undefined), freeze: values["no-freeze"] ? false : undefined };
+}
+async function saveRender(id, draft, path) {
+  let bytes;
+  try { bytes = await lh().pages.render(decodeURIComponent(id), renderQuery(draft)); }
+  catch (e) { if (e instanceof LinkyHubError) { out(e.body ?? e.message); process.exit(1); } die(e.message); }
+  writeFileSync(path, bytes);
+  return path;
 }
 
 async function siteCheck(url) {
@@ -83,6 +107,12 @@ Page as code
   plan -f page.json [--prune]        show what apply would change (--prune: remove blocks not in the file)
   apply -f page.json [--prune] [--draft] [--yes]
                                      make the page match (--draft: save as a draft and print a preview URL)
+        [--screenshot out.png]       with --draft: also save a rendered image of the draft
+        [--video-start s --video-duration s --video-width px --mute]   options for local videos in the spec
+                                     Local files (./a.png, img/a.png, fonts, videos) anywhere in the spec are uploaded on apply,
+                                     cached by content in .linkyhub/cache.json; a "videoOptions" object next to a video sets its options
+  preview [--draft] [--page id] --out page.png [--width 390] [--height full|px] [--scheme light|dark] [--format png|webp] [--no-freeze]
+  media upload <files…> [--json] [--video-*] [--mute]   upload files and print their URLs
   types [TYPE]                       list block types, or show one's settings schema
 
 Your own domain
@@ -134,7 +164,7 @@ switch (cmd) {
   }
 
   case "plan": {
-    const spec = await prepare(values.file, values.json);
+    const spec = await prepare(values.file, values.json, true);
     const id = encodeURIComponent(await pageId(values.page));
     const plan = await api("POST", `/pages/${id}/plan`, spec, values.prune ? { prune: "true" } : undefined);
     out(values.json ? plan : renderPlan(plan));
@@ -142,10 +172,11 @@ switch (cmd) {
   }
 
   case "apply": {
-    const spec = await prepare(values.file, values.json);
+    if (values.screenshot && !values.draft) die("--screenshot needs --draft");
     const id = encodeURIComponent(await pageId(values.page));
     if (!values.yes) {
-      const plan = await api("POST", `/pages/${id}/plan`, spec, values.prune ? { prune: "true" } : undefined);
+      // Plan before uploading, so cancelling uploads nothing.
+      const plan = await api("POST", `/pages/${id}/plan`, await prepare(values.file, values.json, true), values.prune ? { prune: "true" } : undefined);
       out(renderPlan(plan));
       if (!plan?.changes?.length) break;
       if (!process.stdin.isTTY) die("Not a terminal; pass --yes to apply.");
@@ -154,12 +185,33 @@ switch (cmd) {
       rl.close();
       if (!ok) die("Cancelled.");
     }
+    const spec = await prepare(values.file, values.json);
     const res = await api("POST", `/pages/${id}/apply`, { spec, prune: !!values.prune, draft: !!values.draft, publish: !values.draft });
-    if (values.json) { out(res); break; }
+    const shot = values.screenshot && await saveRender(id, true, values.screenshot);
+    if (values.json) { out(shot ? { ...res, screenshot: shot } : res); break; }
     if (values.yes) out(renderPlan(res));
-    out(c.green(`\n${values.draft ? "Draft saved" : "Published"}`) + c.dim(` (revision ${res?.revisionId ?? "?"})`));
+    out(c.green(`\n${appliedLine(res ?? {}, !!values.draft)}`));
     if (res?.previewUrl) out(`Preview: ${res.previewUrl}`);
+    if (shot) out(`Screenshot: ${shot}`);
     if (res?.publishedAt) out(`Published at ${res.publishedAt}`);
+    break;
+  }
+
+  case "preview": {
+    if (!values.out) die("Usage: linkyhub preview [--draft] [--page id] --out page.png [--width 390] [--height full|px] [--scheme light|dark] [--format png|webp] [--no-freeze]");
+    out(`Wrote ${await saveRender(encodeURIComponent(await pageId(values.page)), !!values.draft, values.out)}`);
+    break;
+  }
+
+  case "media": {
+    if (a[0] !== "upload" || !a[1]) die("Usage: linkyhub media upload <files…> [--json] [--video-start s --video-duration s --video-width px --mute]");
+    const res = [];
+    for (const f of a.slice(1)) {
+      const p = resolve(f);
+      res.push({ file: f, url: await uploadFile(p, uploadMethod(p) === "uploadVideo" ? videoFlags(values) : undefined) });
+      if (!values.json) out(`${f}  ${res.at(-1).url}`);
+    }
+    if (values.json) out(res);
     break;
   }
 

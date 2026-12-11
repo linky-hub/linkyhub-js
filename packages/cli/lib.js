@@ -18,30 +18,38 @@ function flat(v, p = "", out = {}) {
 }
 const show = (v) => (v === undefined ? "(unset)" : JSON.stringify(v));
 
+// Server kinds are `block.add`, `block.update`, `block.remove`, `block.move`, `theme`, `profile`, `seo`, `site`, `settings`; older ones were bare verbs.
 const SIGN = { create: ["+", "green"], add: ["+", "green"], delete: ["-", "red"], remove: ["-", "red"], update: ["~", "yellow"], move: [">", "cyan"] };
+const verb = (kind = "") => kind.split(".").pop();
 
 /** Render `{ changes: [{ kind, key, type, before, after }] }` as a human diff. */
 export function renderPlan({ changes = [] } = {}, col = c) {
   if (!changes.length) return "No changes. The page matches the spec.";
   const lines = [];
-  const counts = { add: 0, change: 0, remove: 0 };
+  const counts = { add: 0, change: 0, remove: 0, move: 0 };
   for (const ch of changes) {
-    const [sign, colour] = SIGN[ch.kind] ?? ["*", "cyan"];
+    const [sign, colour] = SIGN[verb(ch.kind)] ?? ["~", "yellow"];
     const label = `${ch.key ?? "(page)"}${ch.type ? ` ${col.dim(ch.type)}` : ""}`;
     lines.push(col[colour](`${sign} ${ch.kind} `) + label);
-    if (sign === "+") counts.add++;
-    else if (sign === "-") counts.remove++;
-    else counts.change++;
+    counts[{ "+": "add", "-": "remove", ">": "move" }[sign] ?? "change"]++;
     const before = flat(ch.before ?? {}), after = flat(ch.after ?? {});
     if (sign === "+") for (const [k, v] of Object.entries(after)) lines.push(col.green(`    + ${k}: ${show(v)}`));
-    else if (sign === "~" || sign === "*")
+    else if (sign === "~")
       for (const k of new Set([...Object.keys(before), ...Object.keys(after)])) {
         if (JSON.stringify(before[k]) === JSON.stringify(after[k])) continue;
         lines.push(`    ${col.yellow("~")} ${k}: ${col.red(show(before[k]))} ${col.dim("→")} ${col.green(show(after[k]))}`);
       }
   }
-  lines.push("", `Plan: ${counts.add} to add, ${counts.change} to change, ${counts.remove} to remove.`);
+  lines.push("", `Plan: ${counts.add} to add, ${counts.change} to change, ${counts.remove} to remove, ${counts.move} to move.`);
   return lines.join("\n");
+}
+
+/** What to print after apply: the revision the server gave, never a bare "?". */
+export function appliedLine(res = {}, draft = false) {
+  const rev = draft ? res.draftRevision ?? res.draftUpdatedAt ?? res.draftId ?? res.revisionId : res.revisionId ?? res.publishedAt;
+  const what = draft ? "Draft saved" : "Published";
+  if (rev != null) return `${what} (${draft && res.draftUpdatedAt === rev ? "updated" : "revision"} ${rev})`;
+  return res.previewUrl ? `${what}: ${res.previewUrl}` : what;
 }
 
 /** Content-hash cache of uploaded files: `.linkyhub/cache.json` → `{ uploads: { sha256: url } }`. */
@@ -60,45 +68,63 @@ export function openCache(dir) {
 }
 export const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
 
+const FONT = ["woff2", "woff", "ttf", "otf"], VIDEO = ["mp4", "webm", "mov"];
+const MEDIA = new Set([...FONT, ...VIDEO, "png", "jpg", "jpeg", "gif", "webp", "avif", "svg", "ico"]);
+
 /** Which SDK upload a local file needs, by extension: fonts and videos have their own endpoints. */
 export function uploadMethod(path) {
   const ext = path.split(".").pop().toLowerCase();
-  if (["woff2", "woff", "ttf", "otf"].includes(ext)) return "uploadFont";
-  if (["mp4", "webm"].includes(ext)) return "uploadVideo";
+  if (FONT.includes(ext)) return "uploadFont";
+  if (VIDEO.includes(ext)) return "uploadVideo";
   return "uploadMedia";
 }
 
-const LOCAL = /^(\.{1,2}\/|\/|~\/|file:)/;
+// Any string that names an existing file with a media extension: ./a.png, a.png, img/a.png, /abs/a.png, ~/a.png, file:///a.png.
 function localFile(v, base) {
-  if (typeof v !== "string" || !LOCAL.test(v)) return null;
+  if (typeof v !== "string" || v.length > 1024 || /^[a-z][a-z0-9+.-]*:/i.test(v) && !v.startsWith("file:")) return null;
+  if (!MEDIA.has(v.split("?")[0].split(".").pop().toLowerCase())) return null;
   const p = v.startsWith("file:") ? new URL(v).pathname : v.startsWith("~/") ? join(homedir(), v.slice(2)) : resolve(base, v);
   try { return statSync(p).isFile() ? p : null; } catch { return null; }
 }
 
+/** `--video-*` flags as SDK video options (only the ones given). */
+export function videoFlags(v) {
+  const o = {};
+  if (v["video-start"] != null) o.start = Number(v["video-start"]);
+  if (v["video-duration"] != null) o.duration = Number(v["video-duration"]);
+  if (v["video-width"] != null) o.width = Number(v["video-width"]);
+  if (v.mute) o.mute = true;
+  return o;
+}
+
 /**
- * Replace local file paths anywhere in the spec (profile.avatar, image/video/poster settings, backgrounds, theme.typography fonts) with
- * uploaded URLs. `upload(path) → url` is only called for content not already in the cache.
+ * Replace local file paths in any string field of the spec with uploaded URLs. `upload(path, videoOptions) → url` is only called for
+ * content not already in the cache. Video options come from a sibling `videoOptions` object (dropped from the output) over `video`.
+ * With `dryRun`, nothing is uploaded: cache hits are swapped, the rest become placeholder URLs and are returned in `pending`.
  */
-export async function uploadLocalFiles(spec, { base, cache, upload, log = () => {} }) {
-  const walk = async (v) => {
-    if (Array.isArray(v)) return Promise.all(v.map(walk));
+export async function uploadLocalFiles(spec, { base, cache, upload, log = () => {}, dryRun = false, video = {}, pending = [] }) {
+  const walk = async (v, opts) => {
+    if (Array.isArray(v)) { const out = []; for (const x of v) out.push(await walk(x, opts)); return out; }
     if (v && typeof v === "object") {
+      const o = v.videoOptions && typeof v.videoOptions === "object" ? { ...opts, ...v.videoOptions } : opts;
       const out = {};
-      for (const [k, x] of Object.entries(v)) out[k] = await walk(x);
+      for (const [k, x] of Object.entries(v)) if (k !== "videoOptions" || o === opts) out[k] = await walk(x, o);
       return out;
     }
     const p = localFile(v, base);
     if (!p) return v;
-    const hash = sha256(readFileSync(p));
+    const isVideo = uploadMethod(p) === "uploadVideo";
+    const hash = sha256(readFileSync(p)) + (isVideo && Object.keys(opts).length ? ":" + JSON.stringify(opts) : "");
     let url = cache.get(hash);
-    if (!url) {
-      log(`uploading ${v}`);
-      url = await upload(p);
-      cache.set(hash, url);
-    }
+    if (url) return url;
+    if (dryRun) { if (!pending.includes(p)) pending.push(p); return `https://linkyhub.net/pending-upload/${encodeURIComponent(p.split(/[\\/]/).pop())}`; }
+    url = await upload(p, isVideo ? opts : undefined);
+    cache.set(hash, url);
+    log(`uploaded ${v} → ${url}`);
     return url;
   };
-  return walk(spec);
+  const out = await walk(spec, video);
+  return out;
 }
 
 /** Client-side checks of a proxied page: redirects that leave the path, cookies, canonical. */

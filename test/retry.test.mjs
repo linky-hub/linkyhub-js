@@ -61,3 +61,21 @@ test("uploadFont and uploadVideo post multipart to their endpoints, retried with
   assert.deepEqual(m.calls.map((c) => new URL(c.url).pathname), ["/api/v3/media/fonts", "/api/v3/media/fonts", "/api/v3/media/videos"]);
   assert.equal(m.calls[0].init.headers["idempotency-key"], m.calls[1].init.headers["idempotency-key"]);
 });
+
+test("uploadVideo sends trim options as form fields; pages.render returns bytes", async () => {
+  const calls = [];
+  const fetch = async (url, init) => {
+    calls.push({ url: new URL(String(url)), init });
+    return calls.length === 1 ? Response.json({ url: "v", posterUrl: "p" }) : new Response(new Uint8Array([137, 80, 78, 71]), { headers: { "content-type": "image/png" } });
+  };
+  const lh = new LinkyHub({ token: "t", fetch });
+  assert.equal((await lh.uploadVideo(Buffer.from("mp4"), { start: 2, duration: 5, mute: true })).posterUrl, "p");
+  const f = calls[0].init.body;
+  assert.deepEqual([f.get("start"), f.get("duration"), f.get("mute"), f.get("width")], ["2", "5", "true", null]);
+  const img = await lh.pages.render("pg 1", { draft: true, width: 390, height: "full", scheme: "dark", freeze: false });
+  assert.ok(img instanceof Uint8Array);
+  assert.deepEqual([...img], [137, 80, 78, 71]);
+  assert.equal(calls[1].url.pathname, "/api/v3/pages/pg%201/render");
+  assert.equal(calls[1].url.search, "?draft=true&width=390&height=full&scheme=dark&freeze=false");
+  assert.equal(typeof lh.pages.list, "function");
+});

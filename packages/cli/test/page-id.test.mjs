@@ -45,3 +45,30 @@ test("several pages and no main page: the error lists the page ids", async () =>
   assert.notEqual(r.code, 0);
   assert.match(r.stderr + r.stdout, /pg_a[\s\S]*pg_b/);
 });
+
+test("preview writes the render bytes; media upload prints URLs", async () => {
+  const { mkdtempSync, writeFileSync, readFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const dir = mkdtempSync(join(tmpdir(), "lh-"));
+  writeFileSync(join(dir, "a.png"), "A");
+  const hits = [];
+  const server = createServer((req, res) => {
+    const u = new URL(req.url, "http://x");
+    hits.push(u.pathname.replace(/^\/api\/v3/, "") + u.search);
+    if (u.pathname.endsWith("/render")) return res.end(Buffer.from([1, 2, 3]));
+    res.setHeader("content-type", "application/json");
+    res.end(JSON.stringify({ url: "https://cdn/a.png" }));
+  });
+  await new Promise((r) => server.listen(0, r));
+  const env = { ...process.env, LINKYHUB_API_KEY: "ak_test", LINKYHUB_API_URL: `http://127.0.0.1:${server.address().port}` };
+  const run = (args) => new Promise((resolve) => execFile(process.execPath, [cli, ...args], { env, cwd: dir }, (e, stdout, stderr) => resolve({ code: e?.code ?? 0, stdout, stderr })));
+  const p = await run(["preview", "--page", "pg1", "--draft", "--out", join(dir, "o.png"), "--height", "full", "--no-freeze"]);
+  const m = await run(["media", "upload", "a.png", "--json"]);
+  server.close();
+  assert.equal(p.code, 0, p.stderr);
+  assert.deepEqual([...readFileSync(join(dir, "o.png"))], [1, 2, 3]);
+  assert.ok(hits.includes("/pages/pg1/render?draft=true&height=full&freeze=false"), hits.join());
+  assert.equal(m.code, 0, m.stderr);
+  assert.deepEqual(JSON.parse(m.stdout), [{ file: "a.png", url: "https://cdn/a.png" }]);
+});

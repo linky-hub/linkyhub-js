@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { uploadMethod, renderPlan, openCache, uploadLocalFiles, sha256, checkProxy } from "../lib.js";
+import { uploadMethod, renderPlan, appliedLine, videoFlags, openCache, uploadLocalFiles, sha256, checkProxy } from "../lib.js";
 
 const plain = new Proxy({}, { get: () => (s) => String(s) });
 
@@ -18,7 +18,7 @@ test("renderPlan shows adds, field-level updates, removes and a summary", () => 
   assert.match(out, /~ settings\.content: "a" → "b"/);
   assert.doesNotMatch(out, /align/);
   assert.match(out, /- delete old/);
-  assert.match(out, /Plan: 1 to add, 1 to change, 1 to remove\./);
+  assert.match(out, /Plan: 1 to add, 1 to change, 1 to remove, 0 to move\./);
   assert.equal(renderPlan({ changes: [] }, plain), "No changes. The page matches the spec.");
 });
 
@@ -71,4 +71,71 @@ test("fonts in theme.typography and videos/posters in blocks are found and cache
   assert.deepEqual(seen.sort(), ["uploadFont", "uploadMedia", "uploadVideo"]);
   assert.match(out.theme.typography.headingFont.url, /^https:\/\/cdn\//);
   assert.equal(out.theme.background.videoUrl, out.blocks[0].settings.url);
+});
+
+test("renderPlan counts the server's dotted change kinds", () => {
+  const out = renderPlan({ changes: [
+    { kind: "block.add", key: "hero", type: "IMAGE", after: { settings: { imageUrl: "https://x/a.png" } } },
+    { kind: "block.add", key: "shop", type: "LINK", after: {} },
+    { kind: "block.update", key: "bio", type: "TEXT", before: { settings: { content: "a" } }, after: { settings: { content: "b" } } },
+    { kind: "block.remove", key: "old", type: "LINK", before: {} },
+    { kind: "block.move", key: "bio", before: { position: 3 }, after: { position: 1 } },
+    { kind: "theme", before: { colors: { bg: "#000" } }, after: { colors: { bg: "#fff" } } },
+    { kind: "profile", before: { displayName: "A" }, after: { displayName: "B" } },
+    { kind: "seo", before: {}, after: { title: "T" } },
+    { kind: "site", before: {}, after: { siteUrl: "https://a.com/links" } },
+    { kind: "settings", before: { sensitive: false }, after: { sensitive: true } },
+  ] }, plain);
+  assert.match(out, /Plan: 2 to add, 6 to change, 1 to remove, 1 to move\./);
+  assert.match(out, /- block\.remove old/);
+  assert.match(out, /~ colors\.bg: "#000" → "#fff"/);
+});
+
+test("appliedLine never prints a bare ?", () => {
+  assert.equal(appliedLine({ draftRevision: 7 }, true), "Draft saved (revision 7)");
+  assert.equal(appliedLine({ draftUpdatedAt: "2026-12-11T10:00:00Z" }, true), "Draft saved (updated 2026-12-11T10:00:00Z)");
+  assert.equal(appliedLine({ previewUrl: "https://p" }, true), "Draft saved: https://p");
+  assert.equal(appliedLine({ revisionId: "r1" }), "Published (revision r1)");
+  assert.doesNotMatch(appliedLine({}, true), /\?/);
+});
+
+test("bare and nested relative paths in any field upload; urls, plain text and non-media files do not", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "lh-"));
+  mkdirSync(join(dir, "img"));
+  for (const f of ["img/logo.png", "og.jpg", "notes.txt", "clip.mp4"]) writeFileSync(join(dir, f), f);
+  const calls = [];
+  const upload = async (p, o) => (calls.push([p.slice(dir.length), o]), `https://cdn/${calls.length}`);
+  const spec = {
+    seo: { image: "og.jpg" },
+    blocks: [{ settings: { layers: [{ url: "img/logo.png" }], logos: [{ imageUrl: "./img/logo.png" }], text: "notes.txt", link: "https://a.com/x.png", title: "logo.png",
+      videoUrl: "./clip.mp4", videoOptions: { start: 2, duration: 5 } } }],
+  };
+  const out = await uploadLocalFiles(spec, { base: dir, cache: openCache(dir), upload, video: { mute: true } });
+  assert.equal(calls.length, 3);
+  assert.deepEqual(calls.find(([p]) => p === "/clip.mp4")[1], { mute: true, start: 2, duration: 5 });
+  const s = out.blocks[0].settings;
+  assert.equal(s.layers[0].url, s.logos[0].imageUrl);
+  assert.match(out.seo.image, /^https:\/\/cdn\//);
+  assert.equal(s.text, "notes.txt");
+  assert.equal(s.link, "https://a.com/x.png");
+  assert.equal(s.title, "logo.png"); // no such file next to the spec
+  assert.equal("videoOptions" in s, false);
+});
+
+test("dryRun uploads nothing, uses cache hits and lists the rest", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "lh-"));
+  writeFileSync(join(dir, "a.png"), "A");
+  writeFileSync(join(dir, "b.png"), "B");
+  const cache = openCache(dir);
+  cache.set(sha256("A"), "https://cdn/a");
+  const pending = [];
+  const out = await uploadLocalFiles({ x: "a.png", y: "./b.png", z: "b.png" }, { base: dir, cache, dryRun: true, pending, upload: () => assert.fail("uploaded") });
+  assert.equal(out.x, "https://cdn/a");
+  assert.deepEqual(pending, [join(dir, "b.png")]);
+  assert.match(out.y, /pending-upload\/b\.png$/);
+});
+
+test("videoFlags keeps only given flags", () => {
+  assert.deepEqual(videoFlags({ "video-start": "1.5", "video-width": "720", mute: true }), { start: 1.5, width: 720, mute: true });
+  assert.deepEqual(videoFlags({}), {});
 });
