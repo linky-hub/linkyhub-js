@@ -1,6 +1,6 @@
 # Changelog: @linkyhub/cli
 
-## 0.7.0 (unreleased)
+## 0.7.0 (2026-12-12)
 
 - A non-JSON API error (e.g. a Cloudflare 502 page) prints one line: `linkyhub: 502 Bad Gateway from <url> (Cloudflare; the API is down or deploying). Try again shortly.` The raw body only with `--debug`; with `--json`, `{"error":"bad_gateway","status":502,"retryable":true}` on stderr.
 - Retries 502/503/504 and network errors for up to ~90s (@linkyhub/sdk 0.10.0), printing `retrying in Ns (502)…` on stderr (a JSON line under `--json`); stdout stays clean.
