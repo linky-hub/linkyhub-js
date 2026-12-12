@@ -1,5 +1,9 @@
 # Changelog: @linkyhub/cli
 
+## 0.5.2 (2026-12-12)
+
+- Bundles SDK 0.8.2 schemas (`effects.controls`).
+
 ## 0.5.1 (2026-12-12)
 
 - `plan` ignores key order inside objects (drafts come back reordered) and no longer prints a section header with no changed fields.

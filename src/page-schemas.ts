@@ -2197,6 +2197,10 @@ export const pageSchemas: Record<string, unknown> = {
                   "additionalProperties": false
                 }
               },
+              "controls": {
+                "type": "boolean",
+                "description": "Also apply these effects to built-in controls (carousel arrows, video overlays, close and skip buttons; elements with data-lh-ui). Default: creator content only."
+              },
               "inherit": {
                 "type": "boolean",
                 "description": "Sections: also apply these part effects to the blocks inside (a nested block that sets its own wins). Default: the section's own parts only."

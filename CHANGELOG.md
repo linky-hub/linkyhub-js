@@ -1,5 +1,9 @@
 # Changelog: @linkyhub/sdk
 
+## 0.8.2 (2026-12-12)
+
+- Schemas regenerated: `effects.controls` (apply effects to built-in controls such as carousel arrows).
+
 ## 0.8.1 (2026-12-12)
 
 - CHANGELOG headings are dated at publish.

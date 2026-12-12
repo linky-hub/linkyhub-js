@@ -1,6 +1,6 @@
 {
   "name": "@linkyhub/sdk",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "Official TypeScript client for the Linky Hub API v3",
   "license": "MIT",
   "type": "module",
