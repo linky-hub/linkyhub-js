@@ -406,6 +406,54 @@ export type CollectionSettings = {
     url: string;
     description?: string;
     thumbnailUrl?: string;
+    accent?: string;
+    surface?: {
+      preset?: "glass" | "soft-tint" | "outline" | "elevated" | "gradient-pop" | "neon-edge" | "paper";
+      fill?: "none" | "solid" | "gradient" | "image" | "glass" | "tint";
+      color?: string;
+      gradient?: {
+        type?: "linear" | "radial" | "conic";
+        angle?: number;
+        stops: Array<{
+          color: string;
+          position?: number;
+        }>;
+      };
+      image?: {
+        url: string;
+        fit?: "cover" | "contain";
+        position?: "center" | "top" | "bottom" | "left" | "right";
+        overlay?: string;
+        overlayOpacity?: number;
+      };
+      glass?: {
+        blur?: number;
+        tint?: string;
+        saturation?: number;
+      };
+      tint?: {
+        from?: "accent" | "secondary";
+        strength?: number;
+      };
+      border?: {
+        width?: number;
+        style?: "solid" | "dashed" | "dotted" | "none";
+        color?: unknown;
+        gradient?: Array<string>;
+      };
+      shadow?: {
+        preset?: "none" | "sm" | "md" | "lg" | "xl" | "glow" | "inner" | "hard" | "layered";
+        color?: unknown;
+        x?: number;
+        y?: number;
+      };
+      padding?: "none" | "compact" | "normal" | "roomy" | "spacious";
+      radius?: number;
+      text?: unknown;
+      hover?: "none" | "lift" | "glow" | "tilt" | "border-accent" | "fill-shift" | "scale";
+      hoverMs?: number;
+      accent?: string;
+    };
   }> | null;
   layout?: "list" | "grid" | "grid-3" | "carousel" | "compact" | null;
   searchable?: boolean | null;
@@ -569,6 +617,53 @@ export type SectionSettings = {
     edgeFade?: boolean;
     peek?: number;
   } | null;
+  surface?: {
+    preset?: "glass" | "soft-tint" | "outline" | "elevated" | "gradient-pop" | "neon-edge" | "paper";
+    fill?: "none" | "solid" | "gradient" | "image" | "glass" | "tint";
+    color?: string;
+    gradient?: {
+      type?: "linear" | "radial" | "conic";
+      angle?: number;
+      stops: Array<{
+        color: string;
+        position?: number;
+      }>;
+    };
+    image?: {
+      url: string;
+      fit?: "cover" | "contain";
+      position?: "center" | "top" | "bottom" | "left" | "right";
+      overlay?: string;
+      overlayOpacity?: number;
+    };
+    glass?: {
+      blur?: number;
+      tint?: string;
+      saturation?: number;
+    };
+    tint?: {
+      from?: "accent" | "secondary";
+      strength?: number;
+    };
+    border?: {
+      width?: number;
+      style?: "solid" | "dashed" | "dotted" | "none";
+      color?: unknown;
+      gradient?: Array<string>;
+    };
+    shadow?: {
+      preset?: "none" | "sm" | "md" | "lg" | "xl" | "glow" | "inner" | "hard" | "layered";
+      color?: unknown;
+      x?: number;
+      y?: number;
+    };
+    padding?: "none" | "compact" | "normal" | "roomy" | "spacious";
+    radius?: number;
+    text?: unknown;
+    hover?: "none" | "lift" | "glow" | "tilt" | "border-accent" | "fill-shift" | "scale";
+    hoverMs?: number;
+    accent?: string;
+  } | null;
 };
 
 /** Tabs: A tab bar that splits the blocks below it into tabs. */
@@ -656,6 +751,54 @@ export type StatsSettings = {
     suffix?: string;
     label: string;
     icon?: unknown;
+    accent?: string;
+    surface?: {
+      preset?: "glass" | "soft-tint" | "outline" | "elevated" | "gradient-pop" | "neon-edge" | "paper";
+      fill?: "none" | "solid" | "gradient" | "image" | "glass" | "tint";
+      color?: string;
+      gradient?: {
+        type?: "linear" | "radial" | "conic";
+        angle?: number;
+        stops: Array<{
+          color: string;
+          position?: number;
+        }>;
+      };
+      image?: {
+        url: string;
+        fit?: "cover" | "contain";
+        position?: "center" | "top" | "bottom" | "left" | "right";
+        overlay?: string;
+        overlayOpacity?: number;
+      };
+      glass?: {
+        blur?: number;
+        tint?: string;
+        saturation?: number;
+      };
+      tint?: {
+        from?: "accent" | "secondary";
+        strength?: number;
+      };
+      border?: {
+        width?: number;
+        style?: "solid" | "dashed" | "dotted" | "none";
+        color?: unknown;
+        gradient?: Array<string>;
+      };
+      shadow?: {
+        preset?: "none" | "sm" | "md" | "lg" | "xl" | "glow" | "inner" | "hard" | "layered";
+        color?: unknown;
+        x?: number;
+        y?: number;
+      };
+      padding?: "none" | "compact" | "normal" | "roomy" | "spacious";
+      radius?: number;
+      text?: unknown;
+      hover?: "none" | "lift" | "glow" | "tilt" | "border-accent" | "fill-shift" | "scale";
+      hoverMs?: number;
+      accent?: string;
+    };
   }> | null;
   iconTint?: "original" | "text" | "accent" | "custom" | null;
   iconColor?: string | null;
@@ -692,6 +835,54 @@ export type TestimonialsSettings = {
     avatarUrl?: string;
     stars?: number;
     source?: string;
+    accent?: string;
+    surface?: {
+      preset?: "glass" | "soft-tint" | "outline" | "elevated" | "gradient-pop" | "neon-edge" | "paper";
+      fill?: "none" | "solid" | "gradient" | "image" | "glass" | "tint";
+      color?: string;
+      gradient?: {
+        type?: "linear" | "radial" | "conic";
+        angle?: number;
+        stops: Array<{
+          color: string;
+          position?: number;
+        }>;
+      };
+      image?: {
+        url: string;
+        fit?: "cover" | "contain";
+        position?: "center" | "top" | "bottom" | "left" | "right";
+        overlay?: string;
+        overlayOpacity?: number;
+      };
+      glass?: {
+        blur?: number;
+        tint?: string;
+        saturation?: number;
+      };
+      tint?: {
+        from?: "accent" | "secondary";
+        strength?: number;
+      };
+      border?: {
+        width?: number;
+        style?: "solid" | "dashed" | "dotted" | "none";
+        color?: unknown;
+        gradient?: Array<string>;
+      };
+      shadow?: {
+        preset?: "none" | "sm" | "md" | "lg" | "xl" | "glow" | "inner" | "hard" | "layered";
+        color?: unknown;
+        x?: number;
+        y?: number;
+      };
+      padding?: "none" | "compact" | "normal" | "roomy" | "spacious";
+      radius?: number;
+      text?: unknown;
+      hover?: "none" | "lift" | "glow" | "tilt" | "border-accent" | "fill-shift" | "scale";
+      hoverMs?: number;
+      accent?: string;
+    };
   }> | null;
   layout?: "carousel" | "stack" | "wall" | "marquee" | null;
   autoplay?: boolean | null;
@@ -713,10 +904,67 @@ export type FeatureCardsSettings = {
     title: string;
     text?: string;
     url?: string;
+    image?: string;
+    accent?: string;
+    surface?: {
+      preset?: "glass" | "soft-tint" | "outline" | "elevated" | "gradient-pop" | "neon-edge" | "paper";
+      fill?: "none" | "solid" | "gradient" | "image" | "glass" | "tint";
+      color?: string;
+      gradient?: {
+        type?: "linear" | "radial" | "conic";
+        angle?: number;
+        stops: Array<{
+          color: string;
+          position?: number;
+        }>;
+      };
+      image?: {
+        url: string;
+        fit?: "cover" | "contain";
+        position?: "center" | "top" | "bottom" | "left" | "right";
+        overlay?: string;
+        overlayOpacity?: number;
+      };
+      glass?: {
+        blur?: number;
+        tint?: string;
+        saturation?: number;
+      };
+      tint?: {
+        from?: "accent" | "secondary";
+        strength?: number;
+      };
+      border?: {
+        width?: number;
+        style?: "solid" | "dashed" | "dotted" | "none";
+        color?: unknown;
+        gradient?: Array<string>;
+      };
+      shadow?: {
+        preset?: "none" | "sm" | "md" | "lg" | "xl" | "glow" | "inner" | "hard" | "layered";
+        color?: unknown;
+        x?: number;
+        y?: number;
+      };
+      padding?: "none" | "compact" | "normal" | "roomy" | "spacious";
+      radius?: number;
+      text?: unknown;
+      hover?: "none" | "lift" | "glow" | "tilt" | "border-accent" | "fill-shift" | "scale";
+      hoverMs?: number;
+      accent?: string;
+    };
   }> | null;
   iconTint?: "original" | "text" | "accent" | "custom" | null;
   iconColor?: string | null;
   columns?: number | null;
+  layout?: "grid" | "bento" | "list" | "carousel" | null;
+  navigation?: {
+    arrows?: "auto" | "always" | "never";
+    dots?: boolean;
+    progress?: boolean;
+    edgeFade?: boolean;
+    peek?: number;
+  } | null;
   style?: "cards" | "filled" | "plain" | null;
   alignment?: "left" | "center" | null;
   iconTile?: "soft" | "solid" | "outline" | "none" | null;
@@ -738,6 +986,54 @@ export type PricingSettings = {
     ctaUrl?: string;
     highlighted?: boolean;
     badge?: string;
+    accent?: string;
+    surface?: {
+      preset?: "glass" | "soft-tint" | "outline" | "elevated" | "gradient-pop" | "neon-edge" | "paper";
+      fill?: "none" | "solid" | "gradient" | "image" | "glass" | "tint";
+      color?: string;
+      gradient?: {
+        type?: "linear" | "radial" | "conic";
+        angle?: number;
+        stops: Array<{
+          color: string;
+          position?: number;
+        }>;
+      };
+      image?: {
+        url: string;
+        fit?: "cover" | "contain";
+        position?: "center" | "top" | "bottom" | "left" | "right";
+        overlay?: string;
+        overlayOpacity?: number;
+      };
+      glass?: {
+        blur?: number;
+        tint?: string;
+        saturation?: number;
+      };
+      tint?: {
+        from?: "accent" | "secondary";
+        strength?: number;
+      };
+      border?: {
+        width?: number;
+        style?: "solid" | "dashed" | "dotted" | "none";
+        color?: unknown;
+        gradient?: Array<string>;
+      };
+      shadow?: {
+        preset?: "none" | "sm" | "md" | "lg" | "xl" | "glow" | "inner" | "hard" | "layered";
+        color?: unknown;
+        x?: number;
+        y?: number;
+      };
+      padding?: "none" | "compact" | "normal" | "roomy" | "spacious";
+      radius?: number;
+      text?: unknown;
+      hover?: "none" | "lift" | "glow" | "tilt" | "border-accent" | "fill-shift" | "scale";
+      hoverMs?: number;
+      accent?: string;
+    };
   }> | null;
   layout?: "columns" | "stack" | null;
 };
@@ -897,6 +1193,54 @@ export type TimelineSettings = {
     date?: string;
     description?: string;
     icon?: unknown;
+    accent?: string;
+    surface?: {
+      preset?: "glass" | "soft-tint" | "outline" | "elevated" | "gradient-pop" | "neon-edge" | "paper";
+      fill?: "none" | "solid" | "gradient" | "image" | "glass" | "tint";
+      color?: string;
+      gradient?: {
+        type?: "linear" | "radial" | "conic";
+        angle?: number;
+        stops: Array<{
+          color: string;
+          position?: number;
+        }>;
+      };
+      image?: {
+        url: string;
+        fit?: "cover" | "contain";
+        position?: "center" | "top" | "bottom" | "left" | "right";
+        overlay?: string;
+        overlayOpacity?: number;
+      };
+      glass?: {
+        blur?: number;
+        tint?: string;
+        saturation?: number;
+      };
+      tint?: {
+        from?: "accent" | "secondary";
+        strength?: number;
+      };
+      border?: {
+        width?: number;
+        style?: "solid" | "dashed" | "dotted" | "none";
+        color?: unknown;
+        gradient?: Array<string>;
+      };
+      shadow?: {
+        preset?: "none" | "sm" | "md" | "lg" | "xl" | "glow" | "inner" | "hard" | "layered";
+        color?: unknown;
+        x?: number;
+        y?: number;
+      };
+      padding?: "none" | "compact" | "normal" | "roomy" | "spacious";
+      radius?: number;
+      text?: unknown;
+      hover?: "none" | "lift" | "glow" | "tilt" | "border-accent" | "fill-shift" | "scale";
+      hoverMs?: number;
+      accent?: string;
+    };
   }> | null;
   iconTint?: "original" | "text" | "accent" | "custom" | null;
   iconColor?: string | null;
@@ -1984,7 +2328,7 @@ export const blockTypes = [
       "relNoreferrer": true,
       "referrerPolicy": "default",
       "navigation": {
-        "arrows": "never",
+        "arrows": "auto",
         "dots": false,
         "progress": false,
         "edgeFade": false,
@@ -2734,7 +3078,7 @@ export const blockTypes = [
       "quickView": false,
       "showSteps": false,
       "navigation": {
-        "arrows": "never",
+        "arrows": "auto",
         "dots": false,
         "progress": false,
         "edgeFade": false,
@@ -3479,6 +3823,343 @@ export const blockTypes = [
               "thumbnailUrl": {
                 "type": "string",
                 "maxLength": 2048
+              },
+              "accent": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "This item’s accent: icon tile, accent borders, glow."
+              },
+              "surface": {
+                "type": "object",
+                "properties": {
+                  "preset": {
+                    "type": "string",
+                    "enum": [
+                      "glass",
+                      "soft-tint",
+                      "outline",
+                      "elevated",
+                      "gradient-pop",
+                      "neon-edge",
+                      "paper"
+                    ],
+                    "description": "Named starting point; the other keys override it."
+                  },
+                  "fill": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "solid",
+                      "gradient",
+                      "image",
+                      "glass",
+                      "tint"
+                    ],
+                    "description": "none | solid (color) | gradient | image | glass | tint (accent/secondary wash)."
+                  },
+                  "color": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "Solid fill colour."
+                  },
+                  "gradient": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "linear",
+                          "radial",
+                          "conic"
+                        ],
+                        "description": "Default \"linear\"."
+                      },
+                      "angle": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 359,
+                        "description": "Default 135."
+                      },
+                      "stops": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "string",
+                              "maxLength": 120,
+                              "format": "color",
+                              "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                              "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                            },
+                            "position": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            }
+                          },
+                          "required": [
+                            "color"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "description": "2–4 colours; positions in % (spread evenly when absent)."
+                      }
+                    },
+                    "required": [
+                      "stops"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "image": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "maxLength": 2048
+                      },
+                      "fit": {
+                        "type": "string",
+                        "enum": [
+                          "cover",
+                          "contain"
+                        ],
+                        "description": "Default \"cover\"."
+                      },
+                      "position": {
+                        "type": "string",
+                        "enum": [
+                          "center",
+                          "top",
+                          "bottom",
+                          "left",
+                          "right"
+                        ],
+                        "description": "Default \"center\"."
+                      },
+                      "overlay": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Default \"#000000\"."
+                      },
+                      "overlayOpacity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "Default 0.45."
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "glass": {
+                    "type": "object",
+                    "properties": {
+                      "blur": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 40,
+                        "description": "Backdrop blur in px. Default 16."
+                      },
+                      "tint": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Translucent wash colour (use alpha). Default \"#ffffff1f\"."
+                      },
+                      "saturation": {
+                        "type": "integer",
+                        "minimum": 50,
+                        "maximum": 200,
+                        "description": "Backdrop saturation %. Default 140."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "tint": {
+                    "type": "object",
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "enum": [
+                          "accent",
+                          "secondary"
+                        ],
+                        "description": "Default \"accent\"."
+                      },
+                      "strength": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "description": "% of the colour over transparent. Default 12."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "border": {
+                    "type": "object",
+                    "properties": {
+                      "width": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 8,
+                        "description": "Default 1."
+                      },
+                      "style": {
+                        "type": "string",
+                        "enum": [
+                          "solid",
+                          "dashed",
+                          "dotted",
+                          "none"
+                        ],
+                        "description": "Default \"solid\"."
+                      },
+                      "color": {
+                        "anyOf": [
+                          {
+                            "const": "accent"
+                          },
+                          {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                          }
+                        ],
+                        "description": "A colour, or \"accent\". Default a faint outline."
+                      },
+                      "gradient": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 120,
+                          "format": "color",
+                          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                        },
+                        "description": "Gradient border colours (replaces color)."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "shadow": {
+                    "type": "object",
+                    "properties": {
+                      "preset": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "sm",
+                          "md",
+                          "lg",
+                          "xl",
+                          "glow",
+                          "inner",
+                          "hard",
+                          "layered"
+                        ],
+                        "description": "Default \"md\"."
+                      },
+                      "color": {
+                        "anyOf": [
+                          {
+                            "const": "accent"
+                          },
+                          {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                          }
+                        ]
+                      },
+                      "x": {
+                        "type": "integer",
+                        "minimum": -24,
+                        "maximum": 24,
+                        "description": "Offset in px (hard/inner/drop shadows)."
+                      },
+                      "y": {
+                        "type": "integer",
+                        "minimum": -24,
+                        "maximum": 24
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "padding": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "compact",
+                      "normal",
+                      "roomy",
+                      "spacious"
+                    ],
+                    "description": "Density."
+                  },
+                  "radius": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 48,
+                    "description": "Corner radius in px (sets the card shape token)."
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "const": "auto"
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                      }
+                    ],
+                    "description": "Text colour on the surface; \"auto\" picks light or dark from the fill."
+                  },
+                  "hover": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "lift",
+                      "glow",
+                      "tilt",
+                      "border-accent",
+                      "fill-shift",
+                      "scale"
+                    ]
+                  },
+                  "hoverMs": {
+                    "type": "integer",
+                    "minimum": 80,
+                    "maximum": 1000,
+                    "description": "Hover transition in ms (off under reduced motion)."
+                  },
+                  "accent": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "Accent for this surface: icon tile, accent borders, glow."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This item’s card surface; overrides the block surface (style.surface)."
               }
             },
             "required": [
@@ -3564,7 +4245,7 @@ export const blockTypes = [
       "collapsible": true,
       "startOpen": false,
       "navigation": {
-        "arrows": "never",
+        "arrows": "auto",
         "dots": false,
         "progress": false,
         "edgeFade": false,
@@ -3653,11 +4334,11 @@ export const blockTypes = [
       "question": "What should I make next?",
       "options": [
         {
-          "id": "ikgh1wwhwz",
+          "id": "kjunnm9yzp",
           "label": "This one"
         },
         {
-          "id": "aoy31vgip3",
+          "id": "ggzg5ga52",
           "label": "That one"
         }
       ],
@@ -3870,7 +4551,7 @@ export const blockTypes = [
       "lightbox": false,
       "autoplay": false,
       "navigation": {
-        "arrows": "never",
+        "arrows": "auto",
         "dots": false,
         "progress": false,
         "edgeFade": false,
@@ -3962,7 +4643,7 @@ export const blockTypes = [
       "showDates": true,
       "showExcerpts": true,
       "navigation": {
-        "arrows": "never",
+        "arrows": "auto",
         "dots": false,
         "progress": false,
         "edgeFade": false,
@@ -4465,6 +5146,336 @@ export const blockTypes = [
             }
           },
           "additionalProperties": false
+        },
+        "surface": {
+          "type": "object",
+          "properties": {
+            "preset": {
+              "type": "string",
+              "enum": [
+                "glass",
+                "soft-tint",
+                "outline",
+                "elevated",
+                "gradient-pop",
+                "neon-edge",
+                "paper"
+              ],
+              "description": "Named starting point; the other keys override it."
+            },
+            "fill": {
+              "type": "string",
+              "enum": [
+                "none",
+                "solid",
+                "gradient",
+                "image",
+                "glass",
+                "tint"
+              ],
+              "description": "none | solid (color) | gradient | image | glass | tint (accent/secondary wash)."
+            },
+            "color": {
+              "type": "string",
+              "maxLength": 120,
+              "format": "color",
+              "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+              "description": "Solid fill colour."
+            },
+            "gradient": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "linear",
+                    "radial",
+                    "conic"
+                  ],
+                  "description": "Default \"linear\"."
+                },
+                "angle": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 359,
+                  "description": "Default 135."
+                },
+                "stops": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "color": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                      },
+                      "position": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "color"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "2–4 colours; positions in % (spread evenly when absent)."
+                }
+              },
+              "required": [
+                "stops"
+              ],
+              "additionalProperties": false
+            },
+            "image": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "maxLength": 2048
+                },
+                "fit": {
+                  "type": "string",
+                  "enum": [
+                    "cover",
+                    "contain"
+                  ],
+                  "description": "Default \"cover\"."
+                },
+                "position": {
+                  "type": "string",
+                  "enum": [
+                    "center",
+                    "top",
+                    "bottom",
+                    "left",
+                    "right"
+                  ],
+                  "description": "Default \"center\"."
+                },
+                "overlay": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "format": "color",
+                  "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                  "description": "Default \"#000000\"."
+                },
+                "overlayOpacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Default 0.45."
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "glass": {
+              "type": "object",
+              "properties": {
+                "blur": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 40,
+                  "description": "Backdrop blur in px. Default 16."
+                },
+                "tint": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "format": "color",
+                  "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                  "description": "Translucent wash colour (use alpha). Default \"#ffffff1f\"."
+                },
+                "saturation": {
+                  "type": "integer",
+                  "minimum": 50,
+                  "maximum": 200,
+                  "description": "Backdrop saturation %. Default 140."
+                }
+              },
+              "additionalProperties": false
+            },
+            "tint": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string",
+                  "enum": [
+                    "accent",
+                    "secondary"
+                  ],
+                  "description": "Default \"accent\"."
+                },
+                "strength": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": "% of the colour over transparent. Default 12."
+                }
+              },
+              "additionalProperties": false
+            },
+            "border": {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8,
+                  "description": "Default 1."
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "dashed",
+                    "dotted",
+                    "none"
+                  ],
+                  "description": "Default \"solid\"."
+                },
+                "color": {
+                  "anyOf": [
+                    {
+                      "const": "accent"
+                    },
+                    {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                    }
+                  ],
+                  "description": "A colour, or \"accent\". Default a faint outline."
+                },
+                "gradient": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                  },
+                  "description": "Gradient border colours (replaces color)."
+                }
+              },
+              "additionalProperties": false
+            },
+            "shadow": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "sm",
+                    "md",
+                    "lg",
+                    "xl",
+                    "glow",
+                    "inner",
+                    "hard",
+                    "layered"
+                  ],
+                  "description": "Default \"md\"."
+                },
+                "color": {
+                  "anyOf": [
+                    {
+                      "const": "accent"
+                    },
+                    {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                    }
+                  ]
+                },
+                "x": {
+                  "type": "integer",
+                  "minimum": -24,
+                  "maximum": 24,
+                  "description": "Offset in px (hard/inner/drop shadows)."
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": -24,
+                  "maximum": 24
+                }
+              },
+              "additionalProperties": false
+            },
+            "padding": {
+              "type": "string",
+              "enum": [
+                "none",
+                "compact",
+                "normal",
+                "roomy",
+                "spacious"
+              ],
+              "description": "Density."
+            },
+            "radius": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 48,
+              "description": "Corner radius in px (sets the card shape token)."
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "const": "auto"
+                },
+                {
+                  "type": "string",
+                  "maxLength": 120,
+                  "format": "color",
+                  "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                  "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                }
+              ],
+              "description": "Text colour on the surface; \"auto\" picks light or dark from the fill."
+            },
+            "hover": {
+              "type": "string",
+              "enum": [
+                "none",
+                "lift",
+                "glow",
+                "tilt",
+                "border-accent",
+                "fill-shift",
+                "scale"
+              ]
+            },
+            "hoverMs": {
+              "type": "integer",
+              "minimum": 80,
+              "maximum": 1000,
+              "description": "Hover transition in ms (off under reduced motion)."
+            },
+            "accent": {
+              "type": "string",
+              "maxLength": 120,
+              "format": "color",
+              "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+              "description": "Accent for this surface: icon tile, accent borders, glow."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Card surface framing the whole section (glass, outline, shadow ...). Its background settings above still win."
         }
       },
       "additionalProperties": false
@@ -4484,7 +5495,7 @@ export const blockTypes = [
       "anchor": false,
       "itemAspect": "auto",
       "navigation": {
-        "arrows": "never",
+        "arrows": "auto",
         "dots": false,
         "progress": false,
         "edgeFade": false,
@@ -4975,6 +5986,343 @@ export const blockTypes = [
                     "maxLength": 64
                   }
                 ]
+              },
+              "accent": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "This item’s accent: icon tile, accent borders, glow."
+              },
+              "surface": {
+                "type": "object",
+                "properties": {
+                  "preset": {
+                    "type": "string",
+                    "enum": [
+                      "glass",
+                      "soft-tint",
+                      "outline",
+                      "elevated",
+                      "gradient-pop",
+                      "neon-edge",
+                      "paper"
+                    ],
+                    "description": "Named starting point; the other keys override it."
+                  },
+                  "fill": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "solid",
+                      "gradient",
+                      "image",
+                      "glass",
+                      "tint"
+                    ],
+                    "description": "none | solid (color) | gradient | image | glass | tint (accent/secondary wash)."
+                  },
+                  "color": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "Solid fill colour."
+                  },
+                  "gradient": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "linear",
+                          "radial",
+                          "conic"
+                        ],
+                        "description": "Default \"linear\"."
+                      },
+                      "angle": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 359,
+                        "description": "Default 135."
+                      },
+                      "stops": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "string",
+                              "maxLength": 120,
+                              "format": "color",
+                              "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                              "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                            },
+                            "position": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            }
+                          },
+                          "required": [
+                            "color"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "description": "2–4 colours; positions in % (spread evenly when absent)."
+                      }
+                    },
+                    "required": [
+                      "stops"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "image": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "maxLength": 2048
+                      },
+                      "fit": {
+                        "type": "string",
+                        "enum": [
+                          "cover",
+                          "contain"
+                        ],
+                        "description": "Default \"cover\"."
+                      },
+                      "position": {
+                        "type": "string",
+                        "enum": [
+                          "center",
+                          "top",
+                          "bottom",
+                          "left",
+                          "right"
+                        ],
+                        "description": "Default \"center\"."
+                      },
+                      "overlay": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Default \"#000000\"."
+                      },
+                      "overlayOpacity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "Default 0.45."
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "glass": {
+                    "type": "object",
+                    "properties": {
+                      "blur": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 40,
+                        "description": "Backdrop blur in px. Default 16."
+                      },
+                      "tint": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Translucent wash colour (use alpha). Default \"#ffffff1f\"."
+                      },
+                      "saturation": {
+                        "type": "integer",
+                        "minimum": 50,
+                        "maximum": 200,
+                        "description": "Backdrop saturation %. Default 140."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "tint": {
+                    "type": "object",
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "enum": [
+                          "accent",
+                          "secondary"
+                        ],
+                        "description": "Default \"accent\"."
+                      },
+                      "strength": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "description": "% of the colour over transparent. Default 12."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "border": {
+                    "type": "object",
+                    "properties": {
+                      "width": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 8,
+                        "description": "Default 1."
+                      },
+                      "style": {
+                        "type": "string",
+                        "enum": [
+                          "solid",
+                          "dashed",
+                          "dotted",
+                          "none"
+                        ],
+                        "description": "Default \"solid\"."
+                      },
+                      "color": {
+                        "anyOf": [
+                          {
+                            "const": "accent"
+                          },
+                          {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                          }
+                        ],
+                        "description": "A colour, or \"accent\". Default a faint outline."
+                      },
+                      "gradient": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 120,
+                          "format": "color",
+                          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                        },
+                        "description": "Gradient border colours (replaces color)."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "shadow": {
+                    "type": "object",
+                    "properties": {
+                      "preset": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "sm",
+                          "md",
+                          "lg",
+                          "xl",
+                          "glow",
+                          "inner",
+                          "hard",
+                          "layered"
+                        ],
+                        "description": "Default \"md\"."
+                      },
+                      "color": {
+                        "anyOf": [
+                          {
+                            "const": "accent"
+                          },
+                          {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                          }
+                        ]
+                      },
+                      "x": {
+                        "type": "integer",
+                        "minimum": -24,
+                        "maximum": 24,
+                        "description": "Offset in px (hard/inner/drop shadows)."
+                      },
+                      "y": {
+                        "type": "integer",
+                        "minimum": -24,
+                        "maximum": 24
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "padding": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "compact",
+                      "normal",
+                      "roomy",
+                      "spacious"
+                    ],
+                    "description": "Density."
+                  },
+                  "radius": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 48,
+                    "description": "Corner radius in px (sets the card shape token)."
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "const": "auto"
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                      }
+                    ],
+                    "description": "Text colour on the surface; \"auto\" picks light or dark from the fill."
+                  },
+                  "hover": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "lift",
+                      "glow",
+                      "tilt",
+                      "border-accent",
+                      "fill-shift",
+                      "scale"
+                    ]
+                  },
+                  "hoverMs": {
+                    "type": "integer",
+                    "minimum": 80,
+                    "maximum": 1000,
+                    "description": "Hover transition in ms (off under reduced motion)."
+                  },
+                  "accent": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "Accent for this surface: icon tile, accent borders, glow."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This item’s card surface; overrides the block surface (style.surface)."
               }
             },
             "required": [
@@ -5249,6 +6597,343 @@ export const blockTypes = [
               "source": {
                 "type": "string",
                 "maxLength": 80
+              },
+              "accent": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "This item’s accent: icon tile, accent borders, glow."
+              },
+              "surface": {
+                "type": "object",
+                "properties": {
+                  "preset": {
+                    "type": "string",
+                    "enum": [
+                      "glass",
+                      "soft-tint",
+                      "outline",
+                      "elevated",
+                      "gradient-pop",
+                      "neon-edge",
+                      "paper"
+                    ],
+                    "description": "Named starting point; the other keys override it."
+                  },
+                  "fill": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "solid",
+                      "gradient",
+                      "image",
+                      "glass",
+                      "tint"
+                    ],
+                    "description": "none | solid (color) | gradient | image | glass | tint (accent/secondary wash)."
+                  },
+                  "color": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "Solid fill colour."
+                  },
+                  "gradient": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "linear",
+                          "radial",
+                          "conic"
+                        ],
+                        "description": "Default \"linear\"."
+                      },
+                      "angle": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 359,
+                        "description": "Default 135."
+                      },
+                      "stops": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "string",
+                              "maxLength": 120,
+                              "format": "color",
+                              "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                              "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                            },
+                            "position": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            }
+                          },
+                          "required": [
+                            "color"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "description": "2–4 colours; positions in % (spread evenly when absent)."
+                      }
+                    },
+                    "required": [
+                      "stops"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "image": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "maxLength": 2048
+                      },
+                      "fit": {
+                        "type": "string",
+                        "enum": [
+                          "cover",
+                          "contain"
+                        ],
+                        "description": "Default \"cover\"."
+                      },
+                      "position": {
+                        "type": "string",
+                        "enum": [
+                          "center",
+                          "top",
+                          "bottom",
+                          "left",
+                          "right"
+                        ],
+                        "description": "Default \"center\"."
+                      },
+                      "overlay": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Default \"#000000\"."
+                      },
+                      "overlayOpacity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "Default 0.45."
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "glass": {
+                    "type": "object",
+                    "properties": {
+                      "blur": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 40,
+                        "description": "Backdrop blur in px. Default 16."
+                      },
+                      "tint": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Translucent wash colour (use alpha). Default \"#ffffff1f\"."
+                      },
+                      "saturation": {
+                        "type": "integer",
+                        "minimum": 50,
+                        "maximum": 200,
+                        "description": "Backdrop saturation %. Default 140."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "tint": {
+                    "type": "object",
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "enum": [
+                          "accent",
+                          "secondary"
+                        ],
+                        "description": "Default \"accent\"."
+                      },
+                      "strength": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "description": "% of the colour over transparent. Default 12."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "border": {
+                    "type": "object",
+                    "properties": {
+                      "width": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 8,
+                        "description": "Default 1."
+                      },
+                      "style": {
+                        "type": "string",
+                        "enum": [
+                          "solid",
+                          "dashed",
+                          "dotted",
+                          "none"
+                        ],
+                        "description": "Default \"solid\"."
+                      },
+                      "color": {
+                        "anyOf": [
+                          {
+                            "const": "accent"
+                          },
+                          {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                          }
+                        ],
+                        "description": "A colour, or \"accent\". Default a faint outline."
+                      },
+                      "gradient": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 120,
+                          "format": "color",
+                          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                        },
+                        "description": "Gradient border colours (replaces color)."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "shadow": {
+                    "type": "object",
+                    "properties": {
+                      "preset": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "sm",
+                          "md",
+                          "lg",
+                          "xl",
+                          "glow",
+                          "inner",
+                          "hard",
+                          "layered"
+                        ],
+                        "description": "Default \"md\"."
+                      },
+                      "color": {
+                        "anyOf": [
+                          {
+                            "const": "accent"
+                          },
+                          {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                          }
+                        ]
+                      },
+                      "x": {
+                        "type": "integer",
+                        "minimum": -24,
+                        "maximum": 24,
+                        "description": "Offset in px (hard/inner/drop shadows)."
+                      },
+                      "y": {
+                        "type": "integer",
+                        "minimum": -24,
+                        "maximum": 24
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "padding": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "compact",
+                      "normal",
+                      "roomy",
+                      "spacious"
+                    ],
+                    "description": "Density."
+                  },
+                  "radius": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 48,
+                    "description": "Corner radius in px (sets the card shape token)."
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "const": "auto"
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                      }
+                    ],
+                    "description": "Text colour on the surface; \"auto\" picks light or dark from the fill."
+                  },
+                  "hover": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "lift",
+                      "glow",
+                      "tilt",
+                      "border-accent",
+                      "fill-shift",
+                      "scale"
+                    ]
+                  },
+                  "hoverMs": {
+                    "type": "integer",
+                    "minimum": 80,
+                    "maximum": 1000,
+                    "description": "Hover transition in ms (off under reduced motion)."
+                  },
+                  "accent": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "Accent for this surface: icon tile, accent borders, glow."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This item’s card surface; overrides the block surface (style.surface)."
               }
             },
             "required": [
@@ -5375,6 +7060,348 @@ export const blockTypes = [
               "url": {
                 "type": "string",
                 "maxLength": 2048
+              },
+              "image": {
+                "type": "string",
+                "maxLength": 2048,
+                "description": "Picture shown instead of the icon."
+              },
+              "accent": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "This item’s accent: icon tile, accent borders, glow."
+              },
+              "surface": {
+                "type": "object",
+                "properties": {
+                  "preset": {
+                    "type": "string",
+                    "enum": [
+                      "glass",
+                      "soft-tint",
+                      "outline",
+                      "elevated",
+                      "gradient-pop",
+                      "neon-edge",
+                      "paper"
+                    ],
+                    "description": "Named starting point; the other keys override it."
+                  },
+                  "fill": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "solid",
+                      "gradient",
+                      "image",
+                      "glass",
+                      "tint"
+                    ],
+                    "description": "none | solid (color) | gradient | image | glass | tint (accent/secondary wash)."
+                  },
+                  "color": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "Solid fill colour."
+                  },
+                  "gradient": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "linear",
+                          "radial",
+                          "conic"
+                        ],
+                        "description": "Default \"linear\"."
+                      },
+                      "angle": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 359,
+                        "description": "Default 135."
+                      },
+                      "stops": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "string",
+                              "maxLength": 120,
+                              "format": "color",
+                              "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                              "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                            },
+                            "position": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            }
+                          },
+                          "required": [
+                            "color"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "description": "2–4 colours; positions in % (spread evenly when absent)."
+                      }
+                    },
+                    "required": [
+                      "stops"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "image": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "maxLength": 2048
+                      },
+                      "fit": {
+                        "type": "string",
+                        "enum": [
+                          "cover",
+                          "contain"
+                        ],
+                        "description": "Default \"cover\"."
+                      },
+                      "position": {
+                        "type": "string",
+                        "enum": [
+                          "center",
+                          "top",
+                          "bottom",
+                          "left",
+                          "right"
+                        ],
+                        "description": "Default \"center\"."
+                      },
+                      "overlay": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Default \"#000000\"."
+                      },
+                      "overlayOpacity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "Default 0.45."
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "glass": {
+                    "type": "object",
+                    "properties": {
+                      "blur": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 40,
+                        "description": "Backdrop blur in px. Default 16."
+                      },
+                      "tint": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Translucent wash colour (use alpha). Default \"#ffffff1f\"."
+                      },
+                      "saturation": {
+                        "type": "integer",
+                        "minimum": 50,
+                        "maximum": 200,
+                        "description": "Backdrop saturation %. Default 140."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "tint": {
+                    "type": "object",
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "enum": [
+                          "accent",
+                          "secondary"
+                        ],
+                        "description": "Default \"accent\"."
+                      },
+                      "strength": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "description": "% of the colour over transparent. Default 12."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "border": {
+                    "type": "object",
+                    "properties": {
+                      "width": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 8,
+                        "description": "Default 1."
+                      },
+                      "style": {
+                        "type": "string",
+                        "enum": [
+                          "solid",
+                          "dashed",
+                          "dotted",
+                          "none"
+                        ],
+                        "description": "Default \"solid\"."
+                      },
+                      "color": {
+                        "anyOf": [
+                          {
+                            "const": "accent"
+                          },
+                          {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                          }
+                        ],
+                        "description": "A colour, or \"accent\". Default a faint outline."
+                      },
+                      "gradient": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 120,
+                          "format": "color",
+                          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                        },
+                        "description": "Gradient border colours (replaces color)."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "shadow": {
+                    "type": "object",
+                    "properties": {
+                      "preset": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "sm",
+                          "md",
+                          "lg",
+                          "xl",
+                          "glow",
+                          "inner",
+                          "hard",
+                          "layered"
+                        ],
+                        "description": "Default \"md\"."
+                      },
+                      "color": {
+                        "anyOf": [
+                          {
+                            "const": "accent"
+                          },
+                          {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                          }
+                        ]
+                      },
+                      "x": {
+                        "type": "integer",
+                        "minimum": -24,
+                        "maximum": 24,
+                        "description": "Offset in px (hard/inner/drop shadows)."
+                      },
+                      "y": {
+                        "type": "integer",
+                        "minimum": -24,
+                        "maximum": 24
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "padding": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "compact",
+                      "normal",
+                      "roomy",
+                      "spacious"
+                    ],
+                    "description": "Density."
+                  },
+                  "radius": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 48,
+                    "description": "Corner radius in px (sets the card shape token)."
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "const": "auto"
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                      }
+                    ],
+                    "description": "Text colour on the surface; \"auto\" picks light or dark from the fill."
+                  },
+                  "hover": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "lift",
+                      "glow",
+                      "tilt",
+                      "border-accent",
+                      "fill-shift",
+                      "scale"
+                    ]
+                  },
+                  "hoverMs": {
+                    "type": "integer",
+                    "minimum": 80,
+                    "maximum": 1000,
+                    "description": "Hover transition in ms (off under reduced motion)."
+                  },
+                  "accent": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "Accent for this surface: icon tile, accent borders, glow."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This item’s card surface; overrides the block surface (style.surface)."
               }
             },
             "required": [
@@ -5402,7 +7429,50 @@ export const blockTypes = [
         "columns": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 3
+          "maximum": 4
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "grid",
+            "bento",
+            "list",
+            "carousel"
+          ],
+          "description": "grid = columns; bento = grid with the first card two cells wide; list = horizontal rows; carousel = swipeable strip."
+        },
+        "navigation": {
+          "type": "object",
+          "properties": {
+            "arrows": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "always",
+                "never"
+              ],
+              "description": "Previous/next buttons. auto = shown on mouse/trackpad (hover + fine pointer), hidden on touch."
+            },
+            "dots": {
+              "type": "boolean",
+              "description": "A dot per item below the strip."
+            },
+            "progress": {
+              "type": "boolean",
+              "description": "A thin scroll-progress bar below the strip."
+            },
+            "edgeFade": {
+              "type": "boolean",
+              "description": "Fade the edge(s) that have more content to scroll to."
+            },
+            "peek": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 96,
+              "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            }
+          },
+          "additionalProperties": false
         },
         "style": {
           "type": "string",
@@ -5470,6 +7540,14 @@ export const blockTypes = [
       ],
       "iconTint": "original",
       "columns": 2,
+      "layout": "grid",
+      "navigation": {
+        "arrows": "auto",
+        "dots": false,
+        "progress": false,
+        "edgeFade": false,
+        "peek": 0
+      },
       "style": "cards",
       "alignment": "left",
       "iconTile": "soft",
@@ -5533,6 +7611,343 @@ export const blockTypes = [
               "badge": {
                 "type": "string",
                 "maxLength": 24
+              },
+              "accent": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "This item’s accent: icon tile, accent borders, glow."
+              },
+              "surface": {
+                "type": "object",
+                "properties": {
+                  "preset": {
+                    "type": "string",
+                    "enum": [
+                      "glass",
+                      "soft-tint",
+                      "outline",
+                      "elevated",
+                      "gradient-pop",
+                      "neon-edge",
+                      "paper"
+                    ],
+                    "description": "Named starting point; the other keys override it."
+                  },
+                  "fill": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "solid",
+                      "gradient",
+                      "image",
+                      "glass",
+                      "tint"
+                    ],
+                    "description": "none | solid (color) | gradient | image | glass | tint (accent/secondary wash)."
+                  },
+                  "color": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "Solid fill colour."
+                  },
+                  "gradient": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "linear",
+                          "radial",
+                          "conic"
+                        ],
+                        "description": "Default \"linear\"."
+                      },
+                      "angle": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 359,
+                        "description": "Default 135."
+                      },
+                      "stops": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "string",
+                              "maxLength": 120,
+                              "format": "color",
+                              "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                              "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                            },
+                            "position": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            }
+                          },
+                          "required": [
+                            "color"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "description": "2–4 colours; positions in % (spread evenly when absent)."
+                      }
+                    },
+                    "required": [
+                      "stops"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "image": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "maxLength": 2048
+                      },
+                      "fit": {
+                        "type": "string",
+                        "enum": [
+                          "cover",
+                          "contain"
+                        ],
+                        "description": "Default \"cover\"."
+                      },
+                      "position": {
+                        "type": "string",
+                        "enum": [
+                          "center",
+                          "top",
+                          "bottom",
+                          "left",
+                          "right"
+                        ],
+                        "description": "Default \"center\"."
+                      },
+                      "overlay": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Default \"#000000\"."
+                      },
+                      "overlayOpacity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "Default 0.45."
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "glass": {
+                    "type": "object",
+                    "properties": {
+                      "blur": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 40,
+                        "description": "Backdrop blur in px. Default 16."
+                      },
+                      "tint": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Translucent wash colour (use alpha). Default \"#ffffff1f\"."
+                      },
+                      "saturation": {
+                        "type": "integer",
+                        "minimum": 50,
+                        "maximum": 200,
+                        "description": "Backdrop saturation %. Default 140."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "tint": {
+                    "type": "object",
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "enum": [
+                          "accent",
+                          "secondary"
+                        ],
+                        "description": "Default \"accent\"."
+                      },
+                      "strength": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "description": "% of the colour over transparent. Default 12."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "border": {
+                    "type": "object",
+                    "properties": {
+                      "width": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 8,
+                        "description": "Default 1."
+                      },
+                      "style": {
+                        "type": "string",
+                        "enum": [
+                          "solid",
+                          "dashed",
+                          "dotted",
+                          "none"
+                        ],
+                        "description": "Default \"solid\"."
+                      },
+                      "color": {
+                        "anyOf": [
+                          {
+                            "const": "accent"
+                          },
+                          {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                          }
+                        ],
+                        "description": "A colour, or \"accent\". Default a faint outline."
+                      },
+                      "gradient": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 120,
+                          "format": "color",
+                          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                        },
+                        "description": "Gradient border colours (replaces color)."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "shadow": {
+                    "type": "object",
+                    "properties": {
+                      "preset": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "sm",
+                          "md",
+                          "lg",
+                          "xl",
+                          "glow",
+                          "inner",
+                          "hard",
+                          "layered"
+                        ],
+                        "description": "Default \"md\"."
+                      },
+                      "color": {
+                        "anyOf": [
+                          {
+                            "const": "accent"
+                          },
+                          {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                          }
+                        ]
+                      },
+                      "x": {
+                        "type": "integer",
+                        "minimum": -24,
+                        "maximum": 24,
+                        "description": "Offset in px (hard/inner/drop shadows)."
+                      },
+                      "y": {
+                        "type": "integer",
+                        "minimum": -24,
+                        "maximum": 24
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "padding": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "compact",
+                      "normal",
+                      "roomy",
+                      "spacious"
+                    ],
+                    "description": "Density."
+                  },
+                  "radius": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 48,
+                    "description": "Corner radius in px (sets the card shape token)."
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "const": "auto"
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                      }
+                    ],
+                    "description": "Text colour on the surface; \"auto\" picks light or dark from the fill."
+                  },
+                  "hover": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "lift",
+                      "glow",
+                      "tilt",
+                      "border-accent",
+                      "fill-shift",
+                      "scale"
+                    ]
+                  },
+                  "hoverMs": {
+                    "type": "integer",
+                    "minimum": 80,
+                    "maximum": 1000,
+                    "description": "Hover transition in ms (off under reduced motion)."
+                  },
+                  "accent": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "Accent for this surface: icon tile, accent borders, glow."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This item’s card surface; overrides the block surface (style.surface)."
               }
             },
             "required": [
@@ -5902,7 +8317,7 @@ export const blockTypes = [
         "position": "below"
       },
       "navigation": {
-        "arrows": "never",
+        "arrows": "auto",
         "dots": false,
         "progress": false,
         "edgeFade": false,
@@ -6401,6 +8816,343 @@ export const blockTypes = [
                     "maxLength": 64
                   }
                 ]
+              },
+              "accent": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "This item’s accent: icon tile, accent borders, glow."
+              },
+              "surface": {
+                "type": "object",
+                "properties": {
+                  "preset": {
+                    "type": "string",
+                    "enum": [
+                      "glass",
+                      "soft-tint",
+                      "outline",
+                      "elevated",
+                      "gradient-pop",
+                      "neon-edge",
+                      "paper"
+                    ],
+                    "description": "Named starting point; the other keys override it."
+                  },
+                  "fill": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "solid",
+                      "gradient",
+                      "image",
+                      "glass",
+                      "tint"
+                    ],
+                    "description": "none | solid (color) | gradient | image | glass | tint (accent/secondary wash)."
+                  },
+                  "color": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "Solid fill colour."
+                  },
+                  "gradient": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "linear",
+                          "radial",
+                          "conic"
+                        ],
+                        "description": "Default \"linear\"."
+                      },
+                      "angle": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 359,
+                        "description": "Default 135."
+                      },
+                      "stops": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "string",
+                              "maxLength": 120,
+                              "format": "color",
+                              "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                              "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                            },
+                            "position": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            }
+                          },
+                          "required": [
+                            "color"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "description": "2–4 colours; positions in % (spread evenly when absent)."
+                      }
+                    },
+                    "required": [
+                      "stops"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "image": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "maxLength": 2048
+                      },
+                      "fit": {
+                        "type": "string",
+                        "enum": [
+                          "cover",
+                          "contain"
+                        ],
+                        "description": "Default \"cover\"."
+                      },
+                      "position": {
+                        "type": "string",
+                        "enum": [
+                          "center",
+                          "top",
+                          "bottom",
+                          "left",
+                          "right"
+                        ],
+                        "description": "Default \"center\"."
+                      },
+                      "overlay": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Default \"#000000\"."
+                      },
+                      "overlayOpacity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "Default 0.45."
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "glass": {
+                    "type": "object",
+                    "properties": {
+                      "blur": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 40,
+                        "description": "Backdrop blur in px. Default 16."
+                      },
+                      "tint": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Translucent wash colour (use alpha). Default \"#ffffff1f\"."
+                      },
+                      "saturation": {
+                        "type": "integer",
+                        "minimum": 50,
+                        "maximum": 200,
+                        "description": "Backdrop saturation %. Default 140."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "tint": {
+                    "type": "object",
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "enum": [
+                          "accent",
+                          "secondary"
+                        ],
+                        "description": "Default \"accent\"."
+                      },
+                      "strength": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "description": "% of the colour over transparent. Default 12."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "border": {
+                    "type": "object",
+                    "properties": {
+                      "width": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 8,
+                        "description": "Default 1."
+                      },
+                      "style": {
+                        "type": "string",
+                        "enum": [
+                          "solid",
+                          "dashed",
+                          "dotted",
+                          "none"
+                        ],
+                        "description": "Default \"solid\"."
+                      },
+                      "color": {
+                        "anyOf": [
+                          {
+                            "const": "accent"
+                          },
+                          {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                          }
+                        ],
+                        "description": "A colour, or \"accent\". Default a faint outline."
+                      },
+                      "gradient": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 120,
+                          "format": "color",
+                          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                        },
+                        "description": "Gradient border colours (replaces color)."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "shadow": {
+                    "type": "object",
+                    "properties": {
+                      "preset": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "sm",
+                          "md",
+                          "lg",
+                          "xl",
+                          "glow",
+                          "inner",
+                          "hard",
+                          "layered"
+                        ],
+                        "description": "Default \"md\"."
+                      },
+                      "color": {
+                        "anyOf": [
+                          {
+                            "const": "accent"
+                          },
+                          {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                          }
+                        ]
+                      },
+                      "x": {
+                        "type": "integer",
+                        "minimum": -24,
+                        "maximum": 24,
+                        "description": "Offset in px (hard/inner/drop shadows)."
+                      },
+                      "y": {
+                        "type": "integer",
+                        "minimum": -24,
+                        "maximum": 24
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "padding": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "compact",
+                      "normal",
+                      "roomy",
+                      "spacious"
+                    ],
+                    "description": "Density."
+                  },
+                  "radius": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 48,
+                    "description": "Corner radius in px (sets the card shape token)."
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "const": "auto"
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+                      }
+                    ],
+                    "description": "Text colour on the surface; \"auto\" picks light or dark from the fill."
+                  },
+                  "hover": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "lift",
+                      "glow",
+                      "tilt",
+                      "border-accent",
+                      "fill-shift",
+                      "scale"
+                    ]
+                  },
+                  "hoverMs": {
+                    "type": "integer",
+                    "minimum": 80,
+                    "maximum": 1000,
+                    "description": "Hover transition in ms (off under reduced motion)."
+                  },
+                  "accent": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "Accent for this surface: icon tile, accent borders, glow."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This item’s card surface; overrides the block surface (style.surface)."
               }
             },
             "required": [
