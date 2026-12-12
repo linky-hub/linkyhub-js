@@ -1,5 +1,9 @@
 # Changelog: @linkyhub/sdk
 
+## 0.12.0 (2026-12-12)
+
+- Schemas regenerated from current app source: config-depth round 2. Per-item hide/schedule, link target, rel and UTM, badges, highlight and focus/fit on list blocks; per-device block style, order and item visibility; theme focus, motion, sheet, toast, behaviour and commerce settings; TEXT typography and quote/callout variants; deeper RSS, FOLLOWERS, LATEST_POST, MAP, TABLE, LINK_MENU, LINK_SEARCH, BOOKING, FORM, QR and two-column layout options. `PRODUCT`/`TIP_JAR`/`BOOKING` `collectMessage` is now `'off' | 'optional' | 'required'` (saved booleans still load).
+
 ## 0.11.0 (2026-12-12)
 
 - Schemas regenerated from current app source: `pageSettings.languageSwitcher.align`, `components.buttons.linkHover`, LINK `themeHover`, PROFILE_HEADER `coverBleedMobile`.

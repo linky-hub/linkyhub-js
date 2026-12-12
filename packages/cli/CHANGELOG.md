@@ -1,5 +1,9 @@
 # Changelog: @linkyhub/cli
 
+## 0.8.0 (2026-12-12)
+
+- Depends on `@linkyhub/sdk` ^0.12.0 (config-depth round 2 page, theme and block settings).
+
 ## 0.7.1 (2026-12-12)
 
 - Depends on `@linkyhub/sdk` ^0.11.0 (new page, theme and block settings).

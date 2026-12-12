@@ -791,6 +791,18 @@ export const pageSchemas: Record<string, unknown> = {
                     "pauseOnHover": {
                       "type": "boolean",
                       "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    },
+                    "locale": {
+                      "anyOf": [
+                        {
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 35
+                        }
+                      ],
+                      "description": "countUp: how numbers are grouped and parsed (page = the page language, or a tag like de-DE); default en-US."
                     }
                   },
                   "required": [
@@ -962,6 +974,18 @@ export const pageSchemas: Record<string, unknown> = {
                     "pauseOnHover": {
                       "type": "boolean",
                       "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    },
+                    "locale": {
+                      "anyOf": [
+                        {
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 35
+                        }
+                      ],
+                      "description": "countUp: how numbers are grouped and parsed (page = the page language, or a tag like de-DE); default en-US."
                     }
                   },
                   "required": [
@@ -1133,6 +1157,18 @@ export const pageSchemas: Record<string, unknown> = {
                     "pauseOnHover": {
                       "type": "boolean",
                       "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    },
+                    "locale": {
+                      "anyOf": [
+                        {
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 35
+                        }
+                      ],
+                      "description": "countUp: how numbers are grouped and parsed (page = the page language, or a tag like de-DE); default en-US."
                     }
                   },
                   "required": [
@@ -1304,6 +1340,18 @@ export const pageSchemas: Record<string, unknown> = {
                     "pauseOnHover": {
                       "type": "boolean",
                       "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    },
+                    "locale": {
+                      "anyOf": [
+                        {
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 35
+                        }
+                      ],
+                      "description": "countUp: how numbers are grouped and parsed (page = the page language, or a tag like de-DE); default en-US."
                     }
                   },
                   "required": [
@@ -1475,6 +1523,18 @@ export const pageSchemas: Record<string, unknown> = {
                     "pauseOnHover": {
                       "type": "boolean",
                       "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    },
+                    "locale": {
+                      "anyOf": [
+                        {
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 35
+                        }
+                      ],
+                      "description": "countUp: how numbers are grouped and parsed (page = the page language, or a tag like de-DE); default en-US."
                     }
                   },
                   "required": [
@@ -1646,6 +1706,18 @@ export const pageSchemas: Record<string, unknown> = {
                     "pauseOnHover": {
                       "type": "boolean",
                       "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    },
+                    "locale": {
+                      "anyOf": [
+                        {
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 35
+                        }
+                      ],
+                      "description": "countUp: how numbers are grouped and parsed (page = the page language, or a tag like de-DE); default en-US."
                     }
                   },
                   "required": [
@@ -1817,6 +1889,18 @@ export const pageSchemas: Record<string, unknown> = {
                     "pauseOnHover": {
                       "type": "boolean",
                       "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    },
+                    "locale": {
+                      "anyOf": [
+                        {
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 35
+                        }
+                      ],
+                      "description": "countUp: how numbers are grouped and parsed (page = the page language, or a tag like de-DE); default en-US."
                     }
                   },
                   "required": [
@@ -1988,6 +2072,18 @@ export const pageSchemas: Record<string, unknown> = {
                     "pauseOnHover": {
                       "type": "boolean",
                       "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    },
+                    "locale": {
+                      "anyOf": [
+                        {
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 35
+                        }
+                      ],
+                      "description": "countUp: how numbers are grouped and parsed (page = the page language, or a tag like de-DE); default en-US."
                     }
                   },
                   "required": [
@@ -2159,6 +2255,18 @@ export const pageSchemas: Record<string, unknown> = {
                     "pauseOnHover": {
                       "type": "boolean",
                       "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    },
+                    "locale": {
+                      "anyOf": [
+                        {
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 35
+                        }
+                      ],
+                      "description": "countUp: how numbers are grouped and parsed (page = the page language, or a tag like de-DE); default en-US."
                     }
                   },
                   "required": [
@@ -2330,6 +2438,18 @@ export const pageSchemas: Record<string, unknown> = {
                     "pauseOnHover": {
                       "type": "boolean",
                       "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    },
+                    "locale": {
+                      "anyOf": [
+                        {
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 35
+                        }
+                      ],
+                      "description": "countUp: how numbers are grouped and parsed (page = the page language, or a tag like de-DE); default en-US."
                     }
                   },
                   "required": [
@@ -2501,6 +2621,18 @@ export const pageSchemas: Record<string, unknown> = {
                     "pauseOnHover": {
                       "type": "boolean",
                       "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    },
+                    "locale": {
+                      "anyOf": [
+                        {
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 35
+                        }
+                      ],
+                      "description": "countUp: how numbers are grouped and parsed (page = the page language, or a tag like de-DE); default en-US."
                     }
                   },
                   "required": [
@@ -2672,6 +2804,18 @@ export const pageSchemas: Record<string, unknown> = {
                     "pauseOnHover": {
                       "type": "boolean",
                       "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    },
+                    "locale": {
+                      "anyOf": [
+                        {
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 35
+                        }
+                      ],
+                      "description": "countUp: how numbers are grouped and parsed (page = the page language, or a tag like de-DE); default en-US."
                     }
                   },
                   "required": [
@@ -2843,6 +2987,18 @@ export const pageSchemas: Record<string, unknown> = {
                     "pauseOnHover": {
                       "type": "boolean",
                       "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    },
+                    "locale": {
+                      "anyOf": [
+                        {
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 35
+                        }
+                      ],
+                      "description": "countUp: how numbers are grouped and parsed (page = the page language, or a tag like de-DE); default en-US."
                     }
                   },
                   "required": [
@@ -3014,6 +3170,18 @@ export const pageSchemas: Record<string, unknown> = {
                     "pauseOnHover": {
                       "type": "boolean",
                       "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    },
+                    "locale": {
+                      "anyOf": [
+                        {
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 35
+                        }
+                      ],
+                      "description": "countUp: how numbers are grouped and parsed (page = the page language, or a tag like de-DE); default en-US."
                     }
                   },
                   "required": [
@@ -3185,6 +3353,18 @@ export const pageSchemas: Record<string, unknown> = {
                     "pauseOnHover": {
                       "type": "boolean",
                       "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    },
+                    "locale": {
+                      "anyOf": [
+                        {
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 35
+                        }
+                      ],
+                      "description": "countUp: how numbers are grouped and parsed (page = the page language, or a tag like de-DE); default en-US."
                     }
                   },
                   "required": [
@@ -3356,6 +3536,18 @@ export const pageSchemas: Record<string, unknown> = {
                     "pauseOnHover": {
                       "type": "boolean",
                       "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    },
+                    "locale": {
+                      "anyOf": [
+                        {
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 35
+                        }
+                      ],
+                      "description": "countUp: how numbers are grouped and parsed (page = the page language, or a tag like de-DE); default en-US."
                     }
                   },
                   "required": [
@@ -3527,6 +3719,18 @@ export const pageSchemas: Record<string, unknown> = {
                     "pauseOnHover": {
                       "type": "boolean",
                       "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    },
+                    "locale": {
+                      "anyOf": [
+                        {
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 35
+                        }
+                      ],
+                      "description": "countUp: how numbers are grouped and parsed (page = the page language, or a tag like de-DE); default en-US."
                     }
                   },
                   "required": [
@@ -3782,6 +3986,16 @@ export const pageSchemas: Record<string, unknown> = {
                           "100"
                         ],
                         "description": "Disabled opacity (%)"
+                      },
+                      "dateFormat": {
+                        "type": "string",
+                        "enum": [
+                          "D MMM YYYY",
+                          "MMM D, YYYY",
+                          "YYYY-MM-DD",
+                          "D.M.YYYY"
+                        ],
+                        "description": "Date format (feeds and posts)"
                       }
                     },
                     "additionalProperties": false
@@ -4201,6 +4415,15 @@ export const pageSchemas: Record<string, unknown> = {
                         ],
                         "description": "Link blocks use this hover/press too"
                       },
+                      "feedbackStyle": {
+                        "type": "string",
+                        "enum": [
+                          "overlay",
+                          "replaceText",
+                          "toast"
+                        ],
+                        "description": "Link \"Copied\" feedback"
+                      },
                       "pressScale": {
                         "type": "integer",
                         "minimum": 90,
@@ -4212,6 +4435,26 @@ export const pageSchemas: Record<string, unknown> = {
                         "minimum": 0,
                         "maximum": 600,
                         "description": "Hover/press transition (ms, 0 to 600)"
+                      },
+                      "transitionEase": {
+                        "type": "string",
+                        "enum": [
+                          "ease",
+                          "ease-out",
+                          "ease-in-out",
+                          "linear",
+                          "spring"
+                        ],
+                        "description": "Hover/press easing"
+                      },
+                      "loadingStyle": {
+                        "type": "string",
+                        "enum": [
+                          "text",
+                          "spinner",
+                          "spinner+text"
+                        ],
+                        "description": "While submitting"
                       },
                       "fontSize": {
                         "type": "integer",
@@ -4261,6 +4504,24 @@ export const pageSchemas: Record<string, unknown> = {
                         "minimum": -2,
                         "maximum": 8,
                         "description": "Focus ring offset (px, -2 to 8)"
+                      },
+                      "focusStyle": {
+                        "type": "string",
+                        "enum": [
+                          "app",
+                          "accent",
+                          "ring",
+                          "glow"
+                        ],
+                        "description": "Focus ring style (app = the built-in indigo)"
+                      },
+                      "focusOnClick": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Show the focus ring on click too (not only keyboard)"
                       },
                       "selectionBg": {
                         "type": "string",
@@ -4681,6 +4942,12 @@ export const pageSchemas: Record<string, unknown> = {
                         ],
                         "description": "Modal entrance"
                       },
+                      "modalMs": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 800,
+                        "description": "Modal entrance duration (ms, 0 to 800)"
+                      },
                       "toastBg": {
                         "type": "string",
                         "maxLength": 120,
@@ -4701,6 +4968,43 @@ export const pageSchemas: Record<string, unknown> = {
                         "maximum": 32,
                         "description": "Toast radius (px, 0 to 32)"
                       },
+                      "toastPosition": {
+                        "type": "string",
+                        "enum": [
+                          "bottom",
+                          "top",
+                          "bottom-left",
+                          "bottom-right",
+                          "top-right"
+                        ],
+                        "description": "Toast position"
+                      },
+                      "toastOffset": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 96,
+                        "description": "Toast distance from the screen edge (px, 0 to 96)"
+                      },
+                      "toastDurationMs": {
+                        "type": "integer",
+                        "minimum": 1000,
+                        "maximum": 15000,
+                        "description": "Toast shows for (ms, 1000 to 15000)"
+                      },
+                      "toastErrorBg": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Error toast background (unset = the error colour)"
+                      },
+                      "toastErrorText": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Error toast text"
+                      },
                       "skeletonBase": {
                         "type": "string",
                         "maxLength": 120,
@@ -4720,6 +5024,31 @@ export const pageSchemas: Record<string, unknown> = {
                         "minimum": 0,
                         "maximum": 32,
                         "description": "Loading shimmer radius (px, 0 to 32)"
+                      },
+                      "skeletonStyle": {
+                        "type": "string",
+                        "enum": [
+                          "shimmer",
+                          "pulse",
+                          "static"
+                        ],
+                        "description": "Loading placeholder animation"
+                      },
+                      "skeletonMs": {
+                        "type": "integer",
+                        "minimum": 600,
+                        "maximum": 4000,
+                        "description": "Loading placeholder cycle (ms, 600 to 4000)"
+                      },
+                      "cardHover": {
+                        "type": "string",
+                        "enum": [
+                          "ring",
+                          "lift",
+                          "shadow",
+                          "none"
+                        ],
+                        "description": "Card hover"
                       }
                     },
                     "additionalProperties": false
@@ -4992,6 +5321,168 @@ export const pageSchemas: Record<string, unknown> = {
                           "square"
                         ],
                         "description": "Stepper (- / +) buttons"
+                      },
+                      "weekStart": {
+                        "type": "string",
+                        "enum": [
+                          "monday",
+                          "sunday",
+                          "saturday",
+                          "tuesday",
+                          "wednesday",
+                          "thursday",
+                          "friday",
+                          "locale"
+                        ],
+                        "description": "Calendar week starts on"
+                      },
+                      "clock": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "12h",
+                          "24h"
+                        ],
+                        "description": "Times as"
+                      },
+                      "orderTheme": {
+                        "type": "string",
+                        "enum": [
+                          "platform",
+                          "creator"
+                        ],
+                        "description": "Order and member pages look"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "sheet": {
+                    "type": "object",
+                    "properties": {
+                      "position": {
+                        "type": "string",
+                        "enum": [
+                          "center",
+                          "bottom",
+                          "auto"
+                        ],
+                        "description": "Position"
+                      },
+                      "maxWidth": {
+                        "type": "integer",
+                        "minimum": 320,
+                        "maximum": 768,
+                        "description": "Max width (px, 320 to 768)"
+                      },
+                      "padding": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48,
+                        "description": "Padding (px, 0 to 48)"
+                      },
+                      "closeOnBackdrop": {
+                        "type": "string",
+                        "enum": [
+                          "on",
+                          "off"
+                        ],
+                        "description": "Tap outside closes"
+                      },
+                      "swipeToClose": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Swipe down closes (bottom sheets)"
+                      },
+                      "closeIcon": {
+                        "type": "string",
+                        "enum": [
+                          "x",
+                          "times",
+                          "chevron",
+                          "arrow"
+                        ],
+                        "description": "Close icon"
+                      },
+                      "closeStyle": {
+                        "type": "string",
+                        "enum": [
+                          "ghost",
+                          "filled"
+                        ],
+                        "description": "Close button"
+                      },
+                      "titleSize": {
+                        "type": "string",
+                        "enum": [
+                          "sm",
+                          "md",
+                          "lg"
+                        ],
+                        "description": "Title size"
+                      },
+                      "showHandle": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Drag handle on bottom sheets"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "behaviour": {
+                    "type": "object",
+                    "properties": {
+                      "smoothScroll": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Smooth scrolling to sections (never under reduced motion)"
+                      },
+                      "anchorOffset": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 200,
+                        "description": "Space kept above a section jumped to (clears sticky bars) (px, 0 to 200)"
+                      },
+                      "scrollSnap": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "proximity",
+                          "mandatory"
+                        ],
+                        "description": "Snap the page to blocks while scrolling"
+                      },
+                      "snapAlign": {
+                        "type": "string",
+                        "enum": [
+                          "start",
+                          "center"
+                        ],
+                        "description": "Blocks snap to"
+                      },
+                      "accordionExclusive": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Opening a folder link closes the others"
+                      },
+                      "inAppBrowserEscape": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "prompt"
+                        ],
+                        "description": "Instagram/TikTok in-app browser: prompt to open in the real browser"
                       }
                     },
                     "additionalProperties": false
@@ -5018,6 +5509,49 @@ export const pageSchemas: Record<string, unknown> = {
                           "800"
                         ],
                         "description": "Entrance duration (ms)"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "disclosure": {
+                    "type": "object",
+                    "properties": {
+                      "openAnimation": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "height",
+                          "fade"
+                        ],
+                        "description": "Expand animation"
+                      },
+                      "openMs": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 600,
+                        "description": "Expand duration (ms, 0 to 600)"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "motion": {
+                    "type": "object",
+                    "properties": {
+                      "uiEase": {
+                        "type": "string",
+                        "enum": [
+                          "standard",
+                          "snappy",
+                          "smooth",
+                          "linear"
+                        ],
+                        "description": "UI easing"
+                      },
+                      "uiSpeed": {
+                        "type": "integer",
+                        "minimum": 50,
+                        "maximum": 200,
+                        "description": "UI animation duration (% of built-in) (%, 50 to 200)"
                       }
                     },
                     "additionalProperties": false
@@ -5119,6 +5653,38 @@ export const pageSchemas: Record<string, unknown> = {
                           "center"
                         ],
                         "description": "Short pages sit"
+                      },
+                      "bottomZoneGap": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 160,
+                        "description": "Space above the bottom blocks (px, 0 to 160)"
+                      },
+                      "bottomZoneItemGap": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48,
+                        "description": "Gap between the bottom blocks (px, 0 to 48)"
+                      },
+                      "cornerInset": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48,
+                        "description": "Corner blocks: distance from the edge (px, 0 to 48)"
+                      },
+                      "cornerGap": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 24,
+                        "description": "Corner blocks: gap between them (px, 0 to 24)"
+                      },
+                      "cornerAnchor": {
+                        "type": "string",
+                        "enum": [
+                          "viewport",
+                          "column"
+                        ],
+                        "description": "Corner blocks line up with"
                       }
                     },
                     "additionalProperties": false
@@ -5166,6 +5732,46 @@ export const pageSchemas: Record<string, unknown> = {
                           "on"
                         ],
                         "description": "Jump menu highlights the section in view"
+                      },
+                      "overflowMobile": {
+                        "type": "string",
+                        "enum": [
+                          "scroll",
+                          "wrap"
+                        ],
+                        "description": "Jump menu on phones (default scroll)"
+                      },
+                      "overflowDesktop": {
+                        "type": "string",
+                        "enum": [
+                          "scroll",
+                          "wrap"
+                        ],
+                        "description": "Jump menu on desktop (default wrap)"
+                      },
+                      "align": {
+                        "type": "string",
+                        "enum": [
+                          "start",
+                          "center",
+                          "end"
+                        ],
+                        "description": "Jump menu alignment (default centre on desktop)"
+                      },
+                      "stickyOffset": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 160,
+                        "description": "Jump menu: distance from the top while sticky (px, 0 to 160)"
+                      },
+                      "stickyBackground": {
+                        "type": "string",
+                        "enum": [
+                          "blur",
+                          "solid",
+                          "none"
+                        ],
+                        "description": "Jump menu: background while sticky"
                       }
                     },
                     "additionalProperties": false
@@ -5486,6 +6092,36 @@ export const pageSchemas: Record<string, unknown> = {
                         "maxLength": 200,
                         "description": "Default: “Close”"
                       },
+                      "search": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Search…”"
+                      },
+                      "copied": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Copied!”"
+                      },
+                      "linkCopied": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Link copied!”"
+                      },
+                      "lockWrong": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “That password is not correct.”"
+                      },
+                      "previewCheckoutOff": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Checkout is off in previews.”"
+                      },
+                      "monthsShort": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec”"
+                      },
                       "verified": {
                         "type": "string",
                         "maxLength": 200,
@@ -5665,6 +6301,21 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "string",
                         "maxLength": 200,
                         "description": "Default: “Switch”"
+                      },
+                      "inAppPrompt": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “For the best experience, open this page in your browser.”"
+                      },
+                      "inAppOpen": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Open in browser”"
+                      },
+                      "inAppCopied": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Link copied. Paste it in your browser.”"
                       },
                       "previewBanner": {
                         "type": "string",
@@ -6327,6 +6978,16 @@ export const pageSchemas: Record<string, unknown> = {
                           "100"
                         ],
                         "description": "Disabled opacity (%)"
+                      },
+                      "dateFormat": {
+                        "type": "string",
+                        "enum": [
+                          "D MMM YYYY",
+                          "MMM D, YYYY",
+                          "YYYY-MM-DD",
+                          "D.M.YYYY"
+                        ],
+                        "description": "Date format (feeds and posts)"
                       }
                     },
                     "additionalProperties": false
@@ -6746,6 +7407,15 @@ export const pageSchemas: Record<string, unknown> = {
                         ],
                         "description": "Link blocks use this hover/press too"
                       },
+                      "feedbackStyle": {
+                        "type": "string",
+                        "enum": [
+                          "overlay",
+                          "replaceText",
+                          "toast"
+                        ],
+                        "description": "Link \"Copied\" feedback"
+                      },
                       "pressScale": {
                         "type": "integer",
                         "minimum": 90,
@@ -6757,6 +7427,26 @@ export const pageSchemas: Record<string, unknown> = {
                         "minimum": 0,
                         "maximum": 600,
                         "description": "Hover/press transition (ms, 0 to 600)"
+                      },
+                      "transitionEase": {
+                        "type": "string",
+                        "enum": [
+                          "ease",
+                          "ease-out",
+                          "ease-in-out",
+                          "linear",
+                          "spring"
+                        ],
+                        "description": "Hover/press easing"
+                      },
+                      "loadingStyle": {
+                        "type": "string",
+                        "enum": [
+                          "text",
+                          "spinner",
+                          "spinner+text"
+                        ],
+                        "description": "While submitting"
                       },
                       "fontSize": {
                         "type": "integer",
@@ -6806,6 +7496,24 @@ export const pageSchemas: Record<string, unknown> = {
                         "minimum": -2,
                         "maximum": 8,
                         "description": "Focus ring offset (px, -2 to 8)"
+                      },
+                      "focusStyle": {
+                        "type": "string",
+                        "enum": [
+                          "app",
+                          "accent",
+                          "ring",
+                          "glow"
+                        ],
+                        "description": "Focus ring style (app = the built-in indigo)"
+                      },
+                      "focusOnClick": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Show the focus ring on click too (not only keyboard)"
                       },
                       "selectionBg": {
                         "type": "string",
@@ -7226,6 +7934,12 @@ export const pageSchemas: Record<string, unknown> = {
                         ],
                         "description": "Modal entrance"
                       },
+                      "modalMs": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 800,
+                        "description": "Modal entrance duration (ms, 0 to 800)"
+                      },
                       "toastBg": {
                         "type": "string",
                         "maxLength": 120,
@@ -7246,6 +7960,43 @@ export const pageSchemas: Record<string, unknown> = {
                         "maximum": 32,
                         "description": "Toast radius (px, 0 to 32)"
                       },
+                      "toastPosition": {
+                        "type": "string",
+                        "enum": [
+                          "bottom",
+                          "top",
+                          "bottom-left",
+                          "bottom-right",
+                          "top-right"
+                        ],
+                        "description": "Toast position"
+                      },
+                      "toastOffset": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 96,
+                        "description": "Toast distance from the screen edge (px, 0 to 96)"
+                      },
+                      "toastDurationMs": {
+                        "type": "integer",
+                        "minimum": 1000,
+                        "maximum": 15000,
+                        "description": "Toast shows for (ms, 1000 to 15000)"
+                      },
+                      "toastErrorBg": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Error toast background (unset = the error colour)"
+                      },
+                      "toastErrorText": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Error toast text"
+                      },
                       "skeletonBase": {
                         "type": "string",
                         "maxLength": 120,
@@ -7265,6 +8016,31 @@ export const pageSchemas: Record<string, unknown> = {
                         "minimum": 0,
                         "maximum": 32,
                         "description": "Loading shimmer radius (px, 0 to 32)"
+                      },
+                      "skeletonStyle": {
+                        "type": "string",
+                        "enum": [
+                          "shimmer",
+                          "pulse",
+                          "static"
+                        ],
+                        "description": "Loading placeholder animation"
+                      },
+                      "skeletonMs": {
+                        "type": "integer",
+                        "minimum": 600,
+                        "maximum": 4000,
+                        "description": "Loading placeholder cycle (ms, 600 to 4000)"
+                      },
+                      "cardHover": {
+                        "type": "string",
+                        "enum": [
+                          "ring",
+                          "lift",
+                          "shadow",
+                          "none"
+                        ],
+                        "description": "Card hover"
                       }
                     },
                     "additionalProperties": false
@@ -7537,6 +8313,168 @@ export const pageSchemas: Record<string, unknown> = {
                           "square"
                         ],
                         "description": "Stepper (- / +) buttons"
+                      },
+                      "weekStart": {
+                        "type": "string",
+                        "enum": [
+                          "monday",
+                          "sunday",
+                          "saturday",
+                          "tuesday",
+                          "wednesday",
+                          "thursday",
+                          "friday",
+                          "locale"
+                        ],
+                        "description": "Calendar week starts on"
+                      },
+                      "clock": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "12h",
+                          "24h"
+                        ],
+                        "description": "Times as"
+                      },
+                      "orderTheme": {
+                        "type": "string",
+                        "enum": [
+                          "platform",
+                          "creator"
+                        ],
+                        "description": "Order and member pages look"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "sheet": {
+                    "type": "object",
+                    "properties": {
+                      "position": {
+                        "type": "string",
+                        "enum": [
+                          "center",
+                          "bottom",
+                          "auto"
+                        ],
+                        "description": "Position"
+                      },
+                      "maxWidth": {
+                        "type": "integer",
+                        "minimum": 320,
+                        "maximum": 768,
+                        "description": "Max width (px, 320 to 768)"
+                      },
+                      "padding": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48,
+                        "description": "Padding (px, 0 to 48)"
+                      },
+                      "closeOnBackdrop": {
+                        "type": "string",
+                        "enum": [
+                          "on",
+                          "off"
+                        ],
+                        "description": "Tap outside closes"
+                      },
+                      "swipeToClose": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Swipe down closes (bottom sheets)"
+                      },
+                      "closeIcon": {
+                        "type": "string",
+                        "enum": [
+                          "x",
+                          "times",
+                          "chevron",
+                          "arrow"
+                        ],
+                        "description": "Close icon"
+                      },
+                      "closeStyle": {
+                        "type": "string",
+                        "enum": [
+                          "ghost",
+                          "filled"
+                        ],
+                        "description": "Close button"
+                      },
+                      "titleSize": {
+                        "type": "string",
+                        "enum": [
+                          "sm",
+                          "md",
+                          "lg"
+                        ],
+                        "description": "Title size"
+                      },
+                      "showHandle": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Drag handle on bottom sheets"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "behaviour": {
+                    "type": "object",
+                    "properties": {
+                      "smoothScroll": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Smooth scrolling to sections (never under reduced motion)"
+                      },
+                      "anchorOffset": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 200,
+                        "description": "Space kept above a section jumped to (clears sticky bars) (px, 0 to 200)"
+                      },
+                      "scrollSnap": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "proximity",
+                          "mandatory"
+                        ],
+                        "description": "Snap the page to blocks while scrolling"
+                      },
+                      "snapAlign": {
+                        "type": "string",
+                        "enum": [
+                          "start",
+                          "center"
+                        ],
+                        "description": "Blocks snap to"
+                      },
+                      "accordionExclusive": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Opening a folder link closes the others"
+                      },
+                      "inAppBrowserEscape": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "prompt"
+                        ],
+                        "description": "Instagram/TikTok in-app browser: prompt to open in the real browser"
                       }
                     },
                     "additionalProperties": false
@@ -7563,6 +8501,49 @@ export const pageSchemas: Record<string, unknown> = {
                           "800"
                         ],
                         "description": "Entrance duration (ms)"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "disclosure": {
+                    "type": "object",
+                    "properties": {
+                      "openAnimation": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "height",
+                          "fade"
+                        ],
+                        "description": "Expand animation"
+                      },
+                      "openMs": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 600,
+                        "description": "Expand duration (ms, 0 to 600)"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "motion": {
+                    "type": "object",
+                    "properties": {
+                      "uiEase": {
+                        "type": "string",
+                        "enum": [
+                          "standard",
+                          "snappy",
+                          "smooth",
+                          "linear"
+                        ],
+                        "description": "UI easing"
+                      },
+                      "uiSpeed": {
+                        "type": "integer",
+                        "minimum": 50,
+                        "maximum": 200,
+                        "description": "UI animation duration (% of built-in) (%, 50 to 200)"
                       }
                     },
                     "additionalProperties": false
@@ -7664,6 +8645,38 @@ export const pageSchemas: Record<string, unknown> = {
                           "center"
                         ],
                         "description": "Short pages sit"
+                      },
+                      "bottomZoneGap": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 160,
+                        "description": "Space above the bottom blocks (px, 0 to 160)"
+                      },
+                      "bottomZoneItemGap": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48,
+                        "description": "Gap between the bottom blocks (px, 0 to 48)"
+                      },
+                      "cornerInset": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48,
+                        "description": "Corner blocks: distance from the edge (px, 0 to 48)"
+                      },
+                      "cornerGap": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 24,
+                        "description": "Corner blocks: gap between them (px, 0 to 24)"
+                      },
+                      "cornerAnchor": {
+                        "type": "string",
+                        "enum": [
+                          "viewport",
+                          "column"
+                        ],
+                        "description": "Corner blocks line up with"
                       }
                     },
                     "additionalProperties": false
@@ -7711,6 +8724,46 @@ export const pageSchemas: Record<string, unknown> = {
                           "on"
                         ],
                         "description": "Jump menu highlights the section in view"
+                      },
+                      "overflowMobile": {
+                        "type": "string",
+                        "enum": [
+                          "scroll",
+                          "wrap"
+                        ],
+                        "description": "Jump menu on phones (default scroll)"
+                      },
+                      "overflowDesktop": {
+                        "type": "string",
+                        "enum": [
+                          "scroll",
+                          "wrap"
+                        ],
+                        "description": "Jump menu on desktop (default wrap)"
+                      },
+                      "align": {
+                        "type": "string",
+                        "enum": [
+                          "start",
+                          "center",
+                          "end"
+                        ],
+                        "description": "Jump menu alignment (default centre on desktop)"
+                      },
+                      "stickyOffset": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 160,
+                        "description": "Jump menu: distance from the top while sticky (px, 0 to 160)"
+                      },
+                      "stickyBackground": {
+                        "type": "string",
+                        "enum": [
+                          "blur",
+                          "solid",
+                          "none"
+                        ],
+                        "description": "Jump menu: background while sticky"
                       }
                     },
                     "additionalProperties": false
@@ -8031,6 +9084,36 @@ export const pageSchemas: Record<string, unknown> = {
                         "maxLength": 200,
                         "description": "Default: “Close”"
                       },
+                      "search": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Search…”"
+                      },
+                      "copied": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Copied!”"
+                      },
+                      "linkCopied": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Link copied!”"
+                      },
+                      "lockWrong": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “That password is not correct.”"
+                      },
+                      "previewCheckoutOff": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Checkout is off in previews.”"
+                      },
+                      "monthsShort": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec”"
+                      },
                       "verified": {
                         "type": "string",
                         "maxLength": 200,
@@ -8210,6 +9293,21 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "string",
                         "maxLength": 200,
                         "description": "Default: “Switch”"
+                      },
+                      "inAppPrompt": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “For the best experience, open this page in your browser.”"
+                      },
+                      "inAppOpen": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Open in browser”"
+                      },
+                      "inAppCopied": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Link copied. Paste it in your browser.”"
                       },
                       "previewBanner": {
                         "type": "string",
@@ -8758,6 +9856,16 @@ export const pageSchemas: Record<string, unknown> = {
                   "100"
                 ],
                 "description": "Disabled opacity (%)"
+              },
+              "dateFormat": {
+                "type": "string",
+                "enum": [
+                  "D MMM YYYY",
+                  "MMM D, YYYY",
+                  "YYYY-MM-DD",
+                  "D.M.YYYY"
+                ],
+                "description": "Date format (feeds and posts)"
               }
             },
             "additionalProperties": false
@@ -9177,6 +10285,15 @@ export const pageSchemas: Record<string, unknown> = {
                 ],
                 "description": "Link blocks use this hover/press too"
               },
+              "feedbackStyle": {
+                "type": "string",
+                "enum": [
+                  "overlay",
+                  "replaceText",
+                  "toast"
+                ],
+                "description": "Link \"Copied\" feedback"
+              },
               "pressScale": {
                 "type": "integer",
                 "minimum": 90,
@@ -9188,6 +10305,26 @@ export const pageSchemas: Record<string, unknown> = {
                 "minimum": 0,
                 "maximum": 600,
                 "description": "Hover/press transition (ms, 0 to 600)"
+              },
+              "transitionEase": {
+                "type": "string",
+                "enum": [
+                  "ease",
+                  "ease-out",
+                  "ease-in-out",
+                  "linear",
+                  "spring"
+                ],
+                "description": "Hover/press easing"
+              },
+              "loadingStyle": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "spinner",
+                  "spinner+text"
+                ],
+                "description": "While submitting"
               },
               "fontSize": {
                 "type": "integer",
@@ -9237,6 +10374,24 @@ export const pageSchemas: Record<string, unknown> = {
                 "minimum": -2,
                 "maximum": 8,
                 "description": "Focus ring offset (px, -2 to 8)"
+              },
+              "focusStyle": {
+                "type": "string",
+                "enum": [
+                  "app",
+                  "accent",
+                  "ring",
+                  "glow"
+                ],
+                "description": "Focus ring style (app = the built-in indigo)"
+              },
+              "focusOnClick": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "on"
+                ],
+                "description": "Show the focus ring on click too (not only keyboard)"
               },
               "selectionBg": {
                 "type": "string",
@@ -9657,6 +10812,12 @@ export const pageSchemas: Record<string, unknown> = {
                 ],
                 "description": "Modal entrance"
               },
+              "modalMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 800,
+                "description": "Modal entrance duration (ms, 0 to 800)"
+              },
               "toastBg": {
                 "type": "string",
                 "maxLength": 120,
@@ -9677,6 +10838,43 @@ export const pageSchemas: Record<string, unknown> = {
                 "maximum": 32,
                 "description": "Toast radius (px, 0 to 32)"
               },
+              "toastPosition": {
+                "type": "string",
+                "enum": [
+                  "bottom",
+                  "top",
+                  "bottom-left",
+                  "bottom-right",
+                  "top-right"
+                ],
+                "description": "Toast position"
+              },
+              "toastOffset": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 96,
+                "description": "Toast distance from the screen edge (px, 0 to 96)"
+              },
+              "toastDurationMs": {
+                "type": "integer",
+                "minimum": 1000,
+                "maximum": 15000,
+                "description": "Toast shows for (ms, 1000 to 15000)"
+              },
+              "toastErrorBg": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "Error toast background (unset = the error colour)"
+              },
+              "toastErrorText": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "Error toast text"
+              },
               "skeletonBase": {
                 "type": "string",
                 "maxLength": 120,
@@ -9696,6 +10894,31 @@ export const pageSchemas: Record<string, unknown> = {
                 "minimum": 0,
                 "maximum": 32,
                 "description": "Loading shimmer radius (px, 0 to 32)"
+              },
+              "skeletonStyle": {
+                "type": "string",
+                "enum": [
+                  "shimmer",
+                  "pulse",
+                  "static"
+                ],
+                "description": "Loading placeholder animation"
+              },
+              "skeletonMs": {
+                "type": "integer",
+                "minimum": 600,
+                "maximum": 4000,
+                "description": "Loading placeholder cycle (ms, 600 to 4000)"
+              },
+              "cardHover": {
+                "type": "string",
+                "enum": [
+                  "ring",
+                  "lift",
+                  "shadow",
+                  "none"
+                ],
+                "description": "Card hover"
               }
             },
             "additionalProperties": false
@@ -9968,6 +11191,168 @@ export const pageSchemas: Record<string, unknown> = {
                   "square"
                 ],
                 "description": "Stepper (- / +) buttons"
+              },
+              "weekStart": {
+                "type": "string",
+                "enum": [
+                  "monday",
+                  "sunday",
+                  "saturday",
+                  "tuesday",
+                  "wednesday",
+                  "thursday",
+                  "friday",
+                  "locale"
+                ],
+                "description": "Calendar week starts on"
+              },
+              "clock": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "12h",
+                  "24h"
+                ],
+                "description": "Times as"
+              },
+              "orderTheme": {
+                "type": "string",
+                "enum": [
+                  "platform",
+                  "creator"
+                ],
+                "description": "Order and member pages look"
+              }
+            },
+            "additionalProperties": false
+          },
+          "sheet": {
+            "type": "object",
+            "properties": {
+              "position": {
+                "type": "string",
+                "enum": [
+                  "center",
+                  "bottom",
+                  "auto"
+                ],
+                "description": "Position"
+              },
+              "maxWidth": {
+                "type": "integer",
+                "minimum": 320,
+                "maximum": 768,
+                "description": "Max width (px, 320 to 768)"
+              },
+              "padding": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 48,
+                "description": "Padding (px, 0 to 48)"
+              },
+              "closeOnBackdrop": {
+                "type": "string",
+                "enum": [
+                  "on",
+                  "off"
+                ],
+                "description": "Tap outside closes"
+              },
+              "swipeToClose": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "on"
+                ],
+                "description": "Swipe down closes (bottom sheets)"
+              },
+              "closeIcon": {
+                "type": "string",
+                "enum": [
+                  "x",
+                  "times",
+                  "chevron",
+                  "arrow"
+                ],
+                "description": "Close icon"
+              },
+              "closeStyle": {
+                "type": "string",
+                "enum": [
+                  "ghost",
+                  "filled"
+                ],
+                "description": "Close button"
+              },
+              "titleSize": {
+                "type": "string",
+                "enum": [
+                  "sm",
+                  "md",
+                  "lg"
+                ],
+                "description": "Title size"
+              },
+              "showHandle": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "on"
+                ],
+                "description": "Drag handle on bottom sheets"
+              }
+            },
+            "additionalProperties": false
+          },
+          "behaviour": {
+            "type": "object",
+            "properties": {
+              "smoothScroll": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "on"
+                ],
+                "description": "Smooth scrolling to sections (never under reduced motion)"
+              },
+              "anchorOffset": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 200,
+                "description": "Space kept above a section jumped to (clears sticky bars) (px, 0 to 200)"
+              },
+              "scrollSnap": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "proximity",
+                  "mandatory"
+                ],
+                "description": "Snap the page to blocks while scrolling"
+              },
+              "snapAlign": {
+                "type": "string",
+                "enum": [
+                  "start",
+                  "center"
+                ],
+                "description": "Blocks snap to"
+              },
+              "accordionExclusive": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "on"
+                ],
+                "description": "Opening a folder link closes the others"
+              },
+              "inAppBrowserEscape": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "prompt"
+                ],
+                "description": "Instagram/TikTok in-app browser: prompt to open in the real browser"
               }
             },
             "additionalProperties": false
@@ -9994,6 +11379,49 @@ export const pageSchemas: Record<string, unknown> = {
                   "800"
                 ],
                 "description": "Entrance duration (ms)"
+              }
+            },
+            "additionalProperties": false
+          },
+          "disclosure": {
+            "type": "object",
+            "properties": {
+              "openAnimation": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "height",
+                  "fade"
+                ],
+                "description": "Expand animation"
+              },
+              "openMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 600,
+                "description": "Expand duration (ms, 0 to 600)"
+              }
+            },
+            "additionalProperties": false
+          },
+          "motion": {
+            "type": "object",
+            "properties": {
+              "uiEase": {
+                "type": "string",
+                "enum": [
+                  "standard",
+                  "snappy",
+                  "smooth",
+                  "linear"
+                ],
+                "description": "UI easing"
+              },
+              "uiSpeed": {
+                "type": "integer",
+                "minimum": 50,
+                "maximum": 200,
+                "description": "UI animation duration (% of built-in) (%, 50 to 200)"
               }
             },
             "additionalProperties": false
@@ -10095,6 +11523,38 @@ export const pageSchemas: Record<string, unknown> = {
                   "center"
                 ],
                 "description": "Short pages sit"
+              },
+              "bottomZoneGap": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 160,
+                "description": "Space above the bottom blocks (px, 0 to 160)"
+              },
+              "bottomZoneItemGap": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 48,
+                "description": "Gap between the bottom blocks (px, 0 to 48)"
+              },
+              "cornerInset": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 48,
+                "description": "Corner blocks: distance from the edge (px, 0 to 48)"
+              },
+              "cornerGap": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 24,
+                "description": "Corner blocks: gap between them (px, 0 to 24)"
+              },
+              "cornerAnchor": {
+                "type": "string",
+                "enum": [
+                  "viewport",
+                  "column"
+                ],
+                "description": "Corner blocks line up with"
               }
             },
             "additionalProperties": false
@@ -10142,6 +11602,46 @@ export const pageSchemas: Record<string, unknown> = {
                   "on"
                 ],
                 "description": "Jump menu highlights the section in view"
+              },
+              "overflowMobile": {
+                "type": "string",
+                "enum": [
+                  "scroll",
+                  "wrap"
+                ],
+                "description": "Jump menu on phones (default scroll)"
+              },
+              "overflowDesktop": {
+                "type": "string",
+                "enum": [
+                  "scroll",
+                  "wrap"
+                ],
+                "description": "Jump menu on desktop (default wrap)"
+              },
+              "align": {
+                "type": "string",
+                "enum": [
+                  "start",
+                  "center",
+                  "end"
+                ],
+                "description": "Jump menu alignment (default centre on desktop)"
+              },
+              "stickyOffset": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 160,
+                "description": "Jump menu: distance from the top while sticky (px, 0 to 160)"
+              },
+              "stickyBackground": {
+                "type": "string",
+                "enum": [
+                  "blur",
+                  "solid",
+                  "none"
+                ],
+                "description": "Jump menu: background while sticky"
               }
             },
             "additionalProperties": false
@@ -10462,6 +11962,36 @@ export const pageSchemas: Record<string, unknown> = {
                 "maxLength": 200,
                 "description": "Default: “Close”"
               },
+              "search": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Search…”"
+              },
+              "copied": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Copied!”"
+              },
+              "linkCopied": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Link copied!”"
+              },
+              "lockWrong": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “That password is not correct.”"
+              },
+              "previewCheckoutOff": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Checkout is off in previews.”"
+              },
+              "monthsShort": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec”"
+              },
               "verified": {
                 "type": "string",
                 "maxLength": 200,
@@ -10641,6 +12171,21 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "string",
                 "maxLength": 200,
                 "description": "Default: “Switch”"
+              },
+              "inAppPrompt": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “For the best experience, open this page in your browser.”"
+              },
+              "inAppOpen": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Open in browser”"
+              },
+              "inAppCopied": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Link copied. Paste it in your browser.”"
               },
               "previewBanner": {
                 "type": "string",
