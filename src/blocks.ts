@@ -89,6 +89,7 @@ export type ProfileHeaderSettings = {
   coverHeight?: number | null;
   coverHeightDesktop?: number | null;
   coverBleed?: boolean | null;
+  coverBleedMobile?: boolean | null;
   avatarOverlap?: number | null;
   coverAvatarAlign?: "center" | "left" | null;
   coverFocalX?: number | null;
@@ -245,6 +246,7 @@ export type LinkSettings = {
   entranceStagger?: number | null;
   idleEvery?: number | null;
   hover?: "none" | "lift" | "scale" | "tilt" | "magnetic" | "spotlight" | "color" | "iconSlide" | null;
+  themeHover?: "inherit" | "on" | "off" | null;
   press?: "none" | "shrink" | "ripple" | null;
   haptic?: boolean | null;
   clickEffect?: "none" | "confetti" | "emoji" | "check" | null;
@@ -2933,7 +2935,11 @@ export const blockTypes = [
         },
         "coverBleed": {
           "type": "boolean",
-          "description": "Cover banner runs to the page edges."
+          "description": "Cover banner runs to the page edges on desktop."
+        },
+        "coverBleedMobile": {
+          "type": "boolean",
+          "description": "Cover banner runs to the screen edges on phones."
         },
         "avatarOverlap": {
           "type": "integer",
@@ -3254,6 +3260,7 @@ export const blockTypes = [
       "coverHeight": 176,
       "coverHeightDesktop": 208,
       "coverBleed": true,
+      "coverBleedMobile": false,
       "coverAvatarAlign": "center",
       "coverFocalX": 50,
       "coverFocalY": 50,
@@ -4047,6 +4054,15 @@ export const blockTypes = [
             "iconSlide"
           ]
         },
+        "themeHover": {
+          "type": "string",
+          "enum": [
+            "inherit",
+            "on",
+            "off"
+          ],
+          "description": "Also use the theme's button hover/press (components.buttons hover, hoverBg, pressScale). inherit: follow components.buttons.linkHover (default off)."
+        },
         "press": {
           "type": "string",
           "enum": [
@@ -4557,6 +4573,7 @@ export const blockTypes = [
       "entranceStagger": 80,
       "idleEvery": 0,
       "hover": "scale",
+      "themeHover": "inherit",
       "press": "none",
       "haptic": false,
       "clickEffect": "none",
@@ -8763,11 +8780,11 @@ export const blockTypes = [
       "question": "What should I make next?",
       "options": [
         {
-          "id": "l7uem14u6r",
+          "id": "egwt1yeisb",
           "label": "This one"
         },
         {
-          "id": "bg6pbemqk6",
+          "id": "9cwp6j8rm5",
           "label": "That one"
         }
       ],

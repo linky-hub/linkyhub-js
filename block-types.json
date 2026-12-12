@@ -754,7 +754,11 @@
           },
           "coverBleed": {
             "type": "boolean",
-            "description": "Cover banner runs to the page edges."
+            "description": "Cover banner runs to the page edges on desktop."
+          },
+          "coverBleedMobile": {
+            "type": "boolean",
+            "description": "Cover banner runs to the screen edges on phones."
           },
           "avatarOverlap": {
             "type": "integer",
@@ -1075,6 +1079,7 @@
         "coverHeight": 176,
         "coverHeightDesktop": 208,
         "coverBleed": true,
+        "coverBleedMobile": false,
         "coverAvatarAlign": "center",
         "coverFocalX": 50,
         "coverFocalY": 50,
@@ -1868,6 +1873,15 @@
               "iconSlide"
             ]
           },
+          "themeHover": {
+            "type": "string",
+            "enum": [
+              "inherit",
+              "on",
+              "off"
+            ],
+            "description": "Also use the theme's button hover/press (components.buttons hover, hoverBg, pressScale). inherit: follow components.buttons.linkHover (default off)."
+          },
           "press": {
             "type": "string",
             "enum": [
@@ -2378,6 +2392,7 @@
         "entranceStagger": 80,
         "idleEvery": 0,
         "hover": "scale",
+        "themeHover": "inherit",
         "press": "none",
         "haptic": false,
         "clickEffect": "none",
@@ -6584,11 +6599,11 @@
         "question": "What should I make next?",
         "options": [
           {
-            "id": "l7uem14u6r",
+            "id": "egwt1yeisb",
             "label": "This one"
           },
           {
-            "id": "bg6pbemqk6",
+            "id": "9cwp6j8rm5",
             "label": "That one"
           }
         ],

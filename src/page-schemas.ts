@@ -4193,6 +4193,14 @@ export const pageSchemas: Record<string, unknown> = {
                         "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
                         "description": "Primary text on hover"
                       },
+                      "linkHover": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Link blocks use this hover/press too"
+                      },
                       "pressScale": {
                         "type": "integer",
                         "minimum": 90,
@@ -5908,6 +5916,16 @@ export const pageSchemas: Record<string, unknown> = {
                               "codes"
                             ],
                             "description": "Default pills."
+                          },
+                          "align": {
+                            "type": "string",
+                            "enum": [
+                              "auto",
+                              "left",
+                              "center",
+                              "right"
+                            ],
+                            "description": "Horizontal alignment. auto: in the page flow it follows the profile header (centred by default); pinned (top-right, floating) it stays in the right corner. Default auto."
                           },
                           "label": {
                             "type": "string",
@@ -6720,6 +6738,14 @@ export const pageSchemas: Record<string, unknown> = {
                         "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
                         "description": "Primary text on hover"
                       },
+                      "linkHover": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Link blocks use this hover/press too"
+                      },
                       "pressScale": {
                         "type": "integer",
                         "minimum": 90,
@@ -8436,6 +8462,16 @@ export const pageSchemas: Record<string, unknown> = {
                             ],
                             "description": "Default pills."
                           },
+                          "align": {
+                            "type": "string",
+                            "enum": [
+                              "auto",
+                              "left",
+                              "center",
+                              "right"
+                            ],
+                            "description": "Horizontal alignment. auto: in the page flow it follows the profile header (centred by default); pinned (top-right, floating) it stays in the right corner. Default auto."
+                          },
                           "label": {
                             "type": "string",
                             "enum": [
@@ -9132,6 +9168,14 @@ export const pageSchemas: Record<string, unknown> = {
                 "format": "color",
                 "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
                 "description": "Primary text on hover"
+              },
+              "linkHover": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "on"
+                ],
+                "description": "Link blocks use this hover/press too"
               },
               "pressScale": {
                 "type": "integer",
@@ -10848,6 +10892,16 @@ export const pageSchemas: Record<string, unknown> = {
                       "codes"
                     ],
                     "description": "Default pills."
+                  },
+                  "align": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "left",
+                      "center",
+                      "right"
+                    ],
+                    "description": "Horizontal alignment. auto: in the page flow it follows the profile header (centred by default); pinned (top-right, floating) it stays in the right corner. Default auto."
                   },
                   "label": {
                     "type": "string",

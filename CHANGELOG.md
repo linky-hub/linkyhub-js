@@ -1,5 +1,9 @@
 # Changelog: @linkyhub/sdk
 
+## 0.11.0 (2026-12-12)
+
+- Schemas regenerated from current app source: `pageSettings.languageSwitcher.align`, `components.buttons.linkHover`, LINK `themeHover`, PROFILE_HEADER `coverBleedMobile`.
+
 ## 0.10.0 (2026-12-12)
 
 - A non-JSON error response (e.g. a Cloudflare HTML 502 page) no longer becomes the error message: `message` is one line (`502 Bad Gateway from <url> (Cloudflare; the API is down or deploying)`), `code` comes from the status (`internal_error`, `bad_gateway`, `unavailable`, `gateway_timeout`) and `body` holds the raw text, truncated to 2000 characters. New `LinkyHubError.retryable`.

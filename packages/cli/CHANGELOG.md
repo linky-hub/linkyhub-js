@@ -1,5 +1,9 @@
 # Changelog: @linkyhub/cli
 
+## 0.7.1 (2026-12-12)
+
+- Depends on `@linkyhub/sdk` ^0.11.0 (new page, theme and block settings).
+
 ## 0.7.0 (2026-12-12)
 
 - A non-JSON API error (e.g. a Cloudflare 502 page) prints one line: `linkyhub: 502 Bad Gateway from <url> (Cloudflare; the API is down or deploying). Try again shortly.` The raw body only with `--debug`; with `--json`, `{"error":"bad_gateway","status":502,"retryable":true}` on stderr.
