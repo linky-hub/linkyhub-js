@@ -64,6 +64,8 @@ export type ProfileHeaderSettings = {
   avatarFocalY?: number | null;
   avatarLinkUrl?: string | null;
   avatarLightbox?: boolean | null;
+  avatarAlt?: string | null;
+  nameTag?: "h1" | "h2" | "p" | null;
   taglineOrder?: "sequence" | "random" | null;
   taglinePauseOnHover?: boolean | null;
   taglineSize?: "sm" | "md" | "lg" | null;
@@ -137,6 +139,7 @@ export type ProfileHeaderSettings = {
   moreText?: string | null;
   qrAlt?: string | null;
   closeLabel?: string | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -165,6 +168,7 @@ export type LinkSettings = {
   url?: string | null;
   description?: string | null;
   thumbnailUrl?: string | null;
+  thumbnailAlt?: string | null;
   icon?: string | null;
   badge?: string | null;
   buttonStyle?: "fill" | "outline" | "soft" | "shadow" | "glass" | null;
@@ -322,6 +326,19 @@ export type LinkSettings = {
     value: string;
   }> | null;
   routing?: "auto" | "direct" | "tracked" | null;
+  rotation?: "single" | "weighted" | "roundRobin" | "device" | "geo" | "firstN" | null;
+  destinations?: Array<{
+    url: string;
+    weight?: number;
+  }> | null;
+  iosUrl?: string | null;
+  androidUrl?: string | null;
+  desktopUrl?: string | null;
+  geoUrls?: Array<{
+    country: string;
+    url: string;
+  }> | null;
+  switchAfterClicks?: number | null;
   relFollow?: "auto" | "follow" | "nofollow" | null;
   relSponsored?: boolean | null;
   relUgc?: boolean | null;
@@ -347,6 +364,7 @@ export type LinkSettings = {
     edgeFadeSize?: number;
     progressStyle?: "bar" | "fraction";
   } | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -388,6 +406,7 @@ export type SocialSettings = {
   dockGapAbove?: number | null;
   dockWidth?: "content" | "column" | "full" | null;
   pinnedCorner?: "top-right" | "top-left" | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -414,6 +433,7 @@ export type TextSettings = {
   accentColor?: string | null;
   icon?: unknown | null;
   quoteAttribution?: string | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -456,6 +476,7 @@ export type ImageSettings = {
   imageMobile?: string | null;
   linkTarget?: "new" | "same" | null;
   placeholderColor?: string | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -500,6 +521,14 @@ export type VideoSettings = {
   }> | null;
   captionsOn?: boolean | null;
   loadMode?: "lazy" | "facade" | null;
+  endCtaLabel?: string | null;
+  endCtaUrl?: string | null;
+  endCtaShow?: "always" | "after-end" | null;
+  emitSchema?: boolean | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  uploadedAt?: string | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -519,13 +548,24 @@ export type NewsletterSettings = {
   dialogLabel?: string | null;
   consentLabel?: string | null;
   successLinkText?: string | null;
+  positionText?: string | null;
+  referText?: string | null;
+  copyLinkText?: string | null;
+  copiedText?: string | null;
+  fullText?: string | null;
+  referralsText?: string | null;
+  rewardText?: string | null;
+  leadMagnetText?: string | null;
   captcha?: "off" | "honeypot" | "turnstile" | "hcaptcha" | null;
   minSubmitSeconds?: number | null;
   rateLimitPerHour?: number | null;
   title?: string | null;
   description?: string | null;
   buttonText?: string | null;
-  provider?: "NATIVE" | "MAILCHIMP" | "CONVERTKIT" | "BEEHIIV" | "WEBHOOK" | null;
+  provider?: "NATIVE" | "MAILCHIMP" | "CONVERTKIT" | "BEEHIIV" | "WEBHOOK" | "KLAVIYO" | "MAILERLITE" | "FLODESK" | null;
+  providerListId?: string | null;
+  providerTags?: Array<string> | null;
+  providerDoubleOptIn?: "provider" | "on" | "off" | null;
   collectName?: boolean | null;
   successMessage?: string | null;
   consentText?: string | null;
@@ -574,6 +614,18 @@ export type NewsletterSettings = {
   confirmExpiryHours?: number | null;
   confirmedMessage?: string | null;
   confirmedRedirectUrl?: string | null;
+  leadMagnetUrl?: string | null;
+  tags?: Array<string> | null;
+  mode?: "subscribe" | "waitlist" | null;
+  waitlist?: {
+    showPosition?: boolean;
+    referralBoost?: number;
+    capacity?: number;
+    referralGoal?: number;
+    rewardUrl?: string;
+    rewardText?: string;
+  } | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -637,6 +689,18 @@ export type ProductSettings = {
   stockText?: string | null;
   imageLabel?: string | null;
   closeLabel?: string | null;
+  availableInText?: string | null;
+  saleEndsInText?: string | null;
+  notYetText?: string | null;
+  endedText?: string | null;
+  giftRecipientLabel?: string | null;
+  giftMessageLabel?: string | null;
+  giftDateLabel?: string | null;
+  installmentsText?: string | null;
+  payInPartsLabel?: string | null;
+  bundleSavesText?: string | null;
+  bundleIncludesText?: string | null;
+  reviewsText?: string | null;
   name: string;
   description?: string | null;
   images?: Array<{
@@ -702,6 +766,20 @@ export type ProductSettings = {
   receiptSubject?: string | null;
   receiptIntro?: string | null;
   receiptSuccessMessage?: boolean | null;
+  taxMode?: "off" | "stripe_auto" | "inclusive" | null;
+  taxCode?: string | null;
+  taxCollectId?: boolean | null;
+  taxRequireBillingAddress?: boolean | null;
+  invoiceAuto?: boolean | null;
+  invoiceFooter?: string | null;
+  adaptivePricing?: boolean | null;
+  refundPolicyText?: string | null;
+  refundWindowDays?: number | null;
+  refundAutoApprove?: boolean | null;
+  abandonedRecovery?: boolean | null;
+  abandonedDelayMinutes?: number | null;
+  abandonedSubject?: string | null;
+  abandonedCode?: string | null;
   collectMessage?: "off" | "optional" | "required" | null;
   soldOutBehaviour?: "label" | "hide-block" | "waitlist-link" | "dim" | null;
   soldOutUrl?: string | null;
@@ -732,6 +810,47 @@ export type ProductSettings = {
   showVariantPrice?: boolean | null;
   bumpStyle?: "card" | "highlighted" | "dashed" | null;
   bumpChecked?: boolean | null;
+  emitSchema?: boolean | null;
+  pwywPresets?: Array<number> | null;
+  pwywAllowZero?: boolean | null;
+  availableFrom?: string | null;
+  availableUntil?: string | null;
+  showCountdown?: boolean | null;
+  bundle?: {
+    blockIds?: Array<string>;
+    showSavings?: boolean;
+    itemsDisplay?: "list" | "grid";
+  } | null;
+  license?: {
+    enabled?: boolean;
+    format?: string;
+    maxActivations?: number;
+    revokeOnRefund?: boolean;
+  } | null;
+  gifting?: {
+    enabled?: boolean;
+    allowSchedule?: boolean;
+    buttonLabel?: string;
+  } | null;
+  upsell?: {
+    blockId?: string;
+    priceCents?: number;
+    headline?: string;
+    expiresSeconds?: number;
+  } | null;
+  installments?: {
+    count?: number;
+    interval?: "week" | "month";
+    surchargePercent?: number;
+  } | null;
+  reviews?: {
+    enabled?: boolean;
+    requestAfterDays?: number;
+    moderation?: "manual" | "auto";
+    display?: "stars+quotes" | "stars";
+    minToShow?: number;
+  } | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -790,6 +909,10 @@ export type TipJarSettings = {
   supportersTitle?: string | null;
   anonymousText?: string | null;
   anonymousLabel?: string | null;
+  cryptoTitle?: string | null;
+  copyAddressText?: string | null;
+  copiedText?: string | null;
+  cryptoQrAlt?: string | null;
   title?: string | null;
   description?: string | null;
   currency?: string | null;
@@ -850,6 +973,28 @@ export type TipJarSettings = {
   receiptSubject?: string | null;
   receiptIntro?: string | null;
   receiptSuccessMessage?: boolean | null;
+  taxMode?: "off" | "stripe_auto" | "inclusive" | null;
+  taxCode?: string | null;
+  taxCollectId?: boolean | null;
+  taxRequireBillingAddress?: boolean | null;
+  invoiceAuto?: boolean | null;
+  invoiceFooter?: string | null;
+  adaptivePricing?: boolean | null;
+  refundPolicyText?: string | null;
+  refundWindowDays?: number | null;
+  refundAutoApprove?: boolean | null;
+  abandonedRecovery?: boolean | null;
+  abandonedDelayMinutes?: number | null;
+  abandonedSubject?: string | null;
+  abandonedCode?: string | null;
+  crypto?: {
+    addresses?: Array<{
+      network: string;
+      address: string;
+    }>;
+    showQr?: boolean;
+  } | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -996,6 +1141,21 @@ export type BookingSettings = {
   receiptSubject?: string | null;
   receiptIntro?: string | null;
   receiptSuccessMessage?: boolean | null;
+  taxMode?: "off" | "stripe_auto" | "inclusive" | null;
+  taxCode?: string | null;
+  taxCollectId?: boolean | null;
+  taxRequireBillingAddress?: boolean | null;
+  invoiceAuto?: boolean | null;
+  invoiceFooter?: string | null;
+  adaptivePricing?: boolean | null;
+  refundPolicyText?: string | null;
+  refundWindowDays?: number | null;
+  refundAutoApprove?: boolean | null;
+  abandonedRecovery?: boolean | null;
+  abandonedDelayMinutes?: number | null;
+  abandonedSubject?: string | null;
+  abandonedCode?: string | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1054,6 +1214,7 @@ export type MembershipSettings = {
     free?: boolean;
     member?: boolean;
   }> | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1096,6 +1257,15 @@ export type EmbedSettings = {
     showTracklist?: boolean;
     showComments?: boolean;
   } | null;
+  live?: {
+    enabled?: boolean;
+    channelUrl?: string;
+    badgeStyle?: "pill" | "dot" | "ring";
+    autoPin?: boolean;
+    pollMinutes?: number;
+    liveText?: string;
+  } | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1107,6 +1277,7 @@ export type EmbedSettings = {
 export type CollectionSettings = {
   searchPlaceholder?: string | null;
   searchLabel?: string | null;
+  affiliateText?: string | null;
   title?: string | null;
   description?: string | null;
   items?: Array<{
@@ -1115,6 +1286,7 @@ export type CollectionSettings = {
     description?: string;
     thumbnailUrl?: string;
     price?: string;
+    merchant?: string;
     badge?: string;
     ctaLabel?: string;
     accent?: string;
@@ -1182,7 +1354,7 @@ export type CollectionSettings = {
     };
     fit?: "cover" | "contain";
   }> | null;
-  layout?: "list" | "grid" | "grid-3" | "carousel" | "compact" | null;
+  layout?: "list" | "grid" | "grid-3" | "carousel" | "compact" | "productGrid" | null;
   searchable?: boolean | null;
   sort?: "manual" | "az" | "newest" | null;
   thumbAspect?: "1/1" | "4/3" | "16/9" | null;
@@ -1207,8 +1379,16 @@ export type CollectionSettings = {
     edgeFadeSize?: number;
     progressStyle?: "bar" | "fraction";
   } | null;
+  shop?: {
+    columns?: number;
+    showPrice?: boolean;
+    showMerchant?: boolean;
+    disclosure?: "auto" | "off";
+    autoFill?: boolean;
+  } | null;
   linkTarget?: "new" | "same" | null;
   highlightStyle?: "ring" | "scale" | "filled" | "shadow" | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1244,6 +1424,7 @@ export type PollSettings = {
   barColor?: string | null;
   allowChangeVote?: boolean | null;
   closesAt?: string | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1322,9 +1503,12 @@ export type FaqSettings = {
   toggleIcon?: "plus" | "chevron" | "none" | null;
   iconSide?: "left" | "right" | null;
   openFirst?: boolean | null;
+  anchors?: boolean | null;
   tabStyle?: "pills" | "underline" | "segmented" | "dropdown" | null;
   openAnimation?: "theme" | "none" | "height" | "fade" | null;
   openMs?: number | null;
+  emitSchema?: boolean | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1429,6 +1613,7 @@ export type GallerySettings = {
     edgeFadeSize?: number;
     progressStyle?: "bar" | "fraction";
   } | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1480,6 +1665,19 @@ export type RssSettings = {
   titleSize?: "sm" | "base" | "lg" | null;
   emptyBehavior?: "hide" | "message" | null;
   emptyText?: string | null;
+  subscribeText?: string | null;
+  durationText?: string | null;
+  playEpisodeLabel?: string | null;
+  variant?: "generic" | "podcast" | "newsletter" | null;
+  podcast?: {
+    inlinePlayer?: boolean;
+    showDuration?: boolean;
+    subscribe?: Array<{
+      app: "apple" | "spotify" | "pocketcasts" | "overcast" | "youtube" | "amazon" | "castbox" | "rss";
+      url: string;
+    }>;
+  } | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1559,6 +1757,7 @@ export type FollowersSettings = {
   style?: "cards" | "filled" | "plain" | null;
   titleAlign?: "left" | "center" | "right" | null;
   titleSize?: "sm" | "base" | "lg" | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1613,6 +1812,7 @@ export type LatestPostSettings = {
   titleAlign?: "left" | "center" | "right" | null;
   titleSize?: "sm" | "base" | "lg" | null;
   emptyBehavior?: "hide" | "message" | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1640,6 +1840,7 @@ export type PostEmbedSettings = {
   titleSize?: "sm" | "base" | "lg" | null;
   emptyBehavior?: "hide" | "message" | null;
   emptyText?: string | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1657,6 +1858,7 @@ export type ChatSettings = {
   teaserDelay?: number | null;
   teaserCloseLabel?: string | null;
   publicId?: string | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1770,6 +1972,7 @@ export type SectionSettings = {
   } | null;
   openAnimation?: "theme" | "none" | "height" | "fade" | null;
   openMs?: number | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1800,6 +2003,7 @@ export type TabsSettings = {
   panelTransition?: "none" | "fade" | null;
   stickyBackground?: "blur" | "solid" | "none" | null;
   stickyOffset?: number | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1812,6 +2016,7 @@ export type SpacerSettings = {
   height?: number | null;
   heightMobile?: number | null;
   heightDesktop?: number | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1834,6 +2039,7 @@ export type DividerSettings = {
   ornament?: "none" | "icon" | "text" | null;
   ornamentIcon?: unknown | null;
   ornamentText?: string | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1872,6 +2078,7 @@ export type AnnouncementSettings = {
   dismissible?: boolean | null;
   sticky?: boolean | null;
   pushContent?: boolean | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1897,6 +2104,7 @@ export type StickyCtaSettings = {
   floating?: boolean | null;
   offsetY?: number | null;
   sideInset?: number | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1923,6 +2131,7 @@ export type FabSettings = {
   openIn?: "new" | "same" | null;
   attention?: "none" | "pulse" | null;
   hover?: "scale" | "lift" | "glow" | "none" | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -1951,6 +2160,7 @@ export type PageLayoutSettings = {
   mediaVAlign?: "start" | "center" | null;
   mediaSticky?: boolean | null;
   mediaMaxHeight?: "auto" | "viewport" | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2036,6 +2246,7 @@ export type StatsSettings = {
   locale?: string | null;
   valueSize?: "md" | "lg" | "xl" | null;
   highlightStyle?: "ring" | "scale" | "filled" | "shadow" | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2075,6 +2286,7 @@ export type LogoMarqueeSettings = {
   grayscaleOpacity?: number | null;
   showLabels?: boolean | null;
   linkTarget?: "new" | "same" | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2087,6 +2299,7 @@ export type TestimonialsSettings = {
   previousLabel?: string | null;
   nextLabel?: string | null;
   ratingLabel?: string | null;
+  aggregateText?: string | null;
   title?: string | null;
   items?: Array<{
     quote: string;
@@ -2195,8 +2408,11 @@ export type TestimonialsSettings = {
   starSize?: number | null;
   starColor?: string | null;
   starEmpty?: "outline" | "hidden" | null;
+  showAggregate?: boolean | null;
+  emitSchema?: boolean | null;
   linkTarget?: "new" | "same" | null;
   highlightStyle?: "ring" | "scale" | "filled" | "shadow" | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2313,6 +2529,7 @@ export type FeatureCardsSettings = {
   textSize?: "xs" | "sm" | "base" | null;
   linkTarget?: "new" | "same" | null;
   highlightStyle?: "ring" | "scale" | "filled" | "shadow" | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2408,6 +2625,7 @@ export type PricingSettings = {
   billingToggle?: boolean | null;
   markExcluded?: boolean | null;
   linkTarget?: "new" | "same" | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2439,6 +2657,7 @@ export type CountdownSettings = {
   doneMessage?: string | null;
   ctaLabel?: string | null;
   ctaUrl?: string | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2468,6 +2687,7 @@ export type BeforeAfterSettings = {
     x?: number;
     y?: number;
   } | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2561,6 +2781,7 @@ export type VideoReelsSettings = {
     progressStyle?: "bar" | "fraction";
   } | null;
   linkTarget?: "new" | "same" | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2582,6 +2803,7 @@ export type LottieSettings = {
   height?: number | null;
   label?: string | null;
   linkUrl?: string | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2594,6 +2816,7 @@ export type MapSettings = {
   directionsText?: string | null;
   frameTitle?: string | null;
   loadMapText?: string | null;
+  hoursText?: string | null;
   mapLanguage?: "visitor" | "page" | null;
   title?: string | null;
   location: string;
@@ -2605,6 +2828,18 @@ export type MapSettings = {
   directionsProvider?: "google" | "apple" | "auto" | null;
   directionsStyle?: "link" | "button" | null;
   loadOn?: "view" | "click" | null;
+  name?: string | null;
+  hours?: string | null;
+  phone?: string | null;
+  locations?: Array<{
+    name: string;
+    location: string;
+    hours?: string;
+    phone?: string;
+  }> | null;
+  showHours?: boolean | null;
+  emitSchema?: boolean | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2637,6 +2872,7 @@ export type AppDownloadSettings = {
   badgeSize?: "sm" | "md" | "lg" | null;
   iconSize?: number | null;
   layout?: "card" | "centered" | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2717,6 +2953,7 @@ export type FormSettings = {
   autoReplyField?: string | null;
   autoReplySubject?: string | null;
   autoReplyBody?: string | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2733,6 +2970,7 @@ export type HtmlEmbedSettings = {
   aspectRatio?: "16:9" | "4:3" | "1:1" | "3:4" | "9:16" | null;
   surface?: boolean | null;
   maxWidth?: number | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2774,6 +3012,7 @@ export type LinkMenuSettings = {
   linkTarget?: "new" | "same" | null;
   triggerIcon?: unknown | null;
   closeLabel?: string | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2791,6 +3030,7 @@ export type LinkSearchSettings = {
   sticky?: boolean | null;
   icon?: unknown | null;
   highlightMatches?: boolean | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2878,6 +3118,7 @@ export type TimelineSettings = {
   markerSize?: "sm" | "md" | "lg" | null;
   linkTarget?: "new" | "same" | null;
   highlightStyle?: "ring" | "scale" | "filled" | "shadow" | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2905,6 +3146,7 @@ export type TableSettings = {
   emptyBehavior?: "hide" | "message" | null;
   regionLabel?: string | null;
   emptyText?: string | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2924,6 +3166,7 @@ export type BackToTopSettings = {
   shape?: "circle" | "square" | "pill" | null;
   variant?: "primary" | "secondary" | "glass" | null;
   appear?: "none" | "fade" | "slide" | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2964,6 +3207,7 @@ export type AppBannerSettings = {
   placement?: "inline" | "top" | "bottom" | null;
   backgroundColor?: string | null;
   textColor?: string | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -2995,6 +3239,7 @@ export type ShareSheetSettings = {
   appendUtm?: boolean | null;
   sheetPosition?: "inherit" | "center" | "bottom" | "auto" | null;
   copiedResetSeconds?: number | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -3031,6 +3276,134 @@ export type ContactCardSettings = {
     value: string;
     url?: string;
   }> | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
+};
+
+/** Events: Tour dates and events with tickets, RSVP and add-to-calendar. */
+export type EventsSettings = {
+  emptyText?: string | null;
+  ticketsText?: string | null;
+  soldOutText?: string | null;
+  cancelledText?: string | null;
+  freeText?: string | null;
+  rsvpText?: string | null;
+  postponedText?: string | null;
+  calendarText?: string | null;
+  title?: string | null;
+  items?: Array<{
+    date: string;
+    endDate?: string;
+    name?: string;
+    venue: string;
+    city?: string;
+    ticketUrl?: string;
+    status?: "tickets" | "sold_out" | "cancelled" | "free" | "rsvp" | "postponed";
+    hidden?: boolean;
+    visibleFrom?: string;
+    visibleUntil?: string;
+  }> | null;
+  hidePast?: boolean | null;
+  layout?: "list" | "cards" | null;
+  groupBy?: "none" | "month" | null;
+  addToCalendar?: boolean | null;
+  timeZone?: string | null;
+  emitSchema?: boolean | null;
+  linkTarget?: "new" | "same" | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
+};
+
+/** Music release: One link to every streaming service, with cover art and pre-save. */
+export type ReleaseSettings = {
+  listenText?: string | null;
+  presaveText?: string | null;
+  outOnText?: string | null;
+  coverAlt?: string | null;
+  url?: string | null;
+  title?: string | null;
+  artist?: string | null;
+  coverUrl?: string | null;
+  links?: Array<{
+    service: "spotify" | "appleMusic" | "youtubeMusic" | "youtube" | "amazonMusic" | "deezer" | "tidal" | "soundcloud" | "bandcamp" | "pandora" | "audiomack" | "anghami" | "boomplay" | "napster" | "itunes";
+    url: string;
+  }> | null;
+  services?: Array<"spotify" | "appleMusic" | "youtubeMusic" | "youtube" | "amazonMusic" | "deezer" | "tidal" | "soundcloud" | "bandcamp" | "pandora" | "audiomack" | "anghami" | "boomplay" | "napster" | "itunes"> | null;
+  layout?: "stacked" | "grid" | null;
+  showCover?: boolean | null;
+  presave?: {
+    enabled?: boolean;
+    releaseDate?: string;
+    url?: string;
+  } | null;
+  emitSchema?: boolean | null;
+  linkTarget?: "new" | "same" | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
+};
+
+/** Community: Join card for Discord, Telegram, WhatsApp or Slack, with member counts. */
+export type CommunitySettings = {
+  membersText?: string | null;
+  onlineText?: string | null;
+  joinText?: string | null;
+  url?: string | null;
+  provider?: "auto" | "discord" | "telegram" | "whatsapp" | "slack" | "other" | null;
+  name?: string | null;
+  description?: string | null;
+  imageUrl?: string | null;
+  showCounts?: boolean | null;
+  style?: "card" | "button" | null;
+  memberCount?: number | null;
+  onlineCount?: number | null;
+  serverName?: string | null;
+  serverIcon?: string | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
+};
+
+/** Ask me: Visitors send questions; you answer in the dashboard, by email or in public. */
+export type AskSettings = {
+  questionLabel?: string | null;
+  questionPlaceholder?: string | null;
+  namePlaceholder?: string | null;
+  inboxPlaceholder?: string | null;
+  submitText?: string | null;
+  sendingText?: string | null;
+  sentText?: string | null;
+  errorText?: string | null;
+  slaText?: string | null;
+  answersTitle?: string | null;
+  captcha?: "off" | "honeypot" | "turnstile" | "hcaptcha" | null;
+  minSubmitSeconds?: number | null;
+  rateLimitPerHour?: number | null;
+  title?: string | null;
+  description?: string | null;
+  maxLength?: number | null;
+  anonymous?: boolean | null;
+  collectEmail?: "off" | "optional" | "required" | null;
+  emailAnswers?: boolean | null;
+  publishAnswers?: boolean | null;
+  publishedCount?: number | null;
+  responseSlaDays?: number | null;
+  notifyCreator?: boolean | null;
+  titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
   lockedText?: string | null;
@@ -3089,6 +3462,10 @@ export interface BlockSettingsMap {
   APP_BANNER: AppBannerSettings;
   SHARE_SHEET: ShareSheetSettings;
   CONTACT_CARD: ContactCardSettings;
+  EVENTS: EventsSettings;
+  RELEASE: ReleaseSettings;
+  COMMUNITY: CommunitySettings;
+  ASK: AskSettings;
 }
 
 export type BlockType = keyof BlockSettingsMap;
@@ -3599,6 +3976,20 @@ export const blockTypes = [
         "avatarLightbox": {
           "type": "boolean",
           "description": "Clicking the avatar opens the photo full screen (when no link is set)."
+        },
+        "avatarAlt": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Avatar alt text. Unset = empty (decorative beside the name), or the name when it opens full screen."
+        },
+        "nameTag": {
+          "type": "string",
+          "enum": [
+            "h1",
+            "h2",
+            "p"
+          ],
+          "description": "HTML tag of the display name. Keep one h1 per page."
         },
         "taglineOrder": {
           "type": "string",
@@ -4160,6 +4551,18 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -4232,6 +4635,7 @@ export const blockTypes = [
       "avatarFocalX": 50,
       "avatarFocalY": 50,
       "avatarLightbox": false,
+      "nameTag": "h1",
       "taglineOrder": "sequence",
       "taglinePauseOnHover": false,
       "taglineSize": "sm",
@@ -4374,6 +4778,11 @@ export const blockTypes = [
         "thumbnailUrl": {
           "type": "string",
           "maxLength": 2048
+        },
+        "thumbnailAlt": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Alt text of the link image. Unset = decorative (the link text names it)."
         },
         "icon": {
           "type": "string",
@@ -5466,6 +5875,82 @@ export const blockTypes = [
             "tracked"
           ]
         },
+        "rotation": {
+          "type": "string",
+          "enum": [
+            "single",
+            "weighted",
+            "roundRobin",
+            "device",
+            "geo",
+            "firstN"
+          ],
+          "description": "single: the button URL. weighted/roundRobin: split clicks across the destinations. device/geo: per-device or per-country URLs, else the button URL. firstN: the button URL for the first clicks, then the first destination."
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "maxLength": 2048
+              },
+              "weight": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          "description": "weighted/roundRobin/firstN: the destinations (weight only for weighted)."
+        },
+        "iosUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "device: iPhone/iPad visitors go here (App Store)."
+        },
+        "androidUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "device: Android visitors go here (Play Store)."
+        },
+        "desktopUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "device: desktop visitors go here."
+        },
+        "geoUrls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "country": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "maxLength": 2048
+              }
+            },
+            "required": [
+              "country",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          "description": "geo: visitors from a country go to its URL."
+        },
+        "switchAfterClicks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "description": "firstN: clicks before switching to the first destination."
+        },
         "relFollow": {
           "type": "string",
           "enum": [
@@ -5614,6 +6099,18 @@ export const blockTypes = [
           },
           "additionalProperties": false
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -5745,6 +6242,10 @@ export const blockTypes = [
       "countdownFormat": "auto",
       "customParams": [],
       "routing": "auto",
+      "rotation": "single",
+      "destinations": [],
+      "geoUrls": [],
+      "switchAfterClicks": 100,
       "relFollow": "auto",
       "relUgc": false,
       "relNoopener": true,
@@ -6073,6 +6574,18 @@ export const blockTypes = [
           ],
           "description": "Pinned position: which top corner."
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -6277,6 +6790,18 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80,
           "description": "Quote style: who said it."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
         },
         "visibleTo": {
           "type": "string",
@@ -6548,6 +7073,18 @@ export const blockTypes = [
           "format": "color",
           "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
           "description": "Colour behind the image while it loads. Unset = a faint tint of the text colour."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
         },
         "visibleTo": {
           "type": "string",
@@ -6835,6 +7372,53 @@ export const blockTypes = [
           ],
           "description": "YouTube/Vimeo: lazy = the player loads as it nears the screen; facade = a cover that loads the player on click (faster, no third-party requests until then)."
         },
+        "endCtaLabel": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "A button under the video (e.g. Get the course). Unset = none."
+        },
+        "endCtaUrl": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "endCtaShow": {
+          "type": "string",
+          "enum": [
+            "always",
+            "after-end"
+          ],
+          "description": "Uploads can wait until the video ends; YouTube/Vimeo always show it."
+        },
+        "emitSchema": {
+          "type": "boolean",
+          "description": "Describe the video to search engines (VideoObject) when the page turns structured data on (name: seoTitle, else the page’s name)."
+        },
+        "seoTitle": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Video name for search engines."
+        },
+        "seoDescription": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "uploadedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Upload date for search engines."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -6886,7 +7470,9 @@ export const blockTypes = [
       "preload": "metadata",
       "tracks": [],
       "captionsOn": false,
-      "loadMode": "lazy"
+      "loadMode": "lazy",
+      "endCtaShow": "always",
+      "emitSchema": true
     }
   },
   {
@@ -6939,6 +7525,38 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "positionText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "referText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "copyLinkText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "copiedText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "fullText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "referralsText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "rewardText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "leadMagnetText": {
+          "type": "string",
+          "maxLength": 80
+        },
         "captcha": {
           "type": "string",
           "enum": [
@@ -6981,8 +7599,34 @@ export const blockTypes = [
             "MAILCHIMP",
             "CONVERTKIT",
             "BEEHIIV",
-            "WEBHOOK"
+            "WEBHOOK",
+            "KLAVIYO",
+            "MAILERLITE",
+            "FLODESK"
           ]
+        },
+        "providerListId": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "List / audience / form / group / segment id for this form only."
+        },
+        "providerTags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "description": "Tags added to signups from this form (Mailchimp names, ConvertKit tag ids, webhook payload)."
+        },
+        "providerDoubleOptIn": {
+          "type": "string",
+          "enum": [
+            "provider",
+            "on",
+            "off"
+          ],
+          "description": "provider: the integration decides. on: ask the provider to confirm by email (Mailchimp, MailerLite, Flodesk)."
         },
         "collectName": {
           "type": "boolean"
@@ -7298,6 +7942,77 @@ export const blockTypes = [
           "maxLength": 2048,
           "description": "Send people here after they confirm; unset = show the confirmed message."
         },
+        "leadMagnetUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "A free file or page offered in the thank-you (e.g. an uploaded PDF). Unset = none."
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "description": "Stored on each signup from this block (subscriber metadata) and sent to tag-aware providers."
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "subscribe",
+            "waitlist"
+          ],
+          "description": "waitlist = each signup gets a place in line and a referral link that moves them up."
+        },
+        "waitlist": {
+          "type": "object",
+          "properties": {
+            "showPosition": {
+              "type": "boolean"
+            },
+            "referralBoost": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Places moved up per friend who joins through their link."
+            },
+            "capacity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "description": "Stop taking signups at this many. Unset = no limit."
+            },
+            "referralGoal": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Friends needed to unlock the reward (0 = no reward)."
+            },
+            "rewardUrl": {
+              "type": "string",
+              "maxLength": 2048,
+              "description": "What unlocking reveals: a link (file, discount page…)."
+            },
+            "rewardText": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Text shown with the reward, e.g. a discount code."
+            }
+          },
+          "additionalProperties": false
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -7341,6 +8056,8 @@ export const blockTypes = [
       "title": "Join the newsletter",
       "buttonText": "Subscribe",
       "provider": "NATIVE",
+      "providerTags": [],
+      "providerDoubleOptIn": "provider",
       "collectName": false,
       "successMessage": "Thanks — check your inbox.",
       "display": "card",
@@ -7377,7 +8094,14 @@ export const blockTypes = [
       "confirmBody": "Thanks for signing up. Confirm your email address to start getting updates.",
       "confirmButtonText": "Confirm subscription",
       "confirmExpiryHours": 48,
-      "confirmedMessage": "You are subscribed. Thanks for confirming."
+      "confirmedMessage": "You are subscribed. Thanks for confirming.",
+      "tags": [],
+      "mode": "subscribe",
+      "waitlist": {
+        "showPosition": true,
+        "referralBoost": 1,
+        "referralGoal": 0
+      }
     }
   },
   {
@@ -7603,6 +8327,54 @@ export const blockTypes = [
           "maxLength": 80
         },
         "closeLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "availableInText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "saleEndsInText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "notYetText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "endedText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "giftRecipientLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "giftMessageLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "giftDateLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "installmentsText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "payInPartsLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "bundleSavesText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "bundleIncludesText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "reviewsText": {
           "type": "string",
           "maxLength": 80
         },
@@ -8010,6 +8782,75 @@ export const blockTypes = [
           "type": "boolean",
           "description": "Include the after-paying message in the receipt email (off by default, as before)."
         },
+        "taxMode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "stripe_auto",
+            "inclusive"
+          ],
+          "description": "Sales tax/VAT: off, Stripe Tax added on top, or Stripe Tax included in the price. Needs Stripe Tax set up on the creator's Stripe account."
+        },
+        "taxCode": {
+          "type": "string",
+          "description": "Stripe product tax code. Unset = the account's default."
+        },
+        "taxCollectId": {
+          "type": "boolean",
+          "description": "Let business buyers enter a VAT/tax ID."
+        },
+        "taxRequireBillingAddress": {
+          "type": "boolean",
+          "description": "Always ask for a billing address."
+        },
+        "invoiceAuto": {
+          "type": "boolean",
+          "description": "Stripe makes a tax invoice PDF per order, linked from the order page."
+        },
+        "invoiceFooter": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Footer on that invoice (company number, VAT ID…)."
+        },
+        "adaptivePricing": {
+          "type": "boolean",
+          "description": "Stripe Adaptive Pricing: buyers pay in their local currency on the payment page."
+        },
+        "refundPolicyText": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Refund policy shown under the buy button and on the payment page. Unset = hidden."
+        },
+        "refundWindowDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365,
+          "description": "Buyers may ask for a refund from their order page for this many days. Unset = no button."
+        },
+        "refundAutoApprove": {
+          "type": "boolean",
+          "description": "Refund those requests straight away instead of emailing you."
+        },
+        "abandonedRecovery": {
+          "type": "boolean",
+          "description": "Email buyers who left the payment page a link back to it."
+        },
+        "abandonedDelayMinutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1440,
+          "description": "Wait this long after the payment page expires."
+        },
+        "abandonedSubject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "abandonedCode": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "A discount code to offer in that email. Unset = none."
+        },
         "collectMessage": {
           "type": "string",
           "enum": [
@@ -8204,6 +9045,203 @@ export const blockTypes = [
           "type": "boolean",
           "description": "Order bump ticked to start with."
         },
+        "emitSchema": {
+          "type": "boolean",
+          "description": "Describe the product to search engines (Product) when the page turns structured data on."
+        },
+        "pwywPresets": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "description": "Suggested amounts as chips (minor units); the first is selected. None = the amount box as today."
+        },
+        "pwywAllowZero": {
+          "type": "boolean",
+          "description": "Pay what you want may be 0 (free)."
+        },
+        "availableFrom": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Not for sale before this moment."
+        },
+        "availableUntil": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Not for sale after this moment."
+        },
+        "showCountdown": {
+          "type": "boolean",
+          "description": "Count down to availableFrom (or to availableUntil while on sale)."
+        },
+        "bundle": {
+          "type": "object",
+          "properties": {
+            "blockIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "description": "Product blocks included. None = not a bundle."
+            },
+            "showSavings": {
+              "type": "boolean",
+              "description": "Show how much the bundle saves against buying each."
+            },
+            "itemsDisplay": {
+              "type": "string",
+              "enum": [
+                "list",
+                "grid"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "license": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Issue a license key per order (verify/activate via the API)."
+            },
+            "format": {
+              "type": "string"
+            },
+            "maxActivations": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000,
+              "description": "Unset = unlimited."
+            },
+            "revokeOnRefund": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "gifting": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Let buyers send it to someone else."
+            },
+            "allowSchedule": {
+              "type": "boolean",
+              "description": "Let them pick the day it arrives."
+            },
+            "buttonLabel": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          },
+          "additionalProperties": false
+        },
+        "upsell": {
+          "type": "object",
+          "properties": {
+            "blockId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Native product block to offer. Unset = off."
+            },
+            "priceCents": {
+              "type": "integer",
+              "minimum": 50,
+              "maximum": 100000000,
+              "description": "Offer price. Unset = that product's price."
+            },
+            "headline": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "expiresSeconds": {
+              "type": "integer",
+              "minimum": 60,
+              "maximum": 86400
+            }
+          },
+          "additionalProperties": false
+        },
+        "installments": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 24,
+              "description": "Offer the price as this many payments. Unset = off."
+            },
+            "interval": {
+              "type": "string",
+              "enum": [
+                "week",
+                "month"
+              ]
+            },
+            "surchargePercent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 50,
+              "description": "Added to the total when paying in parts."
+            }
+          },
+          "additionalProperties": false
+        },
+        "reviews": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Ask buyers for a review and show them on the product."
+            },
+            "requestAfterDays": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 90
+            },
+            "moderation": {
+              "type": "string",
+              "enum": [
+                "manual",
+                "auto"
+              ]
+            },
+            "display": {
+              "type": "string",
+              "enum": [
+                "stars+quotes",
+                "stars"
+              ]
+            },
+            "minToShow": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          "additionalProperties": false
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -8283,6 +9321,15 @@ export const blockTypes = [
       "onSuccess": "message",
       "orderBackLink": true,
       "receiptSuccessMessage": false,
+      "taxMode": "off",
+      "taxCollectId": false,
+      "taxRequireBillingAddress": false,
+      "invoiceAuto": false,
+      "adaptivePricing": false,
+      "refundAutoApprove": false,
+      "abandonedRecovery": false,
+      "abandonedDelayMinutes": 60,
+      "abandonedSubject": "You left something behind",
       "collectMessage": "off",
       "soldOutBehaviour": "label",
       "priceSize": "lg",
@@ -8310,7 +9357,41 @@ export const blockTypes = [
       "variantSoldOut": "disable",
       "showVariantPrice": true,
       "bumpStyle": "card",
-      "bumpChecked": false
+      "bumpChecked": false,
+      "emitSchema": true,
+      "pwywPresets": [],
+      "pwywAllowZero": false,
+      "showCountdown": true,
+      "bundle": {
+        "blockIds": [],
+        "showSavings": true,
+        "itemsDisplay": "list"
+      },
+      "license": {
+        "enabled": false,
+        "format": "XXXX-XXXX-XXXX-XXXX",
+        "revokeOnRefund": true
+      },
+      "gifting": {
+        "enabled": false,
+        "allowSchedule": true,
+        "buttonLabel": "Buy as a gift"
+      },
+      "upsell": {
+        "headline": "Wait — add {name} for {price}?",
+        "expiresSeconds": 600
+      },
+      "installments": {
+        "interval": "month",
+        "surchargePercent": 0
+      },
+      "reviews": {
+        "enabled": false,
+        "requestAfterDays": 7,
+        "moderation": "manual",
+        "display": "stars+quotes",
+        "minToShow": 3
+      }
     }
   },
   {
@@ -8516,6 +9597,22 @@ export const blockTypes = [
           "maxLength": 80
         },
         "anonymousLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "cryptoTitle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "copyAddressText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "copiedText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "cryptoQrAlt": {
           "type": "string",
           "maxLength": 80
         },
@@ -8883,6 +9980,119 @@ export const blockTypes = [
           "type": "boolean",
           "description": "Include the after-paying message in the receipt email (off by default, as before)."
         },
+        "taxMode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "stripe_auto",
+            "inclusive"
+          ],
+          "description": "Sales tax/VAT: off, Stripe Tax added on top, or Stripe Tax included in the price. Needs Stripe Tax set up on the creator's Stripe account."
+        },
+        "taxCode": {
+          "type": "string",
+          "description": "Stripe product tax code. Unset = the account's default."
+        },
+        "taxCollectId": {
+          "type": "boolean",
+          "description": "Let business buyers enter a VAT/tax ID."
+        },
+        "taxRequireBillingAddress": {
+          "type": "boolean",
+          "description": "Always ask for a billing address."
+        },
+        "invoiceAuto": {
+          "type": "boolean",
+          "description": "Stripe makes a tax invoice PDF per order, linked from the order page."
+        },
+        "invoiceFooter": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Footer on that invoice (company number, VAT ID…)."
+        },
+        "adaptivePricing": {
+          "type": "boolean",
+          "description": "Stripe Adaptive Pricing: buyers pay in their local currency on the payment page."
+        },
+        "refundPolicyText": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Refund policy shown under the buy button and on the payment page. Unset = hidden."
+        },
+        "refundWindowDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365,
+          "description": "Buyers may ask for a refund from their order page for this many days. Unset = no button."
+        },
+        "refundAutoApprove": {
+          "type": "boolean",
+          "description": "Refund those requests straight away instead of emailing you."
+        },
+        "abandonedRecovery": {
+          "type": "boolean",
+          "description": "Email buyers who left the payment page a link back to it."
+        },
+        "abandonedDelayMinutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1440,
+          "description": "Wait this long after the payment page expires."
+        },
+        "abandonedSubject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "abandonedCode": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "A discount code to offer in that email. Unset = none."
+        },
+        "crypto": {
+          "type": "object",
+          "properties": {
+            "addresses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "network": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 30,
+                    "description": "e.g. Bitcoin, Ethereum, Solana."
+                  },
+                  "address": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "network",
+                  "address"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Wallet addresses shown under the tip form. Visitors send directly; nothing passes through Linky Hub."
+            },
+            "showQr": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -8960,7 +10170,20 @@ export const blockTypes = [
       "checkoutFields": [],
       "onSuccess": "message",
       "orderBackLink": true,
-      "receiptSuccessMessage": false
+      "receiptSuccessMessage": false,
+      "taxMode": "off",
+      "taxCollectId": false,
+      "taxRequireBillingAddress": false,
+      "invoiceAuto": false,
+      "adaptivePricing": false,
+      "refundAutoApprove": false,
+      "abandonedRecovery": false,
+      "abandonedDelayMinutes": 60,
+      "abandonedSubject": "You left something behind",
+      "crypto": {
+        "addresses": [],
+        "showQr": true
+      }
     }
   },
   {
@@ -9698,6 +10921,87 @@ export const blockTypes = [
           "type": "boolean",
           "description": "Include the after-paying message in the receipt email (off by default, as before)."
         },
+        "taxMode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "stripe_auto",
+            "inclusive"
+          ],
+          "description": "Sales tax/VAT: off, Stripe Tax added on top, or Stripe Tax included in the price. Needs Stripe Tax set up on the creator's Stripe account."
+        },
+        "taxCode": {
+          "type": "string",
+          "description": "Stripe product tax code. Unset = the account's default."
+        },
+        "taxCollectId": {
+          "type": "boolean",
+          "description": "Let business buyers enter a VAT/tax ID."
+        },
+        "taxRequireBillingAddress": {
+          "type": "boolean",
+          "description": "Always ask for a billing address."
+        },
+        "invoiceAuto": {
+          "type": "boolean",
+          "description": "Stripe makes a tax invoice PDF per order, linked from the order page."
+        },
+        "invoiceFooter": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Footer on that invoice (company number, VAT ID…)."
+        },
+        "adaptivePricing": {
+          "type": "boolean",
+          "description": "Stripe Adaptive Pricing: buyers pay in their local currency on the payment page."
+        },
+        "refundPolicyText": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Refund policy shown under the buy button and on the payment page. Unset = hidden."
+        },
+        "refundWindowDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365,
+          "description": "Buyers may ask for a refund from their order page for this many days. Unset = no button."
+        },
+        "refundAutoApprove": {
+          "type": "boolean",
+          "description": "Refund those requests straight away instead of emailing you."
+        },
+        "abandonedRecovery": {
+          "type": "boolean",
+          "description": "Email buyers who left the payment page a link back to it."
+        },
+        "abandonedDelayMinutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1440,
+          "description": "Wait this long after the payment page expires."
+        },
+        "abandonedSubject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "abandonedCode": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "A discount code to offer in that email. Unset = none."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -9783,7 +11087,16 @@ export const blockTypes = [
       "checkoutFields": [],
       "onSuccess": "message",
       "orderBackLink": true,
-      "receiptSuccessMessage": false
+      "receiptSuccessMessage": false,
+      "taxMode": "off",
+      "taxCollectId": false,
+      "taxRequireBillingAddress": false,
+      "invoiceAuto": false,
+      "adaptivePricing": false,
+      "refundAutoApprove": false,
+      "abandonedRecovery": false,
+      "abandonedDelayMinutes": 60,
+      "abandonedSubject": "You left something behind"
     }
   },
   {
@@ -10076,6 +11389,18 @@ export const blockTypes = [
             "additionalProperties": false
           }
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -10352,6 +11677,55 @@ export const blockTypes = [
           },
           "additionalProperties": false
         },
+        "live": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Check the channel and show a LIVE badge while it streams (Twitch, YouTube, Kick)."
+            },
+            "channelUrl": {
+              "type": "string",
+              "maxLength": 2048,
+              "description": "Channel to watch, e.g. https://www.youtube.com/@name. Unset = the embed URL."
+            },
+            "badgeStyle": {
+              "type": "string",
+              "enum": [
+                "pill",
+                "dot",
+                "ring"
+              ]
+            },
+            "autoPin": {
+              "type": "boolean",
+              "description": "Move this block to the top of the page while live."
+            },
+            "pollMinutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "liveText": {
+              "type": "string",
+              "maxLength": 20,
+              "description": "Badge text. Unset = LIVE."
+            }
+          },
+          "additionalProperties": false
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -10401,7 +11775,13 @@ export const blockTypes = [
       "thumbAspect": "auto",
       "descriptionLines": 2,
       "theme": "default",
-      "player": {}
+      "player": {},
+      "live": {
+        "enabled": false,
+        "badgeStyle": "pill",
+        "autoPin": false,
+        "pollMinutes": 5
+      }
     }
   },
   {
@@ -10419,6 +11799,10 @@ export const blockTypes = [
           "maxLength": 80
         },
         "searchLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "affiliateText": {
           "type": "string",
           "maxLength": 80
         },
@@ -10457,6 +11841,11 @@ export const blockTypes = [
                 "type": "string",
                 "maxLength": 20,
                 "description": "Free text, e.g. $19 or €15."
+              },
+              "merchant": {
+                "type": "string",
+                "maxLength": 60,
+                "description": "Shop name; filled from the page when autoFill is on."
               },
               "badge": {
                 "type": "string",
@@ -10899,7 +12288,8 @@ export const blockTypes = [
             "grid",
             "grid-3",
             "carousel",
-            "compact"
+            "compact",
+            "productGrid"
           ]
         },
         "searchable": {
@@ -11047,6 +12437,36 @@ export const blockTypes = [
           },
           "additionalProperties": false
         },
+        "shop": {
+          "type": "object",
+          "properties": {
+            "columns": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4,
+              "description": "Product grid columns."
+            },
+            "showPrice": {
+              "type": "boolean"
+            },
+            "showMerchant": {
+              "type": "boolean"
+            },
+            "disclosure": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "off"
+              ],
+              "description": "auto = an affiliate line under the grid (its wording is the affiliateText visitor text)."
+            },
+            "autoFill": {
+              "type": "boolean",
+              "description": "When an item is saved without a picture or price, read them from the product page."
+            }
+          },
+          "additionalProperties": false
+        },
         "linkTarget": {
           "type": "string",
           "enum": [
@@ -11064,6 +12484,18 @@ export const blockTypes = [
             "shadow"
           ],
           "description": "How a highlighted item stands out."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
         },
         "visibleTo": {
           "type": "string",
@@ -11135,6 +12567,13 @@ export const blockTypes = [
         "dotStyle": "dot",
         "edgeFadeSize": 32,
         "progressStyle": "bar"
+      },
+      "shop": {
+        "columns": 2,
+        "showPrice": true,
+        "showMerchant": true,
+        "disclosure": "auto",
+        "autoFill": true
       },
       "linkTarget": "new",
       "highlightStyle": "ring"
@@ -11295,6 +12734,18 @@ export const blockTypes = [
           "format": "date-time",
           "description": "Voting stops at this date and time; results stay visible."
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -11335,11 +12786,11 @@ export const blockTypes = [
       "question": "What should I make next?",
       "options": [
         {
-          "id": "buc26ti38n",
+          "id": "p5wbcxc31p",
           "label": "This one"
         },
         {
-          "id": "io15bn71s8",
+          "id": "3wovbb5ij7",
           "label": "That one"
         }
       ],
@@ -11820,6 +13271,10 @@ export const blockTypes = [
           "type": "boolean",
           "description": "The first question starts open."
         },
+        "anchors": {
+          "type": "boolean",
+          "description": "Give every question an id from its text (#how-do-refunds-work) for deep links; an item’s own anchor wins."
+        },
         "tabStyle": {
           "type": "string",
           "enum": [
@@ -11845,6 +13300,22 @@ export const blockTypes = [
           "minimum": 0,
           "maximum": 600,
           "description": "Expand duration in ms; unset = the theme (200)."
+        },
+        "emitSchema": {
+          "type": "boolean",
+          "description": "Describe the questions to search engines (FAQPage) when the page turns structured data on."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
         },
         "visibleTo": {
           "type": "string",
@@ -11898,8 +13369,10 @@ export const blockTypes = [
       "toggleIcon": "plus",
       "iconSide": "right",
       "openFirst": false,
+      "anchors": false,
       "tabStyle": "pills",
-      "openAnimation": "theme"
+      "openAnimation": "theme",
+      "emitSchema": true
     }
   },
   {
@@ -12490,6 +13963,18 @@ export const blockTypes = [
           },
           "additionalProperties": false
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -12851,6 +14336,82 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "subscribeText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "durationText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "playEpisodeLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "generic",
+            "podcast",
+            "newsletter"
+          ],
+          "description": "podcast = episode art, length and a player; newsletter = an issue archive with thumbnails."
+        },
+        "podcast": {
+          "type": "object",
+          "properties": {
+            "inlinePlayer": {
+              "type": "boolean"
+            },
+            "showDuration": {
+              "type": "boolean"
+            },
+            "subscribe": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "app": {
+                    "type": "string",
+                    "enum": [
+                      "apple",
+                      "spotify",
+                      "pocketcasts",
+                      "overcast",
+                      "youtube",
+                      "amazon",
+                      "castbox",
+                      "rss"
+                    ]
+                  },
+                  "url": {
+                    "type": "string",
+                    "maxLength": 2048
+                  }
+                },
+                "required": [
+                  "app",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Subscribe buttons, in this order."
+            }
+          },
+          "additionalProperties": false
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -12921,7 +14482,13 @@ export const blockTypes = [
       "linkTarget": "new",
       "skipFirst": 0,
       "titleSize": "sm",
-      "emptyBehavior": "hide"
+      "emptyBehavior": "hide",
+      "variant": "generic",
+      "podcast": {
+        "inlinePlayer": true,
+        "showDuration": true,
+        "subscribe": []
+      }
     }
   },
   {
@@ -13467,6 +15034,18 @@ export const blockTypes = [
             "lg"
           ]
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -13865,6 +15444,18 @@ export const blockTypes = [
           ],
           "description": "When there is nothing to show: hide the block, or show the empty text."
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -14051,6 +15642,18 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -14164,6 +15767,18 @@ export const blockTypes = [
         },
         "publicId": {
           "type": "string"
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
         },
         "visibleTo": {
           "type": "string",
@@ -14912,6 +16527,18 @@ export const blockTypes = [
           "maximum": 600,
           "description": "Expand duration in ms; unset = the theme (200)."
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -15134,6 +16761,18 @@ export const blockTypes = [
           "maximum": 120,
           "description": "Sticky bar distance from the top in px (0 to 120), e.g. under a sticky announcement."
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -15219,6 +16858,18 @@ export const blockTypes = [
           "minimum": 0,
           "maximum": 240,
           "description": "Height on wider screens (px); unset = height."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
         },
         "visibleTo": {
           "type": "string",
@@ -15359,6 +17010,18 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 40,
           "description": "ornament = text: the label."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
         },
         "visibleTo": {
           "type": "string",
@@ -15586,6 +17249,18 @@ export const blockTypes = [
           "type": "boolean",
           "description": "Reserve space for the bar so it never covers the page; sticky menus sit below it."
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -15764,6 +17439,18 @@ export const blockTypes = [
           "minimum": 0,
           "maximum": 48,
           "description": "Floating: distance from the screen sides, px (0 to 48)."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
         },
         "visibleTo": {
           "type": "string",
@@ -15949,6 +17636,18 @@ export const blockTypes = [
             "none"
           ],
           "description": "Hover effect (pointer devices only; off for reduced motion)."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
         },
         "visibleTo": {
           "type": "string",
@@ -16143,6 +17842,18 @@ export const blockTypes = [
             "viewport"
           ],
           "description": "viewport caps tall side media to the screen height (minus the top distance) so it stays fully visible; auto (default) keeps its natural height."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
         },
         "visibleTo": {
           "type": "string",
@@ -16724,6 +18435,18 @@ export const blockTypes = [
           ],
           "description": "How a highlighted item stands out."
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -17022,6 +18745,18 @@ export const blockTypes = [
           ],
           "description": "new = links open in a new tab (default), same = replace this page. Items can override."
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -17116,6 +18851,10 @@ export const blockTypes = [
           "maxLength": 80
         },
         "ratingLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "aggregateText": {
           "type": "string",
           "maxLength": 80
         },
@@ -17798,6 +19537,14 @@ export const blockTypes = [
           ],
           "description": "Unfilled stars drawn as outlines, or left out."
         },
+        "showAggregate": {
+          "type": "boolean",
+          "description": "A line with the average rating and the number of reviews."
+        },
+        "emitSchema": {
+          "type": "boolean",
+          "description": "Describe the reviews to search engines (Review, AggregateRating) when the page turns structured data on."
+        },
         "linkTarget": {
           "type": "string",
           "enum": [
@@ -17815,6 +19562,18 @@ export const blockTypes = [
             "shadow"
           ],
           "description": "How a highlighted item stands out."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
         },
         "visibleTo": {
           "type": "string",
@@ -17895,6 +19654,8 @@ export const blockTypes = [
       "pauseOnHover": true,
       "starSize": 14,
       "starEmpty": "outline",
+      "showAggregate": false,
+      "emitSchema": true,
       "linkTarget": "new",
       "highlightStyle": "ring"
     }
@@ -18618,6 +20379,18 @@ export const blockTypes = [
           ],
           "description": "How a highlighted item stands out."
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -19255,6 +21028,18 @@ export const blockTypes = [
           ],
           "description": "new = links open in a new tab (default), same = replace this page. Items can override."
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -19462,6 +21247,18 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 2048
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -19640,6 +21437,18 @@ export const blockTypes = [
           },
           "additionalProperties": false,
           "description": "Point kept in frame when cropped, x/y %."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
         },
         "visibleTo": {
           "type": "string",
@@ -20205,6 +22014,18 @@ export const blockTypes = [
           ],
           "description": "new = links open in a new tab (default), same = replace this page. Items can override."
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -20357,6 +22178,18 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 2048
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -20430,6 +22263,10 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "hoursText": {
+          "type": "string",
+          "maxLength": 80
+        },
         "mapLanguage": {
           "type": "string",
           "enum": [
@@ -20496,6 +22333,70 @@ export const blockTypes = [
           ],
           "description": "click = nothing loads from Google until the visitor taps (privacy)."
         },
+        "name": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Business name, for the location list and search engines."
+        },
+        "hours": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Opening hours, one line per day range (e.g. Mo-Fr 09:00-17:00)."
+        },
+        "phone": {
+          "type": "string"
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "location": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "description": "Address or place name."
+              },
+              "hours": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "phone": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "location"
+            ],
+            "additionalProperties": false
+          },
+          "description": "More branches, listed under the map with their own directions."
+        },
+        "showHours": {
+          "type": "boolean"
+        },
+        "emitSchema": {
+          "type": "boolean",
+          "description": "Describe the business to search engines (LocalBusiness) when the page turns structured data on and a name is set."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -20544,7 +22445,10 @@ export const blockTypes = [
       "mapType": "roadmap",
       "directionsProvider": "google",
       "directionsStyle": "link",
-      "loadOn": "view"
+      "loadOn": "view",
+      "locations": [],
+      "showHours": false,
+      "emitSchema": true
     }
   },
   {
@@ -20681,6 +22585,18 @@ export const blockTypes = [
             "card",
             "centered"
           ]
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
         },
         "visibleTo": {
           "type": "string",
@@ -21141,6 +23057,18 @@ export const blockTypes = [
           "maxLength": 2000,
           "description": "{form} = the form title."
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -21291,6 +23219,18 @@ export const blockTypes = [
           "minimum": 120,
           "maximum": 1200,
           "description": "Max width in px; unset = the column."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
         },
         "visibleTo": {
           "type": "string",
@@ -21550,6 +23490,18 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -21661,6 +23613,18 @@ export const blockTypes = [
         "highlightMatches": {
           "type": "boolean",
           "description": "Highlight the matched words (browsers that support it)."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
         },
         "visibleTo": {
           "type": "string",
@@ -22245,6 +24209,18 @@ export const blockTypes = [
           ],
           "description": "How a highlighted item stands out."
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -22430,6 +24406,18 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -22565,6 +24553,18 @@ export const blockTypes = [
             "slide"
           ],
           "description": "How it shows and hides (instant under reduced motion)."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
         },
         "visibleTo": {
           "type": "string",
@@ -22810,6 +24810,18 @@ export const blockTypes = [
           "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
           "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -23009,6 +25021,18 @@ export const blockTypes = [
           "minimum": 0,
           "maximum": 10,
           "description": "Seconds before \"Copied\" turns back to \"Copy link\" (0 = stays)."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
         },
         "visibleTo": {
           "type": "string",
@@ -23213,6 +25237,18 @@ export const blockTypes = [
           },
           "description": "More rows under the built-in ones."
         },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
         "visibleTo": {
           "type": "string",
           "enum": [
@@ -23259,6 +25295,734 @@ export const blockTypes = [
       "qrMargin": 1,
       "qrErrorCorrection": "M",
       "extraFields": []
+    }
+  },
+  {
+    "type": "EVENTS",
+    "label": "Events",
+    "description": "Tour dates and events with tickets, RSVP and add-to-calendar.",
+    "group": "growth",
+    "pro": false,
+    "singleton": false,
+    "settingsSchema": {
+      "type": "object",
+      "properties": {
+        "emptyText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "ticketsText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "soldOutText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "cancelledText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "freeText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "rsvpText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "postponedText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "calendarText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "endDate": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 120,
+                "description": "Event name; unset = the venue."
+              },
+              "venue": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "city": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "ticketUrl": {
+                "type": "string",
+                "maxLength": 2048
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "tickets",
+                  "sold_out",
+                  "cancelled",
+                  "free",
+                  "rsvp",
+                  "postponed"
+                ]
+              },
+              "hidden": {
+                "type": "boolean",
+                "description": "Kept in the list but not shown."
+              },
+              "visibleFrom": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Hidden before this date and time."
+              },
+              "visibleUntil": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Hidden from this date and time on."
+              }
+            },
+            "required": [
+              "date",
+              "venue"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "hidePast": {
+          "type": "boolean"
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "list",
+            "cards"
+          ]
+        },
+        "groupBy": {
+          "type": "string",
+          "enum": [
+            "none",
+            "month"
+          ]
+        },
+        "addToCalendar": {
+          "type": "boolean"
+        },
+        "timeZone": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "IANA zone the dates are shown in, e.g. Europe/London. Unset = the visitor's."
+        },
+        "emitSchema": {
+          "type": "boolean",
+          "description": "Describe the events to search engines (Event) when the page turns structured data on."
+        },
+        "linkTarget": {
+          "type": "string",
+          "enum": [
+            "new",
+            "same"
+          ],
+          "description": "new = links open in a new tab (default), same = replace this page. Items can override."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
+        }
+      },
+      "additionalProperties": false
+    },
+    "defaults": {
+      "title": "Upcoming dates",
+      "items": [],
+      "hidePast": true,
+      "layout": "list",
+      "groupBy": "month",
+      "addToCalendar": true,
+      "emitSchema": true,
+      "linkTarget": "new"
+    }
+  },
+  {
+    "type": "RELEASE",
+    "label": "Music release",
+    "description": "One link to every streaming service, with cover art and pre-save.",
+    "group": "media",
+    "pro": false,
+    "singleton": false,
+    "settingsSchema": {
+      "type": "object",
+      "properties": {
+        "listenText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "presaveText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "outOnText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "coverAlt": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Any streaming link to the song or album; the other services are found when the block is saved (Odesli)."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "artist": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "coverUrl": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "service": {
+                "type": "string",
+                "enum": [
+                  "spotify",
+                  "appleMusic",
+                  "youtubeMusic",
+                  "youtube",
+                  "amazonMusic",
+                  "deezer",
+                  "tidal",
+                  "soundcloud",
+                  "bandcamp",
+                  "pandora",
+                  "audiomack",
+                  "anghami",
+                  "boomplay",
+                  "napster",
+                  "itunes"
+                ]
+              },
+              "url": {
+                "type": "string",
+                "maxLength": 2048
+              }
+            },
+            "required": [
+              "service",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Filled from url when it changes; edit freely."
+        },
+        "services": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "spotify",
+              "appleMusic",
+              "youtubeMusic",
+              "youtube",
+              "amazonMusic",
+              "deezer",
+              "tidal",
+              "soundcloud",
+              "bandcamp",
+              "pandora",
+              "audiomack",
+              "anghami",
+              "boomplay",
+              "napster",
+              "itunes"
+            ]
+          },
+          "description": "Which services show, in this order. Empty = all found."
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "stacked",
+            "grid"
+          ]
+        },
+        "showCover": {
+          "type": "boolean"
+        },
+        "presave": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "releaseDate": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "url": {
+              "type": "string",
+              "maxLength": 2048,
+              "description": "Your pre-save link (e.g. from your distributor). Shown until the release date."
+            }
+          },
+          "additionalProperties": false
+        },
+        "emitSchema": {
+          "type": "boolean",
+          "description": "Describe the release to search engines (MusicRecording) when the page turns structured data on."
+        },
+        "linkTarget": {
+          "type": "string",
+          "enum": [
+            "new",
+            "same"
+          ],
+          "description": "new = links open in a new tab (default), same = replace this page. Items can override."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
+        }
+      },
+      "additionalProperties": false
+    },
+    "defaults": {
+      "links": [],
+      "services": [],
+      "layout": "stacked",
+      "showCover": true,
+      "presave": {
+        "enabled": false
+      },
+      "emitSchema": true,
+      "linkTarget": "new"
+    }
+  },
+  {
+    "type": "COMMUNITY",
+    "label": "Community",
+    "description": "Join card for Discord, Telegram, WhatsApp or Slack, with member counts.",
+    "group": "growth",
+    "pro": false,
+    "singleton": false,
+    "settingsSchema": {
+      "type": "object",
+      "properties": {
+        "membersText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "onlineText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "joinText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Invite link (discord.gg, t.me, chat.whatsapp.com, join.slack.com…)."
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "discord",
+            "telegram",
+            "whatsapp",
+            "slack",
+            "other"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Unset = the server name Discord reports, else the provider."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "showCounts": {
+          "type": "boolean",
+          "description": "Member and online counts (Discord; refreshed each time the block is saved)."
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "card",
+            "button"
+          ]
+        },
+        "memberCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "onlineCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "serverName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "serverIcon": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
+        }
+      },
+      "additionalProperties": false
+    },
+    "defaults": {
+      "provider": "auto",
+      "showCounts": true,
+      "style": "card"
+    }
+  },
+  {
+    "type": "ASK",
+    "label": "Ask me",
+    "description": "Visitors send questions; you answer in the dashboard, by email or in public.",
+    "group": "growth",
+    "pro": true,
+    "singleton": false,
+    "settingsSchema": {
+      "type": "object",
+      "properties": {
+        "questionLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "questionPlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "namePlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "inboxPlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "submitText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "sendingText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "sentText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "errorText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "slaText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "answersTitle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "captcha": {
+          "type": "string",
+          "enum": [
+            "off",
+            "honeypot",
+            "turnstile",
+            "hcaptcha"
+          ],
+          "description": "Challenge shown before submitting. The honeypot field is always on."
+        },
+        "minSubmitSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60,
+          "description": "Reject submissions sent faster than this after the block loads (0 = off)."
+        },
+        "rateLimitPerHour": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Submissions per hour per network for this block (0 = platform default)."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "maxLength": {
+          "type": "integer",
+          "minimum": 50,
+          "maximum": 2000,
+          "description": "Longest question, in characters."
+        },
+        "anonymous": {
+          "type": "boolean",
+          "description": "Don’t ask for a name."
+        },
+        "collectEmail": {
+          "type": "string",
+          "enum": [
+            "off",
+            "optional",
+            "required"
+          ],
+          "description": "An email to send the answer to."
+        },
+        "emailAnswers": {
+          "type": "boolean",
+          "description": "Email your answer to the asker when they left an address."
+        },
+        "publishAnswers": {
+          "type": "boolean",
+          "description": "Show answered questions you mark public under the form."
+        },
+        "publishedCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "responseSlaDays": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60,
+          "description": "Shown as \"Answers within N days\" (0 hides it)."
+        },
+        "notifyCreator": {
+          "type": "boolean",
+          "description": "Email you each new question."
+        },
+        "titleTag": {
+          "type": "string",
+          "enum": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p"
+          ],
+          "description": "HTML tag of the block title. Unset = h2."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
+        }
+      },
+      "additionalProperties": false
+    },
+    "defaults": {
+      "captcha": "off",
+      "minSubmitSeconds": 0,
+      "rateLimitPerHour": 0,
+      "title": "Ask me anything",
+      "maxLength": 500,
+      "anonymous": true,
+      "collectEmail": "optional",
+      "emailAnswers": true,
+      "publishAnswers": false,
+      "publishedCount": 10,
+      "responseSlaDays": 7,
+      "notifyCreator": false
     }
   }
 ] as const;

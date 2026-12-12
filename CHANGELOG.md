@@ -1,5 +1,9 @@
 # Changelog: @linkyhub/sdk
 
+## 0.14.0 (2026-12-12)
+
+- Schemas regenerated: new block types EVENTS, RELEASE, COMMUNITY, ASK; deeper VIDEO, PRODUCT, NEWSLETTER and other blocks; page SEO settings (siteName, title suffix, canonical mode, verification tags, structured data, sitemap and AI-crawler controls, locked preview), share card and favicon/PWA settings; consent regions (EU/US/other modes), reopen and Do-not-sell links, consent records, Google Consent Mode v2, purchase and server-side conversion events; commerce: tax/VAT, gifts, installments, license keys, reviews, abandoned checkout.
+
 ## 0.13.0 (2026-12-12)
 
 - Schemas regenerated: block `visibleTo` (everyone/members/nonMembers) with locked teaser; FORM/NEWSLETTER/BOOKING spam protection (`captcha`, `minSubmitSeconds`, `rateLimitPerHour`; captcha keys are bring-your-own per creator); FORM `file` fields and email notifications/auto-reply; NEWSLETTER double opt-in; BOOKING calendar invites, reminders and `seatsPerSlot`/party size; TIP_JAR goal and supporters wall; `pageSettings.consent` categories, bring-your-own consent tool (Cookie Munch, Cookiebot, OneTrust, Usercentrics, Termly, iubenda, TCF) and Global Privacy Control.

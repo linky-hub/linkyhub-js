@@ -6302,6 +6302,16 @@ export const pageSchemas: Record<string, unknown> = {
                         "maxLength": 200,
                         "description": "Default: “Marketing”"
                       },
+                      "consentSettings": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Cookie settings”"
+                      },
+                      "doNotSell": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Do not sell or share my personal information”"
+                      },
                       "motionPause": {
                         "type": "string",
                         "maxLength": 200,
@@ -6414,6 +6424,11 @@ export const pageSchemas: Record<string, unknown> = {
                               "usercentrics",
                               "termly",
                               "iubenda",
+                              "didomi",
+                              "cookieyes",
+                              "osano",
+                              "axeptio",
+                              "complianz",
                               "tcf"
                             ],
                             "description": "Who asks for consent: builtin (our banner) or the creator’s own consent tool, connected under Pixels. A tool replaces the banner and gates pixels by its own per-category answer; nothing loads until it grants. Default builtin."
@@ -6429,6 +6444,86 @@ export const pageSchemas: Record<string, unknown> = {
                               "all"
                             ],
                             "description": "What GPC/DNT rejects: marketing only, or analytics too. Default marketing."
+                          },
+                          "euMode": {
+                            "type": "string",
+                            "enum": [
+                              "opt-in",
+                              "opt-out",
+                              "none"
+                            ],
+                            "description": "EU/EEA, UK, Switzerland (and unknown country). Default opt-in."
+                          },
+                          "usMode": {
+                            "type": "string",
+                            "enum": [
+                              "opt-in",
+                              "opt-out",
+                              "none"
+                            ],
+                            "description": "US states with privacy laws (all of the US when the state is unknown). Default: as otherMode."
+                          },
+                          "otherMode": {
+                            "type": "string",
+                            "enum": [
+                              "opt-in",
+                              "opt-out",
+                              "none"
+                            ],
+                            "description": "Everywhere else. Default opt-in with regions all, else none."
+                          },
+                          "reopenLink": {
+                            "type": "string",
+                            "enum": [
+                              "none",
+                              "footer",
+                              "floating"
+                            ],
+                            "description": "Where the “Cookie settings” link sits once a choice is made (label: consentSettings). Default none; window.lhConsent.open() works either way."
+                          },
+                          "doNotSellLink": {
+                            "type": "boolean",
+                            "description": "In opt-out regions, show “Do not sell or share my personal information” in the footer (label: doNotSell). Default true."
+                          },
+                          "reloadOnWithdraw": {
+                            "type": "boolean",
+                            "description": "Reload the page after a visitor withdraws consent, as well as revoking at once. Default false."
+                          },
+                          "records": {
+                            "type": "boolean",
+                            "description": "Keep proof of each choice (pseudonymous id, choices, banner version, region, browser family; no IP). Default false."
+                          },
+                          "recordRetentionMonths": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 60,
+                            "description": "Months consent records are kept. Default 12."
+                          },
+                          "googleMode": {
+                            "type": "string",
+                            "enum": [
+                              "basic",
+                              "advanced"
+                            ],
+                            "description": "Consent Mode v2. basic: only Google Analytics loads before consent (as before); advanced: Google Ads and GTM load too, sending cookieless pings until granted. Default basic."
+                          },
+                          "googleUrlPassthrough": {
+                            "type": "boolean",
+                            "description": "Consent Mode url_passthrough: carry ad click ids in links while cookies are denied. Default false."
+                          },
+                          "googleAdsDataRedaction": {
+                            "type": "boolean",
+                            "description": "Consent Mode ads_data_redaction while ad_storage is denied. Default false."
+                          },
+                          "googleWaitForUpdate": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 10000,
+                            "description": "Consent Mode wait_for_update in ms (0 = off). Default 0."
+                          },
+                          "googleRegionDefaults": {
+                            "type": "boolean",
+                            "description": "Apply the denied defaults only to EU/EEA, UK and Switzerland; granted elsewhere. Default false (denied everywhere)."
                           }
                         },
                         "additionalProperties": false,
@@ -6461,6 +6556,14 @@ export const pageSchemas: Record<string, unknown> = {
                           "checkout": {
                             "type": "boolean",
                             "description": "Send an InitiateCheckout event when a visitor starts a checkout. Default false."
+                          },
+                          "purchase": {
+                            "type": "boolean",
+                            "description": "Send a Purchase event (value and currency) from the order page once a payment completes. Default false."
+                          },
+                          "serverSide": {
+                            "type": "boolean",
+                            "description": "Also send Lead and Purchase from the server (Meta CAPI, TikTok Events API, GA4 Measurement Protocol, Pinterest, Snap, Reddit) for pixels with a server token, only with marketing consent; deduplicated by event id. Default false."
                           }
                         },
                         "additionalProperties": false,
@@ -6510,6 +6613,22 @@ export const pageSchemas: Record<string, unknown> = {
                             "minimum": 0,
                             "maximum": 1,
                             "description": "Darkening over the background, 0–1. Default 0."
+                          },
+                          "customImage": {
+                            "type": "string",
+                            "enum": [
+                              "normalize",
+                              "direct"
+                            ],
+                            "description": "An uploaded share image (Page.ogImageUrl): normalize re-renders it as a 1200×630 PNG so WhatsApp, LinkedIn and iMessage accept it; direct links the upload as is. Default normalize."
+                          },
+                          "imageFit": {
+                            "type": "string",
+                            "enum": [
+                              "cover",
+                              "contain"
+                            ],
+                            "description": "normalize: crop to fill (cover) or fit inside on the page background (contain). Default cover."
                           }
                         },
                         "additionalProperties": false,
@@ -6557,11 +6676,172 @@ export const pageSchemas: Record<string, unknown> = {
                           "ogImageAlt": {
                             "type": "string",
                             "maxLength": 200,
-                            "description": "Alt text of the share image."
+                            "description": "Alt text of the share image. Default the page title."
+                          },
+                          "siteName": {
+                            "type": "string",
+                            "maxLength": 80,
+                            "description": "og:site_name, {name}/{username} filled in. Default {name}."
+                          },
+                          "twitterSite": {
+                            "type": "string",
+                            "description": "twitter:site handle. Default none."
+                          },
+                          "lockedPreview": {
+                            "type": "string",
+                            "enum": [
+                              "full",
+                              "minimal"
+                            ],
+                            "description": "Password-protected pages: full shares name and bio as usual; minimal shares only the name. Default full."
+                          },
+                          "schemaType": {
+                            "type": "string",
+                            "enum": [
+                              "Person",
+                              "Organization",
+                              "LocalBusiness",
+                              "Brand"
+                            ],
+                            "description": "What the page is about. Default Person."
+                          },
+                          "schemaSameAs": {
+                            "type": "string",
+                            "enum": [
+                              "auto",
+                              "off"
+                            ],
+                            "description": "auto: the social links become sameAs. Default auto."
+                          },
+                          "schemaBlocks": {
+                            "type": "boolean",
+                            "description": "Include the blocks’ nodes (FAQ, products, events, reviews, videos, locations, releases). Default true."
+                          },
+                          "includeInSitemap": {
+                            "type": "boolean",
+                            "description": "List the page in sitemaps. Default true (never when not indexed)."
+                          },
+                          "verifyGoogle": {
+                            "type": "string",
+                            "description": "google-site-verification content."
+                          },
+                          "verifyBing": {
+                            "type": "string",
+                            "description": "msvalidate.01 content."
+                          },
+                          "verifyPinterest": {
+                            "type": "string",
+                            "description": "p:domain_verify content."
+                          },
+                          "verifyYandex": {
+                            "type": "string",
+                            "description": "yandex-verification content."
+                          },
+                          "verifyFacebook": {
+                            "type": "string",
+                            "description": "facebook-domain-verification content."
+                          },
+                          "titleSuffix": {
+                            "type": "string",
+                            "maxLength": 60,
+                            "description": "Appended to the title, e.g. \" | Shop\". Default none."
+                          },
+                          "descriptionMaxLength": {
+                            "type": "integer",
+                            "minimum": 50,
+                            "maximum": 500,
+                            "description": "Trim the description at a word boundary to this length. Unset = as written."
+                          },
+                          "ogLocale": {
+                            "type": "boolean",
+                            "description": "Emit og:locale and og:locale:alternate from the page’s languages. Default true."
+                          },
+                          "canonical": {
+                            "type": "string",
+                            "enum": [
+                              "auto",
+                              "linkyhub",
+                              "domain",
+                              "url"
+                            ],
+                            "description": "auto: site URL > custom domain > Linky Hub URL; url: canonicalUrl. Default auto."
+                          },
+                          "canonicalUrl": {
+                            "type": "string",
+                            "maxLength": 2048,
+                            "description": "The canonical when canonical is url."
+                          },
+                          "aiCrawlers": {
+                            "type": "string",
+                            "enum": [
+                              "allow",
+                              "block"
+                            ],
+                            "description": "On a custom domain, robots.txt allows or blocks AI crawlers (GPTBot, ClaudeBot, PerplexityBot…). Default allow."
+                          },
+                          "llmsTxt": {
+                            "type": "boolean",
+                            "description": "Serve an llms.txt for the page (/{username}/llms.txt, /llms.txt on a custom domain). Default false."
+                          },
+                          "indexNow": {
+                            "type": "boolean",
+                            "description": "Tell IndexNow engines (Bing, Yandex…) when the page changes. Default false."
+                          },
+                          "renameRedirectDays": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 3650,
+                            "description": "After a username change, the old /{username} redirects here for this many days. Default 0 (off)."
+                          },
+                          "preloadHero": {
+                            "type": "boolean",
+                            "description": "Load the header avatar first (fetchpriority=high) for a faster LCP. Default false."
+                          },
+                          "listInSitemap": {
+                            "type": "boolean",
+                            "description": "List the page in the linkyhub.net sitemap. Default false."
+                          },
+                          "sitemapPriority": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Sitemap priority, 0–1. Default 0.5 (not emitted when unset)."
+                          },
+                          "focusKeyword": {
+                            "type": "string",
+                            "maxLength": 80,
+                            "description": "Keyword the SEO checklist looks for in title, description, name and alt text."
+                          },
+                          "checklist": {
+                            "type": "boolean",
+                            "description": "Show the SEO checklist in the editor. Default true."
+                          },
+                          "structuredData": {
+                            "type": "boolean",
+                            "description": "One schema.org JSON-LD graph: ProfilePage and its entity, plus FAQ, products, events, reviews, videos, releases and locations from blocks (schemaBlocks; each block can opt out). Default false."
                           }
                         },
                         "additionalProperties": false,
                         "description": "Search indexing and share meta. Title and description templates: seoTitle / seoDescription labels."
+                      },
+                      "ai": {
+                        "type": "object",
+                        "properties": {
+                          "autoAlt": {
+                            "type": "boolean",
+                            "description": "Write alt text with the creator’s own AI key when an image is added. Default false."
+                          },
+                          "autoAltOverwrite": {
+                            "type": "boolean",
+                            "description": "Auto alt text replaces alt text already written. Default false."
+                          },
+                          "seoSuggest": {
+                            "type": "boolean",
+                            "description": "Offer “Draft with AI” for the search title and description when an AI key is connected. Default true."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Editor AI helpers on the creator’s own key (Integrations → AI)."
                       },
                       "unpublished": {
                         "type": "object",
@@ -6739,6 +7019,27 @@ export const pageSchemas: Record<string, unknown> = {
                             "format": "color",
                             "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
                             "description": "emoji/initial: tile colour. Default the page accent."
+                          },
+                          "appleBackground": {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "Home-screen / share-sheet PNG icon: colour behind transparent areas (iOS paints them black). Default the page background."
+                          },
+                          "applePadding": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 30,
+                            "description": "Home-screen PNG icon: inset in percent. Default 0."
+                          },
+                          "fallback": {
+                            "type": "string",
+                            "enum": [
+                              "platform",
+                              "initial"
+                            ],
+                            "description": "No avatar: the Linky Hub icon (platform) or an initial tile in the accent colour. Default platform."
                           }
                         },
                         "additionalProperties": false
@@ -6828,6 +7129,14 @@ export const pageSchemas: Record<string, unknown> = {
                             "format": "color",
                             "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
                             "description": "Toolbar colour when the visitor’s device is in dark mode."
+                          },
+                          "appleStatusBar": {
+                            "type": "string",
+                            "enum": [
+                              "default",
+                              "black-translucent"
+                            ],
+                            "description": "iOS status bar when saved to the home screen. Default default."
                           }
                         },
                         "additionalProperties": false
@@ -6861,6 +7170,150 @@ export const pageSchemas: Record<string, unknown> = {
                           }
                         },
                         "additionalProperties": false
+                      },
+                      "pwa": {
+                        "type": "object",
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean",
+                            "description": "Serve a web app manifest so the page can be added to a home screen with its own name and icon. Default true."
+                          },
+                          "display": {
+                            "type": "string",
+                            "enum": [
+                              "browser",
+                              "standalone",
+                              "minimal-ui"
+                            ],
+                            "description": "How it opens from the home screen. Default browser."
+                          },
+                          "shortName": {
+                            "type": "string",
+                            "maxLength": 30,
+                            "description": "Name under the home-screen icon. Default the display name, clipped to 12."
+                          },
+                          "maskablePadding": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 30,
+                            "description": "Android adaptive icon: safe-zone inset in percent. Default 10."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Home-screen app (web app manifest)."
+                      },
+                      "analytics": {
+                        "type": "object",
+                        "properties": {
+                          "linkDetailRange": {
+                            "type": "string",
+                            "enum": [
+                              "7d",
+                              "30d",
+                              "90d",
+                              "365d"
+                            ],
+                            "description": "Range a link’s detail opens on. Default 30d."
+                          },
+                          "campaigns": {
+                            "type": "boolean",
+                            "description": "Show a Campaigns table (utm_source / medium / campaign on visits). Default false."
+                          },
+                          "geo": {
+                            "type": "string",
+                            "enum": [
+                              "country",
+                              "region",
+                              "city"
+                            ],
+                            "description": "Places below country level. Default country (no extra table)."
+                          },
+                          "funnel": {
+                            "type": "boolean",
+                            "description": "Show the view → product click → checkout → paid funnel and revenue by source. Default false."
+                          },
+                          "digest": {
+                            "type": "string",
+                            "enum": [
+                              "weekly",
+                              "off"
+                            ],
+                            "description": "The weekly email summary. Default weekly."
+                          },
+                          "digestRecipients": {
+                            "type": "string",
+                            "maxLength": 500,
+                            "description": "Extra addresses for the summary, comma-separated. The account email always gets it."
+                          },
+                          "digestTopLinks": {
+                            "type": "boolean",
+                            "description": "Summary: list the top links. Default false."
+                          },
+                          "digestCountries": {
+                            "type": "boolean",
+                            "description": "Summary: list the top countries. Default false."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "The analytics dashboard and summary email."
+                      },
+                      "revisions": {
+                        "type": "object",
+                        "properties": {
+                          "retentionCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000,
+                            "description": "Keep this many history entries; older ones are deleted. 0 = keep all. Default 0."
+                          },
+                          "autoSnapshotOnPublish": {
+                            "type": "boolean",
+                            "description": "Add a history entry every time the page is published. Default true."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Version history."
+                      },
+                      "automations": {
+                        "type": "object",
+                        "properties": {
+                          "welcomeEmail": {
+                            "type": "boolean",
+                            "description": "Email new newsletter subscribers once they join. Default false."
+                          },
+                          "welcomeSubject": {
+                            "type": "string",
+                            "maxLength": 150,
+                            "description": "Welcome email subject. {name} = your name. Default “Welcome — thanks for subscribing to {name}”."
+                          },
+                          "welcomeBody": {
+                            "type": "string",
+                            "maxLength": 2000,
+                            "description": "Welcome email text. {name}, {page} (your page link). Default a short thank-you."
+                          },
+                          "abandonedCheckout": {
+                            "type": "boolean",
+                            "description": "Email buyers who started a checkout and did not pay. Default false."
+                          },
+                          "abandonedDelayMinutes": {
+                            "type": "integer",
+                            "minimum": 15,
+                            "maximum": 1440,
+                            "description": "How long after the checkout started. Default 60."
+                          },
+                          "abandonedSubject": {
+                            "type": "string",
+                            "maxLength": 150,
+                            "description": "Reminder subject. {product}, {name}. Default “Still thinking about {product}?”."
+                          },
+                          "abandonedBody": {
+                            "type": "string",
+                            "maxLength": 2000,
+                            "description": "Reminder text. {product}, {name}, {page}. Default a short nudge with the page link."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Automatic emails: welcome on subscribe, abandoned-checkout reminder."
                       }
                     },
                     "additionalProperties": false,
@@ -9344,6 +9797,16 @@ export const pageSchemas: Record<string, unknown> = {
                         "maxLength": 200,
                         "description": "Default: “Marketing”"
                       },
+                      "consentSettings": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Cookie settings”"
+                      },
+                      "doNotSell": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Do not sell or share my personal information”"
+                      },
                       "motionPause": {
                         "type": "string",
                         "maxLength": 200,
@@ -9456,6 +9919,11 @@ export const pageSchemas: Record<string, unknown> = {
                               "usercentrics",
                               "termly",
                               "iubenda",
+                              "didomi",
+                              "cookieyes",
+                              "osano",
+                              "axeptio",
+                              "complianz",
                               "tcf"
                             ],
                             "description": "Who asks for consent: builtin (our banner) or the creator’s own consent tool, connected under Pixels. A tool replaces the banner and gates pixels by its own per-category answer; nothing loads until it grants. Default builtin."
@@ -9471,6 +9939,86 @@ export const pageSchemas: Record<string, unknown> = {
                               "all"
                             ],
                             "description": "What GPC/DNT rejects: marketing only, or analytics too. Default marketing."
+                          },
+                          "euMode": {
+                            "type": "string",
+                            "enum": [
+                              "opt-in",
+                              "opt-out",
+                              "none"
+                            ],
+                            "description": "EU/EEA, UK, Switzerland (and unknown country). Default opt-in."
+                          },
+                          "usMode": {
+                            "type": "string",
+                            "enum": [
+                              "opt-in",
+                              "opt-out",
+                              "none"
+                            ],
+                            "description": "US states with privacy laws (all of the US when the state is unknown). Default: as otherMode."
+                          },
+                          "otherMode": {
+                            "type": "string",
+                            "enum": [
+                              "opt-in",
+                              "opt-out",
+                              "none"
+                            ],
+                            "description": "Everywhere else. Default opt-in with regions all, else none."
+                          },
+                          "reopenLink": {
+                            "type": "string",
+                            "enum": [
+                              "none",
+                              "footer",
+                              "floating"
+                            ],
+                            "description": "Where the “Cookie settings” link sits once a choice is made (label: consentSettings). Default none; window.lhConsent.open() works either way."
+                          },
+                          "doNotSellLink": {
+                            "type": "boolean",
+                            "description": "In opt-out regions, show “Do not sell or share my personal information” in the footer (label: doNotSell). Default true."
+                          },
+                          "reloadOnWithdraw": {
+                            "type": "boolean",
+                            "description": "Reload the page after a visitor withdraws consent, as well as revoking at once. Default false."
+                          },
+                          "records": {
+                            "type": "boolean",
+                            "description": "Keep proof of each choice (pseudonymous id, choices, banner version, region, browser family; no IP). Default false."
+                          },
+                          "recordRetentionMonths": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 60,
+                            "description": "Months consent records are kept. Default 12."
+                          },
+                          "googleMode": {
+                            "type": "string",
+                            "enum": [
+                              "basic",
+                              "advanced"
+                            ],
+                            "description": "Consent Mode v2. basic: only Google Analytics loads before consent (as before); advanced: Google Ads and GTM load too, sending cookieless pings until granted. Default basic."
+                          },
+                          "googleUrlPassthrough": {
+                            "type": "boolean",
+                            "description": "Consent Mode url_passthrough: carry ad click ids in links while cookies are denied. Default false."
+                          },
+                          "googleAdsDataRedaction": {
+                            "type": "boolean",
+                            "description": "Consent Mode ads_data_redaction while ad_storage is denied. Default false."
+                          },
+                          "googleWaitForUpdate": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 10000,
+                            "description": "Consent Mode wait_for_update in ms (0 = off). Default 0."
+                          },
+                          "googleRegionDefaults": {
+                            "type": "boolean",
+                            "description": "Apply the denied defaults only to EU/EEA, UK and Switzerland; granted elsewhere. Default false (denied everywhere)."
                           }
                         },
                         "additionalProperties": false,
@@ -9503,6 +10051,14 @@ export const pageSchemas: Record<string, unknown> = {
                           "checkout": {
                             "type": "boolean",
                             "description": "Send an InitiateCheckout event when a visitor starts a checkout. Default false."
+                          },
+                          "purchase": {
+                            "type": "boolean",
+                            "description": "Send a Purchase event (value and currency) from the order page once a payment completes. Default false."
+                          },
+                          "serverSide": {
+                            "type": "boolean",
+                            "description": "Also send Lead and Purchase from the server (Meta CAPI, TikTok Events API, GA4 Measurement Protocol, Pinterest, Snap, Reddit) for pixels with a server token, only with marketing consent; deduplicated by event id. Default false."
                           }
                         },
                         "additionalProperties": false,
@@ -9552,6 +10108,22 @@ export const pageSchemas: Record<string, unknown> = {
                             "minimum": 0,
                             "maximum": 1,
                             "description": "Darkening over the background, 0–1. Default 0."
+                          },
+                          "customImage": {
+                            "type": "string",
+                            "enum": [
+                              "normalize",
+                              "direct"
+                            ],
+                            "description": "An uploaded share image (Page.ogImageUrl): normalize re-renders it as a 1200×630 PNG so WhatsApp, LinkedIn and iMessage accept it; direct links the upload as is. Default normalize."
+                          },
+                          "imageFit": {
+                            "type": "string",
+                            "enum": [
+                              "cover",
+                              "contain"
+                            ],
+                            "description": "normalize: crop to fill (cover) or fit inside on the page background (contain). Default cover."
                           }
                         },
                         "additionalProperties": false,
@@ -9599,11 +10171,172 @@ export const pageSchemas: Record<string, unknown> = {
                           "ogImageAlt": {
                             "type": "string",
                             "maxLength": 200,
-                            "description": "Alt text of the share image."
+                            "description": "Alt text of the share image. Default the page title."
+                          },
+                          "siteName": {
+                            "type": "string",
+                            "maxLength": 80,
+                            "description": "og:site_name, {name}/{username} filled in. Default {name}."
+                          },
+                          "twitterSite": {
+                            "type": "string",
+                            "description": "twitter:site handle. Default none."
+                          },
+                          "lockedPreview": {
+                            "type": "string",
+                            "enum": [
+                              "full",
+                              "minimal"
+                            ],
+                            "description": "Password-protected pages: full shares name and bio as usual; minimal shares only the name. Default full."
+                          },
+                          "schemaType": {
+                            "type": "string",
+                            "enum": [
+                              "Person",
+                              "Organization",
+                              "LocalBusiness",
+                              "Brand"
+                            ],
+                            "description": "What the page is about. Default Person."
+                          },
+                          "schemaSameAs": {
+                            "type": "string",
+                            "enum": [
+                              "auto",
+                              "off"
+                            ],
+                            "description": "auto: the social links become sameAs. Default auto."
+                          },
+                          "schemaBlocks": {
+                            "type": "boolean",
+                            "description": "Include the blocks’ nodes (FAQ, products, events, reviews, videos, locations, releases). Default true."
+                          },
+                          "includeInSitemap": {
+                            "type": "boolean",
+                            "description": "List the page in sitemaps. Default true (never when not indexed)."
+                          },
+                          "verifyGoogle": {
+                            "type": "string",
+                            "description": "google-site-verification content."
+                          },
+                          "verifyBing": {
+                            "type": "string",
+                            "description": "msvalidate.01 content."
+                          },
+                          "verifyPinterest": {
+                            "type": "string",
+                            "description": "p:domain_verify content."
+                          },
+                          "verifyYandex": {
+                            "type": "string",
+                            "description": "yandex-verification content."
+                          },
+                          "verifyFacebook": {
+                            "type": "string",
+                            "description": "facebook-domain-verification content."
+                          },
+                          "titleSuffix": {
+                            "type": "string",
+                            "maxLength": 60,
+                            "description": "Appended to the title, e.g. \" | Shop\". Default none."
+                          },
+                          "descriptionMaxLength": {
+                            "type": "integer",
+                            "minimum": 50,
+                            "maximum": 500,
+                            "description": "Trim the description at a word boundary to this length. Unset = as written."
+                          },
+                          "ogLocale": {
+                            "type": "boolean",
+                            "description": "Emit og:locale and og:locale:alternate from the page’s languages. Default true."
+                          },
+                          "canonical": {
+                            "type": "string",
+                            "enum": [
+                              "auto",
+                              "linkyhub",
+                              "domain",
+                              "url"
+                            ],
+                            "description": "auto: site URL > custom domain > Linky Hub URL; url: canonicalUrl. Default auto."
+                          },
+                          "canonicalUrl": {
+                            "type": "string",
+                            "maxLength": 2048,
+                            "description": "The canonical when canonical is url."
+                          },
+                          "aiCrawlers": {
+                            "type": "string",
+                            "enum": [
+                              "allow",
+                              "block"
+                            ],
+                            "description": "On a custom domain, robots.txt allows or blocks AI crawlers (GPTBot, ClaudeBot, PerplexityBot…). Default allow."
+                          },
+                          "llmsTxt": {
+                            "type": "boolean",
+                            "description": "Serve an llms.txt for the page (/{username}/llms.txt, /llms.txt on a custom domain). Default false."
+                          },
+                          "indexNow": {
+                            "type": "boolean",
+                            "description": "Tell IndexNow engines (Bing, Yandex…) when the page changes. Default false."
+                          },
+                          "renameRedirectDays": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 3650,
+                            "description": "After a username change, the old /{username} redirects here for this many days. Default 0 (off)."
+                          },
+                          "preloadHero": {
+                            "type": "boolean",
+                            "description": "Load the header avatar first (fetchpriority=high) for a faster LCP. Default false."
+                          },
+                          "listInSitemap": {
+                            "type": "boolean",
+                            "description": "List the page in the linkyhub.net sitemap. Default false."
+                          },
+                          "sitemapPriority": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Sitemap priority, 0–1. Default 0.5 (not emitted when unset)."
+                          },
+                          "focusKeyword": {
+                            "type": "string",
+                            "maxLength": 80,
+                            "description": "Keyword the SEO checklist looks for in title, description, name and alt text."
+                          },
+                          "checklist": {
+                            "type": "boolean",
+                            "description": "Show the SEO checklist in the editor. Default true."
+                          },
+                          "structuredData": {
+                            "type": "boolean",
+                            "description": "One schema.org JSON-LD graph: ProfilePage and its entity, plus FAQ, products, events, reviews, videos, releases and locations from blocks (schemaBlocks; each block can opt out). Default false."
                           }
                         },
                         "additionalProperties": false,
                         "description": "Search indexing and share meta. Title and description templates: seoTitle / seoDescription labels."
+                      },
+                      "ai": {
+                        "type": "object",
+                        "properties": {
+                          "autoAlt": {
+                            "type": "boolean",
+                            "description": "Write alt text with the creator’s own AI key when an image is added. Default false."
+                          },
+                          "autoAltOverwrite": {
+                            "type": "boolean",
+                            "description": "Auto alt text replaces alt text already written. Default false."
+                          },
+                          "seoSuggest": {
+                            "type": "boolean",
+                            "description": "Offer “Draft with AI” for the search title and description when an AI key is connected. Default true."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Editor AI helpers on the creator’s own key (Integrations → AI)."
                       },
                       "unpublished": {
                         "type": "object",
@@ -9781,6 +10514,27 @@ export const pageSchemas: Record<string, unknown> = {
                             "format": "color",
                             "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
                             "description": "emoji/initial: tile colour. Default the page accent."
+                          },
+                          "appleBackground": {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "Home-screen / share-sheet PNG icon: colour behind transparent areas (iOS paints them black). Default the page background."
+                          },
+                          "applePadding": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 30,
+                            "description": "Home-screen PNG icon: inset in percent. Default 0."
+                          },
+                          "fallback": {
+                            "type": "string",
+                            "enum": [
+                              "platform",
+                              "initial"
+                            ],
+                            "description": "No avatar: the Linky Hub icon (platform) or an initial tile in the accent colour. Default platform."
                           }
                         },
                         "additionalProperties": false
@@ -9870,6 +10624,14 @@ export const pageSchemas: Record<string, unknown> = {
                             "format": "color",
                             "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
                             "description": "Toolbar colour when the visitor’s device is in dark mode."
+                          },
+                          "appleStatusBar": {
+                            "type": "string",
+                            "enum": [
+                              "default",
+                              "black-translucent"
+                            ],
+                            "description": "iOS status bar when saved to the home screen. Default default."
                           }
                         },
                         "additionalProperties": false
@@ -9903,6 +10665,150 @@ export const pageSchemas: Record<string, unknown> = {
                           }
                         },
                         "additionalProperties": false
+                      },
+                      "pwa": {
+                        "type": "object",
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean",
+                            "description": "Serve a web app manifest so the page can be added to a home screen with its own name and icon. Default true."
+                          },
+                          "display": {
+                            "type": "string",
+                            "enum": [
+                              "browser",
+                              "standalone",
+                              "minimal-ui"
+                            ],
+                            "description": "How it opens from the home screen. Default browser."
+                          },
+                          "shortName": {
+                            "type": "string",
+                            "maxLength": 30,
+                            "description": "Name under the home-screen icon. Default the display name, clipped to 12."
+                          },
+                          "maskablePadding": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 30,
+                            "description": "Android adaptive icon: safe-zone inset in percent. Default 10."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Home-screen app (web app manifest)."
+                      },
+                      "analytics": {
+                        "type": "object",
+                        "properties": {
+                          "linkDetailRange": {
+                            "type": "string",
+                            "enum": [
+                              "7d",
+                              "30d",
+                              "90d",
+                              "365d"
+                            ],
+                            "description": "Range a link’s detail opens on. Default 30d."
+                          },
+                          "campaigns": {
+                            "type": "boolean",
+                            "description": "Show a Campaigns table (utm_source / medium / campaign on visits). Default false."
+                          },
+                          "geo": {
+                            "type": "string",
+                            "enum": [
+                              "country",
+                              "region",
+                              "city"
+                            ],
+                            "description": "Places below country level. Default country (no extra table)."
+                          },
+                          "funnel": {
+                            "type": "boolean",
+                            "description": "Show the view → product click → checkout → paid funnel and revenue by source. Default false."
+                          },
+                          "digest": {
+                            "type": "string",
+                            "enum": [
+                              "weekly",
+                              "off"
+                            ],
+                            "description": "The weekly email summary. Default weekly."
+                          },
+                          "digestRecipients": {
+                            "type": "string",
+                            "maxLength": 500,
+                            "description": "Extra addresses for the summary, comma-separated. The account email always gets it."
+                          },
+                          "digestTopLinks": {
+                            "type": "boolean",
+                            "description": "Summary: list the top links. Default false."
+                          },
+                          "digestCountries": {
+                            "type": "boolean",
+                            "description": "Summary: list the top countries. Default false."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "The analytics dashboard and summary email."
+                      },
+                      "revisions": {
+                        "type": "object",
+                        "properties": {
+                          "retentionCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000,
+                            "description": "Keep this many history entries; older ones are deleted. 0 = keep all. Default 0."
+                          },
+                          "autoSnapshotOnPublish": {
+                            "type": "boolean",
+                            "description": "Add a history entry every time the page is published. Default true."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Version history."
+                      },
+                      "automations": {
+                        "type": "object",
+                        "properties": {
+                          "welcomeEmail": {
+                            "type": "boolean",
+                            "description": "Email new newsletter subscribers once they join. Default false."
+                          },
+                          "welcomeSubject": {
+                            "type": "string",
+                            "maxLength": 150,
+                            "description": "Welcome email subject. {name} = your name. Default “Welcome — thanks for subscribing to {name}”."
+                          },
+                          "welcomeBody": {
+                            "type": "string",
+                            "maxLength": 2000,
+                            "description": "Welcome email text. {name}, {page} (your page link). Default a short thank-you."
+                          },
+                          "abandonedCheckout": {
+                            "type": "boolean",
+                            "description": "Email buyers who started a checkout and did not pay. Default false."
+                          },
+                          "abandonedDelayMinutes": {
+                            "type": "integer",
+                            "minimum": 15,
+                            "maximum": 1440,
+                            "description": "How long after the checkout started. Default 60."
+                          },
+                          "abandonedSubject": {
+                            "type": "string",
+                            "maxLength": 150,
+                            "description": "Reminder subject. {product}, {name}. Default “Still thinking about {product}?”."
+                          },
+                          "abandonedBody": {
+                            "type": "string",
+                            "maxLength": 2000,
+                            "description": "Reminder text. {product}, {name}, {page}. Default a short nudge with the page link."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Automatic emails: welcome on subscribe, abandoned-checkout reminder."
                       }
                     },
                     "additionalProperties": false,
@@ -12272,6 +13178,16 @@ export const pageSchemas: Record<string, unknown> = {
                 "maxLength": 200,
                 "description": "Default: “Marketing”"
               },
+              "consentSettings": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Cookie settings”"
+              },
+              "doNotSell": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Do not sell or share my personal information”"
+              },
               "motionPause": {
                 "type": "string",
                 "maxLength": 200,
@@ -12384,6 +13300,11 @@ export const pageSchemas: Record<string, unknown> = {
                       "usercentrics",
                       "termly",
                       "iubenda",
+                      "didomi",
+                      "cookieyes",
+                      "osano",
+                      "axeptio",
+                      "complianz",
                       "tcf"
                     ],
                     "description": "Who asks for consent: builtin (our banner) or the creator’s own consent tool, connected under Pixels. A tool replaces the banner and gates pixels by its own per-category answer; nothing loads until it grants. Default builtin."
@@ -12399,6 +13320,86 @@ export const pageSchemas: Record<string, unknown> = {
                       "all"
                     ],
                     "description": "What GPC/DNT rejects: marketing only, or analytics too. Default marketing."
+                  },
+                  "euMode": {
+                    "type": "string",
+                    "enum": [
+                      "opt-in",
+                      "opt-out",
+                      "none"
+                    ],
+                    "description": "EU/EEA, UK, Switzerland (and unknown country). Default opt-in."
+                  },
+                  "usMode": {
+                    "type": "string",
+                    "enum": [
+                      "opt-in",
+                      "opt-out",
+                      "none"
+                    ],
+                    "description": "US states with privacy laws (all of the US when the state is unknown). Default: as otherMode."
+                  },
+                  "otherMode": {
+                    "type": "string",
+                    "enum": [
+                      "opt-in",
+                      "opt-out",
+                      "none"
+                    ],
+                    "description": "Everywhere else. Default opt-in with regions all, else none."
+                  },
+                  "reopenLink": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "footer",
+                      "floating"
+                    ],
+                    "description": "Where the “Cookie settings” link sits once a choice is made (label: consentSettings). Default none; window.lhConsent.open() works either way."
+                  },
+                  "doNotSellLink": {
+                    "type": "boolean",
+                    "description": "In opt-out regions, show “Do not sell or share my personal information” in the footer (label: doNotSell). Default true."
+                  },
+                  "reloadOnWithdraw": {
+                    "type": "boolean",
+                    "description": "Reload the page after a visitor withdraws consent, as well as revoking at once. Default false."
+                  },
+                  "records": {
+                    "type": "boolean",
+                    "description": "Keep proof of each choice (pseudonymous id, choices, banner version, region, browser family; no IP). Default false."
+                  },
+                  "recordRetentionMonths": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 60,
+                    "description": "Months consent records are kept. Default 12."
+                  },
+                  "googleMode": {
+                    "type": "string",
+                    "enum": [
+                      "basic",
+                      "advanced"
+                    ],
+                    "description": "Consent Mode v2. basic: only Google Analytics loads before consent (as before); advanced: Google Ads and GTM load too, sending cookieless pings until granted. Default basic."
+                  },
+                  "googleUrlPassthrough": {
+                    "type": "boolean",
+                    "description": "Consent Mode url_passthrough: carry ad click ids in links while cookies are denied. Default false."
+                  },
+                  "googleAdsDataRedaction": {
+                    "type": "boolean",
+                    "description": "Consent Mode ads_data_redaction while ad_storage is denied. Default false."
+                  },
+                  "googleWaitForUpdate": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000,
+                    "description": "Consent Mode wait_for_update in ms (0 = off). Default 0."
+                  },
+                  "googleRegionDefaults": {
+                    "type": "boolean",
+                    "description": "Apply the denied defaults only to EU/EEA, UK and Switzerland; granted elsewhere. Default false (denied everywhere)."
                   }
                 },
                 "additionalProperties": false,
@@ -12431,6 +13432,14 @@ export const pageSchemas: Record<string, unknown> = {
                   "checkout": {
                     "type": "boolean",
                     "description": "Send an InitiateCheckout event when a visitor starts a checkout. Default false."
+                  },
+                  "purchase": {
+                    "type": "boolean",
+                    "description": "Send a Purchase event (value and currency) from the order page once a payment completes. Default false."
+                  },
+                  "serverSide": {
+                    "type": "boolean",
+                    "description": "Also send Lead and Purchase from the server (Meta CAPI, TikTok Events API, GA4 Measurement Protocol, Pinterest, Snap, Reddit) for pixels with a server token, only with marketing consent; deduplicated by event id. Default false."
                   }
                 },
                 "additionalProperties": false,
@@ -12480,6 +13489,22 @@ export const pageSchemas: Record<string, unknown> = {
                     "minimum": 0,
                     "maximum": 1,
                     "description": "Darkening over the background, 0–1. Default 0."
+                  },
+                  "customImage": {
+                    "type": "string",
+                    "enum": [
+                      "normalize",
+                      "direct"
+                    ],
+                    "description": "An uploaded share image (Page.ogImageUrl): normalize re-renders it as a 1200×630 PNG so WhatsApp, LinkedIn and iMessage accept it; direct links the upload as is. Default normalize."
+                  },
+                  "imageFit": {
+                    "type": "string",
+                    "enum": [
+                      "cover",
+                      "contain"
+                    ],
+                    "description": "normalize: crop to fill (cover) or fit inside on the page background (contain). Default cover."
                   }
                 },
                 "additionalProperties": false,
@@ -12527,11 +13552,172 @@ export const pageSchemas: Record<string, unknown> = {
                   "ogImageAlt": {
                     "type": "string",
                     "maxLength": 200,
-                    "description": "Alt text of the share image."
+                    "description": "Alt text of the share image. Default the page title."
+                  },
+                  "siteName": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "description": "og:site_name, {name}/{username} filled in. Default {name}."
+                  },
+                  "twitterSite": {
+                    "type": "string",
+                    "description": "twitter:site handle. Default none."
+                  },
+                  "lockedPreview": {
+                    "type": "string",
+                    "enum": [
+                      "full",
+                      "minimal"
+                    ],
+                    "description": "Password-protected pages: full shares name and bio as usual; minimal shares only the name. Default full."
+                  },
+                  "schemaType": {
+                    "type": "string",
+                    "enum": [
+                      "Person",
+                      "Organization",
+                      "LocalBusiness",
+                      "Brand"
+                    ],
+                    "description": "What the page is about. Default Person."
+                  },
+                  "schemaSameAs": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "off"
+                    ],
+                    "description": "auto: the social links become sameAs. Default auto."
+                  },
+                  "schemaBlocks": {
+                    "type": "boolean",
+                    "description": "Include the blocks’ nodes (FAQ, products, events, reviews, videos, locations, releases). Default true."
+                  },
+                  "includeInSitemap": {
+                    "type": "boolean",
+                    "description": "List the page in sitemaps. Default true (never when not indexed)."
+                  },
+                  "verifyGoogle": {
+                    "type": "string",
+                    "description": "google-site-verification content."
+                  },
+                  "verifyBing": {
+                    "type": "string",
+                    "description": "msvalidate.01 content."
+                  },
+                  "verifyPinterest": {
+                    "type": "string",
+                    "description": "p:domain_verify content."
+                  },
+                  "verifyYandex": {
+                    "type": "string",
+                    "description": "yandex-verification content."
+                  },
+                  "verifyFacebook": {
+                    "type": "string",
+                    "description": "facebook-domain-verification content."
+                  },
+                  "titleSuffix": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "description": "Appended to the title, e.g. \" | Shop\". Default none."
+                  },
+                  "descriptionMaxLength": {
+                    "type": "integer",
+                    "minimum": 50,
+                    "maximum": 500,
+                    "description": "Trim the description at a word boundary to this length. Unset = as written."
+                  },
+                  "ogLocale": {
+                    "type": "boolean",
+                    "description": "Emit og:locale and og:locale:alternate from the page’s languages. Default true."
+                  },
+                  "canonical": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "linkyhub",
+                      "domain",
+                      "url"
+                    ],
+                    "description": "auto: site URL > custom domain > Linky Hub URL; url: canonicalUrl. Default auto."
+                  },
+                  "canonicalUrl": {
+                    "type": "string",
+                    "maxLength": 2048,
+                    "description": "The canonical when canonical is url."
+                  },
+                  "aiCrawlers": {
+                    "type": "string",
+                    "enum": [
+                      "allow",
+                      "block"
+                    ],
+                    "description": "On a custom domain, robots.txt allows or blocks AI crawlers (GPTBot, ClaudeBot, PerplexityBot…). Default allow."
+                  },
+                  "llmsTxt": {
+                    "type": "boolean",
+                    "description": "Serve an llms.txt for the page (/{username}/llms.txt, /llms.txt on a custom domain). Default false."
+                  },
+                  "indexNow": {
+                    "type": "boolean",
+                    "description": "Tell IndexNow engines (Bing, Yandex…) when the page changes. Default false."
+                  },
+                  "renameRedirectDays": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3650,
+                    "description": "After a username change, the old /{username} redirects here for this many days. Default 0 (off)."
+                  },
+                  "preloadHero": {
+                    "type": "boolean",
+                    "description": "Load the header avatar first (fetchpriority=high) for a faster LCP. Default false."
+                  },
+                  "listInSitemap": {
+                    "type": "boolean",
+                    "description": "List the page in the linkyhub.net sitemap. Default false."
+                  },
+                  "sitemapPriority": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Sitemap priority, 0–1. Default 0.5 (not emitted when unset)."
+                  },
+                  "focusKeyword": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "description": "Keyword the SEO checklist looks for in title, description, name and alt text."
+                  },
+                  "checklist": {
+                    "type": "boolean",
+                    "description": "Show the SEO checklist in the editor. Default true."
+                  },
+                  "structuredData": {
+                    "type": "boolean",
+                    "description": "One schema.org JSON-LD graph: ProfilePage and its entity, plus FAQ, products, events, reviews, videos, releases and locations from blocks (schemaBlocks; each block can opt out). Default false."
                   }
                 },
                 "additionalProperties": false,
                 "description": "Search indexing and share meta. Title and description templates: seoTitle / seoDescription labels."
+              },
+              "ai": {
+                "type": "object",
+                "properties": {
+                  "autoAlt": {
+                    "type": "boolean",
+                    "description": "Write alt text with the creator’s own AI key when an image is added. Default false."
+                  },
+                  "autoAltOverwrite": {
+                    "type": "boolean",
+                    "description": "Auto alt text replaces alt text already written. Default false."
+                  },
+                  "seoSuggest": {
+                    "type": "boolean",
+                    "description": "Offer “Draft with AI” for the search title and description when an AI key is connected. Default true."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Editor AI helpers on the creator’s own key (Integrations → AI)."
               },
               "unpublished": {
                 "type": "object",
@@ -12709,6 +13895,27 @@ export const pageSchemas: Record<string, unknown> = {
                     "format": "color",
                     "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
                     "description": "emoji/initial: tile colour. Default the page accent."
+                  },
+                  "appleBackground": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "Home-screen / share-sheet PNG icon: colour behind transparent areas (iOS paints them black). Default the page background."
+                  },
+                  "applePadding": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 30,
+                    "description": "Home-screen PNG icon: inset in percent. Default 0."
+                  },
+                  "fallback": {
+                    "type": "string",
+                    "enum": [
+                      "platform",
+                      "initial"
+                    ],
+                    "description": "No avatar: the Linky Hub icon (platform) or an initial tile in the accent colour. Default platform."
                   }
                 },
                 "additionalProperties": false
@@ -12798,6 +14005,14 @@ export const pageSchemas: Record<string, unknown> = {
                     "format": "color",
                     "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
                     "description": "Toolbar colour when the visitor’s device is in dark mode."
+                  },
+                  "appleStatusBar": {
+                    "type": "string",
+                    "enum": [
+                      "default",
+                      "black-translucent"
+                    ],
+                    "description": "iOS status bar when saved to the home screen. Default default."
                   }
                 },
                 "additionalProperties": false
@@ -12831,6 +14046,150 @@ export const pageSchemas: Record<string, unknown> = {
                   }
                 },
                 "additionalProperties": false
+              },
+              "pwa": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean",
+                    "description": "Serve a web app manifest so the page can be added to a home screen with its own name and icon. Default true."
+                  },
+                  "display": {
+                    "type": "string",
+                    "enum": [
+                      "browser",
+                      "standalone",
+                      "minimal-ui"
+                    ],
+                    "description": "How it opens from the home screen. Default browser."
+                  },
+                  "shortName": {
+                    "type": "string",
+                    "maxLength": 30,
+                    "description": "Name under the home-screen icon. Default the display name, clipped to 12."
+                  },
+                  "maskablePadding": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 30,
+                    "description": "Android adaptive icon: safe-zone inset in percent. Default 10."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Home-screen app (web app manifest)."
+              },
+              "analytics": {
+                "type": "object",
+                "properties": {
+                  "linkDetailRange": {
+                    "type": "string",
+                    "enum": [
+                      "7d",
+                      "30d",
+                      "90d",
+                      "365d"
+                    ],
+                    "description": "Range a link’s detail opens on. Default 30d."
+                  },
+                  "campaigns": {
+                    "type": "boolean",
+                    "description": "Show a Campaigns table (utm_source / medium / campaign on visits). Default false."
+                  },
+                  "geo": {
+                    "type": "string",
+                    "enum": [
+                      "country",
+                      "region",
+                      "city"
+                    ],
+                    "description": "Places below country level. Default country (no extra table)."
+                  },
+                  "funnel": {
+                    "type": "boolean",
+                    "description": "Show the view → product click → checkout → paid funnel and revenue by source. Default false."
+                  },
+                  "digest": {
+                    "type": "string",
+                    "enum": [
+                      "weekly",
+                      "off"
+                    ],
+                    "description": "The weekly email summary. Default weekly."
+                  },
+                  "digestRecipients": {
+                    "type": "string",
+                    "maxLength": 500,
+                    "description": "Extra addresses for the summary, comma-separated. The account email always gets it."
+                  },
+                  "digestTopLinks": {
+                    "type": "boolean",
+                    "description": "Summary: list the top links. Default false."
+                  },
+                  "digestCountries": {
+                    "type": "boolean",
+                    "description": "Summary: list the top countries. Default false."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The analytics dashboard and summary email."
+              },
+              "revisions": {
+                "type": "object",
+                "properties": {
+                  "retentionCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000,
+                    "description": "Keep this many history entries; older ones are deleted. 0 = keep all. Default 0."
+                  },
+                  "autoSnapshotOnPublish": {
+                    "type": "boolean",
+                    "description": "Add a history entry every time the page is published. Default true."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Version history."
+              },
+              "automations": {
+                "type": "object",
+                "properties": {
+                  "welcomeEmail": {
+                    "type": "boolean",
+                    "description": "Email new newsletter subscribers once they join. Default false."
+                  },
+                  "welcomeSubject": {
+                    "type": "string",
+                    "maxLength": 150,
+                    "description": "Welcome email subject. {name} = your name. Default “Welcome — thanks for subscribing to {name}”."
+                  },
+                  "welcomeBody": {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "description": "Welcome email text. {name}, {page} (your page link). Default a short thank-you."
+                  },
+                  "abandonedCheckout": {
+                    "type": "boolean",
+                    "description": "Email buyers who started a checkout and did not pay. Default false."
+                  },
+                  "abandonedDelayMinutes": {
+                    "type": "integer",
+                    "minimum": 15,
+                    "maximum": 1440,
+                    "description": "How long after the checkout started. Default 60."
+                  },
+                  "abandonedSubject": {
+                    "type": "string",
+                    "maxLength": 150,
+                    "description": "Reminder subject. {product}, {name}. Default “Still thinking about {product}?”."
+                  },
+                  "abandonedBody": {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "description": "Reminder text. {product}, {name}, {page}. Default a short nudge with the page link."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Automatic emails: welcome on subscribe, abandoned-checkout reminder."
               }
             },
             "additionalProperties": false,

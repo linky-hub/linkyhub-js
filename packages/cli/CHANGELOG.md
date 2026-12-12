@@ -1,5 +1,9 @@
 # Changelog: @linkyhub/cli
 
+## 0.10.0 (2026-12-12)
+
+- Uses @linkyhub/sdk 0.14.0 schemas.
+
 ## 0.9.0 (2026-12-12)
 
 - Uses @linkyhub/sdk 0.13.0 schemas (members-only blocks, spam protection, form uploads/notifications, double opt-in, booking invites/seats, tip goal, consent tools).
