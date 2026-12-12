@@ -1,0 +1,37 @@
+# Changelog: @linkyhub/cli
+
+## 0.5.0 (unreleased)
+- `validate`, `plan` and `apply` check theme, profile, SEO and link settings offline too (ranges, enums, colour format), not only blocks (@linkyhub/sdk 0.8.0).
+- Unknown fields, settings and block types only warn (in yellow); the server decides.
+- `--schema live` validates against the API's `GET /block-types` and `GET /theme-schema` instead of the bundled schemas.
+- `linkyhub --version` (also `-v`, `-V`, `version`) prints the CLI and SDK versions.
+
+## 0.4.5 (2026-12-11)
+- @linkyhub/sdk 0.7.1 (regenerated block types).
+
+## 0.4.4 (2026-12-11)
+- @linkyhub/sdk 0.7.0: card surfaces, feature card layouts, per-item accents.
+
+## 0.4.3 (2026-12-11)
+- @linkyhub/sdk 0.6.0: carousel navigation, reels playback, section item size, colour formats.
+
+## 0.4.2 (2026-12-11)
+- A long rate limit (e.g. video uploads) is waited out and resumes from the upload cache. `videoOptions` next to a video sets its options at any depth. With ffmpeg on PATH, videos are trimmed/scaled locally first.
+
+## 0.4.1 (2026-12-11)
+- Local SVG icons in emoji fields (e.g. `clickEmoji`) are uploaded too.
+
+## 0.4.0 (2026-12-11)
+- `--prune-fields`; `null` on a setting clears it; plan/apply warnings in yellow; apply prints this apply's revision and publish time.
+
+## 0.3.0 (2026-12-11)
+- Local media anywhere in the spec (bare relative paths too; plan uploads nothing), video trim options, `media upload` and `preview` commands. Only file/URL fields are uploaded; a title naming a file stays text.
+
+## 0.2.1 (2026-12-11)
+- Finds the page without `--page` (main page, else the only page; lists ids when there are several).
+
+## 0.2.0 (2026-12-11)
+- Page as code: `pull`, `plan`, `apply`, `validate`, `types`; uploads local fonts, videos and posters through a content-hash cache; proxy snippets and `site check`.
+
+## 0.1.0 (2026-12-11)
+- First release: `login`, `whoami` and raw API calls.

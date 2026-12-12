@@ -1,8 +1,10 @@
 import { blockTypes, type BlockSettingsMap, type BlockType } from "./blocks.js";
 import { COLOR_HELP, isColor } from "./color.js";
+import { pageSchemas } from "./page-schemas.js";
 
 export type { BlockSettingsMap, BlockType } from "./blocks.js";
 export { blockTypes } from "./blocks.js";
+export { pageSchemas } from "./page-schemas.js";
 
 /** One block in a page spec. `type` picks the shape of `settings`. */
 export type Block = {
@@ -58,8 +60,11 @@ type Schema = {
   format?: string;
 };
 
-/** Validate a value against the JSON Schema subset the block schemas use. Returns `path: message` strings. */
-export function checkSchema(s: Schema, v: unknown, path = ""): string[] {
+/**
+ * Validate a value against the JSON Schema subset the block schemas use. Returns `path: message` strings.
+ * Fields the schema doesn't know go to `warnings` (they may be newer than this SDK; the server decides).
+ */
+export function checkSchema(s: Schema, v: unknown, path = "", warnings: string[] = []): string[] {
   const at = path || "(root)";
   const types = [s.type ?? []].flat();
   if (v === null) return types.includes("null") ? [] : [`${at}: must not be null`];
@@ -78,7 +83,7 @@ export function checkSchema(s: Schema, v: unknown, path = ""): string[] {
     if (s.minimum != null && v < s.minimum) errs.push(`${at}: at least ${s.minimum}`);
     if (s.maximum != null && v > s.maximum) errs.push(`${at}: at most ${s.maximum}`);
   }
-  if (Array.isArray(v) && s.items) v.forEach((x, i) => errs.push(...checkSchema(s.items!, x, `${path}[${i}]`)));
+  if (Array.isArray(v) && s.items) v.forEach((x, i) => errs.push(...checkSchema(s.items!, x, `${path}[${i}]`, warnings)));
   if (actual === "object" && t === "object") {
     const o = v as Record<string, unknown>;
     for (const k of s.required ?? []) if (o[k] === undefined) errs.push(`${path ? path + "." : ""}${k}: required`);
@@ -87,21 +92,46 @@ export function checkSchema(s: Schema, v: unknown, path = ""): string[] {
       if (k === "videoOptions" && !s.properties?.[k]) continue;
       const p = path ? `${path}.${k}` : k;
       const sub = s.properties?.[k] ?? (typeof s.additionalProperties === "object" ? s.additionalProperties : undefined);
-      if (sub) errs.push(...checkSchema(sub, x, p));
-      else if (s.properties && s.additionalProperties === false) errs.push(`${p}: unknown setting`);
+      if (sub) errs.push(...checkSchema(sub, x, p, warnings));
+      else if (s.properties && s.additionalProperties === false) warnings.push(`${p}: unknown setting (newer than this SDK? the server decides)`);
     }
   }
   return errs;
 }
 
-const byType = new Map<string, Schema>(blockTypes.map((t) => [t.type, t.settingsSchema as Schema]));
+/** Schemas to validate against: bundled by default; pass the live API's to check against a newer server. */
+export interface SpecSchemas {
+  /** GET /block-types `types` (or any list with `type` and `settingsSchema`). */
+  blockTypes?: readonly { type: string; settingsSchema: unknown }[];
+  /** GET /theme-schema `themeSchema`. */
+  theme?: unknown;
+}
+export interface ValidateOptions {
+  schemas?: SpecSchemas;
+  /** Collects warnings (unknown fields, unknown top-level keys); they never fail validation. */
+  warnings?: string[];
+}
 
-/** Check a page spec offline against the block schemas. Empty array = valid. */
-export function validateSpec(spec: unknown): string[] {
+const TOP = new Set(["username", "profile", "theme", "seo", "hideBranding", "site", "linkSettings", "blocks"]);
+// null on an optional top-level field clears it on apply (back to the default).
+const dropNulls = (o: unknown, schema: Schema) =>
+  o && typeof o === "object" && !Array.isArray(o)
+    ? Object.fromEntries(Object.entries(o).filter(([k, v]) => v !== null || [schema.properties?.[k]?.type ?? []].flat().includes("null") || (schema.required ?? []).includes(k)))
+    : o;
+
+/** Check a page spec offline against the block, theme, profile, SEO and link-settings schemas. Empty array = valid. */
+export function validateSpec(spec: unknown, opts: ValidateOptions = {}): string[] {
   if (!spec || typeof spec !== "object" || Array.isArray(spec)) return ["(root): must be an object"];
-  const blocks = (spec as { blocks?: unknown }).blocks;
-  if (!Array.isArray(blocks)) return ["blocks: must be an array"];
+  const warnings = opts.warnings ?? [];
+  const byType = new Map<string, Schema>((opts.schemas?.blockTypes ?? blockTypes).map((t) => [t.type, t.settingsSchema as Schema]));
+  const page = { ...pageSchemas, ...(opts.schemas?.theme ? { theme: opts.schemas.theme } : {}) } as Record<string, Schema>;
   const errs: string[] = [];
+  for (const [k, v] of Object.entries(spec)) {
+    if (!TOP.has(k)) warnings.push(`${k}: unknown field (newer than this SDK? the server decides)`);
+    else if (k !== "blocks" && page[k] && v !== undefined) errs.push(...checkSchema(page[k], k === "theme" ? dropNulls(v, page[k]) : v, k, warnings));
+  }
+  const blocks = (spec as { blocks?: unknown }).blocks;
+  if (!Array.isArray(blocks)) return [...errs, "blocks: must be an array"];
   const keys = new Set<string>();
   blocks.forEach((b: any, i) => {
     const at = `blocks[${i}]${b?.key ? ` (${b.key})` : ""}`;
@@ -110,11 +140,14 @@ export function validateSpec(spec: unknown): string[] {
     else if (keys.has(b.key)) errs.push(`${at}.key: duplicate "${b.key}"`);
     else keys.add(b.key);
     const schema = byType.get(b.type);
-    if (!schema) return void errs.push(`${at}.type: unknown block type ${JSON.stringify(b.type)}`);
+    // A type the bundled schemas don't know may be newer than this SDK: warn and let the server decide.
+    if (!schema) return void (opts.schemas?.blockTypes ? errs : warnings).push(`${at}.type: unknown block type ${JSON.stringify(b.type)}`);
     // null on an optional setting clears it on apply (back to the default).
     const required = new Set(schema.required ?? []);
     const settings = b.settings && typeof b.settings === "object" ? Object.fromEntries(Object.entries(b.settings).filter(([k, v]) => v !== null || required.has(k))) : (b.settings ?? {});
-    errs.push(...checkSchema(schema, settings, "settings").map((e) => `${at}.${e}`));
+    const w: string[] = [];
+    errs.push(...checkSchema(schema, settings, "settings", w).map((e) => `${at}.${e}`));
+    warnings.push(...w.map((e) => `${at}.${e}`));
   });
   return errs;
 }

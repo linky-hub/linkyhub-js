@@ -38,7 +38,7 @@ const OPTS = {
   yes: { type: "boolean", short: "y" }, json: { type: "boolean" }, platform: { type: "string" }, path: { type: "string" }, write: { type: "string" },
   "video-start": { type: "string" }, "video-duration": { type: "string" }, "video-width": { type: "string" }, mute: { type: "boolean" },
   out: { type: "string", short: "o" }, width: { type: "string" }, height: { type: "string" }, scheme: { type: "string" }, format: { type: "string" },
-  "no-freeze": { type: "boolean" }, screenshot: { type: "string" },
+  "no-freeze": { type: "boolean" }, screenshot: { type: "string" }, schema: { type: "string" },
 };
 
 // GET /page answers { page: { id } } for the account's main page; fall back to the page list.
@@ -86,10 +86,24 @@ async function uploadFile(p, video) {
   }
 }
 // dryRun (plan): nothing is uploaded; cache hits are used and the rest are reported.
+// --schema live: validate against GET /block-types and GET /theme-schema instead of the schemas bundled in the SDK.
+async function schemas() {
+  if (!values.schema || values.schema === "bundled") return undefined;
+  if (values.schema !== "live") die("--schema is bundled (default) or live");
+  const [b, t] = await Promise.all([api("GET", "/block-types"), api("GET", "/theme-schema")]);
+  return { blockTypes: b.types, theme: t.themeSchema };
+}
+async function check(spec) {
+  const warnings = [];
+  const errors = validateSpec(stripVideoOptions(spec), { schemas: await schemas(), warnings });
+  return { errors, warnings };
+}
+const yellowList = (ws) => c.yellow(`${ws.length} warning(s) (not blocking):\n  `) + ws.join("\n  ");
 async function prepare(f, json, dryRun = false) {
   const spec = readSpec(f);
-  const errs = validateSpec(stripVideoOptions(spec));
+  const { errors: errs, warnings } = await check(spec);
   if (errs.length) die(`${f} is not valid:\n  ${errs.join("\n  ")}`);
+  if (warnings.length && !json) process.stderr.write(yellowList(warnings) + "\n");
   const base = dirname(resolve(f));
   const pending = [];
   const res = await uploadLocalFiles(spec, {
@@ -132,7 +146,9 @@ const HELP = `linkyhub: Linky Hub from the terminal
 
 Page as code
   pull [--page id] > page.json       export a page as a spec
-  validate -f page.json              check a spec offline against the block schemas
+  validate -f page.json [--schema live]
+                                     check a spec offline against the bundled block, theme, profile, SEO and link-settings
+                                     schemas (--schema live: fetch /block-types and /theme-schema instead); unknown fields only warn
   plan -f page.json [--prune] [--prune-fields]
                                      show what apply would change (--prune: remove blocks not in the file;
                                      --prune-fields: clear settings the file leaves out; null on a setting always clears it)
@@ -158,11 +174,19 @@ Account and raw API
   login <api key> | logout | whoami
   get|post|put|patch|delete <path> [json]   any API call, e.g. linkyhub get /links
   docs                               API reference
+  version, --version, -v             print the CLI and SDK versions
 
 Add --json for machine-readable output.  API: ${BASE}`;
 
 const argv = process.argv.slice(2);
 const cmd = argv[0];
+if (["--version", "-v", "-V", "version"].includes(cmd)) {
+  const pkg = (u) => JSON.parse(readFileSync(u, "utf8")).version;
+  let sdk = "unknown";
+  try { sdk = pkg(new URL("../package.json", import.meta.resolve("@linkyhub/sdk"))); } catch {}
+  out(`linkyhub ${pkg(new URL("./package.json", import.meta.url))} (@linkyhub/sdk ${sdk})`);
+  process.exit(0);
+}
 let values = {}, a = [];
 if (!["get", "post", "put", "patch", "delete", "login"].includes(cmd)) {
   try { ({ values, positionals: a } = parseArgs({ args: argv.slice(1), options: OPTS, allowPositionals: true })); } catch (e) { die(e.message); }
@@ -190,9 +214,12 @@ switch (cmd) {
   case "pull": out(await api("GET", `/pages/${encodeURIComponent(await pageId(values.page))}/export`)); break;
 
   case "validate": {
-    const errs = validateSpec(stripVideoOptions(readSpec(values.file)));
-    if (values.json) out({ valid: !errs.length, errors: errs });
-    else out(errs.length ? c.red(`${errs.length} problem(s):\n  `) + errs.join("\n  ") : c.green("Valid."));
+    const { errors: errs, warnings } = await check(readSpec(values.file));
+    if (values.json) out({ valid: !errs.length, errors: errs, warnings });
+    else {
+      if (warnings.length) process.stderr.write(yellowList(warnings) + "\n");
+      out(errs.length ? c.red(`${errs.length} problem(s):\n  `) + errs.join("\n  ") : c.green("Valid."));
+    }
     if (errs.length) process.exit(1);
     break;
   }

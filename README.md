@@ -87,7 +87,7 @@ Keep your page in a file, review changes like a pull request, and apply them fro
 npm i -g @linkyhub/cli
 export LINKYHUB_API_KEY=ak_…
 linkyhub pull > page.json             # today's page as a spec
-linkyhub validate -f page.json        # offline, against every block's schema
+linkyhub validate -f page.json        # offline: blocks, theme, profile, SEO, link settings; unknown fields only warn
 linkyhub plan -f page.json            # coloured diff of what would change
 linkyhub apply -f page.json --draft   # save as a draft, print a preview URL
 linkyhub apply -f page.json --yes     # publish (add --prune to remove blocks not in the file)
@@ -104,6 +104,7 @@ const page = definePage({
   blocks: [{ key: "shop", type: "LINK", settings: { title: "Shop", url: "https://example.com" } }],
 });
 validateSpec(page); // [] when valid, else ["blocks[0] (shop).settings.title: required", …]
+const warnings = []; validateSpec(page, { warnings }); // unknown (newer) fields land in warnings, never errors
 ```
 
 ### Uploads
