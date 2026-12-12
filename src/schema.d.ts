@@ -206,7 +206,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        /** Change a page’s search title and description, link defaults (rel/SEO, direct vs tracked routing, UTM template), custom CSS (Pro), or hide Linky Hub branding (Pro). */
+        /** Change a page’s search title, description and share image (ogImageUrl), link defaults (rel/SEO, direct vs tracked routing, UTM template), custom CSS (Pro), or hide Linky Hub branding (Pro). */
         patch: operations["pages.update"];
         trace?: never;
     };
@@ -484,6 +484,40 @@ export interface paths {
         put?: never;
         /** Upload an image (multipart, part "file") and get a URL for product images or block settings. */
         post: operations["media.upload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/media/fonts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload a custom font (Pro; multipart part "file"; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts. */
+        post: operations["media.fonts"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/media/videos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload a video (Pro) for a video background or block: multipart part "file" (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side `width`, default 720) and a WebP poster. Optional start, duration (≤120 s), mute. */
+        post: operations["media.videos"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1360,7 +1394,8 @@ export interface paths {
         };
         /** The connected print provider, if any, and how its last sync went. Never the API key. */
         get: operations["printOnDemand.get"];
-        put?: never;
+        /** Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync. */
+        put: operations["printOnDemand.connect"];
         post?: never;
         /** Disconnect the print provider and delete the products it created. */
         delete: operations["printOnDemand.disconnect"];
@@ -1395,7 +1430,8 @@ export interface paths {
         };
         /** The connected Shopify store, if any, and how its last sync went. Never the token. */
         get: operations["shopify.get"];
-        put?: never;
+        /** Connect a Shopify store with a custom app’s Admin API token (paid plans), then call shopify.sync. */
+        put: operations["shopify.connect"];
         post?: never;
         /** Disconnect Shopify and delete the products it created. */
         delete: operations["shopify.disconnect"];
@@ -1415,6 +1451,74 @@ export interface paths {
         put?: never;
         /** Pull the Shopify store’s products in, updating ones already synced. */
         post: operations["shopify.sync"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/page-spec/schema": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The page spec format (page-as-code) as JSON Schema: what pages.plan and pages.apply take and pages.export returns. */
+        get: operations["pageSpec.schema"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pages/{pageId}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The live page as a spec. Blocks without a key are given one (`link-1`, …) and it is saved, so applying the export changes nothing. */
+        get: operations["pages.export"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pages/{pageId}/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** What applying a spec would change, block by block (matched by key), without changing anything. 422 lists every invalid path. */
+        post: operations["pages.plan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pages/{pageId}/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Make the page match a spec in one transaction, keeping the old page as a revision (draft: true writes blocks, theme, profile and SEO to the draft and returns previewUrl and draftUpdatedAt; site and settings are live-only and come back in warnings). Applying the same spec twice changes nothing. */
+        post: operations["pages.apply"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1819,6 +1923,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/pages/{pageId}/render": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The page as an image (PNG or WebP bytes; over MCP, image content): draft or live, at a viewport width, full height or cropped, light or dark. A still frame: no motion, animated backgrounds as a representative frame, embeds as their poster. Rendered server-side without a browser; cached for a day per page version and parameters. Rate-limited on cache misses. */
+        get: operations["pages.render"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/pages/{pageId}/settings": {
         parameters: {
             query?: never;
@@ -1830,6 +1951,58 @@ export interface paths {
         get: operations["pages.settings"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pages/{pageId}/click-webhook": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The page’s outgoing click webhook: its URL, and the secret masked (null when none). */
+        get: operations["pages.clickWebhook.get"];
+        /** Send link clicks on this page to your URL, batched (POST JSON {event:"link.clicked", events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256=<hex>. A new secret is returned in full once; null url removes the webhook. */
+        put: operations["pages.clickWebhook.set"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pages/{pageId}/click-webhook/rotate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Replace the click webhook’s secret; the new one is returned once and the old one stops working. */
+        post: operations["pages.clickWebhook.rotate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pages/{pageId}/click-webhook/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send one sample signed link.clicked batch to the webhook now and report the HTTP status it got. */
+        post: operations["pages.clickWebhook.test"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2208,7 +2381,7 @@ export interface paths {
         /** Custom domains, their status, and the DNS records each one needs. */
         get: operations["domains.list"];
         put?: never;
-        /** Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify. */
+        /** Connect a custom domain (Pro). Returns the TXT token to publish, and `connectUrl` when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify. */
         post: operations["domains.create"];
         delete?: never;
         options?: never;
@@ -2268,6 +2441,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/site/proxy-snippet": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One ready-made proxy setup for serving the page at a path on your site: nginx, cloudflare-worker, vercel, next, caddy (or iframe). Serves /path and /path/ without a redirect, rewrites redirects, strips Cookie/Authorization and Set-Cookie, answers only on your host. */
+        get: operations["site.proxySnippet"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/site/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fetches your saved site address like a visitor and reports what would break the proxied page: status, redirects leaving the path, Set-Cookie, canonical mismatch, a CSP that blocks Linky Hub assets, and whether two assets from the HTML load. */
+        get: operations["site.check"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/pixels": {
         parameters: {
             query?: never;
@@ -2312,7 +2519,7 @@ export interface paths {
         };
         /** The page’s unpublished draft (theme and blocks). With no draft, the live page, as the starting point for one; exists says which. */
         get: operations["drafts.get"];
-        /** Write the draft without touching the live page. Send theme, blocks or both; what you omit is kept from the current draft (or the live page). Blocks are the whole ordered list: keep an existing block by sending its id. */
+        /** Write the draft without touching the live page. Send theme, blocks, profile, seo or any mix; what you omit is kept from the current draft (or the live page). Blocks are the whole ordered list: keep an existing block by sending its id. Profile and seo are merged field by field and set on the live page when the draft is published (same shapes as page-as-code). */
         put: operations["drafts.save"];
         post?: never;
         /** Throw the draft away. The live page is unchanged. */
@@ -2596,6 +2803,365 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/forms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** FORM blocks on the creator’s pages, each with its number of saved answers. */
+        get: operations["forms.list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/forms/{blockId}/submissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Answers saved by a FORM block, newest first. data holds each answer keyed by field label. */
+        get: operations["forms.submissions.list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/form-submissions/{submissionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete one saved form answer. */
+        delete: operations["forms.submissions.delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/integrations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Newsletter tools new subscribers are copied to, with their last sync. Never the credentials. */
+        get: operations["integrations.list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/integrations/{provider}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Connect or replace a newsletter integration (paid plans). Webhooks must be https on a public host. */
+        put: operations["integrations.set"];
+        post?: never;
+        /** Disconnect a newsletter integration. */
+        delete: operations["integrations.delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The connected email and SMS providers, their health, the sending domain and its DNS records, and the postal address. */
+        get: operations["mail.get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mail/providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Provider kinds that can be connected, per channel, with the credential fields each needs. */
+        get: operations["mail.providers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mail/connections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Connect the creator’s own email or SMS provider (paid plans). Credentials go to the provider gateway and are never stored by Linky Hub. */
+        post: operations["mail.connect"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mail/connections/{channel}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Disconnect the email or SMS provider. */
+        delete: operations["mail.disconnect"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mail/sending-domain": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Send from your own address. Returns the DNS records to add; then call mail.domain.verify. */
+        put: operations["mail.domain.set"];
+        post?: never;
+        /** Stop sending from your own domain. */
+        delete: operations["mail.domain.delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mail/sending-domain/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check the sending domain’s DNS records now. */
+        post: operations["mail.domain.verify"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mail/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resume sending after a pause for bounce or complaint rates, once the cause is fixed. */
+        post: operations["mail.resume"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mail/postal-address": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** The postal address printed in every email footer, as anti-spam law requires. */
+        put: operations["mail.postalAddress.set"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/installations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Apps the creator has connected. Personal API keys only. */
+        get: operations["installations.list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/installations/{appId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Disconnect an app: its consent and every token it holds are revoked. Personal API keys only. */
+        delete: operations["installations.delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api-keys": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The creator’s live personal API keys, never their secrets. Creating keys stays in the dashboard. */
+        get: operations["apiKeys.list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api-keys/{keyId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Revoke a personal API key, including the one making the call. */
+        delete: operations["apiKeys.revoke"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/payouts/stripe/onboarding": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** A one-time Stripe onboarding link to set up or finish card payouts. Open it in a browser. Personal API keys only. */
+        post: operations["payouts.stripe.onboarding"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/payouts/stripe/dashboard-link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** A one-time sign-in link to the creator’s Stripe Express dashboard. Personal API keys only. */
+        post: operations["payouts.stripe.dashboard"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/payouts/paypal/onboarding": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** A PayPal onboarding link to take PayPal payments. Open it in a browser. Personal API keys only. */
+        post: operations["payouts.paypal.onboarding"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/payouts/paypal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Stop taking PayPal payments. Personal API keys only. */
+        delete: operations["payouts.paypal.disconnect"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export interface webhooks {
     "order.paid": {
@@ -2717,6 +3283,23 @@ export interface webhooks {
         patch?: never;
         trace?: never;
     };
+    "link.clicked": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Delivered by Atlas as `link.clicked` to apps granted analytics:read. */
+        post: operations["webhook.link.clicked"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export interface components {
     schemas: never;
@@ -2811,7 +3394,7 @@ export interface operations {
                     bio?: string | null;
                     socialLinks?: {
                         /** @enum {string} */
-                        platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "DAILYMOTION" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED";
+                        platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "DAILYMOTION" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE";
                         url: string;
                     }[];
                 };
@@ -3150,6 +3733,8 @@ export interface operations {
                     };
                     /** @description Validate only: returns the settings as they would be saved, and creates nothing. */
                     dryRun?: boolean;
+                    /** @description Allow a block whose required content (e.g. SOCIAL items, GALLERY images) is empty. Off by default: such blocks render nothing. */
+                    allowEmpty?: boolean;
                 };
             };
         };
@@ -3305,6 +3890,8 @@ export interface operations {
                     visibleUntil?: string | null;
                     /** @description Validate the settings only; changes nothing. */
                     dryRun?: boolean;
+                    /** @description Allow emptying the type’s required content (see blocks.create). */
+                    allowEmpty?: boolean;
                 };
             };
         };
@@ -3525,6 +4112,11 @@ export interface operations {
                 "application/json": {
                     seoTitle?: string | null;
                     seoDescription?: string | null;
+                    /**
+                     * Format: uri
+                     * @description Share image (og:image), 1200×630 works best; upload with POST /media. null uses the generated card.
+                     */
+                    ogImageUrl?: string | null;
                     customCss?: string | null;
                     hideBranding?: boolean;
                     /** @description Page link defaults. Per-link settings win. null resets to defaults (direct routing, nofollow). */
@@ -3534,6 +4126,7 @@ export interface operations {
                         utmSource?: string;
                         utmMedium?: string;
                         utmCampaign?: string;
+                        utmContent?: string;
                         /** @enum {string} */
                         defaultFollow?: "nofollow" | "follow";
                         autoSponsored?: boolean;
@@ -3652,6 +4245,21 @@ export interface operations {
                              * @enum {string}
                              */
                             intro?: "none" | "logo" | "name";
+                            /**
+                             * @description The skip control: a themed pill button, a plain text link, or none (tapping anywhere or any key still skips).
+                             * @enum {string}
+                             */
+                            introSkip?: "pill" | "link" | "none";
+                            introSkipLabel?: string;
+                            /** @enum {string} */
+                            introSkipPosition?: "bottom-center" | "bottom-right" | "top-right";
+                            /** @description How long the intro shows before fading out. */
+                            introDurationMs?: number;
+                            /**
+                             * @description session: once per visit; always: on every page load.
+                             * @enum {string}
+                             */
+                            introRepeat?: "session" | "always";
                             /**
                              * @description Desktop only; the system cursor stays usable.
                              * @enum {string}
@@ -6149,6 +6757,126 @@ export interface operations {
             content: {
                 "multipart/form-data": {
                     file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "media.fonts": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    file: string;
+                    /** @description Echoed back, for customFonts. */
+                    family?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "media.videos": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    file: string;
+                    /** @description Longest side of the output in px (default 720). */
+                    width?: number;
+                    /** @description Seconds to skip from the start. */
+                    start?: number;
+                    /** @description Seconds to keep (max 120). */
+                    duration?: number;
+                    /** @description Drop the audio track. */
+                    mute?: boolean;
                 };
             };
         };
@@ -10394,6 +11122,63 @@ export interface operations {
             };
         };
     };
+    "printOnDemand.connect": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    provider: "PRINTFUL" | "PRINTIFY";
+                    apiKey: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
     "printOnDemand.disconnect": {
         parameters: {
             query?: never;
@@ -10538,6 +11323,63 @@ export interface operations {
             };
         };
     };
+    "shopify.connect": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description e.g. my-store.myshopify.com */
+                    shopDomain: string;
+                    accessToken: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
     "shopify.disconnect": {
         parameters: {
             query?: never;
@@ -10598,6 +11440,2446 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "pageSpec.schema": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "pages.export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pageId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "pages.plan": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                pageId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description A guard: apply refuses when it is not the page owner’s username. */
+                    username?: string;
+                    profile?: {
+                        displayName?: string | null;
+                        bio?: string | null;
+                        /** Format: uri */
+                        avatar?: string | null;
+                        /** @description Platform → URL, in display order. Replaces the whole set. */
+                        socials?: {
+                            [key: string]: string;
+                        };
+                    };
+                    /** @description The whole theme, as GET /theme-schema describes it. Omitted leaves the theme alone; null on a field resets it to the default. */
+                    theme?: {
+                        backgroundColor: string;
+                        textColor: string;
+                        buttonColor: string;
+                        accentColor: string;
+                        secondaryColor: string;
+                        fontFamily: string;
+                        /** @enum {string} */
+                        fontSource: "system" | "google" | "custom";
+                        typography?: {
+                            headingFont?: string;
+                            buttonFont?: string;
+                            nameSize?: number;
+                            bodySize?: number;
+                            buttonSize?: number;
+                            /** @enum {string} */
+                            headingWeight?: "400" | "500" | "600" | "700" | "800" | "900";
+                            lineHeight?: number;
+                            letterSpacing?: number;
+                            headingLetterSpacing?: number;
+                            customFonts?: {
+                                family: string;
+                                /** Format: uri */
+                                url: string;
+                            }[];
+                        };
+                        /** @enum {string} */
+                        layout: "CENTERED" | "LEFT_ALIGNED" | "CARD" | "MINIMAL" | "FULL_WIDTH";
+                        /** @enum {string} */
+                        buttonStyle: "rounded" | "pill" | "square" | "outline" | "shadow";
+                        buttonRadius: number;
+                        /** @enum {string} */
+                        backgroundType: "SOLID" | "GRADIENT" | "IMAGE" | "VIDEO" | "ANIMATED";
+                        /** Format: uri */
+                        backgroundImageUrl?: string | null;
+                        /** Format: uri */
+                        backgroundVideoUrl?: string | null;
+                        backgroundConfig?: {
+                            [key: string]: unknown;
+                        };
+                        motion?: {
+                            /**
+                             * @description none turns every effect off; visitors who prefer reduced motion always get none.
+                             * @enum {string}
+                             */
+                            level?: "none" | "subtle" | "full";
+                            /** @description Blocks fade in as they scroll into view. */
+                            reveal?: boolean;
+                            /** @description A thin bar at the top that fills as the visitor scrolls. */
+                            progressBar?: boolean;
+                            /**
+                             * @description A skippable opening: the avatar (logo) or the display name, once per visit.
+                             * @enum {string}
+                             */
+                            intro?: "none" | "logo" | "name";
+                            /**
+                             * @description The skip control: a themed pill button, a plain text link, or none (tapping anywhere or any key still skips).
+                             * @enum {string}
+                             */
+                            introSkip?: "pill" | "link" | "none";
+                            introSkipLabel?: string;
+                            /** @enum {string} */
+                            introSkipPosition?: "bottom-center" | "bottom-right" | "top-right";
+                            /** @description How long the intro shows before fading out. */
+                            introDurationMs?: number;
+                            /**
+                             * @description session: once per visit; always: on every page load.
+                             * @enum {string}
+                             */
+                            introRepeat?: "session" | "always";
+                            /**
+                             * @description Desktop only; the system cursor stays usable.
+                             * @enum {string}
+                             */
+                            cursor?: "default" | "dot" | "ring" | "glow" | "emoji";
+                            cursorEmoji?: string;
+                            /** @description Fading dots behind the pointer; full level only. */
+                            cursorTrail?: boolean;
+                            /** @description Shows a light/dark switch that sets data-lh-scheme on the page. */
+                            colorSchemeToggle?: boolean;
+                        };
+                        responsive?: {
+                            mobile?: {
+                                /** @enum {string} */
+                                backgroundType?: "SOLID" | "GRADIENT" | "IMAGE" | "VIDEO" | "ANIMATED";
+                                backgroundColor?: string;
+                                /** Format: uri */
+                                backgroundImageUrl?: string | null;
+                                /** Format: uri */
+                                backgroundVideoUrl?: string | null;
+                                backgroundConfig?: {
+                                    [key: string]: unknown;
+                                };
+                                typography?: {
+                                    nameSize?: number;
+                                    bodySize?: number;
+                                    buttonSize?: number;
+                                    lineHeight?: number;
+                                    letterSpacing?: number;
+                                };
+                                /** @description Content column width in px. */
+                                maxWidth?: number;
+                                /** @description Component look overrides for this device (same shape as Theme.components). */
+                                components?: {
+                                    inputs?: {
+                                        /** @description Background */
+                                        bg?: string;
+                                        /** @description Text */
+                                        text?: string;
+                                        /** @description Placeholder */
+                                        placeholder?: string;
+                                        /** @description Border colour */
+                                        borderColor?: string;
+                                        /** @description Border width (px) */
+                                        borderWidth?: number;
+                                        /**
+                                         * @description Border style
+                                         * @enum {string}
+                                         */
+                                        borderStyle?: "solid" | "dashed" | "dotted" | "none";
+                                        /** @description Radius (px) */
+                                        radius?: number;
+                                        /** @description Padding (vertical) (px) */
+                                        paddingY?: number;
+                                        /** @description Padding (horizontal) (px) */
+                                        paddingX?: number;
+                                        /** @description Focus ring colour */
+                                        focusColor?: string;
+                                        /** @description Focus ring width (px) */
+                                        focusWidth?: number;
+                                        /** @description Focus ring offset (px) */
+                                        focusOffset?: number;
+                                        /**
+                                         * @description Shadow
+                                         * @enum {string}
+                                         */
+                                        shadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                        /** @description Glass blur (px) */
+                                        blur?: number;
+                                        /** @description Error colour */
+                                        errorColor?: string;
+                                        /**
+                                         * @description Date/time picker scheme
+                                         * @enum {string}
+                                         */
+                                        scheme?: "light" | "dark";
+                                    };
+                                    controls?: {
+                                        /** @description Checked colour */
+                                        accent?: string;
+                                        /** @description Check mark / knob */
+                                        mark?: string;
+                                        /** @description Border */
+                                        border?: string;
+                                        /** @description Unchecked fill */
+                                        bg?: string;
+                                        /** @description Size (px) */
+                                        size?: number;
+                                        /** @description Checkbox radius (px) */
+                                        checkboxRadius?: number;
+                                        /**
+                                         * @description Check style
+                                         * @enum {string}
+                                         */
+                                        checkStyle?: "check" | "cross" | "dot" | "fill";
+                                        /** @description Switch radius (px) */
+                                        switchRadius?: number;
+                                    };
+                                    slider?: {
+                                        /** @description Track */
+                                        track?: string;
+                                        /** @description Fill */
+                                        fill?: string;
+                                        /** @description Thumb */
+                                        thumb?: string;
+                                        /** @description Track height (px) */
+                                        trackHeight?: number;
+                                        /** @description Thumb size (px) */
+                                        thumbSize?: number;
+                                        /** @description Thumb radius (px) */
+                                        thumbRadius?: number;
+                                    };
+                                    buttons?: {
+                                        /** @description Primary background */
+                                        primaryBg?: string;
+                                        /** @description Primary text */
+                                        primaryText?: string;
+                                        /** @description Primary border */
+                                        primaryBorder?: string;
+                                        /** @description Border width (px) */
+                                        borderWidth?: number;
+                                        /** @description Radius (px) */
+                                        radius?: number;
+                                        /** @description Padding (vertical) (px) */
+                                        paddingY?: number;
+                                        /** @description Padding (horizontal) (px) */
+                                        paddingX?: number;
+                                        /**
+                                         * @description Shadow
+                                         * @enum {string}
+                                         */
+                                        shadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                        /**
+                                         * @description Weight
+                                         * @enum {string}
+                                         */
+                                        weight?: "400" | "500" | "600" | "700" | "800";
+                                        /**
+                                         * @description Text case
+                                         * @enum {string}
+                                         */
+                                        textCase?: "none" | "uppercase";
+                                        /** @description Secondary background */
+                                        secondaryBg?: string;
+                                        /** @description Secondary text */
+                                        secondaryText?: string;
+                                        /** @description Secondary border */
+                                        secondaryBorder?: string;
+                                        /** @description Ghost text */
+                                        ghostText?: string;
+                                    };
+                                    page?: {
+                                        /** @description Focus ring colour */
+                                        focusColor?: string;
+                                        /** @description Focus ring width (px) */
+                                        focusWidth?: number;
+                                        /** @description Focus ring offset (px) */
+                                        focusOffset?: number;
+                                        /** @description Selection background */
+                                        selectionBg?: string;
+                                        /** @description Selection text */
+                                        selectionText?: string;
+                                        /** @description Caret */
+                                        caret?: string;
+                                        /**
+                                         * @description Scrollbar
+                                         * @enum {string}
+                                         */
+                                        scrollbar?: "auto" | "thin" | "hidden";
+                                        /** @description Scrollbar width (px) */
+                                        scrollbarWidth?: number;
+                                        /** @description Scrollbar track */
+                                        scrollbarTrack?: string;
+                                        /** @description Scrollbar thumb */
+                                        scrollbarThumb?: string;
+                                        /** @description Scrollbar radius (px) */
+                                        scrollbarRadius?: number;
+                                        /** @description Link colour */
+                                        linkColor?: string;
+                                        /** @description Link hover colour */
+                                        linkHoverColor?: string;
+                                        /**
+                                         * @description Link underline
+                                         * @enum {string}
+                                         */
+                                        linkUnderline?: "none" | "solid" | "dotted" | "dashed" | "wavy" | "hover";
+                                        /**
+                                         * @description Cursor
+                                         * @enum {string}
+                                         */
+                                        cursor?: "auto" | "default" | "crosshair" | "cell";
+                                    };
+                                    surfaces?: {
+                                        /** @description Card background */
+                                        cardBg?: string;
+                                        /** @description Card border */
+                                        cardBorder?: string;
+                                        /** @description Card border width (px) */
+                                        cardBorderWidth?: number;
+                                        /** @description Card radius (px) */
+                                        cardRadius?: number;
+                                        /**
+                                         * @description Card shadow
+                                         * @enum {string}
+                                         */
+                                        cardShadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                        /** @description Card glass blur (px) */
+                                        cardBlur?: number;
+                                        /** @description Divider colour */
+                                        dividerColor?: string;
+                                        /** @description Divider width (px) */
+                                        dividerWidth?: number;
+                                        /**
+                                         * @description Divider style
+                                         * @enum {string}
+                                         */
+                                        dividerStyle?: "solid" | "dashed" | "dotted";
+                                        /** @description Badge/chip background */
+                                        chipBg?: string;
+                                        /** @description Badge/chip text */
+                                        chipText?: string;
+                                        /** @description Selected chip background */
+                                        chipActiveBg?: string;
+                                        /** @description Selected chip text */
+                                        chipActiveText?: string;
+                                        /** @description Chip radius (px) */
+                                        chipRadius?: number;
+                                        /** @description Tooltip background */
+                                        tooltipBg?: string;
+                                        /** @description Tooltip text */
+                                        tooltipText?: string;
+                                        /** @description Tooltip radius (px) */
+                                        tooltipRadius?: number;
+                                        /** @description Modal overlay */
+                                        overlay?: string;
+                                        /** @description Modal overlay blur (px) */
+                                        overlayBlur?: number;
+                                        /** @description Modal background */
+                                        modalBg?: string;
+                                        /** @description Modal radius (px) */
+                                        modalRadius?: number;
+                                        /**
+                                         * @description Modal entrance
+                                         * @enum {string}
+                                         */
+                                        modalAnimation?: "up" | "fade" | "zoom" | "none";
+                                        /** @description Toast background */
+                                        toastBg?: string;
+                                        /** @description Toast text */
+                                        toastText?: string;
+                                        /** @description Toast radius (px) */
+                                        toastRadius?: number;
+                                        /** @description Loading shimmer base */
+                                        skeletonBase?: string;
+                                        /** @description Loading shimmer shine */
+                                        skeletonShine?: string;
+                                        /** @description Loading shimmer radius (px) */
+                                        skeletonRadius?: number;
+                                    };
+                                    widgets?: {
+                                        /** @description Carousel arrow background */
+                                        arrowBg?: string;
+                                        /** @description Carousel arrow icon */
+                                        arrowText?: string;
+                                        /** @description Carousel arrow border */
+                                        arrowBorder?: string;
+                                        /** @description Carousel arrow radius (px) */
+                                        arrowRadius?: number;
+                                        /** @description Carousel dot */
+                                        dot?: string;
+                                        /** @description Carousel active dot */
+                                        dotActive?: string;
+                                        /** @description Carousel dot size (px) */
+                                        dotSize?: number;
+                                        /** @description Active tab text */
+                                        tabActiveText?: string;
+                                        /**
+                                         * @description Accordion chevron
+                                         * @enum {string}
+                                         */
+                                        chevronTurn?: "flip" | "quarter" | "half" | "none";
+                                        /** @description Star rating */
+                                        star?: string;
+                                        /** @description Star rating (empty) */
+                                        starOff?: string;
+                                        /** @description Progress track */
+                                        progressTrack?: string;
+                                        /** @description Progress fill */
+                                        progressFill?: string;
+                                        /** @description Progress height (px) */
+                                        progressHeight?: number;
+                                        /** @description Progress radius (px) */
+                                        progressRadius?: number;
+                                        /**
+                                         * @description Testimonial avatar
+                                         * @enum {string}
+                                         */
+                                        avatarShape?: "circle" | "rounded" | "square";
+                                        /** @description Icon size (px) */
+                                        iconSize?: number;
+                                        /**
+                                         * @description Icon stroke
+                                         * @enum {string}
+                                         */
+                                        iconStroke?: "1" | "2" | "3" | "1.5" | "2.5";
+                                    };
+                                    spacing?: {
+                                        /** @description Gap between blocks (px) */
+                                        blockGap?: number;
+                                        /** @description Section padding (px) */
+                                        sectionPadding?: number;
+                                        /** @description Card padding (px) */
+                                        cardPadding?: number;
+                                        /** @description Gap inside blocks (px) */
+                                        innerGap?: number;
+                                        /** @description Content max width (px) */
+                                        maxWidth?: number;
+                                        /**
+                                         * @description Default alignment
+                                         * @enum {string}
+                                         */
+                                        align?: "left" | "center" | "right";
+                                    };
+                                };
+                            };
+                            desktop?: {
+                                /** @enum {string} */
+                                backgroundType?: "SOLID" | "GRADIENT" | "IMAGE" | "VIDEO" | "ANIMATED";
+                                backgroundColor?: string;
+                                /** Format: uri */
+                                backgroundImageUrl?: string | null;
+                                /** Format: uri */
+                                backgroundVideoUrl?: string | null;
+                                backgroundConfig?: {
+                                    [key: string]: unknown;
+                                };
+                                typography?: {
+                                    nameSize?: number;
+                                    bodySize?: number;
+                                    buttonSize?: number;
+                                    lineHeight?: number;
+                                    letterSpacing?: number;
+                                };
+                                /** @description Content column width in px. */
+                                maxWidth?: number;
+                                /** @description Component look overrides for this device (same shape as Theme.components). */
+                                components?: {
+                                    inputs?: {
+                                        /** @description Background */
+                                        bg?: string;
+                                        /** @description Text */
+                                        text?: string;
+                                        /** @description Placeholder */
+                                        placeholder?: string;
+                                        /** @description Border colour */
+                                        borderColor?: string;
+                                        /** @description Border width (px) */
+                                        borderWidth?: number;
+                                        /**
+                                         * @description Border style
+                                         * @enum {string}
+                                         */
+                                        borderStyle?: "solid" | "dashed" | "dotted" | "none";
+                                        /** @description Radius (px) */
+                                        radius?: number;
+                                        /** @description Padding (vertical) (px) */
+                                        paddingY?: number;
+                                        /** @description Padding (horizontal) (px) */
+                                        paddingX?: number;
+                                        /** @description Focus ring colour */
+                                        focusColor?: string;
+                                        /** @description Focus ring width (px) */
+                                        focusWidth?: number;
+                                        /** @description Focus ring offset (px) */
+                                        focusOffset?: number;
+                                        /**
+                                         * @description Shadow
+                                         * @enum {string}
+                                         */
+                                        shadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                        /** @description Glass blur (px) */
+                                        blur?: number;
+                                        /** @description Error colour */
+                                        errorColor?: string;
+                                        /**
+                                         * @description Date/time picker scheme
+                                         * @enum {string}
+                                         */
+                                        scheme?: "light" | "dark";
+                                    };
+                                    controls?: {
+                                        /** @description Checked colour */
+                                        accent?: string;
+                                        /** @description Check mark / knob */
+                                        mark?: string;
+                                        /** @description Border */
+                                        border?: string;
+                                        /** @description Unchecked fill */
+                                        bg?: string;
+                                        /** @description Size (px) */
+                                        size?: number;
+                                        /** @description Checkbox radius (px) */
+                                        checkboxRadius?: number;
+                                        /**
+                                         * @description Check style
+                                         * @enum {string}
+                                         */
+                                        checkStyle?: "check" | "cross" | "dot" | "fill";
+                                        /** @description Switch radius (px) */
+                                        switchRadius?: number;
+                                    };
+                                    slider?: {
+                                        /** @description Track */
+                                        track?: string;
+                                        /** @description Fill */
+                                        fill?: string;
+                                        /** @description Thumb */
+                                        thumb?: string;
+                                        /** @description Track height (px) */
+                                        trackHeight?: number;
+                                        /** @description Thumb size (px) */
+                                        thumbSize?: number;
+                                        /** @description Thumb radius (px) */
+                                        thumbRadius?: number;
+                                    };
+                                    buttons?: {
+                                        /** @description Primary background */
+                                        primaryBg?: string;
+                                        /** @description Primary text */
+                                        primaryText?: string;
+                                        /** @description Primary border */
+                                        primaryBorder?: string;
+                                        /** @description Border width (px) */
+                                        borderWidth?: number;
+                                        /** @description Radius (px) */
+                                        radius?: number;
+                                        /** @description Padding (vertical) (px) */
+                                        paddingY?: number;
+                                        /** @description Padding (horizontal) (px) */
+                                        paddingX?: number;
+                                        /**
+                                         * @description Shadow
+                                         * @enum {string}
+                                         */
+                                        shadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                        /**
+                                         * @description Weight
+                                         * @enum {string}
+                                         */
+                                        weight?: "400" | "500" | "600" | "700" | "800";
+                                        /**
+                                         * @description Text case
+                                         * @enum {string}
+                                         */
+                                        textCase?: "none" | "uppercase";
+                                        /** @description Secondary background */
+                                        secondaryBg?: string;
+                                        /** @description Secondary text */
+                                        secondaryText?: string;
+                                        /** @description Secondary border */
+                                        secondaryBorder?: string;
+                                        /** @description Ghost text */
+                                        ghostText?: string;
+                                    };
+                                    page?: {
+                                        /** @description Focus ring colour */
+                                        focusColor?: string;
+                                        /** @description Focus ring width (px) */
+                                        focusWidth?: number;
+                                        /** @description Focus ring offset (px) */
+                                        focusOffset?: number;
+                                        /** @description Selection background */
+                                        selectionBg?: string;
+                                        /** @description Selection text */
+                                        selectionText?: string;
+                                        /** @description Caret */
+                                        caret?: string;
+                                        /**
+                                         * @description Scrollbar
+                                         * @enum {string}
+                                         */
+                                        scrollbar?: "auto" | "thin" | "hidden";
+                                        /** @description Scrollbar width (px) */
+                                        scrollbarWidth?: number;
+                                        /** @description Scrollbar track */
+                                        scrollbarTrack?: string;
+                                        /** @description Scrollbar thumb */
+                                        scrollbarThumb?: string;
+                                        /** @description Scrollbar radius (px) */
+                                        scrollbarRadius?: number;
+                                        /** @description Link colour */
+                                        linkColor?: string;
+                                        /** @description Link hover colour */
+                                        linkHoverColor?: string;
+                                        /**
+                                         * @description Link underline
+                                         * @enum {string}
+                                         */
+                                        linkUnderline?: "none" | "solid" | "dotted" | "dashed" | "wavy" | "hover";
+                                        /**
+                                         * @description Cursor
+                                         * @enum {string}
+                                         */
+                                        cursor?: "auto" | "default" | "crosshair" | "cell";
+                                    };
+                                    surfaces?: {
+                                        /** @description Card background */
+                                        cardBg?: string;
+                                        /** @description Card border */
+                                        cardBorder?: string;
+                                        /** @description Card border width (px) */
+                                        cardBorderWidth?: number;
+                                        /** @description Card radius (px) */
+                                        cardRadius?: number;
+                                        /**
+                                         * @description Card shadow
+                                         * @enum {string}
+                                         */
+                                        cardShadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                        /** @description Card glass blur (px) */
+                                        cardBlur?: number;
+                                        /** @description Divider colour */
+                                        dividerColor?: string;
+                                        /** @description Divider width (px) */
+                                        dividerWidth?: number;
+                                        /**
+                                         * @description Divider style
+                                         * @enum {string}
+                                         */
+                                        dividerStyle?: "solid" | "dashed" | "dotted";
+                                        /** @description Badge/chip background */
+                                        chipBg?: string;
+                                        /** @description Badge/chip text */
+                                        chipText?: string;
+                                        /** @description Selected chip background */
+                                        chipActiveBg?: string;
+                                        /** @description Selected chip text */
+                                        chipActiveText?: string;
+                                        /** @description Chip radius (px) */
+                                        chipRadius?: number;
+                                        /** @description Tooltip background */
+                                        tooltipBg?: string;
+                                        /** @description Tooltip text */
+                                        tooltipText?: string;
+                                        /** @description Tooltip radius (px) */
+                                        tooltipRadius?: number;
+                                        /** @description Modal overlay */
+                                        overlay?: string;
+                                        /** @description Modal overlay blur (px) */
+                                        overlayBlur?: number;
+                                        /** @description Modal background */
+                                        modalBg?: string;
+                                        /** @description Modal radius (px) */
+                                        modalRadius?: number;
+                                        /**
+                                         * @description Modal entrance
+                                         * @enum {string}
+                                         */
+                                        modalAnimation?: "up" | "fade" | "zoom" | "none";
+                                        /** @description Toast background */
+                                        toastBg?: string;
+                                        /** @description Toast text */
+                                        toastText?: string;
+                                        /** @description Toast radius (px) */
+                                        toastRadius?: number;
+                                        /** @description Loading shimmer base */
+                                        skeletonBase?: string;
+                                        /** @description Loading shimmer shine */
+                                        skeletonShine?: string;
+                                        /** @description Loading shimmer radius (px) */
+                                        skeletonRadius?: number;
+                                    };
+                                    widgets?: {
+                                        /** @description Carousel arrow background */
+                                        arrowBg?: string;
+                                        /** @description Carousel arrow icon */
+                                        arrowText?: string;
+                                        /** @description Carousel arrow border */
+                                        arrowBorder?: string;
+                                        /** @description Carousel arrow radius (px) */
+                                        arrowRadius?: number;
+                                        /** @description Carousel dot */
+                                        dot?: string;
+                                        /** @description Carousel active dot */
+                                        dotActive?: string;
+                                        /** @description Carousel dot size (px) */
+                                        dotSize?: number;
+                                        /** @description Active tab text */
+                                        tabActiveText?: string;
+                                        /**
+                                         * @description Accordion chevron
+                                         * @enum {string}
+                                         */
+                                        chevronTurn?: "flip" | "quarter" | "half" | "none";
+                                        /** @description Star rating */
+                                        star?: string;
+                                        /** @description Star rating (empty) */
+                                        starOff?: string;
+                                        /** @description Progress track */
+                                        progressTrack?: string;
+                                        /** @description Progress fill */
+                                        progressFill?: string;
+                                        /** @description Progress height (px) */
+                                        progressHeight?: number;
+                                        /** @description Progress radius (px) */
+                                        progressRadius?: number;
+                                        /**
+                                         * @description Testimonial avatar
+                                         * @enum {string}
+                                         */
+                                        avatarShape?: "circle" | "rounded" | "square";
+                                        /** @description Icon size (px) */
+                                        iconSize?: number;
+                                        /**
+                                         * @description Icon stroke
+                                         * @enum {string}
+                                         */
+                                        iconStroke?: "1" | "2" | "3" | "1.5" | "2.5";
+                                    };
+                                    spacing?: {
+                                        /** @description Gap between blocks (px) */
+                                        blockGap?: number;
+                                        /** @description Section padding (px) */
+                                        sectionPadding?: number;
+                                        /** @description Card padding (px) */
+                                        cardPadding?: number;
+                                        /** @description Gap inside blocks (px) */
+                                        innerGap?: number;
+                                        /** @description Content max width (px) */
+                                        maxWidth?: number;
+                                        /**
+                                         * @description Default alignment
+                                         * @enum {string}
+                                         */
+                                        align?: "left" | "center" | "right";
+                                    };
+                                };
+                            };
+                        };
+                        components?: {
+                            inputs?: {
+                                /** @description Background */
+                                bg?: string;
+                                /** @description Text */
+                                text?: string;
+                                /** @description Placeholder */
+                                placeholder?: string;
+                                /** @description Border colour */
+                                borderColor?: string;
+                                /** @description Border width (px) */
+                                borderWidth?: number;
+                                /**
+                                 * @description Border style
+                                 * @enum {string}
+                                 */
+                                borderStyle?: "solid" | "dashed" | "dotted" | "none";
+                                /** @description Radius (px) */
+                                radius?: number;
+                                /** @description Padding (vertical) (px) */
+                                paddingY?: number;
+                                /** @description Padding (horizontal) (px) */
+                                paddingX?: number;
+                                /** @description Focus ring colour */
+                                focusColor?: string;
+                                /** @description Focus ring width (px) */
+                                focusWidth?: number;
+                                /** @description Focus ring offset (px) */
+                                focusOffset?: number;
+                                /**
+                                 * @description Shadow
+                                 * @enum {string}
+                                 */
+                                shadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                /** @description Glass blur (px) */
+                                blur?: number;
+                                /** @description Error colour */
+                                errorColor?: string;
+                                /**
+                                 * @description Date/time picker scheme
+                                 * @enum {string}
+                                 */
+                                scheme?: "light" | "dark";
+                            };
+                            controls?: {
+                                /** @description Checked colour */
+                                accent?: string;
+                                /** @description Check mark / knob */
+                                mark?: string;
+                                /** @description Border */
+                                border?: string;
+                                /** @description Unchecked fill */
+                                bg?: string;
+                                /** @description Size (px) */
+                                size?: number;
+                                /** @description Checkbox radius (px) */
+                                checkboxRadius?: number;
+                                /**
+                                 * @description Check style
+                                 * @enum {string}
+                                 */
+                                checkStyle?: "check" | "cross" | "dot" | "fill";
+                                /** @description Switch radius (px) */
+                                switchRadius?: number;
+                            };
+                            slider?: {
+                                /** @description Track */
+                                track?: string;
+                                /** @description Fill */
+                                fill?: string;
+                                /** @description Thumb */
+                                thumb?: string;
+                                /** @description Track height (px) */
+                                trackHeight?: number;
+                                /** @description Thumb size (px) */
+                                thumbSize?: number;
+                                /** @description Thumb radius (px) */
+                                thumbRadius?: number;
+                            };
+                            buttons?: {
+                                /** @description Primary background */
+                                primaryBg?: string;
+                                /** @description Primary text */
+                                primaryText?: string;
+                                /** @description Primary border */
+                                primaryBorder?: string;
+                                /** @description Border width (px) */
+                                borderWidth?: number;
+                                /** @description Radius (px) */
+                                radius?: number;
+                                /** @description Padding (vertical) (px) */
+                                paddingY?: number;
+                                /** @description Padding (horizontal) (px) */
+                                paddingX?: number;
+                                /**
+                                 * @description Shadow
+                                 * @enum {string}
+                                 */
+                                shadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                /**
+                                 * @description Weight
+                                 * @enum {string}
+                                 */
+                                weight?: "400" | "500" | "600" | "700" | "800";
+                                /**
+                                 * @description Text case
+                                 * @enum {string}
+                                 */
+                                textCase?: "none" | "uppercase";
+                                /** @description Secondary background */
+                                secondaryBg?: string;
+                                /** @description Secondary text */
+                                secondaryText?: string;
+                                /** @description Secondary border */
+                                secondaryBorder?: string;
+                                /** @description Ghost text */
+                                ghostText?: string;
+                            };
+                            page?: {
+                                /** @description Focus ring colour */
+                                focusColor?: string;
+                                /** @description Focus ring width (px) */
+                                focusWidth?: number;
+                                /** @description Focus ring offset (px) */
+                                focusOffset?: number;
+                                /** @description Selection background */
+                                selectionBg?: string;
+                                /** @description Selection text */
+                                selectionText?: string;
+                                /** @description Caret */
+                                caret?: string;
+                                /**
+                                 * @description Scrollbar
+                                 * @enum {string}
+                                 */
+                                scrollbar?: "auto" | "thin" | "hidden";
+                                /** @description Scrollbar width (px) */
+                                scrollbarWidth?: number;
+                                /** @description Scrollbar track */
+                                scrollbarTrack?: string;
+                                /** @description Scrollbar thumb */
+                                scrollbarThumb?: string;
+                                /** @description Scrollbar radius (px) */
+                                scrollbarRadius?: number;
+                                /** @description Link colour */
+                                linkColor?: string;
+                                /** @description Link hover colour */
+                                linkHoverColor?: string;
+                                /**
+                                 * @description Link underline
+                                 * @enum {string}
+                                 */
+                                linkUnderline?: "none" | "solid" | "dotted" | "dashed" | "wavy" | "hover";
+                                /**
+                                 * @description Cursor
+                                 * @enum {string}
+                                 */
+                                cursor?: "auto" | "default" | "crosshair" | "cell";
+                            };
+                            surfaces?: {
+                                /** @description Card background */
+                                cardBg?: string;
+                                /** @description Card border */
+                                cardBorder?: string;
+                                /** @description Card border width (px) */
+                                cardBorderWidth?: number;
+                                /** @description Card radius (px) */
+                                cardRadius?: number;
+                                /**
+                                 * @description Card shadow
+                                 * @enum {string}
+                                 */
+                                cardShadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                /** @description Card glass blur (px) */
+                                cardBlur?: number;
+                                /** @description Divider colour */
+                                dividerColor?: string;
+                                /** @description Divider width (px) */
+                                dividerWidth?: number;
+                                /**
+                                 * @description Divider style
+                                 * @enum {string}
+                                 */
+                                dividerStyle?: "solid" | "dashed" | "dotted";
+                                /** @description Badge/chip background */
+                                chipBg?: string;
+                                /** @description Badge/chip text */
+                                chipText?: string;
+                                /** @description Selected chip background */
+                                chipActiveBg?: string;
+                                /** @description Selected chip text */
+                                chipActiveText?: string;
+                                /** @description Chip radius (px) */
+                                chipRadius?: number;
+                                /** @description Tooltip background */
+                                tooltipBg?: string;
+                                /** @description Tooltip text */
+                                tooltipText?: string;
+                                /** @description Tooltip radius (px) */
+                                tooltipRadius?: number;
+                                /** @description Modal overlay */
+                                overlay?: string;
+                                /** @description Modal overlay blur (px) */
+                                overlayBlur?: number;
+                                /** @description Modal background */
+                                modalBg?: string;
+                                /** @description Modal radius (px) */
+                                modalRadius?: number;
+                                /**
+                                 * @description Modal entrance
+                                 * @enum {string}
+                                 */
+                                modalAnimation?: "up" | "fade" | "zoom" | "none";
+                                /** @description Toast background */
+                                toastBg?: string;
+                                /** @description Toast text */
+                                toastText?: string;
+                                /** @description Toast radius (px) */
+                                toastRadius?: number;
+                                /** @description Loading shimmer base */
+                                skeletonBase?: string;
+                                /** @description Loading shimmer shine */
+                                skeletonShine?: string;
+                                /** @description Loading shimmer radius (px) */
+                                skeletonRadius?: number;
+                            };
+                            widgets?: {
+                                /** @description Carousel arrow background */
+                                arrowBg?: string;
+                                /** @description Carousel arrow icon */
+                                arrowText?: string;
+                                /** @description Carousel arrow border */
+                                arrowBorder?: string;
+                                /** @description Carousel arrow radius (px) */
+                                arrowRadius?: number;
+                                /** @description Carousel dot */
+                                dot?: string;
+                                /** @description Carousel active dot */
+                                dotActive?: string;
+                                /** @description Carousel dot size (px) */
+                                dotSize?: number;
+                                /** @description Active tab text */
+                                tabActiveText?: string;
+                                /**
+                                 * @description Accordion chevron
+                                 * @enum {string}
+                                 */
+                                chevronTurn?: "flip" | "quarter" | "half" | "none";
+                                /** @description Star rating */
+                                star?: string;
+                                /** @description Star rating (empty) */
+                                starOff?: string;
+                                /** @description Progress track */
+                                progressTrack?: string;
+                                /** @description Progress fill */
+                                progressFill?: string;
+                                /** @description Progress height (px) */
+                                progressHeight?: number;
+                                /** @description Progress radius (px) */
+                                progressRadius?: number;
+                                /**
+                                 * @description Testimonial avatar
+                                 * @enum {string}
+                                 */
+                                avatarShape?: "circle" | "rounded" | "square";
+                                /** @description Icon size (px) */
+                                iconSize?: number;
+                                /**
+                                 * @description Icon stroke
+                                 * @enum {string}
+                                 */
+                                iconStroke?: "1" | "2" | "3" | "1.5" | "2.5";
+                            };
+                            spacing?: {
+                                /** @description Gap between blocks (px) */
+                                blockGap?: number;
+                                /** @description Section padding (px) */
+                                sectionPadding?: number;
+                                /** @description Card padding (px) */
+                                cardPadding?: number;
+                                /** @description Gap inside blocks (px) */
+                                innerGap?: number;
+                                /** @description Content max width (px) */
+                                maxWidth?: number;
+                                /**
+                                 * @description Default alignment
+                                 * @enum {string}
+                                 */
+                                align?: "left" | "center" | "right";
+                            };
+                        };
+                    };
+                    seo?: {
+                        title?: string | null;
+                        description?: string | null;
+                        /**
+                         * Format: uri
+                         * @description Share image (og:image); null falls back to the generated card.
+                         */
+                        image?: string | null;
+                    };
+                    hideBranding?: boolean;
+                    /**
+                     * Format: uri
+                     * @description Where the page lives on your own site (Pro); null clears it. See /site.
+                     */
+                    site?: string | null;
+                    linkSettings?: {
+                        /** @enum {string} */
+                        linkRouting?: "direct" | "tracked";
+                        utmSource?: string;
+                        utmMedium?: string;
+                        utmCampaign?: string;
+                        utmContent?: string;
+                        /** @enum {string} */
+                        defaultFollow?: "nofollow" | "follow";
+                        autoSponsored?: boolean;
+                        sponsoredDomains?: string[];
+                        followDomains?: string[];
+                        nofollowDomains?: string[];
+                    } | null;
+                    blocks: {
+                        /** @description Stable name, unique on the page; how apply matches blocks. */
+                        key: string;
+                        /** @description A block type, e.g. LINK; GET /block-types lists them. */
+                        type: string;
+                        /** @description The type’s settings. Omitted keeps an existing block’s settings (defaults for a new one); a setting set to null is cleared (back to its default). */
+                        settings?: {
+                            [key: string]: unknown;
+                        };
+                        /** @description Look overrides; omitted keeps the existing style. null on a field clears it. */
+                        style?: {
+                            textColor?: string;
+                            /** @description Fills the block wrapper. */
+                            backgroundColor?: string;
+                            /** @description Overrides the theme button colour inside this block. */
+                            buttonColor?: string;
+                            accentColor?: string;
+                            borderColor?: string;
+                            /** @description Corner radius in px, for the wrapper and the buttons in it. */
+                            radius?: number;
+                            /** @description Inner padding in px. */
+                            padding?: number;
+                            /** @enum {string} */
+                            fontFamily?: "System" | "Georgia" | "Times New Roman" | "Courier New" | "Inter" | "Roboto" | "Open Sans" | "Lato" | "Montserrat" | "Poppins" | "Raleway" | "Nunito" | "Space Grotesk" | "DM Sans" | "Work Sans" | "Outfit" | "Manrope" | "Plus Jakarta Sans" | "Sora" | "Figtree" | "Rubik" | "Karla" | "Mulish" | "Urbanist" | "Lexend" | "Barlow" | "IBM Plex Sans" | "Source Sans 3" | "Noto Sans" | "Quicksand" | "Josefin Sans" | "Archivo" | "Red Hat Display" | "Epilogue" | "Albert Sans" | "Onest" | "Instrument Sans" | "Bricolage Grotesque" | "Schibsted Grotesk" | "Playfair Display" | "Merriweather" | "Lora" | "Libre Baskerville" | "Cormorant Garamond" | "EB Garamond" | "Crimson Pro" | "DM Serif Display" | "Fraunces" | "Instrument Serif" | "Source Serif 4" | "Noto Serif" | "Bodoni Moda" | "Young Serif" | "Bebas Neue" | "Oswald" | "Anton" | "Archivo Black" | "Abril Fatface" | "Righteous" | "Unbounded" | "Syne" | "Lobster" | "Bungee" | "Monoton" | "Rubik Mono One" | "Dela Gothic One" | "Pacifico" | "Caveat" | "Dancing Script" | "Satisfy" | "Great Vibes" | "Permanent Marker" | "Shadows Into Light" | "Kalam" | "JetBrains Mono" | "Space Mono" | "IBM Plex Mono" | "Fira Code" | "DM Mono" | "Roboto Mono";
+                            /**
+                             * @description Content alignment; overrides the theme default (components.spacing.align).
+                             * @enum {string}
+                             */
+                            align?: "left" | "center" | "right";
+                            /** @enum {string} */
+                            animation?: "none" | "in-fade" | "in-up" | "in-zoom" | "pulse" | "wiggle" | "bounce" | "glow";
+                            /**
+                             * @description Show the block only on this device (CSS, breakpoint 768px). Absent = both.
+                             * @enum {string}
+                             */
+                            device?: "mobile" | "desktop";
+                            /** @description Per-device settings overrides, e.g. { desktop: { layout: "grid2" } }. Checked against the block type’s schema. */
+                            responsive?: {
+                                mobile?: {
+                                    [key: string]: unknown;
+                                };
+                                desktop?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                        /** @description Default true for a new block; omitted keeps an existing block’s visibility. */
+                        visible?: boolean;
+                        /** @description Per-device overrides (style.responsive). */
+                        responsive?: {
+                            mobile?: {
+                                [key: string]: unknown;
+                            };
+                            desktop?: {
+                                [key: string]: unknown;
+                            };
+                        };
+                        /** @description By language: this block’s translation override. Omitted keeps the stored translations. */
+                        translations?: {
+                            [key: string]: {
+                                [key: string]: unknown;
+                            };
+                        };
+                    }[];
+                    /** @description Remove blocks that have no key. Default false: they are left alone and listed as unmanaged. */
+                    prune?: boolean;
+                    /** @description Clear block settings the live block has but the spec leaves out (default false: omitted settings are kept). null on a setting always clears it. */
+                    pruneFields?: boolean;
+                    /** @description Allow new blocks whose required content is empty. */
+                    allowEmpty?: boolean;
+                    /** @description Compare with (plan) or write to (apply) the page’s draft instead of the live page. */
+                    draft?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "pages.apply": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                pageId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    spec: {
+                        /** @description A guard: apply refuses when it is not the page owner’s username. */
+                        username?: string;
+                        profile?: {
+                            displayName?: string | null;
+                            bio?: string | null;
+                            /** Format: uri */
+                            avatar?: string | null;
+                            /** @description Platform → URL, in display order. Replaces the whole set. */
+                            socials?: {
+                                [key: string]: string;
+                            };
+                        };
+                        /** @description The whole theme, as GET /theme-schema describes it. Omitted leaves the theme alone; null on a field resets it to the default. */
+                        theme?: {
+                            backgroundColor: string;
+                            textColor: string;
+                            buttonColor: string;
+                            accentColor: string;
+                            secondaryColor: string;
+                            fontFamily: string;
+                            /** @enum {string} */
+                            fontSource: "system" | "google" | "custom";
+                            typography?: {
+                                headingFont?: string;
+                                buttonFont?: string;
+                                nameSize?: number;
+                                bodySize?: number;
+                                buttonSize?: number;
+                                /** @enum {string} */
+                                headingWeight?: "400" | "500" | "600" | "700" | "800" | "900";
+                                lineHeight?: number;
+                                letterSpacing?: number;
+                                headingLetterSpacing?: number;
+                                customFonts?: {
+                                    family: string;
+                                    /** Format: uri */
+                                    url: string;
+                                }[];
+                            };
+                            /** @enum {string} */
+                            layout: "CENTERED" | "LEFT_ALIGNED" | "CARD" | "MINIMAL" | "FULL_WIDTH";
+                            /** @enum {string} */
+                            buttonStyle: "rounded" | "pill" | "square" | "outline" | "shadow";
+                            buttonRadius: number;
+                            /** @enum {string} */
+                            backgroundType: "SOLID" | "GRADIENT" | "IMAGE" | "VIDEO" | "ANIMATED";
+                            /** Format: uri */
+                            backgroundImageUrl?: string | null;
+                            /** Format: uri */
+                            backgroundVideoUrl?: string | null;
+                            backgroundConfig?: {
+                                [key: string]: unknown;
+                            };
+                            motion?: {
+                                /**
+                                 * @description none turns every effect off; visitors who prefer reduced motion always get none.
+                                 * @enum {string}
+                                 */
+                                level?: "none" | "subtle" | "full";
+                                /** @description Blocks fade in as they scroll into view. */
+                                reveal?: boolean;
+                                /** @description A thin bar at the top that fills as the visitor scrolls. */
+                                progressBar?: boolean;
+                                /**
+                                 * @description A skippable opening: the avatar (logo) or the display name, once per visit.
+                                 * @enum {string}
+                                 */
+                                intro?: "none" | "logo" | "name";
+                                /**
+                                 * @description The skip control: a themed pill button, a plain text link, or none (tapping anywhere or any key still skips).
+                                 * @enum {string}
+                                 */
+                                introSkip?: "pill" | "link" | "none";
+                                introSkipLabel?: string;
+                                /** @enum {string} */
+                                introSkipPosition?: "bottom-center" | "bottom-right" | "top-right";
+                                /** @description How long the intro shows before fading out. */
+                                introDurationMs?: number;
+                                /**
+                                 * @description session: once per visit; always: on every page load.
+                                 * @enum {string}
+                                 */
+                                introRepeat?: "session" | "always";
+                                /**
+                                 * @description Desktop only; the system cursor stays usable.
+                                 * @enum {string}
+                                 */
+                                cursor?: "default" | "dot" | "ring" | "glow" | "emoji";
+                                cursorEmoji?: string;
+                                /** @description Fading dots behind the pointer; full level only. */
+                                cursorTrail?: boolean;
+                                /** @description Shows a light/dark switch that sets data-lh-scheme on the page. */
+                                colorSchemeToggle?: boolean;
+                            };
+                            responsive?: {
+                                mobile?: {
+                                    /** @enum {string} */
+                                    backgroundType?: "SOLID" | "GRADIENT" | "IMAGE" | "VIDEO" | "ANIMATED";
+                                    backgroundColor?: string;
+                                    /** Format: uri */
+                                    backgroundImageUrl?: string | null;
+                                    /** Format: uri */
+                                    backgroundVideoUrl?: string | null;
+                                    backgroundConfig?: {
+                                        [key: string]: unknown;
+                                    };
+                                    typography?: {
+                                        nameSize?: number;
+                                        bodySize?: number;
+                                        buttonSize?: number;
+                                        lineHeight?: number;
+                                        letterSpacing?: number;
+                                    };
+                                    /** @description Content column width in px. */
+                                    maxWidth?: number;
+                                    /** @description Component look overrides for this device (same shape as Theme.components). */
+                                    components?: {
+                                        inputs?: {
+                                            /** @description Background */
+                                            bg?: string;
+                                            /** @description Text */
+                                            text?: string;
+                                            /** @description Placeholder */
+                                            placeholder?: string;
+                                            /** @description Border colour */
+                                            borderColor?: string;
+                                            /** @description Border width (px) */
+                                            borderWidth?: number;
+                                            /**
+                                             * @description Border style
+                                             * @enum {string}
+                                             */
+                                            borderStyle?: "solid" | "dashed" | "dotted" | "none";
+                                            /** @description Radius (px) */
+                                            radius?: number;
+                                            /** @description Padding (vertical) (px) */
+                                            paddingY?: number;
+                                            /** @description Padding (horizontal) (px) */
+                                            paddingX?: number;
+                                            /** @description Focus ring colour */
+                                            focusColor?: string;
+                                            /** @description Focus ring width (px) */
+                                            focusWidth?: number;
+                                            /** @description Focus ring offset (px) */
+                                            focusOffset?: number;
+                                            /**
+                                             * @description Shadow
+                                             * @enum {string}
+                                             */
+                                            shadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                            /** @description Glass blur (px) */
+                                            blur?: number;
+                                            /** @description Error colour */
+                                            errorColor?: string;
+                                            /**
+                                             * @description Date/time picker scheme
+                                             * @enum {string}
+                                             */
+                                            scheme?: "light" | "dark";
+                                        };
+                                        controls?: {
+                                            /** @description Checked colour */
+                                            accent?: string;
+                                            /** @description Check mark / knob */
+                                            mark?: string;
+                                            /** @description Border */
+                                            border?: string;
+                                            /** @description Unchecked fill */
+                                            bg?: string;
+                                            /** @description Size (px) */
+                                            size?: number;
+                                            /** @description Checkbox radius (px) */
+                                            checkboxRadius?: number;
+                                            /**
+                                             * @description Check style
+                                             * @enum {string}
+                                             */
+                                            checkStyle?: "check" | "cross" | "dot" | "fill";
+                                            /** @description Switch radius (px) */
+                                            switchRadius?: number;
+                                        };
+                                        slider?: {
+                                            /** @description Track */
+                                            track?: string;
+                                            /** @description Fill */
+                                            fill?: string;
+                                            /** @description Thumb */
+                                            thumb?: string;
+                                            /** @description Track height (px) */
+                                            trackHeight?: number;
+                                            /** @description Thumb size (px) */
+                                            thumbSize?: number;
+                                            /** @description Thumb radius (px) */
+                                            thumbRadius?: number;
+                                        };
+                                        buttons?: {
+                                            /** @description Primary background */
+                                            primaryBg?: string;
+                                            /** @description Primary text */
+                                            primaryText?: string;
+                                            /** @description Primary border */
+                                            primaryBorder?: string;
+                                            /** @description Border width (px) */
+                                            borderWidth?: number;
+                                            /** @description Radius (px) */
+                                            radius?: number;
+                                            /** @description Padding (vertical) (px) */
+                                            paddingY?: number;
+                                            /** @description Padding (horizontal) (px) */
+                                            paddingX?: number;
+                                            /**
+                                             * @description Shadow
+                                             * @enum {string}
+                                             */
+                                            shadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                            /**
+                                             * @description Weight
+                                             * @enum {string}
+                                             */
+                                            weight?: "400" | "500" | "600" | "700" | "800";
+                                            /**
+                                             * @description Text case
+                                             * @enum {string}
+                                             */
+                                            textCase?: "none" | "uppercase";
+                                            /** @description Secondary background */
+                                            secondaryBg?: string;
+                                            /** @description Secondary text */
+                                            secondaryText?: string;
+                                            /** @description Secondary border */
+                                            secondaryBorder?: string;
+                                            /** @description Ghost text */
+                                            ghostText?: string;
+                                        };
+                                        page?: {
+                                            /** @description Focus ring colour */
+                                            focusColor?: string;
+                                            /** @description Focus ring width (px) */
+                                            focusWidth?: number;
+                                            /** @description Focus ring offset (px) */
+                                            focusOffset?: number;
+                                            /** @description Selection background */
+                                            selectionBg?: string;
+                                            /** @description Selection text */
+                                            selectionText?: string;
+                                            /** @description Caret */
+                                            caret?: string;
+                                            /**
+                                             * @description Scrollbar
+                                             * @enum {string}
+                                             */
+                                            scrollbar?: "auto" | "thin" | "hidden";
+                                            /** @description Scrollbar width (px) */
+                                            scrollbarWidth?: number;
+                                            /** @description Scrollbar track */
+                                            scrollbarTrack?: string;
+                                            /** @description Scrollbar thumb */
+                                            scrollbarThumb?: string;
+                                            /** @description Scrollbar radius (px) */
+                                            scrollbarRadius?: number;
+                                            /** @description Link colour */
+                                            linkColor?: string;
+                                            /** @description Link hover colour */
+                                            linkHoverColor?: string;
+                                            /**
+                                             * @description Link underline
+                                             * @enum {string}
+                                             */
+                                            linkUnderline?: "none" | "solid" | "dotted" | "dashed" | "wavy" | "hover";
+                                            /**
+                                             * @description Cursor
+                                             * @enum {string}
+                                             */
+                                            cursor?: "auto" | "default" | "crosshair" | "cell";
+                                        };
+                                        surfaces?: {
+                                            /** @description Card background */
+                                            cardBg?: string;
+                                            /** @description Card border */
+                                            cardBorder?: string;
+                                            /** @description Card border width (px) */
+                                            cardBorderWidth?: number;
+                                            /** @description Card radius (px) */
+                                            cardRadius?: number;
+                                            /**
+                                             * @description Card shadow
+                                             * @enum {string}
+                                             */
+                                            cardShadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                            /** @description Card glass blur (px) */
+                                            cardBlur?: number;
+                                            /** @description Divider colour */
+                                            dividerColor?: string;
+                                            /** @description Divider width (px) */
+                                            dividerWidth?: number;
+                                            /**
+                                             * @description Divider style
+                                             * @enum {string}
+                                             */
+                                            dividerStyle?: "solid" | "dashed" | "dotted";
+                                            /** @description Badge/chip background */
+                                            chipBg?: string;
+                                            /** @description Badge/chip text */
+                                            chipText?: string;
+                                            /** @description Selected chip background */
+                                            chipActiveBg?: string;
+                                            /** @description Selected chip text */
+                                            chipActiveText?: string;
+                                            /** @description Chip radius (px) */
+                                            chipRadius?: number;
+                                            /** @description Tooltip background */
+                                            tooltipBg?: string;
+                                            /** @description Tooltip text */
+                                            tooltipText?: string;
+                                            /** @description Tooltip radius (px) */
+                                            tooltipRadius?: number;
+                                            /** @description Modal overlay */
+                                            overlay?: string;
+                                            /** @description Modal overlay blur (px) */
+                                            overlayBlur?: number;
+                                            /** @description Modal background */
+                                            modalBg?: string;
+                                            /** @description Modal radius (px) */
+                                            modalRadius?: number;
+                                            /**
+                                             * @description Modal entrance
+                                             * @enum {string}
+                                             */
+                                            modalAnimation?: "up" | "fade" | "zoom" | "none";
+                                            /** @description Toast background */
+                                            toastBg?: string;
+                                            /** @description Toast text */
+                                            toastText?: string;
+                                            /** @description Toast radius (px) */
+                                            toastRadius?: number;
+                                            /** @description Loading shimmer base */
+                                            skeletonBase?: string;
+                                            /** @description Loading shimmer shine */
+                                            skeletonShine?: string;
+                                            /** @description Loading shimmer radius (px) */
+                                            skeletonRadius?: number;
+                                        };
+                                        widgets?: {
+                                            /** @description Carousel arrow background */
+                                            arrowBg?: string;
+                                            /** @description Carousel arrow icon */
+                                            arrowText?: string;
+                                            /** @description Carousel arrow border */
+                                            arrowBorder?: string;
+                                            /** @description Carousel arrow radius (px) */
+                                            arrowRadius?: number;
+                                            /** @description Carousel dot */
+                                            dot?: string;
+                                            /** @description Carousel active dot */
+                                            dotActive?: string;
+                                            /** @description Carousel dot size (px) */
+                                            dotSize?: number;
+                                            /** @description Active tab text */
+                                            tabActiveText?: string;
+                                            /**
+                                             * @description Accordion chevron
+                                             * @enum {string}
+                                             */
+                                            chevronTurn?: "flip" | "quarter" | "half" | "none";
+                                            /** @description Star rating */
+                                            star?: string;
+                                            /** @description Star rating (empty) */
+                                            starOff?: string;
+                                            /** @description Progress track */
+                                            progressTrack?: string;
+                                            /** @description Progress fill */
+                                            progressFill?: string;
+                                            /** @description Progress height (px) */
+                                            progressHeight?: number;
+                                            /** @description Progress radius (px) */
+                                            progressRadius?: number;
+                                            /**
+                                             * @description Testimonial avatar
+                                             * @enum {string}
+                                             */
+                                            avatarShape?: "circle" | "rounded" | "square";
+                                            /** @description Icon size (px) */
+                                            iconSize?: number;
+                                            /**
+                                             * @description Icon stroke
+                                             * @enum {string}
+                                             */
+                                            iconStroke?: "1" | "2" | "3" | "1.5" | "2.5";
+                                        };
+                                        spacing?: {
+                                            /** @description Gap between blocks (px) */
+                                            blockGap?: number;
+                                            /** @description Section padding (px) */
+                                            sectionPadding?: number;
+                                            /** @description Card padding (px) */
+                                            cardPadding?: number;
+                                            /** @description Gap inside blocks (px) */
+                                            innerGap?: number;
+                                            /** @description Content max width (px) */
+                                            maxWidth?: number;
+                                            /**
+                                             * @description Default alignment
+                                             * @enum {string}
+                                             */
+                                            align?: "left" | "center" | "right";
+                                        };
+                                    };
+                                };
+                                desktop?: {
+                                    /** @enum {string} */
+                                    backgroundType?: "SOLID" | "GRADIENT" | "IMAGE" | "VIDEO" | "ANIMATED";
+                                    backgroundColor?: string;
+                                    /** Format: uri */
+                                    backgroundImageUrl?: string | null;
+                                    /** Format: uri */
+                                    backgroundVideoUrl?: string | null;
+                                    backgroundConfig?: {
+                                        [key: string]: unknown;
+                                    };
+                                    typography?: {
+                                        nameSize?: number;
+                                        bodySize?: number;
+                                        buttonSize?: number;
+                                        lineHeight?: number;
+                                        letterSpacing?: number;
+                                    };
+                                    /** @description Content column width in px. */
+                                    maxWidth?: number;
+                                    /** @description Component look overrides for this device (same shape as Theme.components). */
+                                    components?: {
+                                        inputs?: {
+                                            /** @description Background */
+                                            bg?: string;
+                                            /** @description Text */
+                                            text?: string;
+                                            /** @description Placeholder */
+                                            placeholder?: string;
+                                            /** @description Border colour */
+                                            borderColor?: string;
+                                            /** @description Border width (px) */
+                                            borderWidth?: number;
+                                            /**
+                                             * @description Border style
+                                             * @enum {string}
+                                             */
+                                            borderStyle?: "solid" | "dashed" | "dotted" | "none";
+                                            /** @description Radius (px) */
+                                            radius?: number;
+                                            /** @description Padding (vertical) (px) */
+                                            paddingY?: number;
+                                            /** @description Padding (horizontal) (px) */
+                                            paddingX?: number;
+                                            /** @description Focus ring colour */
+                                            focusColor?: string;
+                                            /** @description Focus ring width (px) */
+                                            focusWidth?: number;
+                                            /** @description Focus ring offset (px) */
+                                            focusOffset?: number;
+                                            /**
+                                             * @description Shadow
+                                             * @enum {string}
+                                             */
+                                            shadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                            /** @description Glass blur (px) */
+                                            blur?: number;
+                                            /** @description Error colour */
+                                            errorColor?: string;
+                                            /**
+                                             * @description Date/time picker scheme
+                                             * @enum {string}
+                                             */
+                                            scheme?: "light" | "dark";
+                                        };
+                                        controls?: {
+                                            /** @description Checked colour */
+                                            accent?: string;
+                                            /** @description Check mark / knob */
+                                            mark?: string;
+                                            /** @description Border */
+                                            border?: string;
+                                            /** @description Unchecked fill */
+                                            bg?: string;
+                                            /** @description Size (px) */
+                                            size?: number;
+                                            /** @description Checkbox radius (px) */
+                                            checkboxRadius?: number;
+                                            /**
+                                             * @description Check style
+                                             * @enum {string}
+                                             */
+                                            checkStyle?: "check" | "cross" | "dot" | "fill";
+                                            /** @description Switch radius (px) */
+                                            switchRadius?: number;
+                                        };
+                                        slider?: {
+                                            /** @description Track */
+                                            track?: string;
+                                            /** @description Fill */
+                                            fill?: string;
+                                            /** @description Thumb */
+                                            thumb?: string;
+                                            /** @description Track height (px) */
+                                            trackHeight?: number;
+                                            /** @description Thumb size (px) */
+                                            thumbSize?: number;
+                                            /** @description Thumb radius (px) */
+                                            thumbRadius?: number;
+                                        };
+                                        buttons?: {
+                                            /** @description Primary background */
+                                            primaryBg?: string;
+                                            /** @description Primary text */
+                                            primaryText?: string;
+                                            /** @description Primary border */
+                                            primaryBorder?: string;
+                                            /** @description Border width (px) */
+                                            borderWidth?: number;
+                                            /** @description Radius (px) */
+                                            radius?: number;
+                                            /** @description Padding (vertical) (px) */
+                                            paddingY?: number;
+                                            /** @description Padding (horizontal) (px) */
+                                            paddingX?: number;
+                                            /**
+                                             * @description Shadow
+                                             * @enum {string}
+                                             */
+                                            shadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                            /**
+                                             * @description Weight
+                                             * @enum {string}
+                                             */
+                                            weight?: "400" | "500" | "600" | "700" | "800";
+                                            /**
+                                             * @description Text case
+                                             * @enum {string}
+                                             */
+                                            textCase?: "none" | "uppercase";
+                                            /** @description Secondary background */
+                                            secondaryBg?: string;
+                                            /** @description Secondary text */
+                                            secondaryText?: string;
+                                            /** @description Secondary border */
+                                            secondaryBorder?: string;
+                                            /** @description Ghost text */
+                                            ghostText?: string;
+                                        };
+                                        page?: {
+                                            /** @description Focus ring colour */
+                                            focusColor?: string;
+                                            /** @description Focus ring width (px) */
+                                            focusWidth?: number;
+                                            /** @description Focus ring offset (px) */
+                                            focusOffset?: number;
+                                            /** @description Selection background */
+                                            selectionBg?: string;
+                                            /** @description Selection text */
+                                            selectionText?: string;
+                                            /** @description Caret */
+                                            caret?: string;
+                                            /**
+                                             * @description Scrollbar
+                                             * @enum {string}
+                                             */
+                                            scrollbar?: "auto" | "thin" | "hidden";
+                                            /** @description Scrollbar width (px) */
+                                            scrollbarWidth?: number;
+                                            /** @description Scrollbar track */
+                                            scrollbarTrack?: string;
+                                            /** @description Scrollbar thumb */
+                                            scrollbarThumb?: string;
+                                            /** @description Scrollbar radius (px) */
+                                            scrollbarRadius?: number;
+                                            /** @description Link colour */
+                                            linkColor?: string;
+                                            /** @description Link hover colour */
+                                            linkHoverColor?: string;
+                                            /**
+                                             * @description Link underline
+                                             * @enum {string}
+                                             */
+                                            linkUnderline?: "none" | "solid" | "dotted" | "dashed" | "wavy" | "hover";
+                                            /**
+                                             * @description Cursor
+                                             * @enum {string}
+                                             */
+                                            cursor?: "auto" | "default" | "crosshair" | "cell";
+                                        };
+                                        surfaces?: {
+                                            /** @description Card background */
+                                            cardBg?: string;
+                                            /** @description Card border */
+                                            cardBorder?: string;
+                                            /** @description Card border width (px) */
+                                            cardBorderWidth?: number;
+                                            /** @description Card radius (px) */
+                                            cardRadius?: number;
+                                            /**
+                                             * @description Card shadow
+                                             * @enum {string}
+                                             */
+                                            cardShadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                            /** @description Card glass blur (px) */
+                                            cardBlur?: number;
+                                            /** @description Divider colour */
+                                            dividerColor?: string;
+                                            /** @description Divider width (px) */
+                                            dividerWidth?: number;
+                                            /**
+                                             * @description Divider style
+                                             * @enum {string}
+                                             */
+                                            dividerStyle?: "solid" | "dashed" | "dotted";
+                                            /** @description Badge/chip background */
+                                            chipBg?: string;
+                                            /** @description Badge/chip text */
+                                            chipText?: string;
+                                            /** @description Selected chip background */
+                                            chipActiveBg?: string;
+                                            /** @description Selected chip text */
+                                            chipActiveText?: string;
+                                            /** @description Chip radius (px) */
+                                            chipRadius?: number;
+                                            /** @description Tooltip background */
+                                            tooltipBg?: string;
+                                            /** @description Tooltip text */
+                                            tooltipText?: string;
+                                            /** @description Tooltip radius (px) */
+                                            tooltipRadius?: number;
+                                            /** @description Modal overlay */
+                                            overlay?: string;
+                                            /** @description Modal overlay blur (px) */
+                                            overlayBlur?: number;
+                                            /** @description Modal background */
+                                            modalBg?: string;
+                                            /** @description Modal radius (px) */
+                                            modalRadius?: number;
+                                            /**
+                                             * @description Modal entrance
+                                             * @enum {string}
+                                             */
+                                            modalAnimation?: "up" | "fade" | "zoom" | "none";
+                                            /** @description Toast background */
+                                            toastBg?: string;
+                                            /** @description Toast text */
+                                            toastText?: string;
+                                            /** @description Toast radius (px) */
+                                            toastRadius?: number;
+                                            /** @description Loading shimmer base */
+                                            skeletonBase?: string;
+                                            /** @description Loading shimmer shine */
+                                            skeletonShine?: string;
+                                            /** @description Loading shimmer radius (px) */
+                                            skeletonRadius?: number;
+                                        };
+                                        widgets?: {
+                                            /** @description Carousel arrow background */
+                                            arrowBg?: string;
+                                            /** @description Carousel arrow icon */
+                                            arrowText?: string;
+                                            /** @description Carousel arrow border */
+                                            arrowBorder?: string;
+                                            /** @description Carousel arrow radius (px) */
+                                            arrowRadius?: number;
+                                            /** @description Carousel dot */
+                                            dot?: string;
+                                            /** @description Carousel active dot */
+                                            dotActive?: string;
+                                            /** @description Carousel dot size (px) */
+                                            dotSize?: number;
+                                            /** @description Active tab text */
+                                            tabActiveText?: string;
+                                            /**
+                                             * @description Accordion chevron
+                                             * @enum {string}
+                                             */
+                                            chevronTurn?: "flip" | "quarter" | "half" | "none";
+                                            /** @description Star rating */
+                                            star?: string;
+                                            /** @description Star rating (empty) */
+                                            starOff?: string;
+                                            /** @description Progress track */
+                                            progressTrack?: string;
+                                            /** @description Progress fill */
+                                            progressFill?: string;
+                                            /** @description Progress height (px) */
+                                            progressHeight?: number;
+                                            /** @description Progress radius (px) */
+                                            progressRadius?: number;
+                                            /**
+                                             * @description Testimonial avatar
+                                             * @enum {string}
+                                             */
+                                            avatarShape?: "circle" | "rounded" | "square";
+                                            /** @description Icon size (px) */
+                                            iconSize?: number;
+                                            /**
+                                             * @description Icon stroke
+                                             * @enum {string}
+                                             */
+                                            iconStroke?: "1" | "2" | "3" | "1.5" | "2.5";
+                                        };
+                                        spacing?: {
+                                            /** @description Gap between blocks (px) */
+                                            blockGap?: number;
+                                            /** @description Section padding (px) */
+                                            sectionPadding?: number;
+                                            /** @description Card padding (px) */
+                                            cardPadding?: number;
+                                            /** @description Gap inside blocks (px) */
+                                            innerGap?: number;
+                                            /** @description Content max width (px) */
+                                            maxWidth?: number;
+                                            /**
+                                             * @description Default alignment
+                                             * @enum {string}
+                                             */
+                                            align?: "left" | "center" | "right";
+                                        };
+                                    };
+                                };
+                            };
+                            components?: {
+                                inputs?: {
+                                    /** @description Background */
+                                    bg?: string;
+                                    /** @description Text */
+                                    text?: string;
+                                    /** @description Placeholder */
+                                    placeholder?: string;
+                                    /** @description Border colour */
+                                    borderColor?: string;
+                                    /** @description Border width (px) */
+                                    borderWidth?: number;
+                                    /**
+                                     * @description Border style
+                                     * @enum {string}
+                                     */
+                                    borderStyle?: "solid" | "dashed" | "dotted" | "none";
+                                    /** @description Radius (px) */
+                                    radius?: number;
+                                    /** @description Padding (vertical) (px) */
+                                    paddingY?: number;
+                                    /** @description Padding (horizontal) (px) */
+                                    paddingX?: number;
+                                    /** @description Focus ring colour */
+                                    focusColor?: string;
+                                    /** @description Focus ring width (px) */
+                                    focusWidth?: number;
+                                    /** @description Focus ring offset (px) */
+                                    focusOffset?: number;
+                                    /**
+                                     * @description Shadow
+                                     * @enum {string}
+                                     */
+                                    shadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                    /** @description Glass blur (px) */
+                                    blur?: number;
+                                    /** @description Error colour */
+                                    errorColor?: string;
+                                    /**
+                                     * @description Date/time picker scheme
+                                     * @enum {string}
+                                     */
+                                    scheme?: "light" | "dark";
+                                };
+                                controls?: {
+                                    /** @description Checked colour */
+                                    accent?: string;
+                                    /** @description Check mark / knob */
+                                    mark?: string;
+                                    /** @description Border */
+                                    border?: string;
+                                    /** @description Unchecked fill */
+                                    bg?: string;
+                                    /** @description Size (px) */
+                                    size?: number;
+                                    /** @description Checkbox radius (px) */
+                                    checkboxRadius?: number;
+                                    /**
+                                     * @description Check style
+                                     * @enum {string}
+                                     */
+                                    checkStyle?: "check" | "cross" | "dot" | "fill";
+                                    /** @description Switch radius (px) */
+                                    switchRadius?: number;
+                                };
+                                slider?: {
+                                    /** @description Track */
+                                    track?: string;
+                                    /** @description Fill */
+                                    fill?: string;
+                                    /** @description Thumb */
+                                    thumb?: string;
+                                    /** @description Track height (px) */
+                                    trackHeight?: number;
+                                    /** @description Thumb size (px) */
+                                    thumbSize?: number;
+                                    /** @description Thumb radius (px) */
+                                    thumbRadius?: number;
+                                };
+                                buttons?: {
+                                    /** @description Primary background */
+                                    primaryBg?: string;
+                                    /** @description Primary text */
+                                    primaryText?: string;
+                                    /** @description Primary border */
+                                    primaryBorder?: string;
+                                    /** @description Border width (px) */
+                                    borderWidth?: number;
+                                    /** @description Radius (px) */
+                                    radius?: number;
+                                    /** @description Padding (vertical) (px) */
+                                    paddingY?: number;
+                                    /** @description Padding (horizontal) (px) */
+                                    paddingX?: number;
+                                    /**
+                                     * @description Shadow
+                                     * @enum {string}
+                                     */
+                                    shadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                    /**
+                                     * @description Weight
+                                     * @enum {string}
+                                     */
+                                    weight?: "400" | "500" | "600" | "700" | "800";
+                                    /**
+                                     * @description Text case
+                                     * @enum {string}
+                                     */
+                                    textCase?: "none" | "uppercase";
+                                    /** @description Secondary background */
+                                    secondaryBg?: string;
+                                    /** @description Secondary text */
+                                    secondaryText?: string;
+                                    /** @description Secondary border */
+                                    secondaryBorder?: string;
+                                    /** @description Ghost text */
+                                    ghostText?: string;
+                                };
+                                page?: {
+                                    /** @description Focus ring colour */
+                                    focusColor?: string;
+                                    /** @description Focus ring width (px) */
+                                    focusWidth?: number;
+                                    /** @description Focus ring offset (px) */
+                                    focusOffset?: number;
+                                    /** @description Selection background */
+                                    selectionBg?: string;
+                                    /** @description Selection text */
+                                    selectionText?: string;
+                                    /** @description Caret */
+                                    caret?: string;
+                                    /**
+                                     * @description Scrollbar
+                                     * @enum {string}
+                                     */
+                                    scrollbar?: "auto" | "thin" | "hidden";
+                                    /** @description Scrollbar width (px) */
+                                    scrollbarWidth?: number;
+                                    /** @description Scrollbar track */
+                                    scrollbarTrack?: string;
+                                    /** @description Scrollbar thumb */
+                                    scrollbarThumb?: string;
+                                    /** @description Scrollbar radius (px) */
+                                    scrollbarRadius?: number;
+                                    /** @description Link colour */
+                                    linkColor?: string;
+                                    /** @description Link hover colour */
+                                    linkHoverColor?: string;
+                                    /**
+                                     * @description Link underline
+                                     * @enum {string}
+                                     */
+                                    linkUnderline?: "none" | "solid" | "dotted" | "dashed" | "wavy" | "hover";
+                                    /**
+                                     * @description Cursor
+                                     * @enum {string}
+                                     */
+                                    cursor?: "auto" | "default" | "crosshair" | "cell";
+                                };
+                                surfaces?: {
+                                    /** @description Card background */
+                                    cardBg?: string;
+                                    /** @description Card border */
+                                    cardBorder?: string;
+                                    /** @description Card border width (px) */
+                                    cardBorderWidth?: number;
+                                    /** @description Card radius (px) */
+                                    cardRadius?: number;
+                                    /**
+                                     * @description Card shadow
+                                     * @enum {string}
+                                     */
+                                    cardShadow?: "none" | "sm" | "md" | "lg" | "hard" | "glow";
+                                    /** @description Card glass blur (px) */
+                                    cardBlur?: number;
+                                    /** @description Divider colour */
+                                    dividerColor?: string;
+                                    /** @description Divider width (px) */
+                                    dividerWidth?: number;
+                                    /**
+                                     * @description Divider style
+                                     * @enum {string}
+                                     */
+                                    dividerStyle?: "solid" | "dashed" | "dotted";
+                                    /** @description Badge/chip background */
+                                    chipBg?: string;
+                                    /** @description Badge/chip text */
+                                    chipText?: string;
+                                    /** @description Selected chip background */
+                                    chipActiveBg?: string;
+                                    /** @description Selected chip text */
+                                    chipActiveText?: string;
+                                    /** @description Chip radius (px) */
+                                    chipRadius?: number;
+                                    /** @description Tooltip background */
+                                    tooltipBg?: string;
+                                    /** @description Tooltip text */
+                                    tooltipText?: string;
+                                    /** @description Tooltip radius (px) */
+                                    tooltipRadius?: number;
+                                    /** @description Modal overlay */
+                                    overlay?: string;
+                                    /** @description Modal overlay blur (px) */
+                                    overlayBlur?: number;
+                                    /** @description Modal background */
+                                    modalBg?: string;
+                                    /** @description Modal radius (px) */
+                                    modalRadius?: number;
+                                    /**
+                                     * @description Modal entrance
+                                     * @enum {string}
+                                     */
+                                    modalAnimation?: "up" | "fade" | "zoom" | "none";
+                                    /** @description Toast background */
+                                    toastBg?: string;
+                                    /** @description Toast text */
+                                    toastText?: string;
+                                    /** @description Toast radius (px) */
+                                    toastRadius?: number;
+                                    /** @description Loading shimmer base */
+                                    skeletonBase?: string;
+                                    /** @description Loading shimmer shine */
+                                    skeletonShine?: string;
+                                    /** @description Loading shimmer radius (px) */
+                                    skeletonRadius?: number;
+                                };
+                                widgets?: {
+                                    /** @description Carousel arrow background */
+                                    arrowBg?: string;
+                                    /** @description Carousel arrow icon */
+                                    arrowText?: string;
+                                    /** @description Carousel arrow border */
+                                    arrowBorder?: string;
+                                    /** @description Carousel arrow radius (px) */
+                                    arrowRadius?: number;
+                                    /** @description Carousel dot */
+                                    dot?: string;
+                                    /** @description Carousel active dot */
+                                    dotActive?: string;
+                                    /** @description Carousel dot size (px) */
+                                    dotSize?: number;
+                                    /** @description Active tab text */
+                                    tabActiveText?: string;
+                                    /**
+                                     * @description Accordion chevron
+                                     * @enum {string}
+                                     */
+                                    chevronTurn?: "flip" | "quarter" | "half" | "none";
+                                    /** @description Star rating */
+                                    star?: string;
+                                    /** @description Star rating (empty) */
+                                    starOff?: string;
+                                    /** @description Progress track */
+                                    progressTrack?: string;
+                                    /** @description Progress fill */
+                                    progressFill?: string;
+                                    /** @description Progress height (px) */
+                                    progressHeight?: number;
+                                    /** @description Progress radius (px) */
+                                    progressRadius?: number;
+                                    /**
+                                     * @description Testimonial avatar
+                                     * @enum {string}
+                                     */
+                                    avatarShape?: "circle" | "rounded" | "square";
+                                    /** @description Icon size (px) */
+                                    iconSize?: number;
+                                    /**
+                                     * @description Icon stroke
+                                     * @enum {string}
+                                     */
+                                    iconStroke?: "1" | "2" | "3" | "1.5" | "2.5";
+                                };
+                                spacing?: {
+                                    /** @description Gap between blocks (px) */
+                                    blockGap?: number;
+                                    /** @description Section padding (px) */
+                                    sectionPadding?: number;
+                                    /** @description Card padding (px) */
+                                    cardPadding?: number;
+                                    /** @description Gap inside blocks (px) */
+                                    innerGap?: number;
+                                    /** @description Content max width (px) */
+                                    maxWidth?: number;
+                                    /**
+                                     * @description Default alignment
+                                     * @enum {string}
+                                     */
+                                    align?: "left" | "center" | "right";
+                                };
+                            };
+                        };
+                        seo?: {
+                            title?: string | null;
+                            description?: string | null;
+                            /**
+                             * Format: uri
+                             * @description Share image (og:image); null falls back to the generated card.
+                             */
+                            image?: string | null;
+                        };
+                        hideBranding?: boolean;
+                        /**
+                         * Format: uri
+                         * @description Where the page lives on your own site (Pro); null clears it. See /site.
+                         */
+                        site?: string | null;
+                        linkSettings?: {
+                            /** @enum {string} */
+                            linkRouting?: "direct" | "tracked";
+                            utmSource?: string;
+                            utmMedium?: string;
+                            utmCampaign?: string;
+                            utmContent?: string;
+                            /** @enum {string} */
+                            defaultFollow?: "nofollow" | "follow";
+                            autoSponsored?: boolean;
+                            sponsoredDomains?: string[];
+                            followDomains?: string[];
+                            nofollowDomains?: string[];
+                        } | null;
+                        blocks: {
+                            /** @description Stable name, unique on the page; how apply matches blocks. */
+                            key: string;
+                            /** @description A block type, e.g. LINK; GET /block-types lists them. */
+                            type: string;
+                            /** @description The type’s settings. Omitted keeps an existing block’s settings (defaults for a new one); a setting set to null is cleared (back to its default). */
+                            settings?: {
+                                [key: string]: unknown;
+                            };
+                            /** @description Look overrides; omitted keeps the existing style. null on a field clears it. */
+                            style?: {
+                                textColor?: string;
+                                /** @description Fills the block wrapper. */
+                                backgroundColor?: string;
+                                /** @description Overrides the theme button colour inside this block. */
+                                buttonColor?: string;
+                                accentColor?: string;
+                                borderColor?: string;
+                                /** @description Corner radius in px, for the wrapper and the buttons in it. */
+                                radius?: number;
+                                /** @description Inner padding in px. */
+                                padding?: number;
+                                /** @enum {string} */
+                                fontFamily?: "System" | "Georgia" | "Times New Roman" | "Courier New" | "Inter" | "Roboto" | "Open Sans" | "Lato" | "Montserrat" | "Poppins" | "Raleway" | "Nunito" | "Space Grotesk" | "DM Sans" | "Work Sans" | "Outfit" | "Manrope" | "Plus Jakarta Sans" | "Sora" | "Figtree" | "Rubik" | "Karla" | "Mulish" | "Urbanist" | "Lexend" | "Barlow" | "IBM Plex Sans" | "Source Sans 3" | "Noto Sans" | "Quicksand" | "Josefin Sans" | "Archivo" | "Red Hat Display" | "Epilogue" | "Albert Sans" | "Onest" | "Instrument Sans" | "Bricolage Grotesque" | "Schibsted Grotesk" | "Playfair Display" | "Merriweather" | "Lora" | "Libre Baskerville" | "Cormorant Garamond" | "EB Garamond" | "Crimson Pro" | "DM Serif Display" | "Fraunces" | "Instrument Serif" | "Source Serif 4" | "Noto Serif" | "Bodoni Moda" | "Young Serif" | "Bebas Neue" | "Oswald" | "Anton" | "Archivo Black" | "Abril Fatface" | "Righteous" | "Unbounded" | "Syne" | "Lobster" | "Bungee" | "Monoton" | "Rubik Mono One" | "Dela Gothic One" | "Pacifico" | "Caveat" | "Dancing Script" | "Satisfy" | "Great Vibes" | "Permanent Marker" | "Shadows Into Light" | "Kalam" | "JetBrains Mono" | "Space Mono" | "IBM Plex Mono" | "Fira Code" | "DM Mono" | "Roboto Mono";
+                                /**
+                                 * @description Content alignment; overrides the theme default (components.spacing.align).
+                                 * @enum {string}
+                                 */
+                                align?: "left" | "center" | "right";
+                                /** @enum {string} */
+                                animation?: "none" | "in-fade" | "in-up" | "in-zoom" | "pulse" | "wiggle" | "bounce" | "glow";
+                                /**
+                                 * @description Show the block only on this device (CSS, breakpoint 768px). Absent = both.
+                                 * @enum {string}
+                                 */
+                                device?: "mobile" | "desktop";
+                                /** @description Per-device settings overrides, e.g. { desktop: { layout: "grid2" } }. Checked against the block type’s schema. */
+                                responsive?: {
+                                    mobile?: {
+                                        [key: string]: unknown;
+                                    };
+                                    desktop?: {
+                                        [key: string]: unknown;
+                                    };
+                                };
+                            };
+                            /** @description Default true for a new block; omitted keeps an existing block’s visibility. */
+                            visible?: boolean;
+                            /** @description Per-device overrides (style.responsive). */
+                            responsive?: {
+                                mobile?: {
+                                    [key: string]: unknown;
+                                };
+                                desktop?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                            /** @description By language: this block’s translation override. Omitted keeps the stored translations. */
+                            translations?: {
+                                [key: string]: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        }[];
+                    };
+                    /** @description Remove blocks that have no key. Default false: they are left alone and listed as unmanaged. */
+                    prune?: boolean;
+                    /** @description Clear block settings the live block has but the spec leaves out (default false: omitted settings are kept). null on a setting always clears it. */
+                    pruneFields?: boolean;
+                    /** @description Allow new blocks whose required content is empty. */
+                    allowEmpty?: boolean;
+                    /** @description Compare with (plan) or write to (apply) the page’s draft instead of the live page. */
+                    draft?: boolean;
+                    /** @description Default true: publish the page if it is not live yet. Ignored with draft. */
+                    publish?: boolean;
+                };
+            };
+        };
         responses: {
             /** @description Done. */
             200: {
@@ -12199,10 +15481,275 @@ export interface operations {
             };
         };
     };
+    "pages.render": {
+        parameters: {
+            query?: {
+                draft?: boolean;
+                width?: number;
+                height?: number;
+                scheme?: "light" | "dark";
+                format?: "png" | "webp";
+                freeze?: boolean;
+            };
+            header?: never;
+            path: {
+                pageId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
     "pages.settings": {
         parameters: {
             query?: never;
             header?: never;
+            path: {
+                pageId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "pages.clickWebhook.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pageId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "pages.clickWebhook.set": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                pageId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Public https URL, or null to remove. */
+                    url: string | null;
+                    /** @description Omit to keep the current one (or generate one for a new webhook). */
+                    secret?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "pages.clickWebhook.rotate": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                pageId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "pages.clickWebhook.test": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
             path: {
                 pageId: string;
             };
@@ -13967,6 +17514,104 @@ export interface operations {
             };
         };
     };
+    "site.proxySnippet": {
+        parameters: {
+            query: {
+                platform: "nginx" | "cloudflare-worker" | "vercel" | "next" | "caddy" | "iframe";
+                path?: string;
+                host?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "site.check": {
+        parameters: {
+            query?: {
+                url?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
     "pixels.list": {
         parameters: {
             query?: never;
@@ -14241,6 +17886,21 @@ export interface operations {
                              * @enum {string}
                              */
                             intro?: "none" | "logo" | "name";
+                            /**
+                             * @description The skip control: a themed pill button, a plain text link, or none (tapping anywhere or any key still skips).
+                             * @enum {string}
+                             */
+                            introSkip?: "pill" | "link" | "none";
+                            introSkipLabel?: string;
+                            /** @enum {string} */
+                            introSkipPosition?: "bottom-center" | "bottom-right" | "top-right";
+                            /** @description How long the intro shows before fading out. */
+                            introDurationMs?: number;
+                            /**
+                             * @description session: once per visit; always: on every page load.
+                             * @enum {string}
+                             */
+                            introRepeat?: "session" | "always";
                             /**
                              * @description Desktop only; the system cursor stays usable.
                              * @enum {string}
@@ -15175,6 +18835,8 @@ export interface operations {
                     blocks?: {
                         /** @description An existing block id to keep (with its clicks and product); omit for a new block. */
                         id?: string;
+                        /** @description Stable name from a page spec; unique per page. */
+                        key?: string | null;
                         type: string;
                         settings?: {
                             [key: string]: unknown;
@@ -15234,6 +18896,27 @@ export interface operations {
                         seoDescription?: string | null;
                         isPublished?: boolean;
                     }[];
+                    /** @description displayName, bio, avatar (URL) and socials (platform → URL; replaces the set). null clears a field. */
+                    profile?: {
+                        displayName?: string | null;
+                        bio?: string | null;
+                        /** Format: uri */
+                        avatar?: string | null;
+                        /** @description Platform → URL, in display order. Replaces the whole set. */
+                        socials?: {
+                            [key: string]: string;
+                        };
+                    };
+                    /** @description title, description and image (share image URL). null clears a field. */
+                    seo?: {
+                        title?: string | null;
+                        description?: string | null;
+                        /**
+                         * Format: uri
+                         * @description Share image (og:image); null falls back to the generated card.
+                         */
+                        image?: string | null;
+                    };
                 };
             };
         };
@@ -15774,6 +19457,21 @@ export interface operations {
                                  * @enum {string}
                                  */
                                 intro?: "none" | "logo" | "name";
+                                /**
+                                 * @description The skip control: a themed pill button, a plain text link, or none (tapping anywhere or any key still skips).
+                                 * @enum {string}
+                                 */
+                                introSkip?: "pill" | "link" | "none";
+                                introSkipLabel?: string;
+                                /** @enum {string} */
+                                introSkipPosition?: "bottom-center" | "bottom-right" | "top-right";
+                                /** @description How long the intro shows before fading out. */
+                                introDurationMs?: number;
+                                /**
+                                 * @description session: once per visit; always: on every page load.
+                                 * @enum {string}
+                                 */
+                                introRepeat?: "session" | "always";
                                 /**
                                  * @description Desktop only; the system cursor stays usable.
                                  * @enum {string}
@@ -16706,6 +20404,8 @@ export interface operations {
                             };
                         };
                         blocks?: {
+                            /** @description Stable name from a page spec; unique per page. */
+                            key?: string | null;
                             type: string;
                             settings?: {
                                 [key: string]: unknown;
@@ -16933,6 +20633,21 @@ export interface operations {
                          * @enum {string}
                          */
                         intro?: "none" | "logo" | "name";
+                        /**
+                         * @description The skip control: a themed pill button, a plain text link, or none (tapping anywhere or any key still skips).
+                         * @enum {string}
+                         */
+                        introSkip?: "pill" | "link" | "none";
+                        introSkipLabel?: string;
+                        /** @enum {string} */
+                        introSkipPosition?: "bottom-center" | "bottom-right" | "top-right";
+                        /** @description How long the intro shows before fading out. */
+                        introDurationMs?: number;
+                        /**
+                         * @description session: once per visit; always: on every page load.
+                         * @enum {string}
+                         */
+                        introRepeat?: "session" | "always";
                         /**
                          * @description Desktop only; the system cursor stays usable.
                          * @enum {string}
@@ -17734,7 +21449,7 @@ export interface operations {
                 "application/json": {
                     /** @description https, on a public host. */
                     url: string;
-                    events: ("order.paid" | "order.refunded" | "order.fulfilled" | "product.updated" | "inventory.low" | "subscriber.created" | "event.registration" | "grant.revoked" | "user.updated" | "user.deleted")[];
+                    events: ("order.paid" | "order.refunded" | "order.fulfilled" | "product.updated" | "inventory.low" | "subscriber.created" | "event.registration" | "link.clicked" | "grant.revoked" | "user.updated" | "user.deleted")[];
                 };
             };
         };
@@ -18063,6 +21778,1191 @@ export interface operations {
             };
         };
     };
+    "forms.list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: unknown[];
+                    };
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "forms.submissions.list": {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path: {
+                blockId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: unknown[];
+                    };
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "forms.submissions.delete": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                submissionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "integrations.list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: unknown[];
+                    };
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "integrations.set": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                provider: "MAILCHIMP" | "CONVERTKIT" | "BEEHIIV" | "WEBHOOK";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    credentials: {
+                        apiKey?: string;
+                        listId?: string;
+                        serverPrefix?: string;
+                        publicationId?: string;
+                        /** Format: uri */
+                        webhookUrl?: string;
+                        webhookSecret?: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "integrations.delete": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                provider: "MAILCHIMP" | "CONVERTKIT" | "BEEHIIV" | "WEBHOOK";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "mail.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "mail.providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "mail.connect": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    channel: "email" | "sms";
+                    /** @description A provider kind from GET /mail/providers. */
+                    kind: string;
+                    /** @description The kind’s credentialFields; passed straight to the provider gateway and never stored. */
+                    values: {
+                        [key: string]: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "mail.disconnect": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                channel: "email" | "sms";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "mail.domain.set": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: email
+                     * @description e.g. hello@yourdomain.com
+                     */
+                    fromAddress: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "mail.domain.delete": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "mail.domain.verify": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "mail.resume": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "mail.postalAddress.set": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    postalAddress: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "installations.list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: unknown[];
+                    };
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "installations.delete": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                appId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "apiKeys.list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: unknown[];
+                    };
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "apiKeys.revoke": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                keyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "payouts.stripe.onboarding": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uri */
+                        url: string;
+                    };
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "payouts.stripe.dashboard": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uri */
+                        url: string;
+                    };
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "payouts.paypal.onboarding": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uri */
+                        url: string;
+                    };
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "payouts.paypal.disconnect": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done. */
+            200: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            /** @description An error. */
+            default: {
+                headers: {
+                    /** @description Requests allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Requests left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A stable code to branch on, e.g. insufficient_scope. */
+                        error: string;
+                        /** @description A sentence to show a person. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
     "webhook.order.paid": {
         parameters: {
             query?: never;
@@ -18275,6 +23175,39 @@ export interface operations {
                     id: string;
                     /** @constant */
                     type: "event.registration";
+                    timestamp?: number;
+                    creator: {
+                        /** @description The creator’s access-token `sub`. */
+                        id: string;
+                    } | null;
+                    data: Record<string, never>;
+                };
+            };
+        };
+        responses: {
+            /** @description Received. */
+            "2XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "webhook.link.clicked": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** @description Also the webhook-id header; the same on every retry. */
+                    id: string;
+                    /** @constant */
+                    type: "link.clicked";
                     timestamp?: number;
                     creator: {
                         /** @description The creator’s access-token `sub`. */

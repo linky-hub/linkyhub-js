@@ -154,6 +154,14 @@ export const operations = {
     "POST",
     "/media"
   ],
+  "media.fonts": [
+    "POST",
+    "/media/fonts"
+  ],
+  "media.videos": [
+    "POST",
+    "/media/videos"
+  ],
   "orders.list": [
     "GET",
     "/orders"
@@ -466,6 +474,10 @@ export const operations = {
     "GET",
     "/print-on-demand"
   ],
+  "printOnDemand.connect": [
+    "PUT",
+    "/print-on-demand"
+  ],
   "printOnDemand.disconnect": [
     "DELETE",
     "/print-on-demand"
@@ -478,6 +490,10 @@ export const operations = {
     "GET",
     "/shopify"
   ],
+  "shopify.connect": [
+    "PUT",
+    "/shopify"
+  ],
   "shopify.disconnect": [
     "DELETE",
     "/shopify"
@@ -485,6 +501,22 @@ export const operations = {
   "shopify.sync": [
     "POST",
     "/shopify/sync"
+  ],
+  "pageSpec.schema": [
+    "GET",
+    "/page-spec/schema"
+  ],
+  "pages.export": [
+    "GET",
+    "/pages/{pageId}/export"
+  ],
+  "pages.plan": [
+    "POST",
+    "/pages/{pageId}/plan"
+  ],
+  "pages.apply": [
+    "POST",
+    "/pages/{pageId}/apply"
   ],
   "home.get": [
     "GET",
@@ -606,9 +638,29 @@ export const operations = {
     "GET",
     "/referrals"
   ],
+  "pages.render": [
+    "GET",
+    "/pages/{pageId}/render"
+  ],
   "pages.settings": [
     "GET",
     "/pages/{pageId}/settings"
+  ],
+  "pages.clickWebhook.get": [
+    "GET",
+    "/pages/{pageId}/click-webhook"
+  ],
+  "pages.clickWebhook.set": [
+    "PUT",
+    "/pages/{pageId}/click-webhook"
+  ],
+  "pages.clickWebhook.rotate": [
+    "POST",
+    "/pages/{pageId}/click-webhook/rotate"
+  ],
+  "pages.clickWebhook.test": [
+    "POST",
+    "/pages/{pageId}/click-webhook/test"
   ],
   "pages.lock": [
     "PUT",
@@ -738,6 +790,14 @@ export const operations = {
     "PUT",
     "/site"
   ],
+  "site.proxySnippet": [
+    "GET",
+    "/site/proxy-snippet"
+  ],
+  "site.check": [
+    "GET",
+    "/site/check"
+  ],
   "pixels.list": [
     "GET",
     "/pixels"
@@ -833,6 +893,98 @@ export const operations = {
   "test.orders.refund": [
     "POST",
     "/test/orders/{orderId}/refunds"
+  ],
+  "forms.list": [
+    "GET",
+    "/forms"
+  ],
+  "forms.submissions.list": [
+    "GET",
+    "/forms/{blockId}/submissions"
+  ],
+  "forms.submissions.delete": [
+    "DELETE",
+    "/form-submissions/{submissionId}"
+  ],
+  "integrations.list": [
+    "GET",
+    "/integrations"
+  ],
+  "integrations.set": [
+    "PUT",
+    "/integrations/{provider}"
+  ],
+  "integrations.delete": [
+    "DELETE",
+    "/integrations/{provider}"
+  ],
+  "mail.get": [
+    "GET",
+    "/mail"
+  ],
+  "mail.providers": [
+    "GET",
+    "/mail/providers"
+  ],
+  "mail.connect": [
+    "POST",
+    "/mail/connections"
+  ],
+  "mail.disconnect": [
+    "DELETE",
+    "/mail/connections/{channel}"
+  ],
+  "mail.domain.set": [
+    "PUT",
+    "/mail/sending-domain"
+  ],
+  "mail.domain.delete": [
+    "DELETE",
+    "/mail/sending-domain"
+  ],
+  "mail.domain.verify": [
+    "POST",
+    "/mail/sending-domain/verify"
+  ],
+  "mail.resume": [
+    "POST",
+    "/mail/resume"
+  ],
+  "mail.postalAddress.set": [
+    "PUT",
+    "/mail/postal-address"
+  ],
+  "installations.list": [
+    "GET",
+    "/installations"
+  ],
+  "installations.delete": [
+    "DELETE",
+    "/installations/{appId}"
+  ],
+  "apiKeys.list": [
+    "GET",
+    "/api-keys"
+  ],
+  "apiKeys.revoke": [
+    "DELETE",
+    "/api-keys/{keyId}"
+  ],
+  "payouts.stripe.onboarding": [
+    "POST",
+    "/payouts/stripe/onboarding"
+  ],
+  "payouts.stripe.dashboard": [
+    "POST",
+    "/payouts/stripe/dashboard-link"
+  ],
+  "payouts.paypal.onboarding": [
+    "POST",
+    "/payouts/paypal/onboarding"
+  ],
+  "payouts.paypal.disconnect": [
+    "DELETE",
+    "/payouts/paypal"
   ]
 } as const;
 
@@ -867,7 +1019,17 @@ export interface Resources {
     update: Call<"pages.update">;
     theme: Call<"pages.theme">;
     unpublish: Call<"pages.unpublish">;
+    export: Call<"pages.export">;
+    plan: Call<"pages.plan">;
+    apply: Call<"pages.apply">;
+    render: Call<"pages.render">;
     settings: Call<"pages.settings">;
+    clickWebhook: {
+      get: Call<"pages.clickWebhook.get">;
+      set: Call<"pages.clickWebhook.set">;
+      rotate: Call<"pages.clickWebhook.rotate">;
+      test: Call<"pages.clickWebhook.test">;
+    };
     lock: Call<"pages.lock">;
     applyTemplate: Call<"pages.applyTemplate">;
     motion: Call<"pages.motion">;
@@ -926,6 +1088,8 @@ export interface Resources {
   };
   media: {
     upload: Call<"media.upload">;
+    fonts: Call<"media.fonts">;
+    videos: Call<"media.videos">;
   };
   orders: {
     list: Call<"orders.list">;
@@ -1006,6 +1170,14 @@ export interface Resources {
   payouts: {
     get: Call<"payouts.get">;
     refresh: Call<"payouts.refresh">;
+    stripe: {
+      onboarding: Call<"payouts.stripe.onboarding">;
+      dashboard: Call<"payouts.stripe.dashboard">;
+    };
+    paypal: {
+      onboarding: Call<"payouts.paypal.onboarding">;
+      disconnect: Call<"payouts.paypal.disconnect">;
+    };
   };
   invoices: {
     list: Call<"invoices.list">;
@@ -1069,13 +1241,18 @@ export interface Resources {
   };
   printOnDemand: {
     get: Call<"printOnDemand.get">;
+    connect: Call<"printOnDemand.connect">;
     disconnect: Call<"printOnDemand.disconnect">;
     sync: Call<"printOnDemand.sync">;
   };
   shopify: {
     get: Call<"shopify.get">;
+    connect: Call<"shopify.connect">;
     disconnect: Call<"shopify.disconnect">;
     sync: Call<"shopify.sync">;
+  };
+  pageSpec: {
+    schema: Call<"pageSpec.schema">;
   };
   home: {
     get: Call<"home.get">;
@@ -1140,6 +1317,8 @@ export interface Resources {
   site: {
     get: Call<"site.get">;
     update: Call<"site.update">;
+    proxySnippet: Call<"site.proxySnippet">;
+    check: Call<"site.check">;
   };
   pixels: {
     list: Call<"pixels.list">;
@@ -1164,5 +1343,40 @@ export interface Resources {
       create: Call<"test.orders.create">;
       refund: Call<"test.orders.refund">;
     };
+  };
+  forms: {
+    list: Call<"forms.list">;
+    submissions: {
+      list: Call<"forms.submissions.list">;
+      delete: Call<"forms.submissions.delete">;
+    };
+  };
+  integrations: {
+    list: Call<"integrations.list">;
+    set: Call<"integrations.set">;
+    delete: Call<"integrations.delete">;
+  };
+  mail: {
+    get: Call<"mail.get">;
+    providers: Call<"mail.providers">;
+    connect: Call<"mail.connect">;
+    disconnect: Call<"mail.disconnect">;
+    domain: {
+      set: Call<"mail.domain.set">;
+      delete: Call<"mail.domain.delete">;
+      verify: Call<"mail.domain.verify">;
+    };
+    resume: Call<"mail.resume">;
+    postalAddress: {
+      set: Call<"mail.postalAddress.set">;
+    };
+  };
+  installations: {
+    list: Call<"installations.list">;
+    delete: Call<"installations.delete">;
+  };
+  apiKeys: {
+    list: Call<"apiKeys.list">;
+    revoke: Call<"apiKeys.revoke">;
   };
 }
