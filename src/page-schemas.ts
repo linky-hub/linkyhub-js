@@ -6282,6 +6282,26 @@ export const pageSchemas: Record<string, unknown> = {
                         "maxLength": 200,
                         "description": "Default: “Reject”"
                       },
+                      "consentPreferences": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Preferences”"
+                      },
+                      "consentSave": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Save choices”"
+                      },
+                      "consentAnalytics": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Analytics”"
+                      },
+                      "consentMarketing": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Marketing”"
+                      },
                       "motionPause": {
                         "type": "string",
                         "maxLength": 200,
@@ -6379,6 +6399,36 @@ export const pageSchemas: Record<string, unknown> = {
                           "googleConsentMode": {
                             "type": "boolean",
                             "description": "Load Google Analytics at once in Consent Mode (no cookies until accepted). Default true."
+                          },
+                          "granular": {
+                            "type": "boolean",
+                            "description": "Banner gets a Preferences panel with an Analytics and a Marketing switch. Default false (Accept/Reject only)."
+                          },
+                          "provider": {
+                            "type": "string",
+                            "enum": [
+                              "builtin",
+                              "cookiemunch",
+                              "cookiebot",
+                              "onetrust",
+                              "usercentrics",
+                              "termly",
+                              "iubenda",
+                              "tcf"
+                            ],
+                            "description": "Who asks for consent: builtin (our banner) or the creator’s own consent tool, connected under Pixels. A tool replaces the banner and gates pixels by its own per-category answer; nothing loads until it grants. Default builtin."
+                          },
+                          "respectGpc": {
+                            "type": "boolean",
+                            "description": "Treat Global Privacy Control / Do Not Track as a reject. Default false."
+                          },
+                          "gpcScope": {
+                            "type": "string",
+                            "enum": [
+                              "marketing",
+                              "all"
+                            ],
+                            "description": "What GPC/DNT rejects: marketing only, or analytics too. Default marketing."
                           }
                         },
                         "additionalProperties": false,
@@ -9274,6 +9324,26 @@ export const pageSchemas: Record<string, unknown> = {
                         "maxLength": 200,
                         "description": "Default: “Reject”"
                       },
+                      "consentPreferences": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Preferences”"
+                      },
+                      "consentSave": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Save choices”"
+                      },
+                      "consentAnalytics": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Analytics”"
+                      },
+                      "consentMarketing": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Marketing”"
+                      },
                       "motionPause": {
                         "type": "string",
                         "maxLength": 200,
@@ -9371,6 +9441,36 @@ export const pageSchemas: Record<string, unknown> = {
                           "googleConsentMode": {
                             "type": "boolean",
                             "description": "Load Google Analytics at once in Consent Mode (no cookies until accepted). Default true."
+                          },
+                          "granular": {
+                            "type": "boolean",
+                            "description": "Banner gets a Preferences panel with an Analytics and a Marketing switch. Default false (Accept/Reject only)."
+                          },
+                          "provider": {
+                            "type": "string",
+                            "enum": [
+                              "builtin",
+                              "cookiemunch",
+                              "cookiebot",
+                              "onetrust",
+                              "usercentrics",
+                              "termly",
+                              "iubenda",
+                              "tcf"
+                            ],
+                            "description": "Who asks for consent: builtin (our banner) or the creator’s own consent tool, connected under Pixels. A tool replaces the banner and gates pixels by its own per-category answer; nothing loads until it grants. Default builtin."
+                          },
+                          "respectGpc": {
+                            "type": "boolean",
+                            "description": "Treat Global Privacy Control / Do Not Track as a reject. Default false."
+                          },
+                          "gpcScope": {
+                            "type": "string",
+                            "enum": [
+                              "marketing",
+                              "all"
+                            ],
+                            "description": "What GPC/DNT rejects: marketing only, or analytics too. Default marketing."
                           }
                         },
                         "additionalProperties": false,
@@ -12152,6 +12252,26 @@ export const pageSchemas: Record<string, unknown> = {
                 "maxLength": 200,
                 "description": "Default: “Reject”"
               },
+              "consentPreferences": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Preferences”"
+              },
+              "consentSave": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Save choices”"
+              },
+              "consentAnalytics": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Analytics”"
+              },
+              "consentMarketing": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Marketing”"
+              },
               "motionPause": {
                 "type": "string",
                 "maxLength": 200,
@@ -12249,6 +12369,36 @@ export const pageSchemas: Record<string, unknown> = {
                   "googleConsentMode": {
                     "type": "boolean",
                     "description": "Load Google Analytics at once in Consent Mode (no cookies until accepted). Default true."
+                  },
+                  "granular": {
+                    "type": "boolean",
+                    "description": "Banner gets a Preferences panel with an Analytics and a Marketing switch. Default false (Accept/Reject only)."
+                  },
+                  "provider": {
+                    "type": "string",
+                    "enum": [
+                      "builtin",
+                      "cookiemunch",
+                      "cookiebot",
+                      "onetrust",
+                      "usercentrics",
+                      "termly",
+                      "iubenda",
+                      "tcf"
+                    ],
+                    "description": "Who asks for consent: builtin (our banner) or the creator’s own consent tool, connected under Pixels. A tool replaces the banner and gates pixels by its own per-category answer; nothing loads until it grants. Default builtin."
+                  },
+                  "respectGpc": {
+                    "type": "boolean",
+                    "description": "Treat Global Privacy Control / Do Not Track as a reject. Default false."
+                  },
+                  "gpcScope": {
+                    "type": "string",
+                    "enum": [
+                      "marketing",
+                      "all"
+                    ],
+                    "description": "What GPC/DNT rejects: marketing only, or analytics too. Default marketing."
                   }
                 },
                 "additionalProperties": false,
@@ -12771,10 +12921,7 @@ export const pageSchemas: Record<string, unknown> = {
     "additionalProperties": false
   },
   "linkSettings": {
-    "type": [
-      "object",
-      "null"
-    ],
+    "type": "object",
     "properties": {
       "linkRouting": {
         "type": "string",

@@ -1,5 +1,9 @@
 # Changelog: @linkyhub/sdk
 
+## 0.13.0 (2026-12-12)
+
+- Schemas regenerated: block `visibleTo` (everyone/members/nonMembers) with locked teaser; FORM/NEWSLETTER/BOOKING spam protection (`captcha`, `minSubmitSeconds`, `rateLimitPerHour`; captcha keys are bring-your-own per creator); FORM `file` fields and email notifications/auto-reply; NEWSLETTER double opt-in; BOOKING calendar invites, reminders and `seatsPerSlot`/party size; TIP_JAR goal and supporters wall; `pageSettings.consent` categories, bring-your-own consent tool (Cookie Munch, Cookiebot, OneTrust, Usercentrics, Termly, iubenda, TCF) and Global Privacy Control.
+
 ## 0.12.0 (2026-12-12)
 
 - Schemas regenerated from current app source: config-depth round 2. Per-item hide/schedule, link target, rel and UTM, badges, highlight and focus/fit on list blocks; per-device block style, order and item visibility; theme focus, motion, sheet, toast, behaviour and commerce settings; TEXT typography and quote/callout variants; deeper RSS, FOLLOWERS, LATEST_POST, MAP, TABLE, LINK_MENU, LINK_SEARCH, BOOKING, FORM, QR and two-column layout options. `PRODUCT`/`TIP_JAR`/`BOOKING` `collectMessage` is now `'off' | 'optional' | 'required'` (saved booleans still load).

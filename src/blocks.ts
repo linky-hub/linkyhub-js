@@ -137,6 +137,11 @@ export type ProfileHeaderSettings = {
   moreText?: string | null;
   qrAlt?: string | null;
   closeLabel?: string | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Link: A tappable button pointing anywhere. */
@@ -342,6 +347,11 @@ export type LinkSettings = {
     edgeFadeSize?: number;
     progressStyle?: "bar" | "fraction";
   } | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Social icons: A row of icons linking to your other profiles. */
@@ -378,6 +388,11 @@ export type SocialSettings = {
   dockGapAbove?: number | null;
   dockWidth?: "content" | "column" | "full" | null;
   pinnedCorner?: "top-right" | "top-left" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Text: A heading or paragraph. */
@@ -399,6 +414,11 @@ export type TextSettings = {
   accentColor?: string | null;
   icon?: unknown | null;
   quoteAttribution?: string | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Image: A picture, optionally linking somewhere. */
@@ -436,6 +456,11 @@ export type ImageSettings = {
   imageMobile?: string | null;
   linkTarget?: "new" | "same" | null;
   placeholderColor?: string | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Video: YouTube, Vimeo, or an uploaded clip. */
@@ -475,6 +500,11 @@ export type VideoSettings = {
   }> | null;
   captionsOn?: boolean | null;
   loadMode?: "lazy" | "facade" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Newsletter: Collect email addresses from visitors. */
@@ -489,6 +519,9 @@ export type NewsletterSettings = {
   dialogLabel?: string | null;
   consentLabel?: string | null;
   successLinkText?: string | null;
+  captcha?: "off" | "honeypot" | "turnstile" | "hcaptcha" | null;
+  minSubmitSeconds?: number | null;
+  rateLimitPerHour?: number | null;
   title?: string | null;
   description?: string | null;
   buttonText?: string | null;
@@ -534,6 +567,18 @@ export type NewsletterSettings = {
   buttonWidth?: "auto" | "full" | null;
   requireConsent?: boolean | null;
   showLabels?: boolean | null;
+  doubleOptIn?: boolean | null;
+  confirmSubject?: string | null;
+  confirmBody?: string | null;
+  confirmButtonText?: string | null;
+  confirmExpiryHours?: number | null;
+  confirmedMessage?: string | null;
+  confirmedRedirectUrl?: string | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Product: Sell a file or item. 0% platform fee. */
@@ -687,6 +732,11 @@ export type ProductSettings = {
   showVariantPrice?: boolean | null;
   bumpStyle?: "card" | "highlighted" | "dashed" | null;
   bumpChecked?: boolean | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Tip jar: Let people send you any amount they like. */
@@ -734,6 +784,12 @@ export type TipJarSettings = {
   orderYesText?: string | null;
   orderNoText?: string | null;
   orderBackText?: string | null;
+  raisedText?: string | null;
+  raisedOnlyText?: string | null;
+  goalOnlyText?: string | null;
+  supportersTitle?: string | null;
+  anonymousText?: string | null;
+  anonymousLabel?: string | null;
   title?: string | null;
   description?: string | null;
   currency?: string | null;
@@ -748,6 +804,23 @@ export type TipJarSettings = {
   stepCents?: number | null;
   presetLabels?: Array<string> | null;
   defaultPreset?: number | null;
+  goal?: {
+    enabled?: boolean;
+    amountCents?: number;
+    currency?: string;
+    label?: string;
+    showProgressBar?: boolean;
+    showAmountRaised?: boolean;
+    reset?: "none" | "monthly";
+  } | null;
+  supporters?: {
+    enabled?: boolean;
+    maxShown?: number;
+    showAmounts?: boolean;
+    showMessages?: boolean;
+    anonymousOption?: boolean;
+    sort?: "recent" | "top";
+  } | null;
   moneyLocale?: "auto" | "en-US" | "en-GB" | "en-CA" | "en-AU" | "en-IN" | "de-DE" | "de-CH" | "fr-FR" | "fr-CA" | "es-ES" | "es-MX" | "it-IT" | "nl-NL" | "pt-PT" | "pt-BR" | "sv-SE" | "da-DK" | "nb-NO" | "fi-FI" | "pl-PL" | "cs-CZ" | "tr-TR" | "ja-JP" | "ko-KR" | "zh-CN" | "zh-TW" | "ar-AE" | "he-IL" | "hi-IN" | null;
   moneyDisplay?: "symbol" | "narrowSymbol" | "code" | "name" | null;
   moneyDecimals?: "auto" | "always" | "never" | null;
@@ -777,6 +850,11 @@ export type TipJarSettings = {
   receiptSubject?: string | null;
   receiptIntro?: string | null;
   receiptSuccessMessage?: boolean | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Booking: Sell time slots from your own calendar. */
@@ -802,6 +880,7 @@ export type BookingSettings = {
   priceFreeText?: string | null;
   slotCountOne?: string | null;
   slotCountMany?: string | null;
+  seatsLeftText?: string | null;
   inboxLabel?: string | null;
   inboxPlaceholder?: string | null;
   noteLabel?: string | null;
@@ -845,6 +924,9 @@ export type BookingSettings = {
   orderYesText?: string | null;
   orderNoText?: string | null;
   orderBackText?: string | null;
+  captcha?: "off" | "honeypot" | "turnstile" | "hcaptcha" | null;
+  minSubmitSeconds?: number | null;
+  rateLimitPerHour?: number | null;
   locale?: "visitor" | "page" | null;
   title: string;
   description?: string | null;
@@ -864,6 +946,14 @@ export type BookingSettings = {
   slotInterval?: "rule" | "duration" | "15" | "30" | "60" | null;
   maxPerDay?: number | null;
   blackoutDates?: Array<string> | null;
+  seatsPerSlot?: number | null;
+  showSeatsLeft?: boolean | null;
+  quantity?: {
+    enabled?: boolean;
+    min?: number;
+    max?: number;
+    picker?: "stepper" | "dropdown";
+  } | null;
   chipsPerDay?: number | null;
   listMaxHeightPx?: number | null;
   listOpen?: "first" | "all" | "none" | null;
@@ -871,6 +961,14 @@ export type BookingSettings = {
   weekdayLabels?: "narrow" | "short" | null;
   weekStart?: "monday" | "sunday" | "saturday" | "tuesday" | "wednesday" | "thursday" | "friday" | "locale" | null;
   clock?: "auto" | "12h" | "24h" | null;
+  sendInvite?: boolean | null;
+  inviteLocation?: boolean | null;
+  inviteOrganizer?: string | null;
+  inviteSubject?: string | null;
+  inviteIntro?: string | null;
+  reminders?: Array<string> | null;
+  reminderSubject?: string | null;
+  reminderIntro?: string | null;
   moneyLocale?: "auto" | "en-US" | "en-GB" | "en-CA" | "en-AU" | "en-IN" | "de-DE" | "de-CH" | "fr-FR" | "fr-CA" | "es-ES" | "es-MX" | "it-IT" | "nl-NL" | "pt-PT" | "pt-BR" | "sv-SE" | "da-DK" | "nb-NO" | "fi-FI" | "pl-PL" | "cs-CZ" | "tr-TR" | "ja-JP" | "ko-KR" | "zh-CN" | "zh-TW" | "ar-AE" | "he-IL" | "hi-IN" | null;
   moneyDisplay?: "symbol" | "narrowSymbol" | "code" | "name" | null;
   moneyDecimals?: "auto" | "always" | "never" | null;
@@ -898,6 +996,11 @@ export type BookingSettings = {
   receiptSubject?: string | null;
   receiptIntro?: string | null;
   receiptSuccessMessage?: boolean | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Membership: Recurring support, monthly or yearly. 0% platform fee. */
@@ -927,6 +1030,7 @@ export type MembershipSettings = {
   portalContentHeading?: string | null;
   portalEmptyText?: string | null;
   portalBackText?: string | null;
+  portalViewPageText?: string | null;
   title?: string | null;
   description?: string | null;
   priceCents: number;
@@ -950,6 +1054,11 @@ export type MembershipSettings = {
     free?: boolean;
     member?: boolean;
   }> | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Embed: Spotify, Calendly, Twitch, Google Forms and more. */
@@ -987,6 +1096,11 @@ export type EmbedSettings = {
     showTracklist?: boolean;
     showComments?: boolean;
   } | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Collection: A titled group of links that can fold away. */
@@ -1095,6 +1209,11 @@ export type CollectionSettings = {
   } | null;
   linkTarget?: "new" | "same" | null;
   highlightStyle?: "ring" | "scale" | "filled" | "shadow" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Poll: Ask a question and show what people chose. */
@@ -1125,6 +1244,11 @@ export type PollSettings = {
   barColor?: string | null;
   allowChangeVote?: boolean | null;
   closesAt?: string | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** FAQ: Questions and answers that expand. */
@@ -1201,6 +1325,11 @@ export type FaqSettings = {
   tabStyle?: "pills" | "underline" | "segmented" | "dropdown" | null;
   openAnimation?: "theme" | "none" | "height" | "fade" | null;
   openMs?: number | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Image gallery: Several images in a grid or a swipeable row. */
@@ -1300,6 +1429,11 @@ export type GallerySettings = {
     edgeFadeSize?: number;
     progressStyle?: "bar" | "fraction";
   } | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** RSS feed: Your latest posts, pulled in automatically. */
@@ -1346,6 +1480,11 @@ export type RssSettings = {
   titleSize?: "sm" | "base" | "lg" | null;
   emptyBehavior?: "hide" | "message" | null;
   emptyText?: string | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Follower counts: Your audience size across platforms. */
@@ -1420,6 +1559,11 @@ export type FollowersSettings = {
   style?: "cards" | "filled" | "plain" | null;
   titleAlign?: "left" | "center" | "right" | null;
   titleSize?: "sm" | "base" | "lg" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Latest post: Your newest post from a connected account. */
@@ -1469,6 +1613,11 @@ export type LatestPostSettings = {
   titleAlign?: "left" | "center" | "right" | null;
   titleSize?: "sm" | "base" | "lg" | null;
   emptyBehavior?: "hide" | "message" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Pinned post: One post from X or TikTok, shown on your page. */
@@ -1491,6 +1640,11 @@ export type PostEmbedSettings = {
   titleSize?: "sm" | "base" | "lg" | null;
   emptyBehavior?: "hide" | "message" | null;
   emptyText?: string | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Live chat: Visitors message you; you answer from your own inbox. */
@@ -1503,6 +1657,11 @@ export type ChatSettings = {
   teaserDelay?: number | null;
   teaserCloseLabel?: string | null;
   publicId?: string | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Section: Groups the blocks below it, with its own background, width and grid, carousel or masonry layout. */
@@ -1611,6 +1770,11 @@ export type SectionSettings = {
   } | null;
   openAnimation?: "theme" | "none" | "height" | "fade" | null;
   openMs?: number | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Tabs: A tab bar that splits the blocks below it into tabs. */
@@ -1636,6 +1800,11 @@ export type TabsSettings = {
   panelTransition?: "none" | "fade" | null;
   stickyBackground?: "blur" | "solid" | "none" | null;
   stickyOffset?: number | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Spacer: Empty space between blocks. */
@@ -1643,6 +1812,11 @@ export type SpacerSettings = {
   height?: number | null;
   heightMobile?: number | null;
   heightDesktop?: number | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Divider: A line, gradient or wave between blocks. */
@@ -1660,6 +1834,11 @@ export type DividerSettings = {
   ornament?: "none" | "icon" | "text" | null;
   ornamentIcon?: unknown | null;
   ornamentText?: string | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Announcement bar: A dismissible bar across the top of the page, on a schedule if you like. */
@@ -1693,6 +1872,11 @@ export type AnnouncementSettings = {
   dismissible?: boolean | null;
   sticky?: boolean | null;
   pushContent?: boolean | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Sticky button: A call to action pinned to the bottom of the screen. */
@@ -1713,6 +1897,11 @@ export type StickyCtaSettings = {
   floating?: boolean | null;
   offsetY?: number | null;
   sideInset?: number | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Floating button: A round button floating in the corner. */
@@ -1734,6 +1923,11 @@ export type FabSettings = {
   openIn?: "new" | "same" | null;
   attention?: "none" | "pulse" | null;
   hover?: "scale" | "lift" | "glow" | "none" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Desktop layout: Two columns on wide screens, with a sticky image, video or phone mockup; page width and spacing. */
@@ -1757,6 +1951,11 @@ export type PageLayoutSettings = {
   mediaVAlign?: "start" | "center" | null;
   mediaSticky?: boolean | null;
   mediaMaxHeight?: "auto" | "viewport" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Stats: Numbers that count up as they scroll into view. */
@@ -1837,6 +2036,11 @@ export type StatsSettings = {
   locale?: string | null;
   valueSize?: "md" | "lg" | "xl" | null;
   highlightStyle?: "ring" | "scale" | "filled" | "shadow" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Logo marquee: An endless scrolling row of logos. */
@@ -1871,6 +2075,11 @@ export type LogoMarqueeSettings = {
   grayscaleOpacity?: number | null;
   showLabels?: boolean | null;
   linkTarget?: "new" | "same" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Testimonials: Quotes with names, photos and stars. */
@@ -1988,6 +2197,11 @@ export type TestimonialsSettings = {
   starEmpty?: "outline" | "hidden" | null;
   linkTarget?: "new" | "same" | null;
   highlightStyle?: "ring" | "scale" | "filled" | "shadow" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Feature cards: Icon, title and text, in a grid. */
@@ -2099,6 +2313,11 @@ export type FeatureCardsSettings = {
   textSize?: "xs" | "sm" | "base" | null;
   linkTarget?: "new" | "same" | null;
   highlightStyle?: "ring" | "scale" | "filled" | "shadow" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Pricing table: Plans side by side, with features and a button each. */
@@ -2189,6 +2408,11 @@ export type PricingSettings = {
   billingToggle?: boolean | null;
   markExcluded?: boolean | null;
   linkTarget?: "new" | "same" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Countdown: A timer to a launch or drop: flip, minimal or rings. */
@@ -2215,6 +2439,11 @@ export type CountdownSettings = {
   doneMessage?: string | null;
   ctaLabel?: string | null;
   ctaUrl?: string | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Before / after: Two images with a slider between them. */
@@ -2239,6 +2468,11 @@ export type BeforeAfterSettings = {
     x?: number;
     y?: number;
   } | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Video reels: Short videos in a swipeable row that play muted as they scroll into view. */
@@ -2327,6 +2561,11 @@ export type VideoReelsSettings = {
     progressStyle?: "bar" | "fraction";
   } | null;
   linkTarget?: "new" | "same" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Lottie animation: A Lottie animation that plays on load, in view or on hover. */
@@ -2343,6 +2582,11 @@ export type LottieSettings = {
   height?: number | null;
   label?: string | null;
   linkUrl?: string | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Map: A map of a place, with directions. */
@@ -2361,6 +2605,11 @@ export type MapSettings = {
   directionsProvider?: "google" | "apple" | "auto" | null;
   directionsStyle?: "link" | "button" | null;
   loadOn?: "view" | "click" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** App download: App Store and Google Play badges, with a QR code on desktop. */
@@ -2388,6 +2637,11 @@ export type AppDownloadSettings = {
   badgeSize?: "sm" | "md" | "lg" | null;
   iconSize?: number | null;
   layout?: "card" | "centered" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Form: A contact or application form: your fields, saved here and/or sent to a webhook. */
@@ -2403,11 +2657,14 @@ export type FormSettings = {
   anotherText?: string | null;
   closedText?: string | null;
   ratingLabel?: string | null;
+  captcha?: "off" | "honeypot" | "turnstile" | "hcaptcha" | null;
+  minSubmitSeconds?: number | null;
+  rateLimitPerHour?: number | null;
   title?: string | null;
   description?: string | null;
   fields?: Array<{
     label: string;
-    type?: "text" | "email" | "phone" | "number" | "textarea" | "select" | "checkbox" | "date" | "radio" | "multiselect" | "rating" | "time" | "url" | "hidden" | "consent";
+    type?: "text" | "email" | "phone" | "number" | "textarea" | "select" | "checkbox" | "date" | "radio" | "multiselect" | "rating" | "time" | "url" | "hidden" | "consent" | "file";
     required?: boolean;
     options?: string;
     placeholder?: string;
@@ -2427,6 +2684,9 @@ export type FormSettings = {
     showIfEquals?: string;
     stepBreak?: boolean;
     stepTitle?: string;
+    accept?: string;
+    maxSizeMb?: number;
+    maxFiles?: number;
   }> | null;
   submitLabel?: string | null;
   successMessage?: string | null;
@@ -2449,6 +2709,19 @@ export type FormSettings = {
   columns?: number | null;
   halfWidthOnMobile?: boolean | null;
   progressStyle?: "steps" | "bar" | "dots" | "fraction" | "none" | null;
+  notify?: "off" | "creator" | "custom" | null;
+  notifyEmails?: string | null;
+  notifySubject?: string | null;
+  notifyIncludeAnswers?: boolean | null;
+  autoReply?: boolean | null;
+  autoReplyField?: string | null;
+  autoReplySubject?: string | null;
+  autoReplyBody?: string | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** HTML embed: Your own HTML and scripts, run in a sandboxed frame. */
@@ -2460,6 +2733,11 @@ export type HtmlEmbedSettings = {
   aspectRatio?: "16:9" | "4:3" | "1:1" | "3:4" | "9:16" | null;
   surface?: boolean | null;
   maxWidth?: number | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Link menu: One button that opens a list of links. */
@@ -2496,6 +2774,11 @@ export type LinkMenuSettings = {
   linkTarget?: "new" | "same" | null;
   triggerIcon?: unknown | null;
   closeLabel?: string | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Link search: A search box that filters the links on your page. */
@@ -2508,6 +2791,11 @@ export type LinkSearchSettings = {
   sticky?: boolean | null;
   icon?: unknown | null;
   highlightMatches?: boolean | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Timeline: Milestones or numbered steps. */
@@ -2590,6 +2878,11 @@ export type TimelineSettings = {
   markerSize?: "sm" | "md" | "lg" | null;
   linkTarget?: "new" | "same" | null;
   highlightStyle?: "ring" | "scale" | "filled" | "shadow" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Table: A simple table: rows and columns. */
@@ -2612,6 +2905,11 @@ export type TableSettings = {
   emptyBehavior?: "hide" | "message" | null;
   regionLabel?: string | null;
   emptyText?: string | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Back to top: A button that appears on long pages and scrolls back up. */
@@ -2626,6 +2924,11 @@ export type BackToTopSettings = {
   shape?: "circle" | "square" | "pill" | null;
   variant?: "primary" | "secondary" | "glass" | null;
   appear?: "none" | "fade" | "slide" | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Open in app: A banner pointing visitors to your app. */
@@ -2661,6 +2964,11 @@ export type AppBannerSettings = {
   placement?: "inline" | "top" | "bottom" | null;
   backgroundColor?: string | null;
   textColor?: string | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Share sheet: Share button with a QR code and copy link. */
@@ -2687,6 +2995,11 @@ export type ShareSheetSettings = {
   appendUtm?: boolean | null;
   sheetPosition?: "inherit" | "center" | "bottom" | "auto" | null;
   copiedResetSeconds?: number | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 /** Contact card: Your contact details, saved to phones in one tap. */
@@ -2718,6 +3031,11 @@ export type ContactCardSettings = {
     value: string;
     url?: string;
   }> | null;
+  visibleTo?: "everyone" | "members" | "nonMembers" | null;
+  lockedTeaser?: boolean | null;
+  lockedText?: string | null;
+  lockedCtaText?: string | null;
+  lockedCtaUrl?: unknown | null;
 };
 
 export interface BlockSettingsMap {
@@ -3841,6 +4159,39 @@ export const blockTypes = [
         "closeLabel": {
           "type": "string",
           "maxLength": 80
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -5262,6 +5613,39 @@ export const blockTypes = [
             }
           },
           "additionalProperties": false
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "required": [
@@ -5688,6 +6072,39 @@ export const blockTypes = [
             "top-left"
           ],
           "description": "Pinned position: which top corner."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -5860,6 +6277,39 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80,
           "description": "Quote style: who said it."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -6098,6 +6548,39 @@ export const blockTypes = [
           "format": "color",
           "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
           "description": "Colour behind the image while it loads. Unset = a faint tint of the text colour."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "required": [
@@ -6351,6 +6834,39 @@ export const blockTypes = [
             "facade"
           ],
           "description": "YouTube/Vimeo: lazy = the player loads as it nears the screen; facade = a cover that loads the player on click (faster, no third-party requests until then)."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "required": [
@@ -6422,6 +6938,28 @@ export const blockTypes = [
         "successLinkText": {
           "type": "string",
           "maxLength": 80
+        },
+        "captcha": {
+          "type": "string",
+          "enum": [
+            "off",
+            "honeypot",
+            "turnstile",
+            "hcaptcha"
+          ],
+          "description": "Challenge shown before submitting. The honeypot field is always on."
+        },
+        "minSubmitSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60,
+          "description": "Reject submissions sent faster than this after the block loads (0 = off)."
+        },
+        "rateLimitPerHour": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Submissions per hour per network for this block (0 = platform default)."
         },
         "title": {
           "type": "string",
@@ -6724,11 +7262,82 @@ export const blockTypes = [
         "showLabels": {
           "type": "boolean",
           "description": "Visible labels above the fields (they are always there for screen readers)."
+        },
+        "doubleOptIn": {
+          "type": "boolean",
+          "description": "Email new subscribers a confirm link; they only join the list once they click it."
+        },
+        "confirmSubject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "confirmBody": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "confirmButtonText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "confirmExpiryHours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 720,
+          "description": "How long the confirm link works, in hours."
+        },
+        "confirmedMessage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "confirmedRedirectUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Send people here after they confirm; unset = show the confirmed message."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
     },
     "defaults": {
+      "captcha": "off",
+      "minSubmitSeconds": 0,
+      "rateLimitPerHour": 0,
       "title": "Join the newsletter",
       "buttonText": "Subscribe",
       "provider": "NATIVE",
@@ -6762,7 +7371,13 @@ export const blockTypes = [
       "formLayout": "inline",
       "buttonWidth": "auto",
       "requireConsent": false,
-      "showLabels": false
+      "showLabels": false,
+      "doubleOptIn": false,
+      "confirmSubject": "Please confirm your subscription",
+      "confirmBody": "Thanks for signing up. Confirm your email address to start getting updates.",
+      "confirmButtonText": "Confirm subscription",
+      "confirmExpiryHours": 48,
+      "confirmedMessage": "You are subscribed. Thanks for confirming."
     }
   },
   {
@@ -7588,6 +8203,39 @@ export const blockTypes = [
         "bumpChecked": {
           "type": "boolean",
           "description": "Order bump ticked to start with."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "required": [
@@ -7847,6 +8495,30 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "raisedText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "raisedOnlyText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "goalOnlyText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "supportersTitle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "anonymousText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "anonymousLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
         "title": {
           "type": "string",
           "minLength": 1,
@@ -7929,6 +8601,79 @@ export const blockTypes = [
           "minimum": 0,
           "maximum": 3,
           "description": "Which quick amount starts selected (0 = first)."
+        },
+        "goal": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Show a fundraising goal, computed from paid tips."
+            },
+            "amountCents": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 100000000,
+              "description": "Goal, in minor units."
+            },
+            "currency": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3,
+              "description": "Goal currency. Unset = the tip currency. Only tips in this currency count."
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 80,
+              "description": "Line above the bar, e.g. \"New microphone\"."
+            },
+            "showProgressBar": {
+              "type": "boolean"
+            },
+            "showAmountRaised": {
+              "type": "boolean"
+            },
+            "reset": {
+              "type": "string",
+              "enum": [
+                "none",
+                "monthly"
+              ],
+              "description": "Count every tip, or start again each calendar month (UTC)."
+            }
+          },
+          "additionalProperties": false
+        },
+        "supporters": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "List recent or top supporters under the jar."
+            },
+            "maxShown": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "showAmounts": {
+              "type": "boolean"
+            },
+            "showMessages": {
+              "type": "boolean"
+            },
+            "anonymousOption": {
+              "type": "boolean",
+              "description": "Let tippers hide their name from the list."
+            },
+            "sort": {
+              "type": "string",
+              "enum": [
+                "recent",
+                "top"
+              ]
+            }
+          },
+          "additionalProperties": false
         },
         "moneyLocale": {
           "type": "string",
@@ -8137,6 +8882,39 @@ export const blockTypes = [
         "receiptSuccessMessage": {
           "type": "boolean",
           "description": "Include the after-paying message in the receipt email (off by default, as before)."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -8158,6 +8936,21 @@ export const blockTypes = [
       "stepCents": 100,
       "presetLabels": [],
       "defaultPreset": 0,
+      "goal": {
+        "enabled": false,
+        "amountCents": 10000,
+        "showProgressBar": true,
+        "showAmountRaised": true,
+        "reset": "none"
+      },
+      "supporters": {
+        "enabled": false,
+        "maxShown": 10,
+        "showAmounts": false,
+        "showMessages": true,
+        "anonymousOption": true,
+        "sort": "recent"
+      },
       "providers": "all",
       "couponField": "link",
       "couponFromUrl": true,
@@ -8261,6 +9054,10 @@ export const blockTypes = [
           "maxLength": 80
         },
         "slotCountMany": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "seatsLeftText": {
           "type": "string",
           "maxLength": 80
         },
@@ -8436,6 +9233,28 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "captcha": {
+          "type": "string",
+          "enum": [
+            "off",
+            "honeypot",
+            "turnstile",
+            "hcaptcha"
+          ],
+          "description": "Challenge shown before submitting. The honeypot field is always on."
+        },
+        "minSubmitSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60,
+          "description": "Reject submissions sent faster than this after the block loads (0 = off)."
+        },
+        "rateLimitPerHour": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Submissions per hour per network for this block (0 = platform default)."
+        },
         "locale": {
           "type": "string",
           "enum": [
@@ -8549,6 +9368,43 @@ export const blockTypes = [
           },
           "description": "Days with no bookings (YYYY-MM-DD, in the block timezone)."
         },
+        "seatsPerSlot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500,
+          "description": "People per time slot; a slot stays open until its seats are taken (1 = one booking per slot)."
+        },
+        "showSeatsLeft": {
+          "type": "boolean",
+          "description": "Show the seats left on each time (when a slot has more than one seat)."
+        },
+        "quantity": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Ask for a party size; each person takes a seat."
+            },
+            "min": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 99
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 99
+            },
+            "picker": {
+              "type": "string",
+              "enum": [
+                "stepper",
+                "dropdown"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
         "chipsPerDay": {
           "type": "integer",
           "minimum": 0,
@@ -8609,6 +9465,46 @@ export const blockTypes = [
             "24h"
           ],
           "description": "Times as 12h or 24h; auto follows the visitor's locale. Unset = theme.components.commerce.clock."
+        },
+        "sendInvite": {
+          "type": "boolean",
+          "description": "Email a calendar invite (.ics) to the visitor and to you when a booking is confirmed."
+        },
+        "inviteLocation": {
+          "type": "boolean",
+          "description": "Put the location / meeting link in the invite and reminders."
+        },
+        "inviteOrganizer": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Organizer name on the invite. Unset = your display name."
+        },
+        "inviteSubject": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Invite email subject; {item}, {seller}, {when}. Unset = \"Booked: {item} with {seller}\"."
+        },
+        "inviteIntro": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Invite email first line; {item}, {seller}, {when}. Unset = \"Your booking is confirmed. Add it to your calendar:\"."
+        },
+        "reminders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Reminder emails before the booking, e.g. 24h, 1h (empty = none)."
+        },
+        "reminderSubject": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Reminder subject; {item}, {seller}, {when}. Unset = \"Reminder: {item} with {seller}\"."
+        },
+        "reminderIntro": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Reminder first line; {item}, {seller}, {when}. Unset = \"This is a reminder of your booking:\"."
         },
         "moneyLocale": {
           "type": "string",
@@ -8801,6 +9697,39 @@ export const blockTypes = [
         "receiptSuccessMessage": {
           "type": "boolean",
           "description": "Include the after-paying message in the receipt email (off by default, as before)."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "required": [
@@ -8809,6 +9738,9 @@ export const blockTypes = [
       "additionalProperties": false
     },
     "defaults": {
+      "captcha": "off",
+      "minSubmitSeconds": 0,
+      "rateLimitPerHour": 0,
       "locale": "visitor",
       "title": "Book a call",
       "durationMinutes": 30,
@@ -8826,11 +9758,22 @@ export const blockTypes = [
       "slotInterval": "rule",
       "maxPerDay": 0,
       "blackoutDates": [],
+      "seatsPerSlot": 1,
+      "showSeatsLeft": false,
+      "quantity": {
+        "enabled": false,
+        "min": 1,
+        "max": 10,
+        "picker": "stepper"
+      },
       "chipsPerDay": 6,
       "listMaxHeightPx": 256,
       "listOpen": "first",
       "dayCellShape": "circle",
       "weekdayLabels": "narrow",
+      "sendInvite": false,
+      "inviteLocation": true,
+      "reminders": [],
       "providers": "all",
       "couponField": "link",
       "couponFromUrl": true,
@@ -8950,6 +9893,10 @@ export const blockTypes = [
           "maxLength": 80
         },
         "portalBackText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "portalViewPageText": {
           "type": "string",
           "maxLength": 80
         },
@@ -9128,6 +10075,39 @@ export const blockTypes = [
             ],
             "additionalProperties": false
           }
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "required": [
@@ -9371,6 +10351,39 @@ export const blockTypes = [
             }
           },
           "additionalProperties": false
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "required": [
@@ -10051,6 +11064,39 @@ export const blockTypes = [
             "shadow"
           ],
           "description": "How a highlighted item stands out."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -10248,6 +11294,39 @@ export const blockTypes = [
           "type": "string",
           "format": "date-time",
           "description": "Voting stops at this date and time; results stay visible."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -10256,11 +11335,11 @@ export const blockTypes = [
       "question": "What should I make next?",
       "options": [
         {
-          "id": "m1a6gcujzq",
+          "id": "buc26ti38n",
           "label": "This one"
         },
         {
-          "id": "2auzmnufl7",
+          "id": "io15bn71s8",
           "label": "That one"
         }
       ],
@@ -10766,6 +11845,39 @@ export const blockTypes = [
           "minimum": 0,
           "maximum": 600,
           "description": "Expand duration in ms; unset = the theme (200)."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -11377,6 +12489,39 @@ export const blockTypes = [
             }
           },
           "additionalProperties": false
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -11705,6 +12850,39 @@ export const blockTypes = [
         "emptyText": {
           "type": "string",
           "maxLength": 80
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -12288,6 +13466,39 @@ export const blockTypes = [
             "base",
             "lg"
           ]
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -12653,6 +13864,39 @@ export const blockTypes = [
             "message"
           ],
           "description": "When there is nothing to show: hide the block, or show the empty text."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "required": [
@@ -12806,6 +14050,39 @@ export const blockTypes = [
         "emptyText": {
           "type": "string",
           "maxLength": 80
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "required": [
@@ -12887,6 +14164,39 @@ export const blockTypes = [
         },
         "publicId": {
           "type": "string"
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -13601,6 +14911,39 @@ export const blockTypes = [
           "minimum": 0,
           "maximum": 600,
           "description": "Expand duration in ms; unset = the theme (200)."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -13790,6 +15133,39 @@ export const blockTypes = [
           "minimum": 0,
           "maximum": 120,
           "description": "Sticky bar distance from the top in px (0 to 120), e.g. under a sticky announcement."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -13843,6 +15219,39 @@ export const blockTypes = [
           "minimum": 0,
           "maximum": 240,
           "description": "Height on wider screens (px); unset = height."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -13950,6 +15359,39 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 40,
           "description": "ornament = text: the label."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -14143,6 +15585,39 @@ export const blockTypes = [
         "pushContent": {
           "type": "boolean",
           "description": "Reserve space for the bar so it never covers the page; sticky menus sit below it."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "required": [
@@ -14289,6 +15764,39 @@ export const blockTypes = [
           "minimum": 0,
           "maximum": 48,
           "description": "Floating: distance from the screen sides, px (0 to 48)."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "required": [
@@ -14441,6 +15949,39 @@ export const blockTypes = [
             "none"
           ],
           "description": "Hover effect (pointer devices only; off for reduced motion)."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "required": [
@@ -14602,6 +16143,39 @@ export const blockTypes = [
             "viewport"
           ],
           "description": "viewport caps tall side media to the screen height (minus the top distance) so it stays fully visible; auto (default) keeps its natural height."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -15149,6 +16723,39 @@ export const blockTypes = [
             "shadow"
           ],
           "description": "How a highlighted item stands out."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -15414,6 +17021,39 @@ export const blockTypes = [
             "same"
           ],
           "description": "new = links open in a new tab (default), same = replace this page. Items can override."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -16175,6 +17815,39 @@ export const blockTypes = [
             "shadow"
           ],
           "description": "How a highlighted item stands out."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -16944,6 +18617,39 @@ export const blockTypes = [
             "shadow"
           ],
           "description": "How a highlighted item stands out."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -17548,6 +19254,39 @@ export const blockTypes = [
             "same"
           ],
           "description": "new = links open in a new tab (default), same = replace this page. Items can override."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -17722,6 +19461,39 @@ export const blockTypes = [
         "ctaUrl": {
           "type": "string",
           "maxLength": 2048
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "required": [
@@ -17868,6 +19640,39 @@ export const blockTypes = [
           },
           "additionalProperties": false,
           "description": "Point kept in frame when cropped, x/y %."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "required": [
@@ -18399,6 +20204,39 @@ export const blockTypes = [
             "same"
           ],
           "description": "new = links open in a new tab (default), same = replace this page. Items can override."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -18518,6 +20356,39 @@ export const blockTypes = [
         "linkUrl": {
           "type": "string",
           "maxLength": 2048
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "required": [
@@ -18624,6 +20495,39 @@ export const blockTypes = [
             "click"
           ],
           "description": "click = nothing loads from Google until the visitor taps (privacy)."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "required": [
@@ -18777,6 +20681,39 @@ export const blockTypes = [
             "card",
             "centered"
           ]
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "required": [
@@ -18852,6 +20789,28 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "captcha": {
+          "type": "string",
+          "enum": [
+            "off",
+            "honeypot",
+            "turnstile",
+            "hcaptcha"
+          ],
+          "description": "Challenge shown before submitting. The honeypot field is always on."
+        },
+        "minSubmitSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60,
+          "description": "Reject submissions sent faster than this after the block loads (0 = off)."
+        },
+        "rateLimitPerHour": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Submissions per hour per network for this block (0 = platform default)."
+        },
         "title": {
           "type": "string",
           "maxLength": 120
@@ -18887,7 +20846,8 @@ export const blockTypes = [
                   "time",
                   "url",
                   "hidden",
-                  "consent"
+                  "consent",
+                  "file"
                 ]
               },
               "required": {
@@ -18986,6 +20946,23 @@ export const blockTypes = [
                 "type": "string",
                 "maxLength": 60,
                 "description": "Name of the step this field starts, in the progress indicator. Unset = the field label."
+              },
+              "accept": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "File: allowed types, comma-separated extensions or MIME types (.pdf, image/*). Unset = any file."
+              },
+              "maxSizeMb": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 25,
+                "description": "File: largest file in MB."
+              },
+              "maxFiles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5,
+                "description": "File: how many files one answer may attach."
               }
             },
             "required": [
@@ -19121,11 +21098,89 @@ export const blockTypes = [
             "none"
           ],
           "description": "Multi-step progress indicator."
+        },
+        "notify": {
+          "type": "string",
+          "enum": [
+            "off",
+            "creator",
+            "custom"
+          ],
+          "description": "Email each submission: off, to the account email, or to notifyEmails."
+        },
+        "notifyEmails": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Comma-separated recipients when notify is custom (up to 5)."
+        },
+        "notifySubject": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "{form} = the form title."
+        },
+        "notifyIncludeAnswers": {
+          "type": "boolean",
+          "description": "Put the answers in the notification email."
+        },
+        "autoReply": {
+          "type": "boolean",
+          "description": "Email the person who filled the form."
+        },
+        "autoReplyField": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Field id or label holding their email; unset = the first email field."
+        },
+        "autoReplySubject": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "{form} = the form title."
+        },
+        "autoReplyBody": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "{form} = the form title."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
     },
     "defaults": {
+      "captcha": "off",
+      "minSubmitSeconds": 0,
+      "rateLimitPerHour": 0,
       "fields": [
         {
           "label": "Name",
@@ -19134,7 +21189,9 @@ export const blockTypes = [
           "rows": 4,
           "width": "full",
           "showIfOp": "equals",
-          "stepBreak": false
+          "stepBreak": false,
+          "maxSizeMb": 5,
+          "maxFiles": 1
         },
         {
           "label": "Email",
@@ -19143,7 +21200,9 @@ export const blockTypes = [
           "rows": 4,
           "width": "full",
           "showIfOp": "equals",
-          "stepBreak": false
+          "stepBreak": false,
+          "maxSizeMb": 5,
+          "maxFiles": 1
         },
         {
           "label": "Message",
@@ -19152,7 +21211,9 @@ export const blockTypes = [
           "rows": 4,
           "width": "full",
           "showIfOp": "equals",
-          "stepBreak": false
+          "stepBreak": false,
+          "maxSizeMb": 5,
+          "maxFiles": 1
         }
       ],
       "submitLabel": "Send",
@@ -19170,7 +21231,13 @@ export const blockTypes = [
       "labelPosition": "above",
       "columns": 1,
       "halfWidthOnMobile": false,
-      "progressStyle": "steps"
+      "progressStyle": "steps",
+      "notify": "off",
+      "notifySubject": "New answer to {form}",
+      "notifyIncludeAnswers": true,
+      "autoReply": false,
+      "autoReplySubject": "Thanks for getting in touch",
+      "autoReplyBody": "Thanks, I got your answers and will be in touch."
     }
   },
   {
@@ -19224,6 +21291,39 @@ export const blockTypes = [
           "minimum": 120,
           "maximum": 1200,
           "description": "Max width in px; unset = the column."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -19449,6 +21549,39 @@ export const blockTypes = [
         "closeLabel": {
           "type": "string",
           "maxLength": 80
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -19528,6 +21661,39 @@ export const blockTypes = [
         "highlightMatches": {
           "type": "boolean",
           "description": "Highlight the matched words (browsers that support it)."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -20078,6 +22244,39 @@ export const blockTypes = [
             "shadow"
           ],
           "description": "How a highlighted item stands out."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -20230,6 +22429,39 @@ export const blockTypes = [
         "emptyText": {
           "type": "string",
           "maxLength": 80
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -20333,6 +22565,39 @@ export const blockTypes = [
             "slide"
           ],
           "description": "How it shows and hides (instant under reduced motion)."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -20544,6 +22809,39 @@ export const blockTypes = [
           "format": "color",
           "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
           "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -20711,6 +23009,39 @@ export const blockTypes = [
           "minimum": 0,
           "maximum": 10,
           "description": "Seconds before \"Copied\" turns back to \"Copy link\" (0 = stays)."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
@@ -20881,6 +23212,39 @@ export const blockTypes = [
             "additionalProperties": false
           },
           "description": "More rows under the built-in ones."
+        },
+        "visibleTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "members",
+            "nonMembers"
+          ],
+          "description": "Who sees this block. Unset = everyone."
+        },
+        "lockedTeaser": {
+          "type": "boolean",
+          "description": "Members-only: show non-members a locked placeholder instead of nothing."
+        },
+        "lockedText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lockedCtaText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lockedCtaUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "const": ""
+            }
+          ],
+          "description": "Join button link. Unset = the page’s first membership block."
         }
       },
       "additionalProperties": false
