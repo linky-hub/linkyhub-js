@@ -271,6 +271,1946 @@ export const pageSchemas: Record<string, unknown> = {
             "type": "boolean",
             "description": "Fading dots behind the pointer; full level only."
           },
+          "effects": {
+            "type": "boolean",
+            "description": "Global switch for effects (page defaults and every block style.effects); false turns them all off."
+          },
+          "effectsPreset": {
+            "type": "string",
+            "enum": [
+              "none",
+              "playful",
+              "premium",
+              "neon",
+              "calm"
+            ],
+            "description": "A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block's own style.effects for a target wins there."
+          },
+          "effectsDefaults": {
+            "type": "object",
+            "properties": {
+              "block": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "spin",
+                        "wobble",
+                        "jello",
+                        "bounce",
+                        "pulse",
+                        "heartbeat",
+                        "swing",
+                        "shake",
+                        "flipX",
+                        "flipY",
+                        "float",
+                        "tilt3d",
+                        "magnet",
+                        "scalePop",
+                        "rubberBand",
+                        "rotateIn",
+                        "grow",
+                        "lift",
+                        "shrink",
+                        "glow",
+                        "tint",
+                        "shine",
+                        "shimmer",
+                        "gradientShift",
+                        "hueRotate",
+                        "spotlight",
+                        "borderBeam",
+                        "neonFlicker",
+                        "shinyText",
+                        "gradientText",
+                        "splitLetters",
+                        "wave",
+                        "blurIn",
+                        "glitch",
+                        "typewriter",
+                        "scramble",
+                        "countUp",
+                        "rotatingWords",
+                        "spark",
+                        "ripple",
+                        "confetti",
+                        "emoji",
+                        "glowRing",
+                        "orbitRing",
+                        "blob",
+                        "kenBurns"
+                      ]
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "enum": [
+                        "hover",
+                        "inView",
+                        "loop",
+                        "click",
+                        "press",
+                        "load"
+                      ],
+                      "description": "Default depends on the kind (spin: hover, float: loop, blurIn: inView, spark: click). Pointer-follow kinds (tilt3d, magnet, spotlight) always follow the pointer."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 20000,
+                      "description": "ms; default depends on the kind."
+                    },
+                    "delay": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "description": "ms"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 3,
+                      "description": "1 is the default strength; for spin and flips it is the number of turns."
+                    },
+                    "easing": {
+                      "type": "string",
+                      "enum": [
+                        "ease",
+                        "ease-in",
+                        "ease-out",
+                        "ease-in-out",
+                        "linear",
+                        "spring",
+                        "snappy"
+                      ]
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "const": "infinite"
+                        }
+                      ],
+                      "description": "Default: infinite for loop, else 1."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "reverse",
+                        "alternate"
+                      ],
+                      "description": "reverse spins counter-clockwise."
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "For glow, shine, beams, rings, sparks and text effects; default the theme accent."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "description": "emoji kind: what bursts out; default 🎉."
+                    },
+                    "separator": {
+                      "type": "string",
+                      "enum": [
+                        "·",
+                        "|",
+                        "/",
+                        ","
+                      ],
+                      "description": "rotatingWords: splits the text into the words that take turns; default ·."
+                    },
+                    "swap": {
+                      "type": "string",
+                      "enum": [
+                        "fade",
+                        "slide",
+                        "flip",
+                        "typewriter"
+                      ],
+                      "description": "rotatingWords: how each word comes in; default fade."
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "title": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "spin",
+                        "wobble",
+                        "jello",
+                        "bounce",
+                        "pulse",
+                        "heartbeat",
+                        "swing",
+                        "shake",
+                        "flipX",
+                        "flipY",
+                        "float",
+                        "tilt3d",
+                        "magnet",
+                        "scalePop",
+                        "rubberBand",
+                        "rotateIn",
+                        "grow",
+                        "lift",
+                        "shrink",
+                        "glow",
+                        "tint",
+                        "shine",
+                        "shimmer",
+                        "gradientShift",
+                        "hueRotate",
+                        "spotlight",
+                        "borderBeam",
+                        "neonFlicker",
+                        "shinyText",
+                        "gradientText",
+                        "splitLetters",
+                        "wave",
+                        "blurIn",
+                        "glitch",
+                        "typewriter",
+                        "scramble",
+                        "countUp",
+                        "rotatingWords",
+                        "spark",
+                        "ripple",
+                        "confetti",
+                        "emoji",
+                        "glowRing",
+                        "orbitRing",
+                        "blob",
+                        "kenBurns"
+                      ]
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "enum": [
+                        "hover",
+                        "inView",
+                        "loop",
+                        "click",
+                        "press",
+                        "load"
+                      ],
+                      "description": "Default depends on the kind (spin: hover, float: loop, blurIn: inView, spark: click). Pointer-follow kinds (tilt3d, magnet, spotlight) always follow the pointer."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 20000,
+                      "description": "ms; default depends on the kind."
+                    },
+                    "delay": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "description": "ms"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 3,
+                      "description": "1 is the default strength; for spin and flips it is the number of turns."
+                    },
+                    "easing": {
+                      "type": "string",
+                      "enum": [
+                        "ease",
+                        "ease-in",
+                        "ease-out",
+                        "ease-in-out",
+                        "linear",
+                        "spring",
+                        "snappy"
+                      ]
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "const": "infinite"
+                        }
+                      ],
+                      "description": "Default: infinite for loop, else 1."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "reverse",
+                        "alternate"
+                      ],
+                      "description": "reverse spins counter-clockwise."
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "For glow, shine, beams, rings, sparks and text effects; default the theme accent."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "description": "emoji kind: what bursts out; default 🎉."
+                    },
+                    "separator": {
+                      "type": "string",
+                      "enum": [
+                        "·",
+                        "|",
+                        "/",
+                        ","
+                      ],
+                      "description": "rotatingWords: splits the text into the words that take turns; default ·."
+                    },
+                    "swap": {
+                      "type": "string",
+                      "enum": [
+                        "fade",
+                        "slide",
+                        "flip",
+                        "typewriter"
+                      ],
+                      "description": "rotatingWords: how each word comes in; default fade."
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "item": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "spin",
+                        "wobble",
+                        "jello",
+                        "bounce",
+                        "pulse",
+                        "heartbeat",
+                        "swing",
+                        "shake",
+                        "flipX",
+                        "flipY",
+                        "float",
+                        "tilt3d",
+                        "magnet",
+                        "scalePop",
+                        "rubberBand",
+                        "rotateIn",
+                        "grow",
+                        "lift",
+                        "shrink",
+                        "glow",
+                        "tint",
+                        "shine",
+                        "shimmer",
+                        "gradientShift",
+                        "hueRotate",
+                        "spotlight",
+                        "borderBeam",
+                        "neonFlicker",
+                        "shinyText",
+                        "gradientText",
+                        "splitLetters",
+                        "wave",
+                        "blurIn",
+                        "glitch",
+                        "typewriter",
+                        "scramble",
+                        "countUp",
+                        "rotatingWords",
+                        "spark",
+                        "ripple",
+                        "confetti",
+                        "emoji",
+                        "glowRing",
+                        "orbitRing",
+                        "blob",
+                        "kenBurns"
+                      ]
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "enum": [
+                        "hover",
+                        "inView",
+                        "loop",
+                        "click",
+                        "press",
+                        "load"
+                      ],
+                      "description": "Default depends on the kind (spin: hover, float: loop, blurIn: inView, spark: click). Pointer-follow kinds (tilt3d, magnet, spotlight) always follow the pointer."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 20000,
+                      "description": "ms; default depends on the kind."
+                    },
+                    "delay": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "description": "ms"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 3,
+                      "description": "1 is the default strength; for spin and flips it is the number of turns."
+                    },
+                    "easing": {
+                      "type": "string",
+                      "enum": [
+                        "ease",
+                        "ease-in",
+                        "ease-out",
+                        "ease-in-out",
+                        "linear",
+                        "spring",
+                        "snappy"
+                      ]
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "const": "infinite"
+                        }
+                      ],
+                      "description": "Default: infinite for loop, else 1."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "reverse",
+                        "alternate"
+                      ],
+                      "description": "reverse spins counter-clockwise."
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "For glow, shine, beams, rings, sparks and text effects; default the theme accent."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "description": "emoji kind: what bursts out; default 🎉."
+                    },
+                    "separator": {
+                      "type": "string",
+                      "enum": [
+                        "·",
+                        "|",
+                        "/",
+                        ","
+                      ],
+                      "description": "rotatingWords: splits the text into the words that take turns; default ·."
+                    },
+                    "swap": {
+                      "type": "string",
+                      "enum": [
+                        "fade",
+                        "slide",
+                        "flip",
+                        "typewriter"
+                      ],
+                      "description": "rotatingWords: how each word comes in; default fade."
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "icon": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "spin",
+                        "wobble",
+                        "jello",
+                        "bounce",
+                        "pulse",
+                        "heartbeat",
+                        "swing",
+                        "shake",
+                        "flipX",
+                        "flipY",
+                        "float",
+                        "tilt3d",
+                        "magnet",
+                        "scalePop",
+                        "rubberBand",
+                        "rotateIn",
+                        "grow",
+                        "lift",
+                        "shrink",
+                        "glow",
+                        "tint",
+                        "shine",
+                        "shimmer",
+                        "gradientShift",
+                        "hueRotate",
+                        "spotlight",
+                        "borderBeam",
+                        "neonFlicker",
+                        "shinyText",
+                        "gradientText",
+                        "splitLetters",
+                        "wave",
+                        "blurIn",
+                        "glitch",
+                        "typewriter",
+                        "scramble",
+                        "countUp",
+                        "rotatingWords",
+                        "spark",
+                        "ripple",
+                        "confetti",
+                        "emoji",
+                        "glowRing",
+                        "orbitRing",
+                        "blob",
+                        "kenBurns"
+                      ]
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "enum": [
+                        "hover",
+                        "inView",
+                        "loop",
+                        "click",
+                        "press",
+                        "load"
+                      ],
+                      "description": "Default depends on the kind (spin: hover, float: loop, blurIn: inView, spark: click). Pointer-follow kinds (tilt3d, magnet, spotlight) always follow the pointer."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 20000,
+                      "description": "ms; default depends on the kind."
+                    },
+                    "delay": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "description": "ms"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 3,
+                      "description": "1 is the default strength; for spin and flips it is the number of turns."
+                    },
+                    "easing": {
+                      "type": "string",
+                      "enum": [
+                        "ease",
+                        "ease-in",
+                        "ease-out",
+                        "ease-in-out",
+                        "linear",
+                        "spring",
+                        "snappy"
+                      ]
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "const": "infinite"
+                        }
+                      ],
+                      "description": "Default: infinite for loop, else 1."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "reverse",
+                        "alternate"
+                      ],
+                      "description": "reverse spins counter-clockwise."
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "For glow, shine, beams, rings, sparks and text effects; default the theme accent."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "description": "emoji kind: what bursts out; default 🎉."
+                    },
+                    "separator": {
+                      "type": "string",
+                      "enum": [
+                        "·",
+                        "|",
+                        "/",
+                        ","
+                      ],
+                      "description": "rotatingWords: splits the text into the words that take turns; default ·."
+                    },
+                    "swap": {
+                      "type": "string",
+                      "enum": [
+                        "fade",
+                        "slide",
+                        "flip",
+                        "typewriter"
+                      ],
+                      "description": "rotatingWords: how each word comes in; default fade."
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "media": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "spin",
+                        "wobble",
+                        "jello",
+                        "bounce",
+                        "pulse",
+                        "heartbeat",
+                        "swing",
+                        "shake",
+                        "flipX",
+                        "flipY",
+                        "float",
+                        "tilt3d",
+                        "magnet",
+                        "scalePop",
+                        "rubberBand",
+                        "rotateIn",
+                        "grow",
+                        "lift",
+                        "shrink",
+                        "glow",
+                        "tint",
+                        "shine",
+                        "shimmer",
+                        "gradientShift",
+                        "hueRotate",
+                        "spotlight",
+                        "borderBeam",
+                        "neonFlicker",
+                        "shinyText",
+                        "gradientText",
+                        "splitLetters",
+                        "wave",
+                        "blurIn",
+                        "glitch",
+                        "typewriter",
+                        "scramble",
+                        "countUp",
+                        "rotatingWords",
+                        "spark",
+                        "ripple",
+                        "confetti",
+                        "emoji",
+                        "glowRing",
+                        "orbitRing",
+                        "blob",
+                        "kenBurns"
+                      ]
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "enum": [
+                        "hover",
+                        "inView",
+                        "loop",
+                        "click",
+                        "press",
+                        "load"
+                      ],
+                      "description": "Default depends on the kind (spin: hover, float: loop, blurIn: inView, spark: click). Pointer-follow kinds (tilt3d, magnet, spotlight) always follow the pointer."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 20000,
+                      "description": "ms; default depends on the kind."
+                    },
+                    "delay": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "description": "ms"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 3,
+                      "description": "1 is the default strength; for spin and flips it is the number of turns."
+                    },
+                    "easing": {
+                      "type": "string",
+                      "enum": [
+                        "ease",
+                        "ease-in",
+                        "ease-out",
+                        "ease-in-out",
+                        "linear",
+                        "spring",
+                        "snappy"
+                      ]
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "const": "infinite"
+                        }
+                      ],
+                      "description": "Default: infinite for loop, else 1."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "reverse",
+                        "alternate"
+                      ],
+                      "description": "reverse spins counter-clockwise."
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "For glow, shine, beams, rings, sparks and text effects; default the theme accent."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "description": "emoji kind: what bursts out; default 🎉."
+                    },
+                    "separator": {
+                      "type": "string",
+                      "enum": [
+                        "·",
+                        "|",
+                        "/",
+                        ","
+                      ],
+                      "description": "rotatingWords: splits the text into the words that take turns; default ·."
+                    },
+                    "swap": {
+                      "type": "string",
+                      "enum": [
+                        "fade",
+                        "slide",
+                        "flip",
+                        "typewriter"
+                      ],
+                      "description": "rotatingWords: how each word comes in; default fade."
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "button": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "spin",
+                        "wobble",
+                        "jello",
+                        "bounce",
+                        "pulse",
+                        "heartbeat",
+                        "swing",
+                        "shake",
+                        "flipX",
+                        "flipY",
+                        "float",
+                        "tilt3d",
+                        "magnet",
+                        "scalePop",
+                        "rubberBand",
+                        "rotateIn",
+                        "grow",
+                        "lift",
+                        "shrink",
+                        "glow",
+                        "tint",
+                        "shine",
+                        "shimmer",
+                        "gradientShift",
+                        "hueRotate",
+                        "spotlight",
+                        "borderBeam",
+                        "neonFlicker",
+                        "shinyText",
+                        "gradientText",
+                        "splitLetters",
+                        "wave",
+                        "blurIn",
+                        "glitch",
+                        "typewriter",
+                        "scramble",
+                        "countUp",
+                        "rotatingWords",
+                        "spark",
+                        "ripple",
+                        "confetti",
+                        "emoji",
+                        "glowRing",
+                        "orbitRing",
+                        "blob",
+                        "kenBurns"
+                      ]
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "enum": [
+                        "hover",
+                        "inView",
+                        "loop",
+                        "click",
+                        "press",
+                        "load"
+                      ],
+                      "description": "Default depends on the kind (spin: hover, float: loop, blurIn: inView, spark: click). Pointer-follow kinds (tilt3d, magnet, spotlight) always follow the pointer."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 20000,
+                      "description": "ms; default depends on the kind."
+                    },
+                    "delay": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "description": "ms"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 3,
+                      "description": "1 is the default strength; for spin and flips it is the number of turns."
+                    },
+                    "easing": {
+                      "type": "string",
+                      "enum": [
+                        "ease",
+                        "ease-in",
+                        "ease-out",
+                        "ease-in-out",
+                        "linear",
+                        "spring",
+                        "snappy"
+                      ]
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "const": "infinite"
+                        }
+                      ],
+                      "description": "Default: infinite for loop, else 1."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "reverse",
+                        "alternate"
+                      ],
+                      "description": "reverse spins counter-clockwise."
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "For glow, shine, beams, rings, sparks and text effects; default the theme accent."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "description": "emoji kind: what bursts out; default 🎉."
+                    },
+                    "separator": {
+                      "type": "string",
+                      "enum": [
+                        "·",
+                        "|",
+                        "/",
+                        ","
+                      ],
+                      "description": "rotatingWords: splits the text into the words that take turns; default ·."
+                    },
+                    "swap": {
+                      "type": "string",
+                      "enum": [
+                        "fade",
+                        "slide",
+                        "flip",
+                        "typewriter"
+                      ],
+                      "description": "rotatingWords: how each word comes in; default fade."
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "value": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "spin",
+                        "wobble",
+                        "jello",
+                        "bounce",
+                        "pulse",
+                        "heartbeat",
+                        "swing",
+                        "shake",
+                        "flipX",
+                        "flipY",
+                        "float",
+                        "tilt3d",
+                        "magnet",
+                        "scalePop",
+                        "rubberBand",
+                        "rotateIn",
+                        "grow",
+                        "lift",
+                        "shrink",
+                        "glow",
+                        "tint",
+                        "shine",
+                        "shimmer",
+                        "gradientShift",
+                        "hueRotate",
+                        "spotlight",
+                        "borderBeam",
+                        "neonFlicker",
+                        "shinyText",
+                        "gradientText",
+                        "splitLetters",
+                        "wave",
+                        "blurIn",
+                        "glitch",
+                        "typewriter",
+                        "scramble",
+                        "countUp",
+                        "rotatingWords",
+                        "spark",
+                        "ripple",
+                        "confetti",
+                        "emoji",
+                        "glowRing",
+                        "orbitRing",
+                        "blob",
+                        "kenBurns"
+                      ]
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "enum": [
+                        "hover",
+                        "inView",
+                        "loop",
+                        "click",
+                        "press",
+                        "load"
+                      ],
+                      "description": "Default depends on the kind (spin: hover, float: loop, blurIn: inView, spark: click). Pointer-follow kinds (tilt3d, magnet, spotlight) always follow the pointer."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 20000,
+                      "description": "ms; default depends on the kind."
+                    },
+                    "delay": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "description": "ms"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 3,
+                      "description": "1 is the default strength; for spin and flips it is the number of turns."
+                    },
+                    "easing": {
+                      "type": "string",
+                      "enum": [
+                        "ease",
+                        "ease-in",
+                        "ease-out",
+                        "ease-in-out",
+                        "linear",
+                        "spring",
+                        "snappy"
+                      ]
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "const": "infinite"
+                        }
+                      ],
+                      "description": "Default: infinite for loop, else 1."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "reverse",
+                        "alternate"
+                      ],
+                      "description": "reverse spins counter-clockwise."
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "For glow, shine, beams, rings, sparks and text effects; default the theme accent."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "description": "emoji kind: what bursts out; default 🎉."
+                    },
+                    "separator": {
+                      "type": "string",
+                      "enum": [
+                        "·",
+                        "|",
+                        "/",
+                        ","
+                      ],
+                      "description": "rotatingWords: splits the text into the words that take turns; default ·."
+                    },
+                    "swap": {
+                      "type": "string",
+                      "enum": [
+                        "fade",
+                        "slide",
+                        "flip",
+                        "typewriter"
+                      ],
+                      "description": "rotatingWords: how each word comes in; default fade."
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "avatar": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "spin",
+                        "wobble",
+                        "jello",
+                        "bounce",
+                        "pulse",
+                        "heartbeat",
+                        "swing",
+                        "shake",
+                        "flipX",
+                        "flipY",
+                        "float",
+                        "tilt3d",
+                        "magnet",
+                        "scalePop",
+                        "rubberBand",
+                        "rotateIn",
+                        "grow",
+                        "lift",
+                        "shrink",
+                        "glow",
+                        "tint",
+                        "shine",
+                        "shimmer",
+                        "gradientShift",
+                        "hueRotate",
+                        "spotlight",
+                        "borderBeam",
+                        "neonFlicker",
+                        "shinyText",
+                        "gradientText",
+                        "splitLetters",
+                        "wave",
+                        "blurIn",
+                        "glitch",
+                        "typewriter",
+                        "scramble",
+                        "countUp",
+                        "rotatingWords",
+                        "spark",
+                        "ripple",
+                        "confetti",
+                        "emoji",
+                        "glowRing",
+                        "orbitRing",
+                        "blob",
+                        "kenBurns"
+                      ]
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "enum": [
+                        "hover",
+                        "inView",
+                        "loop",
+                        "click",
+                        "press",
+                        "load"
+                      ],
+                      "description": "Default depends on the kind (spin: hover, float: loop, blurIn: inView, spark: click). Pointer-follow kinds (tilt3d, magnet, spotlight) always follow the pointer."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 20000,
+                      "description": "ms; default depends on the kind."
+                    },
+                    "delay": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "description": "ms"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 3,
+                      "description": "1 is the default strength; for spin and flips it is the number of turns."
+                    },
+                    "easing": {
+                      "type": "string",
+                      "enum": [
+                        "ease",
+                        "ease-in",
+                        "ease-out",
+                        "ease-in-out",
+                        "linear",
+                        "spring",
+                        "snappy"
+                      ]
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "const": "infinite"
+                        }
+                      ],
+                      "description": "Default: infinite for loop, else 1."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "reverse",
+                        "alternate"
+                      ],
+                      "description": "reverse spins counter-clockwise."
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "For glow, shine, beams, rings, sparks and text effects; default the theme accent."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "description": "emoji kind: what bursts out; default 🎉."
+                    },
+                    "separator": {
+                      "type": "string",
+                      "enum": [
+                        "·",
+                        "|",
+                        "/",
+                        ","
+                      ],
+                      "description": "rotatingWords: splits the text into the words that take turns; default ·."
+                    },
+                    "swap": {
+                      "type": "string",
+                      "enum": [
+                        "fade",
+                        "slide",
+                        "flip",
+                        "typewriter"
+                      ],
+                      "description": "rotatingWords: how each word comes in; default fade."
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "name": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "spin",
+                        "wobble",
+                        "jello",
+                        "bounce",
+                        "pulse",
+                        "heartbeat",
+                        "swing",
+                        "shake",
+                        "flipX",
+                        "flipY",
+                        "float",
+                        "tilt3d",
+                        "magnet",
+                        "scalePop",
+                        "rubberBand",
+                        "rotateIn",
+                        "grow",
+                        "lift",
+                        "shrink",
+                        "glow",
+                        "tint",
+                        "shine",
+                        "shimmer",
+                        "gradientShift",
+                        "hueRotate",
+                        "spotlight",
+                        "borderBeam",
+                        "neonFlicker",
+                        "shinyText",
+                        "gradientText",
+                        "splitLetters",
+                        "wave",
+                        "blurIn",
+                        "glitch",
+                        "typewriter",
+                        "scramble",
+                        "countUp",
+                        "rotatingWords",
+                        "spark",
+                        "ripple",
+                        "confetti",
+                        "emoji",
+                        "glowRing",
+                        "orbitRing",
+                        "blob",
+                        "kenBurns"
+                      ]
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "enum": [
+                        "hover",
+                        "inView",
+                        "loop",
+                        "click",
+                        "press",
+                        "load"
+                      ],
+                      "description": "Default depends on the kind (spin: hover, float: loop, blurIn: inView, spark: click). Pointer-follow kinds (tilt3d, magnet, spotlight) always follow the pointer."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 20000,
+                      "description": "ms; default depends on the kind."
+                    },
+                    "delay": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "description": "ms"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 3,
+                      "description": "1 is the default strength; for spin and flips it is the number of turns."
+                    },
+                    "easing": {
+                      "type": "string",
+                      "enum": [
+                        "ease",
+                        "ease-in",
+                        "ease-out",
+                        "ease-in-out",
+                        "linear",
+                        "spring",
+                        "snappy"
+                      ]
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "const": "infinite"
+                        }
+                      ],
+                      "description": "Default: infinite for loop, else 1."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "reverse",
+                        "alternate"
+                      ],
+                      "description": "reverse spins counter-clockwise."
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "For glow, shine, beams, rings, sparks and text effects; default the theme accent."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "description": "emoji kind: what bursts out; default 🎉."
+                    },
+                    "separator": {
+                      "type": "string",
+                      "enum": [
+                        "·",
+                        "|",
+                        "/",
+                        ","
+                      ],
+                      "description": "rotatingWords: splits the text into the words that take turns; default ·."
+                    },
+                    "swap": {
+                      "type": "string",
+                      "enum": [
+                        "fade",
+                        "slide",
+                        "flip",
+                        "typewriter"
+                      ],
+                      "description": "rotatingWords: how each word comes in; default fade."
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "bio": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "spin",
+                        "wobble",
+                        "jello",
+                        "bounce",
+                        "pulse",
+                        "heartbeat",
+                        "swing",
+                        "shake",
+                        "flipX",
+                        "flipY",
+                        "float",
+                        "tilt3d",
+                        "magnet",
+                        "scalePop",
+                        "rubberBand",
+                        "rotateIn",
+                        "grow",
+                        "lift",
+                        "shrink",
+                        "glow",
+                        "tint",
+                        "shine",
+                        "shimmer",
+                        "gradientShift",
+                        "hueRotate",
+                        "spotlight",
+                        "borderBeam",
+                        "neonFlicker",
+                        "shinyText",
+                        "gradientText",
+                        "splitLetters",
+                        "wave",
+                        "blurIn",
+                        "glitch",
+                        "typewriter",
+                        "scramble",
+                        "countUp",
+                        "rotatingWords",
+                        "spark",
+                        "ripple",
+                        "confetti",
+                        "emoji",
+                        "glowRing",
+                        "orbitRing",
+                        "blob",
+                        "kenBurns"
+                      ]
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "enum": [
+                        "hover",
+                        "inView",
+                        "loop",
+                        "click",
+                        "press",
+                        "load"
+                      ],
+                      "description": "Default depends on the kind (spin: hover, float: loop, blurIn: inView, spark: click). Pointer-follow kinds (tilt3d, magnet, spotlight) always follow the pointer."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 20000,
+                      "description": "ms; default depends on the kind."
+                    },
+                    "delay": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "description": "ms"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 3,
+                      "description": "1 is the default strength; for spin and flips it is the number of turns."
+                    },
+                    "easing": {
+                      "type": "string",
+                      "enum": [
+                        "ease",
+                        "ease-in",
+                        "ease-out",
+                        "ease-in-out",
+                        "linear",
+                        "spring",
+                        "snappy"
+                      ]
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "const": "infinite"
+                        }
+                      ],
+                      "description": "Default: infinite for loop, else 1."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "reverse",
+                        "alternate"
+                      ],
+                      "description": "reverse spins counter-clockwise."
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "For glow, shine, beams, rings, sparks and text effects; default the theme accent."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "description": "emoji kind: what bursts out; default 🎉."
+                    },
+                    "separator": {
+                      "type": "string",
+                      "enum": [
+                        "·",
+                        "|",
+                        "/",
+                        ","
+                      ],
+                      "description": "rotatingWords: splits the text into the words that take turns; default ·."
+                    },
+                    "swap": {
+                      "type": "string",
+                      "enum": [
+                        "fade",
+                        "slide",
+                        "flip",
+                        "typewriter"
+                      ],
+                      "description": "rotatingWords: how each word comes in; default fade."
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "tagline": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "spin",
+                        "wobble",
+                        "jello",
+                        "bounce",
+                        "pulse",
+                        "heartbeat",
+                        "swing",
+                        "shake",
+                        "flipX",
+                        "flipY",
+                        "float",
+                        "tilt3d",
+                        "magnet",
+                        "scalePop",
+                        "rubberBand",
+                        "rotateIn",
+                        "grow",
+                        "lift",
+                        "shrink",
+                        "glow",
+                        "tint",
+                        "shine",
+                        "shimmer",
+                        "gradientShift",
+                        "hueRotate",
+                        "spotlight",
+                        "borderBeam",
+                        "neonFlicker",
+                        "shinyText",
+                        "gradientText",
+                        "splitLetters",
+                        "wave",
+                        "blurIn",
+                        "glitch",
+                        "typewriter",
+                        "scramble",
+                        "countUp",
+                        "rotatingWords",
+                        "spark",
+                        "ripple",
+                        "confetti",
+                        "emoji",
+                        "glowRing",
+                        "orbitRing",
+                        "blob",
+                        "kenBurns"
+                      ]
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "enum": [
+                        "hover",
+                        "inView",
+                        "loop",
+                        "click",
+                        "press",
+                        "load"
+                      ],
+                      "description": "Default depends on the kind (spin: hover, float: loop, blurIn: inView, spark: click). Pointer-follow kinds (tilt3d, magnet, spotlight) always follow the pointer."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 20000,
+                      "description": "ms; default depends on the kind."
+                    },
+                    "delay": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "description": "ms"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 3,
+                      "description": "1 is the default strength; for spin and flips it is the number of turns."
+                    },
+                    "easing": {
+                      "type": "string",
+                      "enum": [
+                        "ease",
+                        "ease-in",
+                        "ease-out",
+                        "ease-in-out",
+                        "linear",
+                        "spring",
+                        "snappy"
+                      ]
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "const": "infinite"
+                        }
+                      ],
+                      "description": "Default: infinite for loop, else 1."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "reverse",
+                        "alternate"
+                      ],
+                      "description": "reverse spins counter-clockwise."
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "For glow, shine, beams, rings, sparks and text effects; default the theme accent."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "description": "emoji kind: what bursts out; default 🎉."
+                    },
+                    "separator": {
+                      "type": "string",
+                      "enum": [
+                        "·",
+                        "|",
+                        "/",
+                        ","
+                      ],
+                      "description": "rotatingWords: splits the text into the words that take turns; default ·."
+                    },
+                    "swap": {
+                      "type": "string",
+                      "enum": [
+                        "fade",
+                        "slide",
+                        "flip",
+                        "typewriter"
+                      ],
+                      "description": "rotatingWords: how each word comes in; default fade."
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "social": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "spin",
+                        "wobble",
+                        "jello",
+                        "bounce",
+                        "pulse",
+                        "heartbeat",
+                        "swing",
+                        "shake",
+                        "flipX",
+                        "flipY",
+                        "float",
+                        "tilt3d",
+                        "magnet",
+                        "scalePop",
+                        "rubberBand",
+                        "rotateIn",
+                        "grow",
+                        "lift",
+                        "shrink",
+                        "glow",
+                        "tint",
+                        "shine",
+                        "shimmer",
+                        "gradientShift",
+                        "hueRotate",
+                        "spotlight",
+                        "borderBeam",
+                        "neonFlicker",
+                        "shinyText",
+                        "gradientText",
+                        "splitLetters",
+                        "wave",
+                        "blurIn",
+                        "glitch",
+                        "typewriter",
+                        "scramble",
+                        "countUp",
+                        "rotatingWords",
+                        "spark",
+                        "ripple",
+                        "confetti",
+                        "emoji",
+                        "glowRing",
+                        "orbitRing",
+                        "blob",
+                        "kenBurns"
+                      ]
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "enum": [
+                        "hover",
+                        "inView",
+                        "loop",
+                        "click",
+                        "press",
+                        "load"
+                      ],
+                      "description": "Default depends on the kind (spin: hover, float: loop, blurIn: inView, spark: click). Pointer-follow kinds (tilt3d, magnet, spotlight) always follow the pointer."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 20000,
+                      "description": "ms; default depends on the kind."
+                    },
+                    "delay": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "description": "ms"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 3,
+                      "description": "1 is the default strength; for spin and flips it is the number of turns."
+                    },
+                    "easing": {
+                      "type": "string",
+                      "enum": [
+                        "ease",
+                        "ease-in",
+                        "ease-out",
+                        "ease-in-out",
+                        "linear",
+                        "spring",
+                        "snappy"
+                      ]
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "const": "infinite"
+                        }
+                      ],
+                      "description": "Default: infinite for loop, else 1."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "reverse",
+                        "alternate"
+                      ],
+                      "description": "reverse spins counter-clockwise."
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "For glow, shine, beams, rings, sparks and text effects; default the theme accent."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "description": "emoji kind: what bursts out; default 🎉."
+                    },
+                    "separator": {
+                      "type": "string",
+                      "enum": [
+                        "·",
+                        "|",
+                        "/",
+                        ","
+                      ],
+                      "description": "rotatingWords: splits the text into the words that take turns; default ·."
+                    },
+                    "swap": {
+                      "type": "string",
+                      "enum": [
+                        "fade",
+                        "slide",
+                        "flip",
+                        "typewriter"
+                      ],
+                      "description": "rotatingWords: how each word comes in; default fade."
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "inherit": {
+                "type": "boolean",
+                "description": "Sections: also apply these part effects to the blocks inside (a nested block that sets its own wins). Default: the section's own parts only."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Page-wide effects per target, e.g. { \"button\": [{ \"kind\": \"shine\" }] }; replaces the preset for the targets it sets."
+          },
+          "effectsIntensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2,
+            "description": "Multiplies every effect's intensity; 0 turns them off."
+          },
           "colorSchemeToggle": {
             "type": "boolean",
             "description": "Shows a light/dark switch that sets data-lh-scheme on the page."
@@ -1553,6 +3493,96 @@ export const pageSchemas: Record<string, unknown> = {
                     },
                     "additionalProperties": false,
                     "description": "Theme-wide typography, spacing, media and motion for every block (see look.ts)."
+                  },
+                  "media": {
+                    "type": "object",
+                    "properties": {
+                      "placeholder": {
+                        "type": "string",
+                        "enum": [
+                          "poster",
+                          "blur",
+                          "dominant",
+                          "surface",
+                          "skeleton",
+                          "none"
+                        ],
+                        "description": "Placeholder while loading: poster | blur | dominant | surface | skeleton | none"
+                      },
+                      "reveal": {
+                        "type": "string",
+                        "enum": [
+                          "fade",
+                          "blur-to-sharp",
+                          "scale-in",
+                          "slide-up",
+                          "wipe",
+                          "dissolve",
+                          "none"
+                        ],
+                        "description": "Reveal: fade | blur-to-sharp | scale-in | slide-up | wipe | dissolve | none"
+                      },
+                      "duration": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 3000,
+                        "description": "Reveal duration (ms, 0 to 3000)"
+                      },
+                      "easing": {
+                        "type": "string",
+                        "enum": [
+                          "ease",
+                          "ease-in",
+                          "ease-out",
+                          "ease-in-out",
+                          "linear",
+                          "spring"
+                        ],
+                        "description": "Reveal easing: ease | ease-in | ease-out | ease-in-out | linear | spring"
+                      },
+                      "delay": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2000,
+                        "description": "Reveal delay (ms, 0 to 2000)"
+                      },
+                      "background": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Background behind media"
+                      },
+                      "preload": {
+                        "type": "string",
+                        "enum": [
+                          "eager",
+                          "near",
+                          "lazy"
+                        ],
+                        "description": "Loading: eager | near | lazy"
+                      },
+                      "nearMargin": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2000,
+                        "description": "Start loading this far before view (px, 0 to 2000)"
+                      },
+                      "keepLastFrame": {
+                        "type": "boolean",
+                        "description": "Paused video keeps its last frame (default true)"
+                      },
+                      "posterFit": {
+                        "type": "string",
+                        "enum": [
+                          "cover",
+                          "contain"
+                        ],
+                        "description": "Poster fit: cover | contain"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Theme-wide media loading for every video and image: placeholder, reveal, preload. Blocks (style.mediaLoad) and items (mediaLoad) override."
                   },
                   "labels": {
                     "type": "object",
@@ -3001,6 +5031,96 @@ export const pageSchemas: Record<string, unknown> = {
                     "additionalProperties": false,
                     "description": "Theme-wide typography, spacing, media and motion for every block (see look.ts)."
                   },
+                  "media": {
+                    "type": "object",
+                    "properties": {
+                      "placeholder": {
+                        "type": "string",
+                        "enum": [
+                          "poster",
+                          "blur",
+                          "dominant",
+                          "surface",
+                          "skeleton",
+                          "none"
+                        ],
+                        "description": "Placeholder while loading: poster | blur | dominant | surface | skeleton | none"
+                      },
+                      "reveal": {
+                        "type": "string",
+                        "enum": [
+                          "fade",
+                          "blur-to-sharp",
+                          "scale-in",
+                          "slide-up",
+                          "wipe",
+                          "dissolve",
+                          "none"
+                        ],
+                        "description": "Reveal: fade | blur-to-sharp | scale-in | slide-up | wipe | dissolve | none"
+                      },
+                      "duration": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 3000,
+                        "description": "Reveal duration (ms, 0 to 3000)"
+                      },
+                      "easing": {
+                        "type": "string",
+                        "enum": [
+                          "ease",
+                          "ease-in",
+                          "ease-out",
+                          "ease-in-out",
+                          "linear",
+                          "spring"
+                        ],
+                        "description": "Reveal easing: ease | ease-in | ease-out | ease-in-out | linear | spring"
+                      },
+                      "delay": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2000,
+                        "description": "Reveal delay (ms, 0 to 2000)"
+                      },
+                      "background": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Background behind media"
+                      },
+                      "preload": {
+                        "type": "string",
+                        "enum": [
+                          "eager",
+                          "near",
+                          "lazy"
+                        ],
+                        "description": "Loading: eager | near | lazy"
+                      },
+                      "nearMargin": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2000,
+                        "description": "Start loading this far before view (px, 0 to 2000)"
+                      },
+                      "keepLastFrame": {
+                        "type": "boolean",
+                        "description": "Paused video keeps its last frame (default true)"
+                      },
+                      "posterFit": {
+                        "type": "string",
+                        "enum": [
+                          "cover",
+                          "contain"
+                        ],
+                        "description": "Poster fit: cover | contain"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Theme-wide media loading for every video and image: placeholder, reveal, preload. Blocks (style.mediaLoad) and items (mediaLoad) override."
+                  },
                   "labels": {
                     "type": "object",
                     "properties": {
@@ -4368,6 +6488,96 @@ export const pageSchemas: Record<string, unknown> = {
             },
             "additionalProperties": false,
             "description": "Theme-wide typography, spacing, media and motion for every block (see look.ts)."
+          },
+          "media": {
+            "type": "object",
+            "properties": {
+              "placeholder": {
+                "type": "string",
+                "enum": [
+                  "poster",
+                  "blur",
+                  "dominant",
+                  "surface",
+                  "skeleton",
+                  "none"
+                ],
+                "description": "Placeholder while loading: poster | blur | dominant | surface | skeleton | none"
+              },
+              "reveal": {
+                "type": "string",
+                "enum": [
+                  "fade",
+                  "blur-to-sharp",
+                  "scale-in",
+                  "slide-up",
+                  "wipe",
+                  "dissolve",
+                  "none"
+                ],
+                "description": "Reveal: fade | blur-to-sharp | scale-in | slide-up | wipe | dissolve | none"
+              },
+              "duration": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3000,
+                "description": "Reveal duration (ms, 0 to 3000)"
+              },
+              "easing": {
+                "type": "string",
+                "enum": [
+                  "ease",
+                  "ease-in",
+                  "ease-out",
+                  "ease-in-out",
+                  "linear",
+                  "spring"
+                ],
+                "description": "Reveal easing: ease | ease-in | ease-out | ease-in-out | linear | spring"
+              },
+              "delay": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2000,
+                "description": "Reveal delay (ms, 0 to 2000)"
+              },
+              "background": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "Background behind media"
+              },
+              "preload": {
+                "type": "string",
+                "enum": [
+                  "eager",
+                  "near",
+                  "lazy"
+                ],
+                "description": "Loading: eager | near | lazy"
+              },
+              "nearMargin": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2000,
+                "description": "Start loading this far before view (px, 0 to 2000)"
+              },
+              "keepLastFrame": {
+                "type": "boolean",
+                "description": "Paused video keeps its last frame (default true)"
+              },
+              "posterFit": {
+                "type": "string",
+                "enum": [
+                  "cover",
+                  "contain"
+                ],
+                "description": "Poster fit: cover | contain"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Theme-wide media loading for every video and image: placeholder, reveal, preload. Blocks (style.mediaLoad) and items (mediaLoad) override."
           },
           "labels": {
             "type": "object",

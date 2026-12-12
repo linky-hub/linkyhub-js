@@ -509,6 +509,18 @@ export type GallerySettings = {
     alt?: string;
     caption?: string;
     linkUrl?: string;
+    mediaLoad?: {
+      placeholder?: "poster" | "blur" | "dominant" | "surface" | "skeleton" | "none";
+      reveal?: "fade" | "blur-to-sharp" | "scale-in" | "slide-up" | "wipe" | "dissolve" | "none";
+      duration?: number;
+      easing?: "ease" | "ease-in" | "ease-out" | "ease-in-out" | "linear" | "spring";
+      delay?: number;
+      background?: string;
+      preload?: "eager" | "near" | "lazy";
+      nearMargin?: number;
+      keepLastFrame?: boolean;
+      posterFit?: "cover" | "contain";
+    };
   }> | null;
   layout?: "grid" | "carousel" | "masonry" | null;
   columns?: number | null;
@@ -1074,6 +1086,18 @@ export type VideoReelsSettings = {
     caption?: string;
     linkUrl?: string;
     badge?: string;
+    mediaLoad?: {
+      placeholder?: "poster" | "blur" | "dominant" | "surface" | "skeleton" | "none";
+      reveal?: "fade" | "blur-to-sharp" | "scale-in" | "slide-up" | "wipe" | "dissolve" | "none";
+      duration?: number;
+      easing?: "ease" | "ease-in" | "ease-out" | "ease-in-out" | "linear" | "spring";
+      delay?: number;
+      background?: string;
+      preload?: "eager" | "near" | "lazy";
+      nearMargin?: number;
+      keepLastFrame?: boolean;
+      posterFit?: "cover" | "contain";
+    };
     durationSec?: number;
   }> | null;
   autoPosters?: Record<string, string> | null;
@@ -4334,11 +4358,11 @@ export const blockTypes = [
       "question": "What should I make next?",
       "options": [
         {
-          "id": "hjathmw0gn",
+          "id": "muvgv3jrjm",
           "label": "This one"
         },
         {
-          "id": "g23wcvwrmj",
+          "id": "h25g9sxgl4",
           "label": "That one"
         }
       ],
@@ -4465,6 +4489,96 @@ export const blockTypes = [
               "linkUrl": {
                 "type": "string",
                 "maxLength": 2048
+              },
+              "mediaLoad": {
+                "type": "object",
+                "properties": {
+                  "placeholder": {
+                    "type": "string",
+                    "enum": [
+                      "poster",
+                      "blur",
+                      "dominant",
+                      "surface",
+                      "skeleton",
+                      "none"
+                    ],
+                    "description": "Placeholder while loading: poster | blur | dominant | surface | skeleton | none"
+                  },
+                  "reveal": {
+                    "type": "string",
+                    "enum": [
+                      "fade",
+                      "blur-to-sharp",
+                      "scale-in",
+                      "slide-up",
+                      "wipe",
+                      "dissolve",
+                      "none"
+                    ],
+                    "description": "Reveal: fade | blur-to-sharp | scale-in | slide-up | wipe | dissolve | none"
+                  },
+                  "duration": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3000,
+                    "description": "Reveal duration (ms, 0 to 3000)"
+                  },
+                  "easing": {
+                    "type": "string",
+                    "enum": [
+                      "ease",
+                      "ease-in",
+                      "ease-out",
+                      "ease-in-out",
+                      "linear",
+                      "spring"
+                    ],
+                    "description": "Reveal easing: ease | ease-in | ease-out | ease-in-out | linear | spring"
+                  },
+                  "delay": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2000,
+                    "description": "Reveal delay (ms, 0 to 2000)"
+                  },
+                  "background": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "Background behind media"
+                  },
+                  "preload": {
+                    "type": "string",
+                    "enum": [
+                      "eager",
+                      "near",
+                      "lazy"
+                    ],
+                    "description": "Loading: eager | near | lazy"
+                  },
+                  "nearMargin": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2000,
+                    "description": "Start loading this far before view (px, 0 to 2000)"
+                  },
+                  "keepLastFrame": {
+                    "type": "boolean",
+                    "description": "Paused video keeps its last frame (default true)"
+                  },
+                  "posterFit": {
+                    "type": "string",
+                    "enum": [
+                      "cover",
+                      "contain"
+                    ],
+                    "description": "Poster fit: cover | contain"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "How videos and images appear while loading: placeholder, reveal (duration/easing/delay ms), background, preload (nearMargin px), keepLastFrame, posterFit."
               }
             },
             "required": [
@@ -8172,6 +8286,96 @@ export const blockTypes = [
                 "type": "string",
                 "maxLength": 24,
                 "description": "Short label over the video, like \"New\"."
+              },
+              "mediaLoad": {
+                "type": "object",
+                "properties": {
+                  "placeholder": {
+                    "type": "string",
+                    "enum": [
+                      "poster",
+                      "blur",
+                      "dominant",
+                      "surface",
+                      "skeleton",
+                      "none"
+                    ],
+                    "description": "Placeholder while loading: poster | blur | dominant | surface | skeleton | none"
+                  },
+                  "reveal": {
+                    "type": "string",
+                    "enum": [
+                      "fade",
+                      "blur-to-sharp",
+                      "scale-in",
+                      "slide-up",
+                      "wipe",
+                      "dissolve",
+                      "none"
+                    ],
+                    "description": "Reveal: fade | blur-to-sharp | scale-in | slide-up | wipe | dissolve | none"
+                  },
+                  "duration": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3000,
+                    "description": "Reveal duration (ms, 0 to 3000)"
+                  },
+                  "easing": {
+                    "type": "string",
+                    "enum": [
+                      "ease",
+                      "ease-in",
+                      "ease-out",
+                      "ease-in-out",
+                      "linear",
+                      "spring"
+                    ],
+                    "description": "Reveal easing: ease | ease-in | ease-out | ease-in-out | linear | spring"
+                  },
+                  "delay": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2000,
+                    "description": "Reveal delay (ms, 0 to 2000)"
+                  },
+                  "background": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "Background behind media"
+                  },
+                  "preload": {
+                    "type": "string",
+                    "enum": [
+                      "eager",
+                      "near",
+                      "lazy"
+                    ],
+                    "description": "Loading: eager | near | lazy"
+                  },
+                  "nearMargin": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2000,
+                    "description": "Start loading this far before view (px, 0 to 2000)"
+                  },
+                  "keepLastFrame": {
+                    "type": "boolean",
+                    "description": "Paused video keeps its last frame (default true)"
+                  },
+                  "posterFit": {
+                    "type": "string",
+                    "enum": [
+                      "cover",
+                      "contain"
+                    ],
+                    "description": "Poster fit: cover | contain"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "How videos and images appear while loading: placeholder, reveal (duration/easing/delay ms), background, preload (nearMargin px), keepLastFrame, posterFit."
               },
               "durationSec": {
                 "type": "number",
