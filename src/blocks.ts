@@ -6,7 +6,7 @@ export type ProfileHeaderSettings = {
   showDisplayName?: boolean | null;
   showBio?: boolean | null;
   avatarShape?: "circle" | "rounded" | "square" | "squircle" | "hexagon" | "blob" | null;
-  alignment?: "left" | "center" | null;
+  alignment?: "left" | "center" | "right" | null;
   layout?: "centered" | "left" | "cover" | "split" | "immersive" | null;
   coverImageUrl?: string | null;
   coverVideoUrl?: string | null;
@@ -29,17 +29,125 @@ export type ProfileHeaderSettings = {
     label: string;
     icon?: unknown;
     url?: string;
+    color?: string;
+    newTab?: boolean;
   }> | null;
   iconTint?: "original" | "text" | "accent" | "custom" | null;
   iconColor?: string | null;
   ctaLabel?: string | null;
   ctaUrl?: string | null;
+  avatarSizePx?: number | null;
+  avatarRingWidth?: number | null;
+  avatarRingGap?: number | null;
+  avatarRingGapColor?: string | null;
+  avatarRingColor?: string | null;
+  avatarRingColor2?: string | null;
+  avatarRingAngle?: number | null;
+  avatarRingSpeed?: number | null;
+  avatarRingDirection?: "cw" | "ccw" | null;
+  liveRingPulse?: number | null;
+  liveBadgePosition?: "bottom" | "top" | "top-right" | "none" | null;
+  liveUrl?: string | null;
+  liveUntil?: string | null;
+  avatarFallback?: "initial" | "initials2" | "icon" | "hide" | null;
+  avatarFallbackIcon?: unknown | null;
+  avatarFallbackBg?: string | null;
+  avatarFallbackText?: string | null;
+  avatarHoverEffect?: "fade" | "zoom" | "flip" | "none" | null;
+  avatarHoverTrigger?: "hover" | "tap" | "auto-cycle" | null;
+  avatarShadow?: "none" | "sm" | "md" | "lg" | "glow" | null;
+  avatarBorderWidth?: number | null;
+  avatarBorderColor?: string | null;
+  avatarFocalX?: number | null;
+  avatarFocalY?: number | null;
+  avatarLinkUrl?: string | null;
+  avatarLightbox?: boolean | null;
+  taglineOrder?: "sequence" | "random" | null;
+  taglinePauseOnHover?: boolean | null;
+  taglineSize?: "sm" | "md" | "lg" | null;
+  taglineColor?: string | null;
+  taglinePrefix?: string | null;
+  nameFont?: "System" | "Georgia" | "Times New Roman" | "Courier New" | "Inter" | "Roboto" | "Open Sans" | "Lato" | "Montserrat" | "Poppins" | "Raleway" | "Nunito" | "Space Grotesk" | "DM Sans" | "Work Sans" | "Outfit" | "Manrope" | "Plus Jakarta Sans" | "Sora" | "Figtree" | "Rubik" | "Karla" | "Mulish" | "Urbanist" | "Lexend" | "Barlow" | "IBM Plex Sans" | "Source Sans 3" | "Noto Sans" | "Quicksand" | "Josefin Sans" | "Archivo" | "Red Hat Display" | "Epilogue" | "Albert Sans" | "Onest" | "Instrument Sans" | "Bricolage Grotesque" | "Schibsted Grotesk" | "Playfair Display" | "Merriweather" | "Lora" | "Libre Baskerville" | "Cormorant Garamond" | "EB Garamond" | "Crimson Pro" | "DM Serif Display" | "Fraunces" | "Instrument Serif" | "Source Serif 4" | "Noto Serif" | "Bodoni Moda" | "Young Serif" | "Bebas Neue" | "Oswald" | "Anton" | "Archivo Black" | "Abril Fatface" | "Righteous" | "Unbounded" | "Syne" | "Lobster" | "Bungee" | "Monoton" | "Rubik Mono One" | "Dela Gothic One" | "Pacifico" | "Caveat" | "Dancing Script" | "Satisfy" | "Great Vibes" | "Permanent Marker" | "Shadows Into Light" | "Kalam" | "JetBrains Mono" | "Space Mono" | "IBM Plex Mono" | "Fira Code" | "DM Mono" | "Roboto Mono" | null;
+  nameColor?: string | null;
+  nameTransform?: "none" | "uppercase" | "lowercase" | null;
+  nameSizePx?: number | null;
+  nameImageHeight?: number | null;
+  nameImageMaxWidth?: number | null;
+  nameImageDarkUrl?: string | null;
+  verifiedStyle?: "rosette" | "circle" | "check" | "shield" | "custom" | null;
+  verifiedIcon?: unknown | null;
+  verifiedColor?: string | null;
+  verifiedCheckColor?: string | null;
+  verifiedSize?: number | null;
+  verifiedPosition?: "after-name" | "before-name" | "avatar-corner" | null;
+  bioSize?: "xs" | "sm" | "md" | "lg" | null;
+  bioColor?: string | null;
+  bioOpacity?: number | null;
+  bioMaxLines?: number | null;
+  bioExpand?: boolean | null;
+  bioLinkStyle?: "underline" | "accent" | "none" | null;
+  coverHeight?: number | null;
+  coverHeightDesktop?: number | null;
+  coverBleed?: boolean | null;
+  avatarOverlap?: number | null;
+  coverAvatarAlign?: "center" | "left" | null;
+  coverFocalX?: number | null;
+  coverFocalY?: number | null;
+  coverOverlayColor?: string | null;
+  coverOverlayType?: "solid" | "gradient-bottom" | "gradient-top" | null;
+  coverBlur?: number | null;
+  splitOverlay?: number | null;
+  splitMediaSide?: "left" | "right" | null;
+  splitRatio?: "1:1" | "2:3" | "3:2" | null;
+  splitAspect?: "4:5" | "1:1" | "3:4" | "16:9" | null;
+  splitMobileOrder?: "media-first" | "text-first" | null;
+  immersiveHeight?: number | null;
+  immersiveContentAlign?: "top" | "center" | "bottom" | null;
+  scrollCue?: "chevron" | "arrow" | "text" | "none" | null;
+  scrollCueAnimation?: "bounce" | "fade" | "none" | null;
+  leftAvatarAlign?: "top" | "center" | null;
+  headerOrder?: Array<"avatar" | "name" | "tagline" | "bio" | "chips" | "social" | "cta"> | null;
+  chipStyle?: "soft" | "outline" | "solid" | "glass" | null;
+  chipSize?: "sm" | "md" | "lg" | null;
+  ctaSize?: "sm" | "md" | "lg" | null;
+  ctaVariant?: "fill" | "outline" | "ghost" | null;
+  ctaFullWidth?: boolean | null;
+  ctaIcon?: unknown | null;
+  ctaNewTab?: boolean | null;
+  ctaHover?: "scale" | "lift" | "none" | null;
+  ctaLabel2?: string | null;
+  ctaUrl2?: string | null;
+  shareButton?: "none" | "icon" | "button" | null;
+  sharePosition?: "top-right" | "top-left" | "extras" | null;
+  shareQr?: boolean | null;
+  liveText?: string | null;
+  scrollText?: string | null;
+  readMoreText?: string | null;
+  showLessText?: string | null;
+  shareText?: string | null;
+  copyText?: string | null;
+  copiedText?: string | null;
+  moreText?: string | null;
+  qrAlt?: string | null;
+  closeLabel?: string | null;
 };
 
 /** Link: A tappable button pointing anywhere. */
 export type LinkSettings = {
   endsInText?: string | null;
   dropInText?: string | null;
+  endedText?: string | null;
+  copiedText?: string | null;
+  shareCopiedText?: string | null;
+  gateTitle?: string | null;
+  gateSensitiveText?: string | null;
+  gateAgeText?: string | null;
+  gateConfirmLabel?: string | null;
+  gateCancelLabel?: string | null;
+  unlockTitle?: string | null;
+  unlockText?: string | null;
+  unlockFieldLabel?: string | null;
+  unlockButtonText?: string | null;
   title: string;
   url?: string | null;
   description?: string | null;
@@ -50,14 +158,29 @@ export type LinkSettings = {
   buttonShape?: "rounded" | "pill" | "square" | null;
   animation?: "none" | "pulse" | "shake" | "bounce" | "glow" | "shimmer" | "wiggle" | "heartbeat" | "breathe" | null;
   passwordProtected?: boolean | null;
+  showLockIcon?: boolean | null;
+  lockIcon?: unknown | null;
+  unlockHint?: string | null;
+  gate?: "auto" | "none" | "sensitive" | "age" | null;
+  gateMinAge?: number | null;
+  gateRemember?: "never" | "session" | "days" | null;
+  gateRememberDays?: number | null;
+  gateBlur?: number | null;
   iconMode?: "none" | "auto" | "builtin" | "emoji" | "image" | null;
   iconImageUrl?: string | null;
-  iconPlacement?: "left" | "right" | "above" | null;
+  iconPlacement?: "left" | "right" | "above" | "edge-left" | null;
+  iconBackground?: "none" | "circle" | "square" | null;
   iconTint?: "original" | "text" | "accent" | "custom" | null;
   iconColor?: string | null;
   media?: "thumbnail" | "background" | null;
   thumbnailShape?: "rounded" | "square" | "circle" | null;
+  thumbnailPosition?: "left" | "right" | "top" | null;
+  thumbnailFit?: "cover" | "contain" | null;
+  thumbnailRadius?: number | null;
   overlay?: number | null;
+  overlayColor?: string | null;
+  overlayType?: "solid" | "gradient-bottom" | "gradient-top" | "vignette" | null;
+  mediaPosition?: "center" | "top" | "bottom" | "left" | "right" | null;
   videoUrl?: string | null;
   autoPosters?: Record<string, string> | null;
   videoMode?: "background" | "thumbnail" | null;
@@ -67,12 +190,35 @@ export type LinkSettings = {
   textCase?: "none" | "uppercase" | "lowercase" | "capitalize" | null;
   textAlign?: "left" | "center" | null;
   textWrap?: "auto" | "wrap" | "truncate" | null;
+  descriptionLines?: number | null;
+  descriptionSize?: "xs" | "sm" | "md" | null;
+  descriptionOpacity?: number | null;
+  descriptionColor?: string | null;
   badgeColor?: string | null;
   badgePulse?: boolean | null;
+  badgeTextColor?: string | null;
+  badgePosition?: "auto" | "inline" | "top-right" | "top-left" | "before-title" | null;
+  badgeSize?: "xs" | "sm" | "md" | null;
+  badgeStyle?: "solid" | "soft" | "outline" | null;
+  badgeUntil?: string | null;
   affordance?: "none" | "arrow" | "chevron" | "external" | "price" | null;
+  affordanceIcon?: unknown | null;
+  affordanceSize?: number | null;
+  affordanceColor?: string | null;
   priceLabel?: string | null;
+  priceStyle?: "pill" | "plain" | null;
+  compareAtPrice?: string | null;
   size?: "sm" | "md" | "lg" | "xl" | "hero" | null;
+  paddingX?: number | null;
+  paddingY?: number | null;
+  gap?: number | null;
+  minHeight?: number | null;
+  iconSize?: number | null;
+  thumbnailSize?: number | null;
+  featuredFrom?: string | null;
   featuredUntil?: string | null;
+  afterFeatured?: "md" | "sm" | "hide" | null;
+  pinTop?: boolean | null;
   radius?: number | null;
   borderWidth?: number | null;
   borderColor?: string | null;
@@ -88,6 +234,10 @@ export type LinkSettings = {
   backgroundColor?: string | null;
   textColor?: string | null;
   layout?: "stack" | "grid2" | "grid3" | "carousel" | null;
+  groupGap?: number | null;
+  columnsMobile?: number | null;
+  columnsDesktop?: number | null;
+  tileAspect?: "auto" | "1:1" | "4:5" | "16:9" | null;
   entrance?: "none" | "fade" | "rise" | "scale" | "slide" | "blur" | "flip" | "typewriter" | null;
   entranceDelay?: number | null;
   entranceDuration?: number | null;
@@ -105,15 +255,43 @@ export type LinkSettings = {
   subLinks?: Array<{
     title: string;
     url: string;
+    icon?: unknown;
+    description?: string;
+    openIn?: "inherit" | "newTab" | "sameTab";
+    utmSource?: string;
+    utmMedium?: string;
+    utmCampaign?: string;
+    utmContent?: string;
+    utmTerm?: string;
   }> | null;
+  accordionDefaultOpen?: boolean | null;
+  subLinkStyle?: "ring" | "plain" | "button" | null;
+  feedbackDuration?: number | null;
+  openAfterCopy?: string | null;
+  shareUrl?: string | null;
+  shareTitle?: string | null;
   openIn?: "newTab" | "sameTab" | "modal" | null;
+  modalSize?: "sm" | "md" | "lg" | "full" | null;
+  modalHeight?: number | null;
+  modalMobile?: "sheet" | "center" | "full" | null;
   deepLink?: boolean | null;
+  deepLinkUrl?: string | null;
+  deepLinkTimeout?: number | null;
+  deepLinkFallback?: "web" | "none" | null;
   countdownTo?: string | null;
   countdownMode?: "unlock" | "ends" | null;
+  countdownAfterEnd?: "hide" | "disable" | "showEndedText" | null;
+  countdownStyle?: "pill" | "inline" | "subtitle" | null;
+  countdownFormat?: "auto" | "dhms" | "hms" | "date" | null;
   utmSource?: string | null;
   utmMedium?: string | null;
   utmCampaign?: string | null;
   utmContent?: string | null;
+  utmTerm?: string | null;
+  customParams?: Array<{
+    key: string;
+    value: string;
+  }> | null;
   routing?: "auto" | "direct" | "tracked" | null;
   relFollow?: "auto" | "follow" | "nofollow" | null;
   relSponsored?: boolean | null;
@@ -127,6 +305,18 @@ export type LinkSettings = {
     progress?: boolean;
     edgeFade?: boolean;
     peek?: number;
+    autoplay?: boolean;
+    autoplaySeconds?: number;
+    pauseOnHover?: boolean;
+    loop?: "none" | "rewind";
+    stepBy?: "item" | "page";
+    snap?: "start" | "center" | "none";
+    arrowSize?: number;
+    arrowPlacement?: "overlay" | "outside" | "below";
+    disabledArrows?: "dim" | "hide";
+    dotStyle?: "dot" | "dash" | "number";
+    edgeFadeSize?: number;
+    progressStyle?: "bar" | "fraction";
   } | null;
 };
 
@@ -136,6 +326,10 @@ export type SocialSettings = {
     platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "DAILYMOTION" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE";
     url: string;
     icon?: unknown;
+    label?: string;
+    color?: string;
+    highlight?: boolean;
+    hidden?: boolean;
   }> | null;
   iconTint?: "original" | "text" | "accent" | "custom" | null;
   iconColor?: string | null;
@@ -147,6 +341,15 @@ export type SocialSettings = {
   position?: "inline" | "hero" | "top-right" | "bottom" | "dock" | null;
   spacing?: "tight" | "normal" | "loose" | null;
   wrap?: "auto" | "single-row" | null;
+  iconSizePx?: number | null;
+  boxSizePx?: number | null;
+  shape?: "circle" | "rounded" | "square" | null;
+  hover?: "scale" | "lift" | "color" | "none" | null;
+  filledTextColor?: string | null;
+  glassBlur?: number | null;
+  dockPosition?: "bottom-center" | "bottom-left" | "bottom-right" | null;
+  dockShape?: "pill" | "rounded" | "square" | null;
+  pinnedCorner?: "top-right" | "top-left" | null;
 };
 
 /** Text: A heading or paragraph. */
@@ -159,26 +362,77 @@ export type TextSettings = {
 
 /** Image: A picture, optionally linking somewhere. */
 export type ImageSettings = {
+  closeLabel?: string | null;
   url: string;
   alt?: string | null;
   linkUrl?: string | null;
-  aspectRatio?: "auto" | "1:1" | "4:3" | "16:9" | null;
+  aspectRatio?: "auto" | "1:1" | "4:5" | "3:4" | "2:3" | "4:3" | "3:2" | "16:9" | "9:16" | "21:9" | null;
   cornerRadius?: number | null;
   width?: number | null;
   height?: number | null;
+  caption?: string | null;
+  lightbox?: boolean | null;
+  mediaLoad?: {
+    placeholder?: "poster" | "blur" | "dominant" | "surface" | "skeleton" | "none";
+    reveal?: "fade" | "blur-to-sharp" | "scale-in" | "slide-up" | "wipe" | "dissolve" | "none";
+    duration?: number;
+    easing?: "ease" | "ease-in" | "ease-out" | "ease-in-out" | "linear" | "spring";
+    delay?: number;
+    background?: string;
+    preload?: "eager" | "near" | "lazy";
+    nearMargin?: number;
+    keepLastFrame?: boolean;
+    posterFit?: "cover" | "contain";
+  } | null;
+  loading?: "lazy" | "eager" | null;
+  fit?: "cover" | "contain" | null;
+  focal?: {
+    x?: number;
+    y?: number;
+  } | null;
+  maxWidth?: number | null;
+  align?: "left" | "center" | "right" | null;
+  linkTarget?: "new" | "same" | null;
+  placeholderColor?: string | null;
 };
 
 /** Video: YouTube, Vimeo, or an uploaded clip. */
 export type VideoSettings = {
   frameTitle?: string | null;
+  playLabel?: string | null;
   provider: "youtube" | "vimeo" | "upload";
   url: string;
   autoplay?: boolean | null;
   loop?: boolean | null;
   muted?: boolean | null;
   controls?: boolean | null;
-  aspectRatio?: "16:9" | "9:16" | "4:3" | "1:1" | null;
+  aspectRatio?: "1:1" | "4:5" | "3:4" | "2:3" | "4:3" | "3:2" | "16:9" | "9:16" | "21:9" | null;
   autoPosters?: Record<string, string> | null;
+  playback?: "click" | "autoplay" | "inView" | "hover" | null;
+  posterUrl?: string | null;
+  mediaLoad?: {
+    placeholder?: "poster" | "blur" | "dominant" | "surface" | "skeleton" | "none";
+    reveal?: "fade" | "blur-to-sharp" | "scale-in" | "slide-up" | "wipe" | "dissolve" | "none";
+    duration?: number;
+    easing?: "ease" | "ease-in" | "ease-out" | "ease-in-out" | "linear" | "spring";
+    delay?: number;
+    background?: string;
+    preload?: "eager" | "near" | "lazy";
+    nearMargin?: number;
+    keepLastFrame?: boolean;
+    posterFit?: "cover" | "contain";
+  } | null;
+  startSec?: number | null;
+  endSec?: number | null;
+  preload?: "none" | "metadata" | "auto" | null;
+  tracks?: Array<{
+    url: string;
+    lang: string;
+    label: string;
+    default?: boolean;
+  }> | null;
+  captionsOn?: boolean | null;
+  loadMode?: "lazy" | "facade" | null;
 };
 
 /** Newsletter: Collect email addresses from visitors. */
@@ -191,6 +445,8 @@ export type NewsletterSettings = {
   offlineText?: string | null;
   closeLabel?: string | null;
   dialogLabel?: string | null;
+  consentLabel?: string | null;
+  successLinkText?: string | null;
   title?: string | null;
   description?: string | null;
   buttonText?: string | null;
@@ -199,9 +455,41 @@ export type NewsletterSettings = {
   successMessage?: string | null;
   consentText?: string | null;
   display?: "card" | "inline" | "compact" | "popup" | "slide-in" | "sticky-bar" | null;
-  trigger?: "timer" | "scroll" | "exit" | null;
+  trigger?: "timer" | "scroll" | "exit" | "inactivity" | null;
+  alsoTrigger?: "none" | "timer" | "scroll" | "exit" | "inactivity" | null;
   triggerDelaySeconds?: number | null;
   triggerScrollPercent?: number | null;
+  inactivitySeconds?: number | null;
+  minTimeOnPageSeconds?: number | null;
+  exitMobileFallback?: "delay" | "scroll-up" | "none" | null;
+  exitMobileDelaySeconds?: number | null;
+  dismissRemember?: "forever" | "for" | "session" | "reload" | null;
+  dismissFor?: number | null;
+  dismissUnit?: "minutes" | "hours" | "days" | "weeks" | null;
+  dismissResetKey?: string | null;
+  hideAfterSubscribe?: boolean | null;
+  showTo?: "everyone" | "new" | "returning" | null;
+  showFromVisit?: number | null;
+  maxShows?: number | null;
+  startAt?: string | null;
+  endAt?: string | null;
+  showOn?: "all" | "mobile" | "desktop" | null;
+  overlayPosition?: "bottom-right" | "bottom-left" | "top-right" | "top-left" | "bottom-center" | null;
+  barSide?: "bottom" | "top" | null;
+  popupWidth?: "sm" | "md" | "lg" | null;
+  entrance?: "fade-up" | "fade" | "scale" | "slide-side" | "none" | null;
+  entranceMs?: number | null;
+  closeOnBackdrop?: boolean | null;
+  closePosition?: "right" | "left" | null;
+  onSuccess?: "message" | "redirect" | "close" | null;
+  successRedirectUrl?: string | null;
+  successCtaLabel?: string | null;
+  successCtaUrl?: string | null;
+  successAutoCloseSeconds?: number | null;
+  formLayout?: "inline" | "stacked" | null;
+  buttonWidth?: "auto" | "full" | null;
+  requireConsent?: boolean | null;
+  showLabels?: boolean | null;
 };
 
 /** Product: Sell a file or item. 0% platform fee. */
@@ -228,6 +516,25 @@ export type ProductSettings = {
   redirectingText?: string | null;
   errorText?: string | null;
   offlineText?: string | null;
+  soldOutText?: string | null;
+  minimumSumText?: string | null;
+  variantLabel?: string | null;
+  variantPlaceholder?: string | null;
+  variantSoldOutText?: string | null;
+  quantityLabel?: string | null;
+  fullNameLabel?: string | null;
+  voucherLabel?: string | null;
+  voucherLinkText?: string | null;
+  requiredText?: string | null;
+  comingSoonText?: string | null;
+  waitlistText?: string | null;
+  wasText?: string | null;
+  salePercentText?: string | null;
+  saleAmountText?: string | null;
+  lowStockText?: string | null;
+  stockText?: string | null;
+  imageLabel?: string | null;
+  closeLabel?: string | null;
   name: string;
   description?: string | null;
   images?: Array<{
@@ -252,7 +559,72 @@ export type ProductSettings = {
     progress?: boolean;
     edgeFade?: boolean;
     peek?: number;
+    autoplay?: boolean;
+    autoplaySeconds?: number;
+    pauseOnHover?: boolean;
+    loop?: "none" | "rewind";
+    stepBy?: "item" | "page";
+    snap?: "start" | "center" | "none";
+    arrowSize?: number;
+    arrowPlacement?: "overlay" | "outside" | "below";
+    disabledArrows?: "dim" | "hide";
+    dotStyle?: "dot" | "dash" | "number";
+    edgeFadeSize?: number;
+    progressStyle?: "bar" | "fraction";
   } | null;
+  moneyLocale?: "auto" | "en-US" | "en-GB" | "en-CA" | "en-AU" | "en-IN" | "de-DE" | "de-CH" | "fr-FR" | "fr-CA" | "es-ES" | "es-MX" | "it-IT" | "nl-NL" | "pt-PT" | "pt-BR" | "sv-SE" | "da-DK" | "nb-NO" | "fi-FI" | "pl-PL" | "cs-CZ" | "tr-TR" | "ja-JP" | "ko-KR" | "zh-CN" | "zh-TW" | "ar-AE" | "he-IL" | "hi-IN" | null;
+  moneyDisplay?: "symbol" | "narrowSymbol" | "code" | "name" | null;
+  moneyDecimals?: "auto" | "always" | "never" | null;
+  stepperShape?: "circle" | "square" | null;
+  providers?: "all" | "stripe" | "paypal" | null;
+  defaultProvider?: "stripe" | "paypal" | null;
+  couponField?: "hidden" | "link" | "open" | null;
+  couponFromUrl?: boolean | null;
+  collectName?: boolean | null;
+  collectShipping?: boolean | null;
+  noteMaxLength?: number | null;
+  checkoutFields?: Array<{
+    key: string;
+    label: string;
+    type?: "text" | "textarea" | "select" | "checkbox";
+    required?: boolean;
+    options?: string;
+  }> | null;
+  onSuccess?: "message" | "redirect" | null;
+  successMessage?: string | null;
+  successUrl?: string | null;
+  successCtaLabel?: string | null;
+  successCtaUrl?: string | null;
+  collectMessage?: boolean | null;
+  soldOutBehaviour?: "label" | "hide-block" | "waitlist-link" | "dim" | null;
+  soldOutUrl?: string | null;
+  priceSize?: "sm" | "md" | "lg" | "xl" | null;
+  compareAtStyle?: "strike" | "was-label" | "hidden" | null;
+  saleBadge?: "none" | "percent" | "amount" | "text" | null;
+  saleBadgeText?: string | null;
+  saleBadgePosition?: "image-corner" | "by-price" | null;
+  saleEndsAt?: string | null;
+  media?: {
+    aspect?: "16/9" | "4/3" | "1/1" | "3/4" | "auto";
+    fit?: "cover" | "contain";
+    gallery?: "thumbs" | "carousel" | "grid" | "hidden";
+    thumbSize?: number;
+    thumbSwapsCover?: boolean;
+    lightbox?: boolean;
+  } | null;
+  showStock?: "never" | "low" | "always" | null;
+  lowStockThreshold?: number | null;
+  quantity?: {
+    enabled?: boolean;
+    min?: number;
+    max?: number;
+    picker?: "stepper" | "dropdown";
+  } | null;
+  variantPicker?: "dropdown" | "chips" | null;
+  variantSoldOut?: "disable" | "hide" | "strike" | null;
+  showVariantPrice?: boolean | null;
+  bumpStyle?: "card" | "highlighted" | "dashed" | null;
+  bumpChecked?: boolean | null;
 };
 
 /** Tip jar: Let people send you any amount they like. */
@@ -277,6 +649,16 @@ export type TipJarSettings = {
   redirectingText?: string | null;
   errorText?: string | null;
   offlineText?: string | null;
+  soldOutText?: string | null;
+  minimumSumText?: string | null;
+  variantLabel?: string | null;
+  variantPlaceholder?: string | null;
+  variantSoldOutText?: string | null;
+  quantityLabel?: string | null;
+  fullNameLabel?: string | null;
+  voucherLabel?: string | null;
+  voucherLinkText?: string | null;
+  requiredText?: string | null;
   title?: string | null;
   description?: string | null;
   currency?: string | null;
@@ -287,6 +669,34 @@ export type TipJarSettings = {
   thankYouMessage?: string | null;
   collectMessage?: boolean | null;
   amountPicker?: "chips" | "slider" | "dropdown" | "stepper" | null;
+  maxCents?: number | null;
+  stepCents?: number | null;
+  presetLabels?: Array<string> | null;
+  defaultPreset?: number | null;
+  moneyLocale?: "auto" | "en-US" | "en-GB" | "en-CA" | "en-AU" | "en-IN" | "de-DE" | "de-CH" | "fr-FR" | "fr-CA" | "es-ES" | "es-MX" | "it-IT" | "nl-NL" | "pt-PT" | "pt-BR" | "sv-SE" | "da-DK" | "nb-NO" | "fi-FI" | "pl-PL" | "cs-CZ" | "tr-TR" | "ja-JP" | "ko-KR" | "zh-CN" | "zh-TW" | "ar-AE" | "he-IL" | "hi-IN" | null;
+  moneyDisplay?: "symbol" | "narrowSymbol" | "code" | "name" | null;
+  moneyDecimals?: "auto" | "always" | "never" | null;
+  chipSelected?: "ring" | "fill" | null;
+  stepperShape?: "circle" | "square" | null;
+  providers?: "all" | "stripe" | "paypal" | null;
+  defaultProvider?: "stripe" | "paypal" | null;
+  couponField?: "hidden" | "link" | "open" | null;
+  couponFromUrl?: boolean | null;
+  collectName?: boolean | null;
+  collectShipping?: boolean | null;
+  noteMaxLength?: number | null;
+  checkoutFields?: Array<{
+    key: string;
+    label: string;
+    type?: "text" | "textarea" | "select" | "checkbox";
+    required?: boolean;
+    options?: string;
+  }> | null;
+  onSuccess?: "message" | "redirect" | null;
+  successMessage?: string | null;
+  successUrl?: string | null;
+  successCtaLabel?: string | null;
+  successCtaUrl?: string | null;
 };
 
 /** Booking: Sell time slots from your own calendar. */
@@ -307,6 +717,9 @@ export type BookingSettings = {
   timesOnLabel?: string | null;
   prevMonthLabel?: string | null;
   nextMonthLabel?: string | null;
+  minutesText?: string | null;
+  hoursText?: string | null;
+  priceFreeText?: string | null;
   inboxLabel?: string | null;
   inboxPlaceholder?: string | null;
   noteLabel?: string | null;
@@ -327,6 +740,16 @@ export type BookingSettings = {
   redirectingText?: string | null;
   errorText?: string | null;
   offlineText?: string | null;
+  soldOutText?: string | null;
+  minimumSumText?: string | null;
+  variantLabel?: string | null;
+  variantPlaceholder?: string | null;
+  variantSoldOutText?: string | null;
+  quantityLabel?: string | null;
+  fullNameLabel?: string | null;
+  voucherLabel?: string | null;
+  voucherLinkText?: string | null;
+  requiredText?: string | null;
   title: string;
   description?: string | null;
   durationMinutes?: number | null;
@@ -340,6 +763,29 @@ export type BookingSettings = {
   slotPicker?: "chips" | "calendar" | "week" | "dropdown" | "list" | null;
   timezoneSwitch?: boolean | null;
   showSteps?: boolean | null;
+  durationFormat?: "minutes" | "hours" | null;
+  moneyLocale?: "auto" | "en-US" | "en-GB" | "en-CA" | "en-AU" | "en-IN" | "de-DE" | "de-CH" | "fr-FR" | "fr-CA" | "es-ES" | "es-MX" | "it-IT" | "nl-NL" | "pt-PT" | "pt-BR" | "sv-SE" | "da-DK" | "nb-NO" | "fi-FI" | "pl-PL" | "cs-CZ" | "tr-TR" | "ja-JP" | "ko-KR" | "zh-CN" | "zh-TW" | "ar-AE" | "he-IL" | "hi-IN" | null;
+  moneyDisplay?: "symbol" | "narrowSymbol" | "code" | "name" | null;
+  moneyDecimals?: "auto" | "always" | "never" | null;
+  providers?: "all" | "stripe" | "paypal" | null;
+  defaultProvider?: "stripe" | "paypal" | null;
+  couponField?: "hidden" | "link" | "open" | null;
+  couponFromUrl?: boolean | null;
+  collectName?: boolean | null;
+  collectShipping?: boolean | null;
+  noteMaxLength?: number | null;
+  checkoutFields?: Array<{
+    key: string;
+    label: string;
+    type?: "text" | "textarea" | "select" | "checkbox";
+    required?: boolean;
+    options?: string;
+  }> | null;
+  onSuccess?: "message" | "redirect" | null;
+  successMessage?: string | null;
+  successUrl?: string | null;
+  successCtaLabel?: string | null;
+  successCtaUrl?: string | null;
 };
 
 /** Membership: Recurring support, monthly or yearly. 0% platform fee. */
@@ -352,6 +798,11 @@ export type MembershipSettings = {
   monthlyText?: string | null;
   yearlyText?: string | null;
   billingPeriodLabel?: string | null;
+  perMonthText?: string | null;
+  perYearText?: string | null;
+  trialText?: string | null;
+  savePercentText?: string | null;
+  saveAmountText?: string | null;
   inboxLabel?: string | null;
   inboxPlaceholder?: string | null;
   redirectingText?: string | null;
@@ -365,6 +816,14 @@ export type MembershipSettings = {
   trialDays?: number | null;
   buttonText?: string | null;
   perks?: Array<string> | null;
+  perkIcon?: "check" | "dot" | "star" | "arrow" | "none" | null;
+  savingsBadge?: "none" | "percent" | "amount" | null;
+  defaultBilling?: "MONTH" | "YEAR" | null;
+  moneyLocale?: "auto" | "en-US" | "en-GB" | "en-CA" | "en-AU" | "en-IN" | "de-DE" | "de-CH" | "fr-FR" | "fr-CA" | "es-ES" | "es-MX" | "it-IT" | "nl-NL" | "pt-PT" | "pt-BR" | "sv-SE" | "da-DK" | "nb-NO" | "fi-FI" | "pl-PL" | "cs-CZ" | "tr-TR" | "ja-JP" | "ko-KR" | "zh-CN" | "zh-TW" | "ar-AE" | "he-IL" | "hi-IN" | null;
+  moneyDisplay?: "symbol" | "narrowSymbol" | "code" | "name" | null;
+  moneyDecimals?: "auto" | "always" | "never" | null;
+  onSuccess?: "message" | "redirect" | null;
+  successUrl?: string | null;
   alternatePriceCents?: number | null;
   compareRows?: Array<{
     feature: string;
@@ -386,6 +845,12 @@ export type EmbedSettings = {
     siteName?: string;
   } | null;
   height?: number | null;
+  sizing?: "fixed" | "aspect" | null;
+  aspectRatio?: "1:1" | "4:5" | "3:4" | "2:3" | "4:3" | "3:2" | "16:9" | "9:16" | "21:9" | null;
+  heightMobile?: number | null;
+  maxWidth?: number | null;
+  cardImage?: "left" | "right" | "top" | "none" | null;
+  descriptionLines?: number | null;
   title?: string | null;
   autoplay?: boolean | null;
   loop?: boolean | null;
@@ -393,6 +858,12 @@ export type EmbedSettings = {
   hideControls?: boolean | null;
   theme?: "default" | "dark" | "light" | null;
   compact?: boolean | null;
+  player?: {
+    accentColor?: string;
+    visual?: boolean;
+    showTracklist?: boolean;
+    showComments?: boolean;
+  } | null;
 };
 
 /** Collection: A titled group of links that can fold away. */
@@ -406,6 +877,9 @@ export type CollectionSettings = {
     url: string;
     description?: string;
     thumbnailUrl?: string;
+    price?: string;
+    badge?: string;
+    ctaLabel?: string;
     accent?: string;
     surface?: {
       preset?: "glass" | "soft-tint" | "outline" | "elevated" | "gradient-pop" | "neon-edge" | "paper";
@@ -457,7 +931,8 @@ export type CollectionSettings = {
   }> | null;
   layout?: "list" | "grid" | "grid-3" | "carousel" | "compact" | null;
   searchable?: boolean | null;
-  sort?: "manual" | "az" | null;
+  sort?: "manual" | "az" | "newest" | null;
+  thumbAspect?: "1/1" | "4/3" | "16/9" | null;
   collapsible?: boolean | null;
   startOpen?: boolean | null;
   navigation?: {
@@ -466,6 +941,18 @@ export type CollectionSettings = {
     progress?: boolean;
     edgeFade?: boolean;
     peek?: number;
+    autoplay?: boolean;
+    autoplaySeconds?: number;
+    pauseOnHover?: boolean;
+    loop?: "none" | "rewind";
+    stepBy?: "item" | "page";
+    snap?: "start" | "center" | "none";
+    arrowSize?: number;
+    arrowPlacement?: "overlay" | "outside" | "below";
+    disabledArrows?: "dim" | "hide";
+    dotStyle?: "dot" | "dash" | "number";
+    edgeFadeSize?: number;
+    progressStyle?: "bar" | "fraction";
   } | null;
 };
 
@@ -474,15 +961,27 @@ export type PollSettings = {
   yourVoteText?: string | null;
   sendingText?: string | null;
   errorText?: string | null;
+  voteCountOne?: string | null;
+  voteCountMany?: string | null;
+  changeVoteText?: string | null;
+  closedText?: string | null;
   question?: string | null;
   options?: Array<{
     id?: string;
     label: string;
+    image?: string;
+    icon?: unknown;
   }> | null;
   showResults?: "after-vote" | "always" | "never" | null;
   buttonText?: string | null;
   thanksMessage?: string | null;
   style?: "bars" | "chips" | "cards" | null;
+  cardColumns?: number | null;
+  resultFormat?: "percent" | "count" | "both" | null;
+  showTotal?: boolean | null;
+  highlightWinner?: boolean | null;
+  allowChangeVote?: boolean | null;
+  closesAt?: string | null;
 };
 
 /** FAQ: Questions and answers that expand. */
@@ -494,15 +993,24 @@ export type FaqSettings = {
     question: string;
     answer: string;
     category?: string;
+    defaultOpen?: boolean;
   }> | null;
   singleOpen?: boolean | null;
   layout?: "accordion" | "two-column" | "tabs" | null;
   searchable?: boolean | null;
+  toggleIcon?: "plus" | "chevron" | "none" | null;
+  iconSide?: "left" | "right" | null;
+  openFirst?: boolean | null;
+  tabStyle?: "pills" | "underline" | "segmented" | "dropdown" | null;
 };
 
 /** Image gallery: Several images in a grid or a swipeable row. */
 export type GallerySettings = {
   closeLabel?: string | null;
+  previousLabel?: string | null;
+  nextLabel?: string | null;
+  counterText?: string | null;
+  showMoreText?: string | null;
   title?: string | null;
   images?: Array<{
     url: string;
@@ -521,19 +1029,66 @@ export type GallerySettings = {
       keepLastFrame?: boolean;
       posterFit?: "cover" | "contain";
     };
+    focal?: {
+      x?: number;
+      y?: number;
+    };
+    span?: "1x1" | "2x1" | "1x2" | "2x2";
+    openIn?: "auto" | "lightbox" | "link";
+    linkTarget?: "new" | "same";
   }> | null;
-  layout?: "grid" | "carousel" | "masonry" | null;
+  layout?: "grid" | "carousel" | "masonry" | "featured" | "bento" | null;
   columns?: number | null;
-  aspectRatio?: "auto" | "1:1" | "4:3" | "3:4" | "16:9" | null;
+  columnsDesktop?: number | null;
+  gap?: number | null;
+  fit?: "cover" | "contain" | null;
+  slideWidth?: number | null;
+  snap?: "start" | "center" | null;
+  captionStyle?: {
+    color?: string;
+    lines?: number;
+    position?: "below" | "overlay" | "hover";
+    align?: "left" | "center" | "right";
+  } | null;
+  initialCount?: number | null;
+  order?: "manual" | "shuffle" | null;
+  aspectRatio?: "auto" | "1:1" | "4:5" | "3:4" | "2:3" | "4:3" | "3:2" | "16:9" | "9:16" | "21:9" | null;
   cornerRadius?: number | null;
   lightbox?: boolean | null;
+  lightboxOptions?: {
+    navigation?: boolean;
+    loop?: boolean;
+    showCounter?: boolean;
+    showCaption?: "below" | "overlay" | "none";
+    backdropOpacity?: number;
+    backdropBlur?: number;
+    transition?: "none" | "fade" | "zoom";
+  } | null;
   autoplay?: boolean | null;
+  autoplayOptions?: {
+    intervalMs?: number;
+    step?: "item" | "page";
+    pauseOnHover?: boolean;
+    end?: "rewind" | "stop";
+  } | null;
   navigation?: {
     arrows?: "auto" | "always" | "never";
     dots?: boolean;
     progress?: boolean;
     edgeFade?: boolean;
     peek?: number;
+    autoplay?: boolean;
+    autoplaySeconds?: number;
+    pauseOnHover?: boolean;
+    loop?: "none" | "rewind";
+    stepBy?: "item" | "page";
+    snap?: "start" | "center" | "none";
+    arrowSize?: number;
+    arrowPlacement?: "overlay" | "outside" | "below";
+    disabledArrows?: "dim" | "hide";
+    dotStyle?: "dot" | "dash" | "number";
+    edgeFadeSize?: number;
+    progressStyle?: "bar" | "fraction";
   } | null;
 };
 
@@ -552,6 +1107,18 @@ export type RssSettings = {
     progress?: boolean;
     edgeFade?: boolean;
     peek?: number;
+    autoplay?: boolean;
+    autoplaySeconds?: number;
+    pauseOnHover?: boolean;
+    loop?: "none" | "rewind";
+    stepBy?: "item" | "page";
+    snap?: "start" | "center" | "none";
+    arrowSize?: number;
+    arrowPlacement?: "overlay" | "outside" | "below";
+    disabledArrows?: "dim" | "hide";
+    dotStyle?: "dot" | "dash" | "number";
+    edgeFadeSize?: number;
+    progressStyle?: "bar" | "fraction";
   } | null;
 };
 
@@ -602,6 +1169,7 @@ export type ChatSettings = {
 export type SectionSettings = {
   showMoreText?: string | null;
   showLessText?: string | null;
+  accordionFallbackText?: string | null;
   heading?: string | null;
   subheading?: string | null;
   blockCount?: number | null;
@@ -620,6 +1188,17 @@ export type SectionSettings = {
   startOpen?: boolean | null;
   previewCount?: number | null;
   anchor?: boolean | null;
+  anchorLabel?: string | null;
+  headingAlign?: "left" | "center" | "right" | null;
+  headerGap?: number | null;
+  toggleIcon?: "chevron" | "plus" | "none" | null;
+  togglePosition?: "right" | "left" | null;
+  columns?: number | null;
+  backgroundSize?: "cover" | "contain" | null;
+  backgroundPosition?: "top-left" | "top" | "top-right" | "left" | "center" | "right" | "bottom-left" | "bottom" | "bottom-right" | null;
+  overlayColor?: string | null;
+  showMoreStyle?: "link" | "button" | null;
+  showMoreAlign?: "left" | "center" | "right" | null;
   itemWidth?: string | null;
   itemAspect?: "auto" | "1:1" | "4:5" | "3:4" | "9:16" | "16:9" | "4:3" | null;
   navigation?: {
@@ -628,6 +1207,18 @@ export type SectionSettings = {
     progress?: boolean;
     edgeFade?: boolean;
     peek?: number;
+    autoplay?: boolean;
+    autoplaySeconds?: number;
+    pauseOnHover?: boolean;
+    loop?: "none" | "rewind";
+    stepBy?: "item" | "page";
+    snap?: "start" | "center" | "none";
+    arrowSize?: number;
+    arrowPlacement?: "overlay" | "outside" | "below";
+    disabledArrows?: "dim" | "hide";
+    dotStyle?: "dot" | "dash" | "number";
+    edgeFadeSize?: number;
+    progressStyle?: "bar" | "fraction";
   } | null;
   surface?: {
     preset?: "glass" | "soft-tint" | "outline" | "elevated" | "gradient-pop" | "neon-edge" | "paper";
@@ -684,9 +1275,16 @@ export type TabsSettings = {
   tabs?: Array<{
     label: string;
     blockCount: number;
+    icon?: unknown;
   }> | null;
   style?: "pills" | "underline" | "segmented" | "dropdown" | null;
   sticky?: boolean | null;
+  align?: "left" | "center" | "stretch" | null;
+  defaultTab?: number | null;
+  syncHash?: boolean | null;
+  panelTransition?: "none" | "fade" | null;
+  stickyBackground?: "blur" | "solid" | "none" | null;
+  stickyOffset?: number | null;
 };
 
 /** Spacer: Empty space between blocks. */
@@ -703,10 +1301,34 @@ export type DividerSettings = {
   height?: number | null;
   width?: number | null;
   flip?: boolean | null;
+  opacity?: number | null;
+  frequency?: number | null;
+  marginY?: number | null;
+  ornament?: "none" | "icon" | "text" | null;
+  ornamentIcon?: unknown | null;
+  ornamentText?: string | null;
 };
 
 /** Announcement bar: A dismissible bar across the top of the page, on a schedule if you like. */
 export type AnnouncementSettings = {
+  dismissRemember?: "forever" | "for" | "session" | "reload" | null;
+  dismissFor?: number | null;
+  dismissUnit?: "minutes" | "hours" | "days" | "weeks" | null;
+  dismissResetOnChange?: boolean | null;
+  dismissResetKey?: string | null;
+  closeOnLinkClick?: boolean | null;
+  closePosition?: "right" | "left" | null;
+  showDelaySeconds?: number | null;
+  showAfterScrollPercent?: number | null;
+  showTo?: "everyone" | "new" | "returning" | null;
+  showFromVisit?: number | null;
+  maxShows?: number | null;
+  startAt?: string | null;
+  endAt?: string | null;
+  showOn?: "all" | "mobile" | "desktop" | null;
+  autoHideSeconds?: number | null;
+  entrance?: "none" | "fade" | "slide" | null;
+  entranceMs?: number | null;
   moreText?: string | null;
   regionLabel?: string | null;
   closeLabel?: string | null;
@@ -727,6 +1349,13 @@ export type StickyCtaSettings = {
   showOn?: "mobile" | "all" | null;
   backgroundColor?: string | null;
   textColor?: string | null;
+  showAfterScrollPercent?: number | null;
+  hideNearBottom?: boolean | null;
+  backdrop?: "gradient" | "solid" | "blur" | "none" | null;
+  width?: "narrow" | "md" | "full" | null;
+  icon?: unknown | null;
+  openIn?: "new" | "same" | null;
+  position?: "bottom" | "top" | null;
 };
 
 /** Floating button: A round button floating in the corner. */
@@ -739,6 +1368,14 @@ export type FabSettings = {
   position?: "right" | "left" | null;
   showLabel?: boolean | null;
   backgroundColor?: string | null;
+  size?: number | null;
+  shape?: "circle" | "rounded" | "square" | null;
+  offsetX?: number | null;
+  offsetY?: number | null;
+  textColor?: string | null;
+  showAfterScrollPercent?: number | null;
+  openIn?: "new" | "same" | null;
+  attention?: "none" | "pulse" | null;
 };
 
 /** Desktop layout: Two columns on wide screens, with a sticky image, video or phone mockup; page width and spacing. */
@@ -752,6 +1389,9 @@ export type PageLayoutSettings = {
   maxWidth?: number | null;
   sidePadding?: number | null;
   blockGap?: number | null;
+  mediaAspect?: "4:5" | "1:1" | "3:4" | "9:16" | "16:9" | null;
+  mediaFit?: "cover" | "contain" | null;
+  stickyOffset?: number | null;
 };
 
 /** Stats: Numbers that count up as they scroll into view. */
@@ -818,6 +1458,10 @@ export type StatsSettings = {
   animate?: boolean | null;
   duration?: number | null;
   style?: "plain" | "cards" | null;
+  numberFormat?: "full" | "compact" | null;
+  decimals?: "auto" | "0" | "1" | "2" | null;
+  locale?: string | null;
+  valueSize?: "md" | "lg" | "xl" | null;
 };
 
 /** Logo marquee: An endless scrolling row of logos. */
@@ -847,6 +1491,8 @@ export type TestimonialsSettings = {
     avatarUrl?: string;
     stars?: number;
     source?: string;
+    role?: string;
+    url?: string;
     accent?: string;
     surface?: {
       preset?: "glass" | "soft-tint" | "outline" | "elevated" | "gradient-pop" | "neon-edge" | "paper";
@@ -905,7 +1551,25 @@ export type TestimonialsSettings = {
     progress?: boolean;
     edgeFade?: boolean;
     peek?: number;
+    autoplay?: boolean;
+    autoplaySeconds?: number;
+    pauseOnHover?: boolean;
+    loop?: "none" | "rewind";
+    stepBy?: "item" | "page";
+    snap?: "start" | "center" | "none";
+    arrowSize?: number;
+    arrowPlacement?: "overlay" | "outside" | "below";
+    disabledArrows?: "dim" | "hide";
+    dotStyle?: "dot" | "dash" | "number";
+    edgeFadeSize?: number;
+    progressStyle?: "bar" | "fraction";
   } | null;
+  quoteMarks?: "curly" | "big-glyph" | "none" | null;
+  quoteSize?: "sm" | "md" | "lg" | null;
+  showStars?: boolean | null;
+  avatarSize?: "sm" | "md" | "lg" | null;
+  marqueeSeconds?: number | null;
+  pauseOnHover?: boolean | null;
 };
 
 /** Feature cards: Icon, title and text, in a grid. */
@@ -976,6 +1640,18 @@ export type FeatureCardsSettings = {
     progress?: boolean;
     edgeFade?: boolean;
     peek?: number;
+    autoplay?: boolean;
+    autoplaySeconds?: number;
+    pauseOnHover?: boolean;
+    loop?: "none" | "rewind";
+    stepBy?: "item" | "page";
+    snap?: "start" | "center" | "none";
+    arrowSize?: number;
+    arrowPlacement?: "overlay" | "outside" | "below";
+    disabledArrows?: "dim" | "hide";
+    dotStyle?: "dot" | "dash" | "number";
+    edgeFadeSize?: number;
+    progressStyle?: "bar" | "fraction";
   } | null;
   style?: "cards" | "filled" | "plain" | null;
   alignment?: "left" | "center" | null;
@@ -987,6 +1663,10 @@ export type FeatureCardsSettings = {
 
 /** Pricing table: Plans side by side, with features and a button each. */
 export type PricingSettings = {
+  monthlyText?: string | null;
+  yearlyText?: string | null;
+  billingPeriodLabel?: string | null;
+  notIncludedText?: string | null;
   title?: string | null;
   plans?: Array<{
     name: string;
@@ -998,6 +1678,8 @@ export type PricingSettings = {
     ctaUrl?: string;
     highlighted?: boolean;
     badge?: string;
+    priceAlt?: string;
+    periodAlt?: string;
     accent?: string;
     surface?: {
       preset?: "glass" | "soft-tint" | "outline" | "elevated" | "gradient-pop" | "neon-edge" | "paper";
@@ -1048,6 +1730,11 @@ export type PricingSettings = {
     };
   }> | null;
   layout?: "columns" | "stack" | null;
+  highlightStyle?: "ring" | "scale" | "filled" | "shadow" | null;
+  badgePosition?: "top-right" | "top-center" | "inline" | null;
+  featureIcon?: "check" | "dot" | "none" | null;
+  billingToggle?: boolean | null;
+  markExcluded?: boolean | null;
 };
 
 /** Countdown: A timer to a launch or drop: flip, minimal or rings. */
@@ -1056,7 +1743,19 @@ export type CountdownSettings = {
   target: string;
   style?: "flip" | "minimal" | "ring" | null;
   showSeconds?: boolean | null;
-  whenDone?: "hide" | "message" | null;
+  showDays?: boolean | null;
+  showHours?: boolean | null;
+  showMinutes?: boolean | null;
+  labelStyle?: "below" | "short" | "none" | null;
+  padDigits?: boolean | null;
+  size?: "sm" | "md" | "lg" | null;
+  align?: "left" | "center" | "right" | null;
+  mode?: "date" | "evergreen" | "daily" | null;
+  evergreenMinutes?: number | null;
+  dailyTime?: string | null;
+  timezone?: string | null;
+  whenDone?: "hide" | "message" | "redirect" | "count-up" | null;
+  doneUrl?: string | null;
   doneMessage?: string | null;
   ctaLabel?: string | null;
   ctaUrl?: string | null;
@@ -1079,6 +1778,8 @@ export type VideoReelsSettings = {
   playLabel?: string | null;
   pauseLabel?: string | null;
   closeLabel?: string | null;
+  previousLabel?: string | null;
+  nextLabel?: string | null;
   title?: string | null;
   items?: Array<{
     url: string;
@@ -1108,6 +1809,11 @@ export type VideoReelsSettings = {
   clickAction?: "auto" | "open" | "play" | "lightbox" | null;
   aspectRatio?: "9:16" | "4:5" | "1:1" | null;
   showDuration?: boolean | null;
+  durationPosition?: "top-left" | "top-right" | "bottom-left" | "bottom-right" | null;
+  inViewThreshold?: number | null;
+  onePlaying?: boolean | null;
+  lightboxNavigation?: boolean | null;
+  lightboxBackground?: string | null;
   captionStyle?: {
     color?: string;
     lines?: number;
@@ -1119,6 +1825,18 @@ export type VideoReelsSettings = {
     progress?: boolean;
     edgeFade?: boolean;
     peek?: number;
+    autoplay?: boolean;
+    autoplaySeconds?: number;
+    pauseOnHover?: boolean;
+    loop?: "none" | "rewind";
+    stepBy?: "item" | "page";
+    snap?: "start" | "center" | "none";
+    arrowSize?: number;
+    arrowPlacement?: "overlay" | "outside" | "below";
+    disabledArrows?: "dim" | "hide";
+    dotStyle?: "dot" | "dash" | "number";
+    edgeFadeSize?: number;
+    progressStyle?: "bar" | "fraction";
   } | null;
 };
 
@@ -1168,20 +1886,51 @@ export type FormSettings = {
   choosePlaceholder?: string | null;
   errorText?: string | null;
   offlineText?: string | null;
+  requiredText?: string | null;
+  stepOfText?: string | null;
+  anotherText?: string | null;
+  closedText?: string | null;
+  ratingLabel?: string | null;
   title?: string | null;
   description?: string | null;
   fields?: Array<{
     label: string;
-    type?: "text" | "email" | "phone" | "number" | "textarea" | "select" | "checkbox" | "date";
+    type?: "text" | "email" | "phone" | "number" | "textarea" | "select" | "checkbox" | "date" | "radio" | "multiselect" | "rating" | "time" | "url" | "hidden" | "consent";
     required?: boolean;
     options?: string;
     placeholder?: string;
+    helpText?: string;
+    errorMessage?: string;
+    minLength?: number;
+    maxLength?: number;
+    min?: number;
+    max?: number;
+    rows?: number;
+    width?: "full" | "half";
+    defaultValue?: string;
+    fromQuery?: string;
+    showIfField?: string;
+    showIfEquals?: string;
   }> | null;
   submitLabel?: string | null;
   successMessage?: string | null;
   webhookUrl?: string | null;
   storeSubmissions?: boolean | null;
   perStep?: number | null;
+  validationStyle?: "native" | "inline" | null;
+  requiredMarker?: "asterisk" | "text" | "none" | null;
+  onSuccess?: "message" | "redirect" | "reset" | null;
+  successRedirectUrl?: string | null;
+  successCtaLabel?: string | null;
+  successCtaUrl?: string | null;
+  allowAnother?: boolean | null;
+  submitWidth?: "full" | "auto" | null;
+  submitAlign?: "left" | "center" | "right" | null;
+  closesAt?: string | null;
+  container?: "card" | "plain" | null;
+  labelPosition?: "above" | "placeholder-only" | "left" | null;
+  columns?: number | null;
+  progressStyle?: "steps" | "bar" | "dots" | "fraction" | "none" | null;
 };
 
 /** HTML embed: Your own HTML and scripts, run in a sandboxed frame. */
@@ -1217,6 +1966,8 @@ export type TimelineSettings = {
     date?: string;
     description?: string;
     icon?: unknown;
+    status?: "done" | "current" | "upcoming";
+    url?: string;
     accent?: string;
     surface?: {
       preset?: "glass" | "soft-tint" | "outline" | "elevated" | "gradient-pop" | "neon-edge" | "paper";
@@ -1269,6 +2020,9 @@ export type TimelineSettings = {
   iconTint?: "original" | "text" | "accent" | "custom" | null;
   iconColor?: string | null;
   style?: "timeline" | "stepper" | null;
+  layout?: "left" | "alternate" | null;
+  lineStyle?: "solid" | "dashed" | "dotted" | "none" | null;
+  markerSize?: "sm" | "md" | "lg" | null;
 };
 
 /** Table: A simple table: rows and columns. */
@@ -1283,10 +2037,32 @@ export type TableSettings = {
 export type BackToTopSettings = {
   label?: string | null;
   position?: "left" | "right" | null;
+  showAfterScreens?: number | null;
+  icon?: unknown | null;
+  size?: number | null;
+  offsetY?: number | null;
 };
 
 /** Open in app: A banner pointing visitors to your app. */
 export type AppBannerSettings = {
+  dismissRemember?: "forever" | "for" | "session" | "reload" | null;
+  dismissFor?: number | null;
+  dismissUnit?: "minutes" | "hours" | "days" | "weeks" | null;
+  dismissResetOnChange?: boolean | null;
+  dismissResetKey?: string | null;
+  closeOnLinkClick?: boolean | null;
+  closePosition?: "right" | "left" | null;
+  showDelaySeconds?: number | null;
+  showAfterScrollPercent?: number | null;
+  showTo?: "everyone" | "new" | "returning" | null;
+  showFromVisit?: number | null;
+  maxShows?: number | null;
+  startAt?: string | null;
+  endAt?: string | null;
+  showOn?: "all" | "mobile" | "desktop" | null;
+  autoHideSeconds?: number | null;
+  entrance?: "none" | "fade" | "slide" | null;
+  entranceMs?: number | null;
   regionLabel?: string | null;
   closeLabel?: string | null;
   appName?: string | null;
@@ -1295,6 +2071,11 @@ export type AppBannerSettings = {
   url?: string | null;
   buttonText?: string | null;
   mobileOnly?: boolean | null;
+  iosUrl?: string | null;
+  androidUrl?: string | null;
+  placement?: "inline" | "top" | "bottom" | null;
+  backgroundColor?: string | null;
+  textColor?: string | null;
 };
 
 /** Share sheet: Share button with a QR code and copy link. */
@@ -1304,8 +2085,16 @@ export type ShareSheetSettings = {
   moreText?: string | null;
   qrAlt?: string | null;
   closeLabel?: string | null;
+  mailShareText?: string | null;
+  shareOnLabel?: string | null;
   buttonText?: string | null;
   showQr?: boolean | null;
+  shareUrl?: string | null;
+  shareText?: string | null;
+  qrForeground?: string | null;
+  qrBackground?: string | null;
+  networks?: Array<"whatsapp" | "x" | "facebook" | "linkedin" | "telegram" | "email"> | null;
+  copiedResetSeconds?: number | null;
 };
 
 /** Contact card: Your contact details, saved to phones in one tap. */
@@ -1314,6 +2103,7 @@ export type ContactCardSettings = {
   callLabel?: string | null;
   siteLabel?: string | null;
   addressLabel?: string | null;
+  qrAlt?: string | null;
   name?: string | null;
   role?: string | null;
   company?: string | null;
@@ -1323,6 +2113,14 @@ export type ContactCardSettings = {
   website?: string | null;
   address?: string | null;
   buttonText?: string | null;
+  layout?: "centered" | "horizontal" | null;
+  photoShape?: "circle" | "rounded" | "square" | "squircle" | "hexagon" | "blob" | null;
+  showQr?: boolean | null;
+  extraFields?: Array<{
+    label: string;
+    value: string;
+    url?: string;
+  }> | null;
 };
 
 export interface BlockSettingsMap {
@@ -1415,7 +2213,8 @@ export const blockTypes = [
           "type": "string",
           "enum": [
             "left",
-            "center"
+            "center",
+            "right"
           ]
         },
         "layout": {
@@ -1645,6 +2444,17 @@ export const blockTypes = [
               "url": {
                 "type": "string",
                 "maxLength": 2048
+              },
+              "color": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "This tag in its own colour (background for solid, text and border otherwise)."
+              },
+              "newTab": {
+                "type": "boolean",
+                "description": "Open the tag link in a new tab."
               }
             },
             "required": [
@@ -1676,6 +2486,720 @@ export const blockTypes = [
         "ctaUrl": {
           "type": "string",
           "maxLength": 2048
+        },
+        "avatarSizePx": {
+          "type": "integer",
+          "minimum": 40,
+          "maximum": 320,
+          "description": "Exact avatar size in px; overrides avatarSize."
+        },
+        "avatarRingWidth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "description": "Ring thickness in px."
+        },
+        "avatarRingGap": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12,
+          "description": "Gap between ring and photo in px."
+        },
+        "avatarRingGapColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Gap colour; default the page background."
+        },
+        "avatarRingColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Ring colour (first gradient stop); default the accent colour."
+        },
+        "avatarRingColor2": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Second gradient stop; default the button colour."
+        },
+        "avatarRingAngle": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 360,
+          "description": "Gradient ring angle in degrees."
+        },
+        "avatarRingSpeed": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 20000,
+          "description": "Animated ring: ms per turn."
+        },
+        "avatarRingDirection": {
+          "type": "string",
+          "enum": [
+            "cw",
+            "ccw"
+          ],
+          "description": "Animated ring: spin direction."
+        },
+        "liveRingPulse": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 10000,
+          "description": "Live ring: ms per pulse."
+        },
+        "liveBadgePosition": {
+          "type": "string",
+          "enum": [
+            "bottom",
+            "top",
+            "top-right",
+            "none"
+          ],
+          "description": "Where the LIVE badge sits on the avatar."
+        },
+        "liveUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "While live, clicking the avatar opens this stream."
+        },
+        "liveUntil": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The live ring and badge turn off by themselves at this time."
+        },
+        "avatarFallback": {
+          "type": "string",
+          "enum": [
+            "initial",
+            "initials2",
+            "icon",
+            "hide"
+          ],
+          "description": "Without a photo: first letter, two initials, an icon, or no avatar."
+        },
+        "avatarFallbackIcon": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          ],
+          "description": "Icon for avatarFallback: icon."
+        },
+        "avatarFallbackBg": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Placeholder background; default a soft tint."
+        },
+        "avatarFallbackText": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Placeholder letter/icon colour."
+        },
+        "avatarHoverEffect": {
+          "type": "string",
+          "enum": [
+            "fade",
+            "zoom",
+            "flip",
+            "none"
+          ],
+          "description": "How the second image comes in (none swaps instantly)."
+        },
+        "avatarHoverTrigger": {
+          "type": "string",
+          "enum": [
+            "hover",
+            "tap",
+            "auto-cycle"
+          ],
+          "description": "hover: pointer over (and focus); tap: also a tap on phones; auto-cycle: swaps on its own."
+        },
+        "avatarShadow": {
+          "type": "string",
+          "enum": [
+            "none",
+            "sm",
+            "md",
+            "lg",
+            "glow"
+          ]
+        },
+        "avatarBorderWidth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8,
+          "description": "Border around the photo in px."
+        },
+        "avatarBorderColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Default the text colour."
+        },
+        "avatarFocalX": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Horizontal focus of the photo crop, percent."
+        },
+        "avatarFocalY": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Vertical focus of the photo crop, percent."
+        },
+        "avatarLinkUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Clicking the avatar opens this link."
+        },
+        "avatarLightbox": {
+          "type": "boolean",
+          "description": "Clicking the avatar opens the photo full screen (when no link is set)."
+        },
+        "taglineOrder": {
+          "type": "string",
+          "enum": [
+            "sequence",
+            "random"
+          ]
+        },
+        "taglinePauseOnHover": {
+          "type": "boolean"
+        },
+        "taglineSize": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "taglineColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+        },
+        "taglinePrefix": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Static text before the rotating lines, e.g. \"I am a\"."
+        },
+        "nameFont": {
+          "type": "string",
+          "enum": [
+            "System",
+            "Georgia",
+            "Times New Roman",
+            "Courier New",
+            "Inter",
+            "Roboto",
+            "Open Sans",
+            "Lato",
+            "Montserrat",
+            "Poppins",
+            "Raleway",
+            "Nunito",
+            "Space Grotesk",
+            "DM Sans",
+            "Work Sans",
+            "Outfit",
+            "Manrope",
+            "Plus Jakarta Sans",
+            "Sora",
+            "Figtree",
+            "Rubik",
+            "Karla",
+            "Mulish",
+            "Urbanist",
+            "Lexend",
+            "Barlow",
+            "IBM Plex Sans",
+            "Source Sans 3",
+            "Noto Sans",
+            "Quicksand",
+            "Josefin Sans",
+            "Archivo",
+            "Red Hat Display",
+            "Epilogue",
+            "Albert Sans",
+            "Onest",
+            "Instrument Sans",
+            "Bricolage Grotesque",
+            "Schibsted Grotesk",
+            "Playfair Display",
+            "Merriweather",
+            "Lora",
+            "Libre Baskerville",
+            "Cormorant Garamond",
+            "EB Garamond",
+            "Crimson Pro",
+            "DM Serif Display",
+            "Fraunces",
+            "Instrument Serif",
+            "Source Serif 4",
+            "Noto Serif",
+            "Bodoni Moda",
+            "Young Serif",
+            "Bebas Neue",
+            "Oswald",
+            "Anton",
+            "Archivo Black",
+            "Abril Fatface",
+            "Righteous",
+            "Unbounded",
+            "Syne",
+            "Lobster",
+            "Bungee",
+            "Monoton",
+            "Rubik Mono One",
+            "Dela Gothic One",
+            "Pacifico",
+            "Caveat",
+            "Dancing Script",
+            "Satisfy",
+            "Great Vibes",
+            "Permanent Marker",
+            "Shadows Into Light",
+            "Kalam",
+            "JetBrains Mono",
+            "Space Mono",
+            "IBM Plex Mono",
+            "Fira Code",
+            "DM Mono",
+            "Roboto Mono"
+          ],
+          "description": "Font for the name only."
+        },
+        "nameColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+        },
+        "nameTransform": {
+          "type": "string",
+          "enum": [
+            "none",
+            "uppercase",
+            "lowercase"
+          ]
+        },
+        "nameSizePx": {
+          "type": "integer",
+          "minimum": 14,
+          "maximum": 96,
+          "description": "Exact name size in px; overrides nameSize."
+        },
+        "nameImageHeight": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 200,
+          "description": "Logo max height in px."
+        },
+        "nameImageMaxWidth": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 100,
+          "description": "Logo max width, percent of the header."
+        },
+        "nameImageDarkUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Logo shown in dark mode (when the page has dark mode)."
+        },
+        "verifiedStyle": {
+          "type": "string",
+          "enum": [
+            "rosette",
+            "circle",
+            "check",
+            "shield",
+            "custom"
+          ]
+        },
+        "verifiedIcon": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          ],
+          "description": "Icon for verifiedStyle: custom."
+        },
+        "verifiedColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Default the accent colour."
+        },
+        "verifiedCheckColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Default white (the scrim text colour)."
+        },
+        "verifiedSize": {
+          "type": "integer",
+          "minimum": 50,
+          "maximum": 150,
+          "description": "Percent of the name size."
+        },
+        "verifiedPosition": {
+          "type": "string",
+          "enum": [
+            "after-name",
+            "before-name",
+            "avatar-corner"
+          ]
+        },
+        "bioSize": {
+          "type": "string",
+          "enum": [
+            "xs",
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "bioColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+        },
+        "bioOpacity": {
+          "type": "integer",
+          "minimum": 40,
+          "maximum": 100,
+          "description": "Percent; default follows the theme dim level (80%)."
+        },
+        "bioMaxLines": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Clamp long bios to this many lines; 0 = never."
+        },
+        "bioExpand": {
+          "type": "boolean",
+          "description": "A clamped bio gets a Read more toggle."
+        },
+        "bioLinkStyle": {
+          "type": "string",
+          "enum": [
+            "underline",
+            "accent",
+            "none"
+          ]
+        },
+        "coverHeight": {
+          "type": "integer",
+          "minimum": 80,
+          "maximum": 480,
+          "description": "Cover banner height on phones, px."
+        },
+        "coverHeightDesktop": {
+          "type": "integer",
+          "minimum": 80,
+          "maximum": 640,
+          "description": "Cover banner height from 640px wide, px."
+        },
+        "coverBleed": {
+          "type": "boolean",
+          "description": "Cover banner runs to the page edges."
+        },
+        "avatarOverlap": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "How far the avatar overlaps the banner, percent of its height; default 64px."
+        },
+        "coverAvatarAlign": {
+          "type": "string",
+          "enum": [
+            "center",
+            "left"
+          ]
+        },
+        "coverFocalX": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "coverFocalY": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "coverOverlayColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Default black."
+        },
+        "coverOverlayType": {
+          "type": "string",
+          "enum": [
+            "solid",
+            "gradient-bottom",
+            "gradient-top"
+          ]
+        },
+        "coverBlur": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "description": "Blur on the cover media, px."
+        },
+        "splitOverlay": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 90,
+          "description": "Darkening over the split layout media, percent."
+        },
+        "splitMediaSide": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "splitRatio": {
+          "type": "string",
+          "enum": [
+            "1:1",
+            "2:3",
+            "3:2"
+          ],
+          "description": "Media : text column widths."
+        },
+        "splitAspect": {
+          "type": "string",
+          "enum": [
+            "4:5",
+            "1:1",
+            "3:4",
+            "16:9"
+          ]
+        },
+        "splitMobileOrder": {
+          "type": "string",
+          "enum": [
+            "media-first",
+            "text-first"
+          ]
+        },
+        "immersiveHeight": {
+          "type": "integer",
+          "minimum": 40,
+          "maximum": 100,
+          "description": "Height in % of the screen; default full screen minus the page padding."
+        },
+        "immersiveContentAlign": {
+          "type": "string",
+          "enum": [
+            "top",
+            "center",
+            "bottom"
+          ]
+        },
+        "scrollCue": {
+          "type": "string",
+          "enum": [
+            "chevron",
+            "arrow",
+            "text",
+            "none"
+          ]
+        },
+        "scrollCueAnimation": {
+          "type": "string",
+          "enum": [
+            "bounce",
+            "fade",
+            "none"
+          ]
+        },
+        "leftAvatarAlign": {
+          "type": "string",
+          "enum": [
+            "top",
+            "center"
+          ],
+          "description": "Avatar-beside-name layout: avatar against the top or the middle of the text."
+        },
+        "headerOrder": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "avatar",
+              "name",
+              "tagline",
+              "bio",
+              "chips",
+              "social",
+              "cta"
+            ]
+          },
+          "description": "Order of the header parts; parts left out follow in the default order. The avatar keeps its place in the left, cover and split layouts."
+        },
+        "chipStyle": {
+          "type": "string",
+          "enum": [
+            "soft",
+            "outline",
+            "solid",
+            "glass"
+          ]
+        },
+        "chipSize": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "ctaSize": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "ctaVariant": {
+          "type": "string",
+          "enum": [
+            "fill",
+            "outline",
+            "ghost"
+          ]
+        },
+        "ctaFullWidth": {
+          "type": "boolean"
+        },
+        "ctaIcon": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          ]
+        },
+        "ctaNewTab": {
+          "type": "boolean"
+        },
+        "ctaHover": {
+          "type": "string",
+          "enum": [
+            "scale",
+            "lift",
+            "none"
+          ]
+        },
+        "ctaLabel2": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "A second, outlined button beside the main one."
+        },
+        "ctaUrl2": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "shareButton": {
+          "type": "string",
+          "enum": [
+            "none",
+            "icon",
+            "button"
+          ],
+          "description": "A share sheet (link, QR code) opened from the header."
+        },
+        "sharePosition": {
+          "type": "string",
+          "enum": [
+            "top-right",
+            "top-left",
+            "extras"
+          ]
+        },
+        "shareQr": {
+          "type": "boolean"
+        },
+        "liveText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "scrollText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "readMoreText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "showLessText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "shareText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "copyText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "copiedText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "moreText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "qrAlt": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "closeLabel": {
+          "type": "string",
+          "maxLength": 80
         }
       },
       "additionalProperties": false
@@ -1698,7 +3222,71 @@ export const blockTypes = [
       "taglines": [],
       "taglineAnimation": "fade",
       "chips": [],
-      "iconTint": "original"
+      "iconTint": "original",
+      "avatarRingWidth": 3,
+      "avatarRingGap": 2,
+      "avatarRingAngle": 135,
+      "avatarRingSpeed": 3000,
+      "avatarRingDirection": "cw",
+      "liveRingPulse": 1600,
+      "liveBadgePosition": "bottom",
+      "avatarFallback": "initial",
+      "avatarHoverEffect": "fade",
+      "avatarHoverTrigger": "hover",
+      "avatarShadow": "none",
+      "avatarBorderWidth": 0,
+      "avatarFocalX": 50,
+      "avatarFocalY": 50,
+      "avatarLightbox": false,
+      "taglineOrder": "sequence",
+      "taglinePauseOnHover": false,
+      "taglineSize": "sm",
+      "nameTransform": "none",
+      "nameImageHeight": 64,
+      "nameImageMaxWidth": 80,
+      "verifiedStyle": "rosette",
+      "verifiedSize": 80,
+      "verifiedPosition": "after-name",
+      "bioSize": "sm",
+      "bioMaxLines": 0,
+      "bioExpand": true,
+      "bioLinkStyle": "underline",
+      "coverHeight": 176,
+      "coverHeightDesktop": 208,
+      "coverBleed": true,
+      "coverAvatarAlign": "center",
+      "coverFocalX": 50,
+      "coverFocalY": 50,
+      "coverOverlayType": "solid",
+      "coverBlur": 0,
+      "splitOverlay": 0,
+      "splitMediaSide": "left",
+      "splitRatio": "1:1",
+      "splitAspect": "4:5",
+      "splitMobileOrder": "media-first",
+      "immersiveContentAlign": "bottom",
+      "scrollCue": "chevron",
+      "scrollCueAnimation": "bounce",
+      "leftAvatarAlign": "center",
+      "headerOrder": [
+        "avatar",
+        "name",
+        "tagline",
+        "bio",
+        "chips",
+        "social",
+        "cta"
+      ],
+      "chipStyle": "soft",
+      "chipSize": "sm",
+      "ctaSize": "md",
+      "ctaVariant": "fill",
+      "ctaFullWidth": false,
+      "ctaNewTab": true,
+      "ctaHover": "scale",
+      "shareButton": "none",
+      "sharePosition": "top-right",
+      "shareQr": true
     }
   },
   {
@@ -1716,6 +3304,54 @@ export const blockTypes = [
           "maxLength": 80
         },
         "dropInText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "endedText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "copiedText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "shareCopiedText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "gateTitle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "gateSensitiveText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "gateAgeText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "gateConfirmLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "gateCancelLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "unlockTitle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "unlockText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "unlockFieldLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "unlockButtonText": {
           "type": "string",
           "maxLength": 80
         },
@@ -1779,6 +3415,65 @@ export const blockTypes = [
         "passwordProtected": {
           "type": "boolean"
         },
+        "showLockIcon": {
+          "type": "boolean",
+          "description": "Show a lock on password-protected buttons."
+        },
+        "lockIcon": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          ],
+          "description": "Icon in place of the 🔒 lock (library name, emoji or SVG/image URL)."
+        },
+        "unlockHint": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "A hint shown on the password page (e.g. \"It is on the poster\")."
+        },
+        "gate": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "none",
+            "sensitive",
+            "age"
+          ],
+          "description": "Ask visitors to confirm before opening: a sensitive-content warning or an age check. Auto follows the page default (linkSettings.defaultGate, none unless set)."
+        },
+        "gateMinAge": {
+          "type": "integer",
+          "minimum": 13,
+          "maximum": 25,
+          "description": "Minimum age for the age check."
+        },
+        "gateRemember": {
+          "type": "string",
+          "enum": [
+            "never",
+            "session",
+            "days"
+          ],
+          "description": "After confirming: ask again every time, once per browsing session, or not again for gateRememberDays."
+        },
+        "gateRememberDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "gateBlur": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40,
+          "description": "Blur (px) on the button’s image/video until the visitor confirms."
+        },
         "iconMode": {
           "type": "string",
           "enum": [
@@ -1798,8 +3493,18 @@ export const blockTypes = [
           "enum": [
             "left",
             "right",
-            "above"
+            "above",
+            "edge-left"
           ]
+        },
+        "iconBackground": {
+          "type": "string",
+          "enum": [
+            "none",
+            "circle",
+            "square"
+          ],
+          "description": "A tinted chip behind the icon."
         },
         "iconTint": {
           "type": "string",
@@ -1832,10 +3537,60 @@ export const blockTypes = [
             "circle"
           ]
         },
+        "thumbnailPosition": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "top"
+          ],
+          "description": "Where the thumbnail sits: before the text, after it, or above it (product-card style)."
+        },
+        "thumbnailFit": {
+          "type": "string",
+          "enum": [
+            "cover",
+            "contain"
+          ],
+          "description": "Cover crops to fill; contain shows the whole image (logos)."
+        },
+        "thumbnailRadius": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64,
+          "description": "Thumbnail corner radius in px; overrides the shape."
+        },
         "overlay": {
           "type": "integer",
           "minimum": 0,
           "maximum": 90
+        },
+        "overlayColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Colour of the wash over a background image/video (default black)."
+        },
+        "overlayType": {
+          "type": "string",
+          "enum": [
+            "solid",
+            "gradient-bottom",
+            "gradient-top",
+            "vignette"
+          ]
+        },
+        "mediaPosition": {
+          "type": "string",
+          "enum": [
+            "center",
+            "top",
+            "bottom",
+            "left",
+            "right"
+          ],
+          "description": "Which part of a background image/video stays in view."
         },
         "videoUrl": {
           "type": "string",
@@ -1909,6 +3664,33 @@ export const blockTypes = [
             "truncate"
           ]
         },
+        "descriptionLines": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6,
+          "description": "Subtitle lines before it is cut off (0 = all). Unset: 1, or 2 on hero links."
+        },
+        "descriptionSize": {
+          "type": "string",
+          "enum": [
+            "xs",
+            "sm",
+            "md"
+          ]
+        },
+        "descriptionOpacity": {
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 100,
+          "description": "Subtitle opacity %. Unset follows the theme’s muted-text dimming."
+        },
+        "descriptionColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+        },
         "badgeColor": {
           "type": "string",
           "maxLength": 120,
@@ -1918,6 +3700,45 @@ export const blockTypes = [
         },
         "badgePulse": {
           "type": "boolean"
+        },
+        "badgeTextColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Badge text colour (default white on solid, the badge colour on soft/outline)."
+        },
+        "badgePosition": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "inline",
+            "top-right",
+            "top-left",
+            "before-title"
+          ],
+          "description": "Auto: top-right on hero/background links, else at the end of the row."
+        },
+        "badgeSize": {
+          "type": "string",
+          "enum": [
+            "xs",
+            "sm",
+            "md"
+          ]
+        },
+        "badgeStyle": {
+          "type": "string",
+          "enum": [
+            "solid",
+            "soft",
+            "outline"
+          ]
+        },
+        "badgeUntil": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The badge disappears after this date and time."
         },
         "affordance": {
           "type": "string",
@@ -1929,9 +3750,48 @@ export const blockTypes = [
             "price"
           ]
         },
+        "affordanceIcon": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          ],
+          "description": "Your own icon in place of the arrow/chevron/external glyph."
+        },
+        "affordanceSize": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 32,
+          "description": "Arrow/icon size in px (unset: 18, external 16)."
+        },
+        "affordanceColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+        },
         "priceLabel": {
           "type": "string",
           "maxLength": 16
+        },
+        "priceStyle": {
+          "type": "string",
+          "enum": [
+            "pill",
+            "plain"
+          ]
+        },
+        "compareAtPrice": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "The old price, shown struck through before the price."
         },
         "size": {
           "type": "string",
@@ -1943,9 +3803,63 @@ export const blockTypes = [
             "hero"
           ]
         },
+        "paddingX": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 48,
+          "description": "Horizontal padding in px; unset uses the size preset."
+        },
+        "paddingY": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 48,
+          "description": "Vertical padding in px; unset uses the size preset."
+        },
+        "gap": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32,
+          "description": "Space between icon, text and extras in px."
+        },
+        "minHeight": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 480,
+          "description": "Minimum button height in px."
+        },
+        "iconSize": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 64,
+          "description": "Icon size in px; unset uses the size preset."
+        },
+        "thumbnailSize": {
+          "type": "integer",
+          "minimum": 24,
+          "maximum": 160,
+          "description": "Thumbnail size in px; unset uses the size preset."
+        },
+        "featuredFrom": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Featured (shown at its size) only from this date and time."
+        },
         "featuredUntil": {
           "type": "string",
           "format": "date-time"
+        },
+        "afterFeatured": {
+          "type": "string",
+          "enum": [
+            "md",
+            "sm",
+            "hide"
+          ],
+          "description": "Outside the featured window: a normal button, a small one, or hidden."
+        },
+        "pinTop": {
+          "type": "boolean",
+          "description": "While featured, move to the top of the page (under the header)."
         },
         "radius": {
           "type": "integer",
@@ -2049,6 +3963,33 @@ export const blockTypes = [
             "grid2",
             "grid3",
             "carousel"
+          ]
+        },
+        "groupGap": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 48,
+          "description": "Gap between grid tiles in px."
+        },
+        "columnsMobile": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "description": "Grid columns on phones; unset = 2 or 3 from the layout."
+        },
+        "columnsDesktop": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6,
+          "description": "Grid columns from 640px wide; unset = columnsMobile or the layout."
+        },
+        "tileAspect": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "1:1",
+            "4:5",
+            "16:9"
           ]
         },
         "entrance": {
@@ -2174,6 +4115,52 @@ export const blockTypes = [
               "url": {
                 "type": "string",
                 "maxLength": 2048
+              },
+              "icon": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2048
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                ]
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 160
+              },
+              "openIn": {
+                "type": "string",
+                "enum": [
+                  "inherit",
+                  "newTab",
+                  "sameTab"
+                ],
+                "description": "inherit follows the button’s openIn (modal opens a new tab)."
+              },
+              "utmSource": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "utmMedium": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "utmCampaign": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "utmContent": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "utmTerm": {
+                "type": "string",
+                "maxLength": 100
               }
             },
             "required": [
@@ -2183,6 +4170,39 @@ export const blockTypes = [
             "additionalProperties": false
           }
         },
+        "accordionDefaultOpen": {
+          "type": "boolean",
+          "description": "Start with the folder open."
+        },
+        "subLinkStyle": {
+          "type": "string",
+          "enum": [
+            "ring",
+            "plain",
+            "button"
+          ]
+        },
+        "feedbackDuration": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 5000,
+          "description": "How long \"Copied!\" shows, ms."
+        },
+        "openAfterCopy": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Copy action: open this URL (e.g. the store) after copying."
+        },
+        "shareUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Share action: share this URL instead of the page."
+        },
+        "shareTitle": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Share action: title instead of the page title."
+        },
         "openIn": {
           "type": "string",
           "enum": [
@@ -2191,8 +4211,51 @@ export const blockTypes = [
             "modal"
           ]
         },
+        "modalSize": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg",
+            "full"
+          ]
+        },
+        "modalHeight": {
+          "type": "integer",
+          "minimum": 40,
+          "maximum": 100,
+          "description": "Modal height, % of the screen."
+        },
+        "modalMobile": {
+          "type": "string",
+          "enum": [
+            "sheet",
+            "center",
+            "full"
+          ],
+          "description": "How the modal opens on phones."
+        },
         "deepLink": {
           "type": "boolean"
+        },
+        "deepLinkUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Your own app link (spotify:…, myapp://…); otherwise derived for known sites."
+        },
+        "deepLinkTimeout": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 3000,
+          "description": "ms to wait for the app before falling back."
+        },
+        "deepLinkFallback": {
+          "type": "string",
+          "enum": [
+            "web",
+            "none"
+          ],
+          "description": "If the app does not open: go to the web URL, or stay."
         },
         "countdownTo": {
           "type": "string",
@@ -2204,6 +4267,33 @@ export const blockTypes = [
             "unlock",
             "ends"
           ]
+        },
+        "countdownAfterEnd": {
+          "type": "string",
+          "enum": [
+            "hide",
+            "disable",
+            "showEndedText"
+          ],
+          "description": "Ends mode, once over: hide the button, keep it greyed out, or show the ended text (e.g. \"Sold out\")."
+        },
+        "countdownStyle": {
+          "type": "string",
+          "enum": [
+            "pill",
+            "inline",
+            "subtitle"
+          ]
+        },
+        "countdownFormat": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "dhms",
+            "hms",
+            "date"
+          ],
+          "description": "auto \"3d 04:05:06\", dhms \"3d 4h 5m 6s\", hms \"76:05:06\", date: the end date itself."
         },
         "utmSource": {
           "type": "string",
@@ -2220,6 +4310,31 @@ export const blockTypes = [
         "utmContent": {
           "type": "string",
           "maxLength": 100
+        },
+        "utmTerm": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "customParams": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "key",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Extra query parameters (affiliate ids…); a param already on the URL wins. {blockId}, {blockKey}, {title} expand."
         },
         "routing": {
           "type": "string",
@@ -2288,6 +4403,91 @@ export const blockTypes = [
               "minimum": 0,
               "maximum": 96,
               "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            },
+            "autoplay": {
+              "type": "boolean",
+              "description": "Advances on its own (never for visitors who prefer reduced motion)."
+            },
+            "autoplaySeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "Seconds between autoplay steps (1 to 30)."
+            },
+            "pauseOnHover": {
+              "type": "boolean",
+              "description": "Autoplay pauses while the pointer or keyboard focus is on the strip."
+            },
+            "loop": {
+              "type": "string",
+              "enum": [
+                "none",
+                "rewind"
+              ],
+              "description": "rewind = next at the end goes back to the first item (and previous at the start to the last)."
+            },
+            "stepBy": {
+              "type": "string",
+              "enum": [
+                "item",
+                "page"
+              ],
+              "description": "An arrow (or autoplay) moves one item or a full strip width."
+            },
+            "snap": {
+              "type": "string",
+              "enum": [
+                "start",
+                "center",
+                "none"
+              ],
+              "description": "Where items settle after a swipe; none = free scrolling."
+            },
+            "arrowSize": {
+              "type": "integer",
+              "minimum": 24,
+              "maximum": 64,
+              "description": "Arrow button size in px (24 to 64). Unset = theme (components.widgets.arrowSize) or 40."
+            },
+            "arrowPlacement": {
+              "type": "string",
+              "enum": [
+                "overlay",
+                "outside",
+                "below"
+              ],
+              "description": "overlay = over the strip edges, outside = beside the strip, below = centred under it. Unset = the block default (testimonials: below, others: overlay)."
+            },
+            "disabledArrows": {
+              "type": "string",
+              "enum": [
+                "dim",
+                "hide"
+              ],
+              "description": "An arrow with nowhere to go: dimmed, or hidden (its space is kept)."
+            },
+            "dotStyle": {
+              "type": "string",
+              "enum": [
+                "dot",
+                "dash",
+                "number"
+              ],
+              "description": "Dots look: round dots, short dashes, or item numbers."
+            },
+            "edgeFadeSize": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 120,
+              "description": "Edge fade width in px (8 to 120)."
+            },
+            "progressStyle": {
+              "type": "string",
+              "enum": [
+                "bar",
+                "fraction"
+              ],
+              "description": "Progress as a bar or a \"3 / 8\" counter."
             }
           },
           "additionalProperties": false
@@ -2305,12 +4505,23 @@ export const blockTypes = [
       "buttonShape": "rounded",
       "animation": "none",
       "passwordProtected": false,
+      "showLockIcon": true,
+      "gate": "auto",
+      "gateMinAge": 18,
+      "gateRemember": "session",
+      "gateRememberDays": 30,
+      "gateBlur": 12,
       "iconMode": "none",
       "iconPlacement": "left",
+      "iconBackground": "none",
       "iconTint": "original",
       "media": "thumbnail",
       "thumbnailShape": "rounded",
+      "thumbnailPosition": "left",
+      "thumbnailFit": "cover",
       "overlay": 40,
+      "overlayType": "solid",
+      "mediaPosition": "center",
       "videoMode": "background",
       "videoPlay": "inView",
       "fontWeight": "default",
@@ -2318,9 +4529,16 @@ export const blockTypes = [
       "textCase": "none",
       "textAlign": "left",
       "textWrap": "auto",
+      "descriptionSize": "sm",
       "badgePulse": false,
+      "badgePosition": "auto",
+      "badgeSize": "xs",
+      "badgeStyle": "solid",
       "affordance": "none",
+      "priceStyle": "pill",
       "size": "md",
+      "afterFeatured": "md",
+      "pinTop": false,
       "borderWidth": 0,
       "borderStyle": "solid",
       "animatedBorder": false,
@@ -2330,6 +4548,8 @@ export const blockTypes = [
       "gradientAngle": 135,
       "gradientAnimated": false,
       "layout": "stack",
+      "groupGap": 12,
+      "tileAspect": "auto",
       "entrance": "none",
       "entranceDelay": 0,
       "entranceDuration": 600,
@@ -2342,9 +4562,21 @@ export const blockTypes = [
       "clickEffect": "none",
       "action": "link",
       "subLinks": [],
+      "accordionDefaultOpen": false,
+      "subLinkStyle": "ring",
+      "feedbackDuration": 1600,
       "openIn": "newTab",
+      "modalSize": "md",
+      "modalHeight": 85,
+      "modalMobile": "sheet",
       "deepLink": false,
+      "deepLinkTimeout": 900,
+      "deepLinkFallback": "web",
       "countdownMode": "unlock",
+      "countdownAfterEnd": "hide",
+      "countdownStyle": "pill",
+      "countdownFormat": "auto",
+      "customParams": [],
       "routing": "auto",
       "relFollow": "auto",
       "relUgc": false,
@@ -2356,7 +4588,17 @@ export const blockTypes = [
         "dots": false,
         "progress": false,
         "edgeFade": false,
-        "peek": 0
+        "peek": 0,
+        "autoplay": false,
+        "autoplaySeconds": 5,
+        "pauseOnHover": true,
+        "loop": "none",
+        "stepBy": "item",
+        "snap": "start",
+        "disabledArrows": "dim",
+        "dotStyle": "dot",
+        "edgeFadeSize": 32,
+        "progressStyle": "bar"
       }
     }
   },
@@ -2461,6 +4703,26 @@ export const blockTypes = [
                     "maxLength": 64
                   }
                 ]
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 32,
+                "description": "Name shown (and read out) in place of the platform name."
+              },
+              "color": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "This icon in its own colour."
+              },
+              "highlight": {
+                "type": "boolean",
+                "description": "An accent ring to make this one stand out."
+              },
+              "hidden": {
+                "type": "boolean",
+                "description": "Kept in the list but not shown."
               }
             },
             "required": [
@@ -2550,6 +4812,72 @@ export const blockTypes = [
             "auto",
             "single-row"
           ]
+        },
+        "iconSizePx": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 48,
+          "description": "Exact icon size in px; overrides size."
+        },
+        "boxSizePx": {
+          "type": "integer",
+          "minimum": 24,
+          "maximum": 80,
+          "description": "Exact button size in px (icons only); overrides size."
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "rounded",
+            "square"
+          ]
+        },
+        "hover": {
+          "type": "string",
+          "enum": [
+            "scale",
+            "lift",
+            "color",
+            "none"
+          ]
+        },
+        "filledTextColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Icon colour on the filled style; default white."
+        },
+        "glassBlur": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24,
+          "description": "Glass style blur in px."
+        },
+        "dockPosition": {
+          "type": "string",
+          "enum": [
+            "bottom-center",
+            "bottom-left",
+            "bottom-right"
+          ]
+        },
+        "dockShape": {
+          "type": "string",
+          "enum": [
+            "pill",
+            "rounded",
+            "square"
+          ]
+        },
+        "pinnedCorner": {
+          "type": "string",
+          "enum": [
+            "top-right",
+            "top-left"
+          ],
+          "description": "Pinned position: which top corner."
         }
       },
       "additionalProperties": false
@@ -2564,7 +4892,13 @@ export const blockTypes = [
       "color": "theme",
       "position": "inline",
       "spacing": "normal",
-      "wrap": "auto"
+      "wrap": "auto",
+      "shape": "circle",
+      "hover": "scale",
+      "glassBlur": 12,
+      "dockPosition": "bottom-center",
+      "dockShape": "pill",
+      "pinnedCorner": "top-right"
     }
   },
   {
@@ -2623,6 +4957,10 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "closeLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
         "url": {
           "type": "string",
           "maxLength": 2048
@@ -2640,14 +4978,24 @@ export const blockTypes = [
           "enum": [
             "auto",
             "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
             "4:3",
-            "16:9"
+            "3:2",
+            "16:9",
+            "9:16",
+            "21:9"
           ]
         },
         "cornerRadius": {
-          "type": "integer",
+          "type": [
+            "integer",
+            "null"
+          ],
           "minimum": 0,
-          "maximum": 64
+          "maximum": 64,
+          "description": "Corner radius in px (0 to 64). null = follow the theme."
         },
         "width": {
           "type": "integer",
@@ -2658,6 +5006,168 @@ export const blockTypes = [
           "type": "integer",
           "minimum": 1,
           "maximum": 4096
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Text under the image."
+        },
+        "lightbox": {
+          "type": "boolean",
+          "description": "Tap to open full screen (ignored when the image links somewhere)."
+        },
+        "mediaLoad": {
+          "type": "object",
+          "properties": {
+            "placeholder": {
+              "type": "string",
+              "enum": [
+                "poster",
+                "blur",
+                "dominant",
+                "surface",
+                "skeleton",
+                "none"
+              ],
+              "description": "Placeholder while loading: poster | blur | dominant | surface | skeleton | none"
+            },
+            "reveal": {
+              "type": "string",
+              "enum": [
+                "fade",
+                "blur-to-sharp",
+                "scale-in",
+                "slide-up",
+                "wipe",
+                "dissolve",
+                "none"
+              ],
+              "description": "Reveal: fade | blur-to-sharp | scale-in | slide-up | wipe | dissolve | none"
+            },
+            "duration": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3000,
+              "description": "Reveal duration (ms, 0 to 3000)"
+            },
+            "easing": {
+              "type": "string",
+              "enum": [
+                "ease",
+                "ease-in",
+                "ease-out",
+                "ease-in-out",
+                "linear",
+                "spring"
+              ],
+              "description": "Reveal easing: ease | ease-in | ease-out | ease-in-out | linear | spring"
+            },
+            "delay": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000,
+              "description": "Reveal delay (ms, 0 to 2000)"
+            },
+            "background": {
+              "type": "string",
+              "maxLength": 120,
+              "format": "color",
+              "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+              "description": "Background behind media"
+            },
+            "preload": {
+              "type": "string",
+              "enum": [
+                "eager",
+                "near",
+                "lazy"
+              ],
+              "description": "Loading: eager | near | lazy"
+            },
+            "nearMargin": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000,
+              "description": "Start loading this far before view (px, 0 to 2000)"
+            },
+            "keepLastFrame": {
+              "type": "boolean",
+              "description": "Paused video keeps its last frame (default true)"
+            },
+            "posterFit": {
+              "type": "string",
+              "enum": [
+                "cover",
+                "contain"
+              ],
+              "description": "Poster fit: cover | contain"
+            }
+          },
+          "additionalProperties": false,
+          "description": "How videos and images appear while loading: placeholder, reveal (duration/easing/delay ms), background, preload (nearMargin px), keepLastFrame, posterFit."
+        },
+        "loading": {
+          "type": "string",
+          "enum": [
+            "lazy",
+            "eager"
+          ],
+          "description": "eager for an image at the top of the page."
+        },
+        "fit": {
+          "type": "string",
+          "enum": [
+            "cover",
+            "contain"
+          ],
+          "description": "cover = fills the frame and crops (default), contain = shows the whole image inside the frame."
+        },
+        "focal": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false,
+          "description": "The point that stays in frame when cropped, x/y percent (0 to 100). Unset = centre."
+        },
+        "maxWidth": {
+          "type": "integer",
+          "minimum": 40,
+          "maximum": 2000,
+          "description": "Maximum width in px (40 to 2000). Unset = full width."
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "description": "Where a narrower image sits."
+        },
+        "linkTarget": {
+          "type": "string",
+          "enum": [
+            "new",
+            "same"
+          ],
+          "description": "new = opens in a new tab (default), same = replaces this page."
+        },
+        "placeholderColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Colour behind the image while it loads. Unset = a faint tint of the text colour."
         }
       },
       "required": [
@@ -2669,7 +5179,12 @@ export const blockTypes = [
       "url": "https://example.com/image.jpg",
       "alt": "",
       "aspectRatio": "auto",
-      "cornerRadius": 12
+      "cornerRadius": null,
+      "lightbox": false,
+      "loading": "lazy",
+      "fit": "cover",
+      "align": "center",
+      "linkTarget": "new"
     }
   },
   {
@@ -2683,6 +5198,10 @@ export const blockTypes = [
       "type": "object",
       "properties": {
         "frameTitle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "playLabel": {
           "type": "string",
           "maxLength": 80
         },
@@ -2713,10 +5232,15 @@ export const blockTypes = [
         "aspectRatio": {
           "type": "string",
           "enum": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "4:3",
+            "3:2",
             "16:9",
             "9:16",
-            "4:3",
-            "1:1"
+            "21:9"
           ]
         },
         "autoPosters": {
@@ -2727,6 +5251,176 @@ export const blockTypes = [
             "maxLength": 2048
           },
           "description": "Server-filled: generated posters for external videos, by video URL. Ignored on input."
+        },
+        "playback": {
+          "type": "string",
+          "enum": [
+            "click",
+            "autoplay",
+            "inView",
+            "hover"
+          ],
+          "description": "click = waits for a tap; autoplay = muted on load; inView/hover (uploads only) = muted while on screen / hovered, YouTube and Vimeo treat them as click. Reduced motion always waits for a tap. Unset = from autoplay."
+        },
+        "posterUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Cover image shown before playing. Uploads and the click-to-load cover."
+        },
+        "mediaLoad": {
+          "type": "object",
+          "properties": {
+            "placeholder": {
+              "type": "string",
+              "enum": [
+                "poster",
+                "blur",
+                "dominant",
+                "surface",
+                "skeleton",
+                "none"
+              ],
+              "description": "Placeholder while loading: poster | blur | dominant | surface | skeleton | none"
+            },
+            "reveal": {
+              "type": "string",
+              "enum": [
+                "fade",
+                "blur-to-sharp",
+                "scale-in",
+                "slide-up",
+                "wipe",
+                "dissolve",
+                "none"
+              ],
+              "description": "Reveal: fade | blur-to-sharp | scale-in | slide-up | wipe | dissolve | none"
+            },
+            "duration": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3000,
+              "description": "Reveal duration (ms, 0 to 3000)"
+            },
+            "easing": {
+              "type": "string",
+              "enum": [
+                "ease",
+                "ease-in",
+                "ease-out",
+                "ease-in-out",
+                "linear",
+                "spring"
+              ],
+              "description": "Reveal easing: ease | ease-in | ease-out | ease-in-out | linear | spring"
+            },
+            "delay": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000,
+              "description": "Reveal delay (ms, 0 to 2000)"
+            },
+            "background": {
+              "type": "string",
+              "maxLength": 120,
+              "format": "color",
+              "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+              "description": "Background behind media"
+            },
+            "preload": {
+              "type": "string",
+              "enum": [
+                "eager",
+                "near",
+                "lazy"
+              ],
+              "description": "Loading: eager | near | lazy"
+            },
+            "nearMargin": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000,
+              "description": "Start loading this far before view (px, 0 to 2000)"
+            },
+            "keepLastFrame": {
+              "type": "boolean",
+              "description": "Paused video keeps its last frame (default true)"
+            },
+            "posterFit": {
+              "type": "string",
+              "enum": [
+                "cover",
+                "contain"
+              ],
+              "description": "Poster fit: cover | contain"
+            }
+          },
+          "additionalProperties": false,
+          "description": "How videos and images appear while loading: placeholder, reveal (duration/easing/delay ms), background, preload (nearMargin px), keepLastFrame, posterFit."
+        },
+        "startSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 86400,
+          "description": "Start at this second (0 to 86400)."
+        },
+        "endSec": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400,
+          "description": "Stop at this second (1 to 86400)."
+        },
+        "preload": {
+          "type": "string",
+          "enum": [
+            "none",
+            "metadata",
+            "auto"
+          ],
+          "description": "Uploads: how much to fetch before play."
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "maxLength": 2048,
+                "description": "A WebVTT (.vtt) file."
+              },
+              "lang": {
+                "type": "string",
+                "description": "Language tag, e.g. en or pt-BR."
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "default": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "url",
+              "lang",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Captions/subtitles for uploaded video, up to 6."
+        },
+        "captionsOn": {
+          "type": "boolean",
+          "description": "YouTube/Vimeo: show captions from the start (Vimeo uses the first track language, else en)."
+        },
+        "loadMode": {
+          "type": "string",
+          "enum": [
+            "lazy",
+            "facade"
+          ],
+          "description": "YouTube/Vimeo: lazy = the player loads as it nears the screen; facade = a cover that loads the player on click (faster, no third-party requests until then)."
         }
       },
       "required": [
@@ -2742,7 +5436,11 @@ export const blockTypes = [
       "loop": false,
       "muted": true,
       "controls": true,
-      "aspectRatio": "16:9"
+      "aspectRatio": "16:9",
+      "preload": "metadata",
+      "tracks": [],
+      "captionsOn": false,
+      "loadMode": "lazy"
     }
   },
   {
@@ -2784,6 +5482,14 @@ export const blockTypes = [
           "maxLength": 80
         },
         "dialogLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "consentLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "successLinkText": {
           "type": "string",
           "maxLength": 80
         },
@@ -2837,8 +5543,21 @@ export const blockTypes = [
           "enum": [
             "timer",
             "scroll",
-            "exit"
-          ]
+            "exit",
+            "inactivity"
+          ],
+          "description": "What opens a popup, slide-in or sticky bar."
+        },
+        "alsoTrigger": {
+          "type": "string",
+          "enum": [
+            "none",
+            "timer",
+            "scroll",
+            "exit",
+            "inactivity"
+          ],
+          "description": "A second trigger; whichever happens first opens it."
         },
         "triggerDelaySeconds": {
           "type": "integer",
@@ -2849,6 +5568,217 @@ export const blockTypes = [
           "type": "integer",
           "minimum": 5,
           "maximum": 100
+        },
+        "inactivitySeconds": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 300,
+          "description": "The inactivity trigger fires after this long without scrolling, typing or moving the pointer."
+        },
+        "minTimeOnPageSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60,
+          "description": "Never opens before the visitor has been on the page this long."
+        },
+        "exitMobileFallback": {
+          "type": "string",
+          "enum": [
+            "delay",
+            "scroll-up",
+            "none"
+          ],
+          "description": "Touch screens have no exit intent: open after a delay, on a quick scroll back up, or not at all."
+        },
+        "exitMobileDelaySeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120,
+          "description": "Delay for the touch fallback; unset = the longer of the trigger delay and 15 seconds."
+        },
+        "dismissRemember": {
+          "type": "string",
+          "enum": [
+            "forever",
+            "for",
+            "session",
+            "reload"
+          ],
+          "description": "After a visitor closes it: forever (in that browser), for a set time (dismissFor + dismissUnit), for this browsing session, or only until the page reloads."
+        },
+        "dismissFor": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "How long it stays closed when dismissRemember is \"for\", in dismissUnit."
+        },
+        "dismissUnit": {
+          "type": "string",
+          "enum": [
+            "minutes",
+            "hours",
+            "days",
+            "weeks"
+          ]
+        },
+        "dismissResetKey": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Change this to show it again to everyone who closed it, without changing the content."
+        },
+        "hideAfterSubscribe": {
+          "type": "boolean",
+          "description": "Never shows the popup again in a browser that has subscribed through it."
+        },
+        "showTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "new",
+            "returning"
+          ],
+          "description": "Everyone, only first-time visitors, or only people who have visited before (counted per browser)."
+        },
+        "showFromVisit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "First appears on this visit number (a visit = a browsing session)."
+        },
+        "maxShows": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Stops appearing after this many page views for a visitor (0 = no limit)."
+        },
+        "startAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Hidden before this date and time."
+        },
+        "endAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Hidden after this date and time."
+        },
+        "showOn": {
+          "type": "string",
+          "enum": [
+            "all",
+            "mobile",
+            "desktop"
+          ],
+          "description": "Which screens show it."
+        },
+        "overlayPosition": {
+          "type": "string",
+          "enum": [
+            "bottom-right",
+            "bottom-left",
+            "top-right",
+            "top-left",
+            "bottom-center"
+          ],
+          "description": "Corner of a slide-in."
+        },
+        "barSide": {
+          "type": "string",
+          "enum": [
+            "bottom",
+            "top"
+          ],
+          "description": "Edge a sticky bar is pinned to."
+        },
+        "popupWidth": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "description": "Popup width; unset = the theme (Components > Popups), else medium."
+        },
+        "entrance": {
+          "type": "string",
+          "enum": [
+            "fade-up",
+            "fade",
+            "scale",
+            "slide-side",
+            "none"
+          ],
+          "description": "How it comes in (instant for visitors who prefer reduced motion)."
+        },
+        "entranceMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1500,
+          "description": "Entrance duration in ms; unset = the theme, else 300."
+        },
+        "closeOnBackdrop": {
+          "type": "boolean",
+          "description": "Clicking outside a popup closes it."
+        },
+        "closePosition": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ],
+          "description": "Which side the close button sits on."
+        },
+        "onSuccess": {
+          "type": "string",
+          "enum": [
+            "message",
+            "redirect",
+            "close"
+          ],
+          "description": "Show the thank-you message, go to successRedirectUrl, or close the popup."
+        },
+        "successRedirectUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Where onSuccess \"redirect\" sends the visitor (a thank-you page, a lead magnet)."
+        },
+        "successCtaLabel": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "A button under the thank-you message."
+        },
+        "successCtaUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Where that button goes."
+        },
+        "successAutoCloseSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30,
+          "description": "Popups, slide-ins and bars close this many seconds after the thank-you (0 = stay)."
+        },
+        "formLayout": {
+          "type": "string",
+          "enum": [
+            "inline",
+            "stacked"
+          ],
+          "description": "Email and button on one row, or the button under the email."
+        },
+        "buttonWidth": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "full"
+          ]
+        },
+        "requireConsent": {
+          "type": "boolean",
+          "description": "Adds a required checkbox with the consent text."
+        },
+        "showLabels": {
+          "type": "boolean",
+          "description": "Visible labels above the fields (they are always there for screen readers)."
         }
       },
       "additionalProperties": false
@@ -2861,8 +5791,31 @@ export const blockTypes = [
       "successMessage": "Thanks — check your inbox.",
       "display": "card",
       "trigger": "timer",
+      "alsoTrigger": "none",
       "triggerDelaySeconds": 8,
-      "triggerScrollPercent": 50
+      "triggerScrollPercent": 50,
+      "inactivitySeconds": 30,
+      "minTimeOnPageSeconds": 0,
+      "exitMobileFallback": "delay",
+      "dismissRemember": "session",
+      "dismissFor": 7,
+      "dismissUnit": "days",
+      "hideAfterSubscribe": true,
+      "showTo": "everyone",
+      "showFromVisit": 1,
+      "maxShows": 0,
+      "showOn": "all",
+      "overlayPosition": "bottom-right",
+      "barSide": "bottom",
+      "entrance": "fade-up",
+      "closeOnBackdrop": true,
+      "closePosition": "right",
+      "onSuccess": "message",
+      "successAutoCloseSeconds": 0,
+      "formLayout": "inline",
+      "buttonWidth": "auto",
+      "requireConsent": false,
+      "showLabels": false
     }
   },
   {
@@ -2960,6 +5913,82 @@ export const blockTypes = [
           "maxLength": 80
         },
         "offlineText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "soldOutText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "minimumSumText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "variantLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "variantPlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "variantSoldOutText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "quantityLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "fullNameLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "voucherLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "voucherLinkText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "requiredText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "comingSoonText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "waitlistText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "wasText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "salePercentText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "saleAmountText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "lowStockText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "stockText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "imageLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "closeLabel": {
           "type": "string",
           "maxLength": 80
         },
@@ -3078,9 +6107,457 @@ export const blockTypes = [
               "minimum": 0,
               "maximum": 96,
               "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            },
+            "autoplay": {
+              "type": "boolean",
+              "description": "Advances on its own (never for visitors who prefer reduced motion)."
+            },
+            "autoplaySeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "Seconds between autoplay steps (1 to 30)."
+            },
+            "pauseOnHover": {
+              "type": "boolean",
+              "description": "Autoplay pauses while the pointer or keyboard focus is on the strip."
+            },
+            "loop": {
+              "type": "string",
+              "enum": [
+                "none",
+                "rewind"
+              ],
+              "description": "rewind = next at the end goes back to the first item (and previous at the start to the last)."
+            },
+            "stepBy": {
+              "type": "string",
+              "enum": [
+                "item",
+                "page"
+              ],
+              "description": "An arrow (or autoplay) moves one item or a full strip width."
+            },
+            "snap": {
+              "type": "string",
+              "enum": [
+                "start",
+                "center",
+                "none"
+              ],
+              "description": "Where items settle after a swipe; none = free scrolling."
+            },
+            "arrowSize": {
+              "type": "integer",
+              "minimum": 24,
+              "maximum": 64,
+              "description": "Arrow button size in px (24 to 64). Unset = theme (components.widgets.arrowSize) or 40."
+            },
+            "arrowPlacement": {
+              "type": "string",
+              "enum": [
+                "overlay",
+                "outside",
+                "below"
+              ],
+              "description": "overlay = over the strip edges, outside = beside the strip, below = centred under it. Unset = the block default (testimonials: below, others: overlay)."
+            },
+            "disabledArrows": {
+              "type": "string",
+              "enum": [
+                "dim",
+                "hide"
+              ],
+              "description": "An arrow with nowhere to go: dimmed, or hidden (its space is kept)."
+            },
+            "dotStyle": {
+              "type": "string",
+              "enum": [
+                "dot",
+                "dash",
+                "number"
+              ],
+              "description": "Dots look: round dots, short dashes, or item numbers."
+            },
+            "edgeFadeSize": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 120,
+              "description": "Edge fade width in px (8 to 120)."
+            },
+            "progressStyle": {
+              "type": "string",
+              "enum": [
+                "bar",
+                "fraction"
+              ],
+              "description": "Progress as a bar or a \"3 / 8\" counter."
             }
           },
           "additionalProperties": false
+        },
+        "moneyLocale": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en-US",
+            "en-GB",
+            "en-CA",
+            "en-AU",
+            "en-IN",
+            "de-DE",
+            "de-CH",
+            "fr-FR",
+            "fr-CA",
+            "es-ES",
+            "es-MX",
+            "it-IT",
+            "nl-NL",
+            "pt-PT",
+            "pt-BR",
+            "sv-SE",
+            "da-DK",
+            "nb-NO",
+            "fi-FI",
+            "pl-PL",
+            "cs-CZ",
+            "tr-TR",
+            "ja-JP",
+            "ko-KR",
+            "zh-CN",
+            "zh-TW",
+            "ar-AE",
+            "he-IL",
+            "hi-IN"
+          ],
+          "description": "Price number style for this block; 'auto' follows the visitor's browser. Unset = the theme's (default en-US)."
+        },
+        "moneyDisplay": {
+          "type": "string",
+          "enum": [
+            "symbol",
+            "narrowSymbol",
+            "code",
+            "name"
+          ],
+          "description": "Currency as symbol, narrow symbol, code or name. Unset = the theme's (default symbol)."
+        },
+        "moneyDecimals": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "always",
+            "never"
+          ],
+          "description": "Cents: always, never, or only when not whole. Unset = the theme's."
+        },
+        "stepperShape": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "square"
+          ],
+          "description": "Stepper (- / +) buttons: circles (built-in) or squares with the theme radius. Unset = the theme's."
+        },
+        "providers": {
+          "type": "string",
+          "enum": [
+            "all",
+            "stripe",
+            "paypal"
+          ],
+          "description": "Payment providers this block offers (enforced at checkout): every connected one, or only one."
+        },
+        "defaultProvider": {
+          "type": "string",
+          "enum": [
+            "stripe",
+            "paypal"
+          ],
+          "description": "Provider selected first when the buyer has a choice. Unset = the first connected."
+        },
+        "couponField": {
+          "type": "string",
+          "enum": [
+            "hidden",
+            "link",
+            "open"
+          ],
+          "description": "Discount code box: hidden, a 'Have a code?' link (built-in) or shown open."
+        },
+        "couponFromUrl": {
+          "type": "boolean",
+          "description": "Prefill the discount code from ?code= in the page URL (and show the box)."
+        },
+        "collectName": {
+          "type": "boolean",
+          "description": "Ask for the buyer's name."
+        },
+        "collectShipping": {
+          "type": "boolean",
+          "description": "Ask for a shipping address on the payment page (Stripe), even for non-physical products."
+        },
+        "noteMaxLength": {
+          "type": "integer",
+          "minimum": 50,
+          "maximum": 1000,
+          "description": "Longest message a buyer may type, in characters."
+        },
+        "checkoutFields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "description": "Stored answer name."
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "textarea",
+                  "select",
+                  "checkbox"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "options": {
+                "type": "string",
+                "maxLength": 1000,
+                "description": "Choices for a select, one per line."
+              }
+            },
+            "required": [
+              "key",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Extra questions asked at checkout (size, shoutout name…). Answers are stored on the order."
+        },
+        "onSuccess": {
+          "type": "string",
+          "enum": [
+            "message",
+            "redirect"
+          ],
+          "description": "After paying: the order page with a message (built-in) or straight to successUrl."
+        },
+        "successMessage": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Shown on the order page after paying."
+        },
+        "successUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Where buyers go after paying when onSuccess is redirect. They still get the order link by email."
+        },
+        "successCtaLabel": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Button on the order page (e.g. Join the Discord)."
+        },
+        "successCtaUrl": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "collectMessage": {
+          "type": "boolean",
+          "description": "Ask the buyer for a message (stored on the order)."
+        },
+        "soldOutBehaviour": {
+          "type": "string",
+          "enum": [
+            "label",
+            "hide-block",
+            "waitlist-link",
+            "dim"
+          ],
+          "description": "Sold out: a label (built-in), hide the block, a button to soldOutUrl, or the card dimmed with the label."
+        },
+        "soldOutUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Waitlist link for soldOutBehaviour waitlist-link."
+        },
+        "priceSize": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "description": "Price text size."
+        },
+        "compareAtStyle": {
+          "type": "string",
+          "enum": [
+            "strike",
+            "was-label",
+            "hidden"
+          ],
+          "description": "Compare-at price: struck through, \"Was $X\" or hidden."
+        },
+        "saleBadge": {
+          "type": "string",
+          "enum": [
+            "none",
+            "percent",
+            "amount",
+            "text"
+          ],
+          "description": "Badge when compare-at is higher: -30%, Save $10, or saleBadgeText."
+        },
+        "saleBadgeText": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "saleBadgePosition": {
+          "type": "string",
+          "enum": [
+            "image-corner",
+            "by-price"
+          ],
+          "description": "Badge on the cover image corner or next to the price."
+        },
+        "saleEndsAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "After this moment the sale is over: the compare-at price becomes the price (checkout charges it too)."
+        },
+        "media": {
+          "type": "object",
+          "properties": {
+            "aspect": {
+              "type": "string",
+              "enum": [
+                "16/9",
+                "4/3",
+                "1/1",
+                "3/4",
+                "auto"
+              ],
+              "description": "Cover shape."
+            },
+            "fit": {
+              "type": "string",
+              "enum": [
+                "cover",
+                "contain"
+              ],
+              "description": "Crop to fill, or show the whole image."
+            },
+            "gallery": {
+              "type": "string",
+              "enum": [
+                "thumbs",
+                "carousel",
+                "grid",
+                "hidden"
+              ],
+              "description": "Extra images: thumbnail strip, swipeable carousel, grid or hidden."
+            },
+            "thumbSize": {
+              "type": "integer",
+              "minimum": 40,
+              "maximum": 120,
+              "description": "Thumbnail size (px)."
+            },
+            "thumbSwapsCover": {
+              "type": "boolean",
+              "description": "Tapping a thumbnail shows it as the cover."
+            },
+            "lightbox": {
+              "type": "boolean",
+              "description": "Tapping the cover opens it full screen."
+            }
+          },
+          "additionalProperties": false
+        },
+        "showStock": {
+          "type": "string",
+          "enum": [
+            "never",
+            "low",
+            "always"
+          ],
+          "description": "Show the stock left (tracked inventory only): never, below lowStockThreshold, or always."
+        },
+        "lowStockThreshold": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "quantity": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Let buyers buy several in one checkout. The server multiplies and checks stock."
+            },
+            "min": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 99
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 99
+            },
+            "picker": {
+              "type": "string",
+              "enum": [
+                "stepper",
+                "dropdown"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "variantPicker": {
+          "type": "string",
+          "enum": [
+            "dropdown",
+            "chips"
+          ],
+          "description": "Options as a dropdown (built-in) or tappable chips."
+        },
+        "variantSoldOut": {
+          "type": "string",
+          "enum": [
+            "disable",
+            "hide",
+            "strike"
+          ],
+          "description": "Sold-out options: disabled, hidden or struck through."
+        },
+        "showVariantPrice": {
+          "type": "boolean",
+          "description": "Show each option's own price."
+        },
+        "bumpStyle": {
+          "type": "string",
+          "enum": [
+            "card",
+            "highlighted",
+            "dashed"
+          ],
+          "description": "Order bump card look."
+        },
+        "bumpChecked": {
+          "type": "boolean",
+          "description": "Order bump ticked to start with."
         }
       },
       "required": [
@@ -3106,8 +6583,54 @@ export const blockTypes = [
         "dots": false,
         "progress": false,
         "edgeFade": false,
-        "peek": 0
-      }
+        "peek": 0,
+        "autoplay": false,
+        "autoplaySeconds": 5,
+        "pauseOnHover": true,
+        "loop": "none",
+        "stepBy": "item",
+        "snap": "start",
+        "disabledArrows": "dim",
+        "dotStyle": "dot",
+        "edgeFadeSize": 32,
+        "progressStyle": "bar"
+      },
+      "providers": "all",
+      "couponField": "link",
+      "couponFromUrl": true,
+      "collectName": false,
+      "collectShipping": false,
+      "noteMaxLength": 280,
+      "checkoutFields": [],
+      "onSuccess": "message",
+      "collectMessage": false,
+      "soldOutBehaviour": "label",
+      "priceSize": "lg",
+      "compareAtStyle": "strike",
+      "saleBadge": "none",
+      "saleBadgeText": "Sale",
+      "saleBadgePosition": "by-price",
+      "media": {
+        "aspect": "16/9",
+        "fit": "cover",
+        "gallery": "thumbs",
+        "thumbSize": 64,
+        "thumbSwapsCover": false,
+        "lightbox": false
+      },
+      "showStock": "never",
+      "lowStockThreshold": 5,
+      "quantity": {
+        "enabled": false,
+        "min": 1,
+        "max": 10,
+        "picker": "stepper"
+      },
+      "variantPicker": "dropdown",
+      "variantSoldOut": "disable",
+      "showVariantPrice": true,
+      "bumpStyle": "card",
+      "bumpChecked": false
     }
   },
   {
@@ -3200,6 +6723,46 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "soldOutText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "minimumSumText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "variantLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "variantPlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "variantSoldOutText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "quantityLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "fullNameLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "voucherLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "voucherLinkText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "requiredText": {
+          "type": "string",
+          "maxLength": 80
+        },
         "title": {
           "type": "string",
           "minLength": 1,
@@ -3250,6 +6813,214 @@ export const blockTypes = [
             "dropdown",
             "stepper"
           ]
+        },
+        "maxCents": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 100000000,
+          "description": "Slider/stepper top. Unset = the largest quick amount, times 3 when any amount is allowed."
+        },
+        "stepCents": {
+          "type": "integer",
+          "minimum": 25,
+          "maximum": 10000,
+          "description": "Slider/stepper step, in minor units."
+        },
+        "presetLabels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 24
+          },
+          "description": "Names for the quick amounts, in order (e.g. Coffee, Lunch). Blank = the amount."
+        },
+        "defaultPreset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Which quick amount starts selected (0 = first)."
+        },
+        "moneyLocale": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en-US",
+            "en-GB",
+            "en-CA",
+            "en-AU",
+            "en-IN",
+            "de-DE",
+            "de-CH",
+            "fr-FR",
+            "fr-CA",
+            "es-ES",
+            "es-MX",
+            "it-IT",
+            "nl-NL",
+            "pt-PT",
+            "pt-BR",
+            "sv-SE",
+            "da-DK",
+            "nb-NO",
+            "fi-FI",
+            "pl-PL",
+            "cs-CZ",
+            "tr-TR",
+            "ja-JP",
+            "ko-KR",
+            "zh-CN",
+            "zh-TW",
+            "ar-AE",
+            "he-IL",
+            "hi-IN"
+          ],
+          "description": "Price number style for this block; 'auto' follows the visitor's browser. Unset = the theme's (default en-US)."
+        },
+        "moneyDisplay": {
+          "type": "string",
+          "enum": [
+            "symbol",
+            "narrowSymbol",
+            "code",
+            "name"
+          ],
+          "description": "Currency as symbol, narrow symbol, code or name. Unset = the theme's (default symbol)."
+        },
+        "moneyDecimals": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "always",
+            "never"
+          ],
+          "description": "Cents: always, never, or only when not whole. Unset = the theme's."
+        },
+        "chipSelected": {
+          "type": "string",
+          "enum": [
+            "ring",
+            "fill"
+          ],
+          "description": "Selected amount chip: a ring (built-in) or filled with the button colour. Unset = the theme's."
+        },
+        "stepperShape": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "square"
+          ],
+          "description": "Stepper (- / +) buttons: circles (built-in) or squares with the theme radius. Unset = the theme's."
+        },
+        "providers": {
+          "type": "string",
+          "enum": [
+            "all",
+            "stripe",
+            "paypal"
+          ],
+          "description": "Payment providers this block offers (enforced at checkout): every connected one, or only one."
+        },
+        "defaultProvider": {
+          "type": "string",
+          "enum": [
+            "stripe",
+            "paypal"
+          ],
+          "description": "Provider selected first when the buyer has a choice. Unset = the first connected."
+        },
+        "couponField": {
+          "type": "string",
+          "enum": [
+            "hidden",
+            "link",
+            "open"
+          ],
+          "description": "Discount code box: hidden, a 'Have a code?' link (built-in) or shown open."
+        },
+        "couponFromUrl": {
+          "type": "boolean",
+          "description": "Prefill the discount code from ?code= in the page URL (and show the box)."
+        },
+        "collectName": {
+          "type": "boolean",
+          "description": "Ask for the buyer's name."
+        },
+        "collectShipping": {
+          "type": "boolean",
+          "description": "Ask for a shipping address on the payment page (Stripe), even for non-physical products."
+        },
+        "noteMaxLength": {
+          "type": "integer",
+          "minimum": 50,
+          "maximum": 1000,
+          "description": "Longest message a buyer may type, in characters."
+        },
+        "checkoutFields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "description": "Stored answer name."
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "textarea",
+                  "select",
+                  "checkbox"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "options": {
+                "type": "string",
+                "maxLength": 1000,
+                "description": "Choices for a select, one per line."
+              }
+            },
+            "required": [
+              "key",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Extra questions asked at checkout (size, shoutout name…). Answers are stored on the order."
+        },
+        "onSuccess": {
+          "type": "string",
+          "enum": [
+            "message",
+            "redirect"
+          ],
+          "description": "After paying: the order page with a message (built-in) or straight to successUrl."
+        },
+        "successMessage": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Shown on the order page after paying."
+        },
+        "successUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Where buyers go after paying when onSuccess is redirect. They still get the order link by email."
+        },
+        "successCtaLabel": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Button on the order page (e.g. Join the Discord)."
+        },
+        "successCtaUrl": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "additionalProperties": false
@@ -3267,7 +7038,18 @@ export const blockTypes = [
       "buttonText": "Send a tip",
       "thankYouMessage": "Thank you — it genuinely helps.",
       "collectMessage": true,
-      "amountPicker": "chips"
+      "amountPicker": "chips",
+      "stepCents": 100,
+      "presetLabels": [],
+      "defaultPreset": 0,
+      "providers": "all",
+      "couponField": "link",
+      "couponFromUrl": true,
+      "collectName": false,
+      "collectShipping": false,
+      "noteMaxLength": 280,
+      "checkoutFields": [],
+      "onSuccess": "message"
     }
   },
   {
@@ -3341,6 +7123,18 @@ export const blockTypes = [
           "maxLength": 80
         },
         "nextMonthLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "minutesText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "hoursText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "priceFreeText": {
           "type": "string",
           "maxLength": 80
         },
@@ -3424,6 +7218,46 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "soldOutText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "minimumSumText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "variantLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "variantPlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "variantSoldOutText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "quantityLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "fullNameLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "voucherLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "voucherLinkText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "requiredText": {
+          "type": "string",
+          "maxLength": 80
+        },
         "title": {
           "type": "string",
           "minLength": 1,
@@ -3487,6 +7321,180 @@ export const blockTypes = [
         },
         "showSteps": {
           "type": "boolean"
+        },
+        "durationFormat": {
+          "type": "string",
+          "enum": [
+            "minutes",
+            "hours"
+          ],
+          "description": "Length shown as 90 minutes or 1.5 hours."
+        },
+        "moneyLocale": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en-US",
+            "en-GB",
+            "en-CA",
+            "en-AU",
+            "en-IN",
+            "de-DE",
+            "de-CH",
+            "fr-FR",
+            "fr-CA",
+            "es-ES",
+            "es-MX",
+            "it-IT",
+            "nl-NL",
+            "pt-PT",
+            "pt-BR",
+            "sv-SE",
+            "da-DK",
+            "nb-NO",
+            "fi-FI",
+            "pl-PL",
+            "cs-CZ",
+            "tr-TR",
+            "ja-JP",
+            "ko-KR",
+            "zh-CN",
+            "zh-TW",
+            "ar-AE",
+            "he-IL",
+            "hi-IN"
+          ],
+          "description": "Price number style for this block; 'auto' follows the visitor's browser. Unset = the theme's (default en-US)."
+        },
+        "moneyDisplay": {
+          "type": "string",
+          "enum": [
+            "symbol",
+            "narrowSymbol",
+            "code",
+            "name"
+          ],
+          "description": "Currency as symbol, narrow symbol, code or name. Unset = the theme's (default symbol)."
+        },
+        "moneyDecimals": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "always",
+            "never"
+          ],
+          "description": "Cents: always, never, or only when not whole. Unset = the theme's."
+        },
+        "providers": {
+          "type": "string",
+          "enum": [
+            "all",
+            "stripe",
+            "paypal"
+          ],
+          "description": "Payment providers this block offers (enforced at checkout): every connected one, or only one."
+        },
+        "defaultProvider": {
+          "type": "string",
+          "enum": [
+            "stripe",
+            "paypal"
+          ],
+          "description": "Provider selected first when the buyer has a choice. Unset = the first connected."
+        },
+        "couponField": {
+          "type": "string",
+          "enum": [
+            "hidden",
+            "link",
+            "open"
+          ],
+          "description": "Discount code box: hidden, a 'Have a code?' link (built-in) or shown open."
+        },
+        "couponFromUrl": {
+          "type": "boolean",
+          "description": "Prefill the discount code from ?code= in the page URL (and show the box)."
+        },
+        "collectName": {
+          "type": "boolean",
+          "description": "Ask for the buyer's name."
+        },
+        "collectShipping": {
+          "type": "boolean",
+          "description": "Ask for a shipping address on the payment page (Stripe), even for non-physical products."
+        },
+        "noteMaxLength": {
+          "type": "integer",
+          "minimum": 50,
+          "maximum": 1000,
+          "description": "Longest message a buyer may type, in characters."
+        },
+        "checkoutFields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "description": "Stored answer name."
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "textarea",
+                  "select",
+                  "checkbox"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "options": {
+                "type": "string",
+                "maxLength": 1000,
+                "description": "Choices for a select, one per line."
+              }
+            },
+            "required": [
+              "key",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Extra questions asked at checkout (size, shoutout name…). Answers are stored on the order."
+        },
+        "onSuccess": {
+          "type": "string",
+          "enum": [
+            "message",
+            "redirect"
+          ],
+          "description": "After paying: the order page with a message (built-in) or straight to successUrl."
+        },
+        "successMessage": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Shown on the order page after paying."
+        },
+        "successUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Where buyers go after paying when onSuccess is redirect. They still get the order link by email."
+        },
+        "successCtaLabel": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Button on the order page (e.g. Join the Discord)."
+        },
+        "successCtaUrl": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [
@@ -3505,7 +7513,16 @@ export const blockTypes = [
       "leadTimeHours": 12,
       "slotPicker": "chips",
       "timezoneSwitch": false,
-      "showSteps": false
+      "showSteps": false,
+      "durationFormat": "minutes",
+      "providers": "all",
+      "couponField": "link",
+      "couponFromUrl": true,
+      "collectName": false,
+      "collectShipping": false,
+      "noteMaxLength": 280,
+      "checkoutFields": [],
+      "onSuccess": "message"
     }
   },
   {
@@ -3547,6 +7564,26 @@ export const blockTypes = [
           "maxLength": 80
         },
         "billingPeriodLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "perMonthText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "perYearText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "trialText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "savePercentText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "saveAmountText": {
           "type": "string",
           "maxLength": 80
         },
@@ -3614,6 +7651,102 @@ export const blockTypes = [
             "maxLength": 120
           }
         },
+        "perkIcon": {
+          "type": "string",
+          "enum": [
+            "check",
+            "dot",
+            "star",
+            "arrow",
+            "none"
+          ],
+          "description": "Bullet before each perk."
+        },
+        "savingsBadge": {
+          "type": "string",
+          "enum": [
+            "none",
+            "percent",
+            "amount"
+          ],
+          "description": "On the yearly option of the billing toggle: Save 20% or Save $24."
+        },
+        "defaultBilling": {
+          "type": "string",
+          "enum": [
+            "MONTH",
+            "YEAR"
+          ],
+          "description": "Billing toggle option selected first."
+        },
+        "moneyLocale": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en-US",
+            "en-GB",
+            "en-CA",
+            "en-AU",
+            "en-IN",
+            "de-DE",
+            "de-CH",
+            "fr-FR",
+            "fr-CA",
+            "es-ES",
+            "es-MX",
+            "it-IT",
+            "nl-NL",
+            "pt-PT",
+            "pt-BR",
+            "sv-SE",
+            "da-DK",
+            "nb-NO",
+            "fi-FI",
+            "pl-PL",
+            "cs-CZ",
+            "tr-TR",
+            "ja-JP",
+            "ko-KR",
+            "zh-CN",
+            "zh-TW",
+            "ar-AE",
+            "he-IL",
+            "hi-IN"
+          ],
+          "description": "Price number style for this block; 'auto' follows the visitor's browser. Unset = the theme's (default en-US)."
+        },
+        "moneyDisplay": {
+          "type": "string",
+          "enum": [
+            "symbol",
+            "narrowSymbol",
+            "code",
+            "name"
+          ],
+          "description": "Currency as symbol, narrow symbol, code or name. Unset = the theme's (default symbol)."
+        },
+        "moneyDecimals": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "always",
+            "never"
+          ],
+          "description": "Cents: always, never, or only when not whole. Unset = the theme's."
+        },
+        "onSuccess": {
+          "type": "string",
+          "enum": [
+            "message",
+            "redirect"
+          ],
+          "description": "After paying: the order page with a message (built-in) or straight to successUrl."
+        },
+        "successUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Where buyers go after paying when onSuccess is redirect. They still get the order link by email."
+        },
         "alternatePriceCents": {
           "type": "integer",
           "minimum": 50,
@@ -3656,6 +7789,10 @@ export const blockTypes = [
       "trialDays": 0,
       "buttonText": "Become a member",
       "perks": [],
+      "perkIcon": "check",
+      "savingsBadge": "none",
+      "defaultBilling": "MONTH",
+      "onSuccess": "message",
       "compareRows": []
     }
   },
@@ -3757,6 +7894,57 @@ export const blockTypes = [
           "minimum": 80,
           "maximum": 1600
         },
+        "sizing": {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "aspect"
+          ],
+          "description": "fixed = the pixel height (or the player's own shape); aspect = a shape that scales with the width."
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "4:3",
+            "3:2",
+            "16:9",
+            "9:16",
+            "21:9"
+          ],
+          "description": "The shape when sizing is aspect."
+        },
+        "heightMobile": {
+          "type": "integer",
+          "minimum": 80,
+          "maximum": 1600,
+          "description": "Height on phones in px (80 to 1600). Unset = height."
+        },
+        "maxWidth": {
+          "type": "integer",
+          "minimum": 200,
+          "maximum": 2000,
+          "description": "Maximum width in px (200 to 2000), centred. Unset = full width."
+        },
+        "cardImage": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "top",
+            "none"
+          ],
+          "description": "Link-card fallback: where the preview image sits."
+        },
+        "descriptionLines": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4,
+          "description": "Link-card fallback: description lines (0 hides it, up to 4)."
+        },
         "title": {
           "type": "string",
           "maxLength": 120
@@ -3785,6 +7973,31 @@ export const blockTypes = [
         },
         "compact": {
           "type": "boolean"
+        },
+        "player": {
+          "type": "object",
+          "properties": {
+            "accentColor": {
+              "type": "string",
+              "maxLength": 120,
+              "format": "color",
+              "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+              "description": "Player accent (SoundCloud colour, Bandcamp link colour)."
+            },
+            "visual": {
+              "type": "boolean",
+              "description": "SoundCloud: big artwork player. Unset = on unless compact."
+            },
+            "showTracklist": {
+              "type": "boolean",
+              "description": "Bandcamp: list the tracks. Unset = off."
+            },
+            "showComments": {
+              "type": "boolean",
+              "description": "SoundCloud: timed comments. Unset = off."
+            }
+          },
+          "additionalProperties": false
         }
       },
       "required": [
@@ -3796,7 +8009,12 @@ export const blockTypes = [
       "provider": "spotify",
       "url": "https://open.spotify.com/",
       "height": 400,
-      "theme": "default"
+      "sizing": "fixed",
+      "aspectRatio": "16:9",
+      "cardImage": "left",
+      "descriptionLines": 2,
+      "theme": "default",
+      "player": {}
     }
   },
   {
@@ -3847,6 +8065,20 @@ export const blockTypes = [
               "thumbnailUrl": {
                 "type": "string",
                 "maxLength": 2048
+              },
+              "price": {
+                "type": "string",
+                "maxLength": 20,
+                "description": "Free text, e.g. $19 or €15."
+              },
+              "badge": {
+                "type": "string",
+                "maxLength": 24
+              },
+              "ctaLabel": {
+                "type": "string",
+                "maxLength": 40,
+                "description": "Button text on the item, e.g. Shop."
               },
               "accent": {
                 "type": "string",
@@ -4210,8 +8442,19 @@ export const blockTypes = [
           "type": "string",
           "enum": [
             "manual",
-            "az"
-          ]
+            "az",
+            "newest"
+          ],
+          "description": "As listed, A to Z, or newest (last added) first."
+        },
+        "thumbAspect": {
+          "type": "string",
+          "enum": [
+            "1/1",
+            "4/3",
+            "16/9"
+          ],
+          "description": "Thumbnail shape."
         },
         "collapsible": {
           "type": "boolean"
@@ -4248,6 +8491,91 @@ export const blockTypes = [
               "minimum": 0,
               "maximum": 96,
               "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            },
+            "autoplay": {
+              "type": "boolean",
+              "description": "Advances on its own (never for visitors who prefer reduced motion)."
+            },
+            "autoplaySeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "Seconds between autoplay steps (1 to 30)."
+            },
+            "pauseOnHover": {
+              "type": "boolean",
+              "description": "Autoplay pauses while the pointer or keyboard focus is on the strip."
+            },
+            "loop": {
+              "type": "string",
+              "enum": [
+                "none",
+                "rewind"
+              ],
+              "description": "rewind = next at the end goes back to the first item (and previous at the start to the last)."
+            },
+            "stepBy": {
+              "type": "string",
+              "enum": [
+                "item",
+                "page"
+              ],
+              "description": "An arrow (or autoplay) moves one item or a full strip width."
+            },
+            "snap": {
+              "type": "string",
+              "enum": [
+                "start",
+                "center",
+                "none"
+              ],
+              "description": "Where items settle after a swipe; none = free scrolling."
+            },
+            "arrowSize": {
+              "type": "integer",
+              "minimum": 24,
+              "maximum": 64,
+              "description": "Arrow button size in px (24 to 64). Unset = theme (components.widgets.arrowSize) or 40."
+            },
+            "arrowPlacement": {
+              "type": "string",
+              "enum": [
+                "overlay",
+                "outside",
+                "below"
+              ],
+              "description": "overlay = over the strip edges, outside = beside the strip, below = centred under it. Unset = the block default (testimonials: below, others: overlay)."
+            },
+            "disabledArrows": {
+              "type": "string",
+              "enum": [
+                "dim",
+                "hide"
+              ],
+              "description": "An arrow with nowhere to go: dimmed, or hidden (its space is kept)."
+            },
+            "dotStyle": {
+              "type": "string",
+              "enum": [
+                "dot",
+                "dash",
+                "number"
+              ],
+              "description": "Dots look: round dots, short dashes, or item numbers."
+            },
+            "edgeFadeSize": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 120,
+              "description": "Edge fade width in px (8 to 120)."
+            },
+            "progressStyle": {
+              "type": "string",
+              "enum": [
+                "bar",
+                "fraction"
+              ],
+              "description": "Progress as a bar or a \"3 / 8\" counter."
             }
           },
           "additionalProperties": false
@@ -4266,6 +8594,7 @@ export const blockTypes = [
       "layout": "list",
       "searchable": false,
       "sort": "manual",
+      "thumbAspect": "1/1",
       "collapsible": true,
       "startOpen": false,
       "navigation": {
@@ -4273,7 +8602,17 @@ export const blockTypes = [
         "dots": false,
         "progress": false,
         "edgeFade": false,
-        "peek": 0
+        "peek": 0,
+        "autoplay": false,
+        "autoplaySeconds": 5,
+        "pauseOnHover": true,
+        "loop": "none",
+        "stepBy": "item",
+        "snap": "start",
+        "disabledArrows": "dim",
+        "dotStyle": "dot",
+        "edgeFadeSize": 32,
+        "progressStyle": "bar"
       }
     }
   },
@@ -4299,6 +8638,22 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "voteCountOne": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "voteCountMany": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "changeVoteText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "closedText": {
+          "type": "string",
+          "maxLength": 80
+        },
         "question": {
           "type": "string",
           "minLength": 1,
@@ -4318,6 +8673,24 @@ export const blockTypes = [
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 80
+              },
+              "image": {
+                "type": "string",
+                "maxLength": 2048,
+                "description": "A picture shown on the option (cards style)."
+              },
+              "icon": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2048
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                ]
               }
             },
             "required": [
@@ -4350,6 +8723,38 @@ export const blockTypes = [
             "chips",
             "cards"
           ]
+        },
+        "cardColumns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "description": "Columns in the cards style."
+        },
+        "resultFormat": {
+          "type": "string",
+          "enum": [
+            "percent",
+            "count",
+            "both"
+          ],
+          "description": "How each option’s result reads."
+        },
+        "showTotal": {
+          "type": "boolean",
+          "description": "Shows the total number of votes under the results."
+        },
+        "highlightWinner": {
+          "type": "boolean",
+          "description": "Emphasises the leading option once results show."
+        },
+        "allowChangeVote": {
+          "type": "boolean",
+          "description": "Lets a visitor change their vote."
+        },
+        "closesAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Voting stops at this date and time; results stay visible."
         }
       },
       "additionalProperties": false
@@ -4358,18 +8763,23 @@ export const blockTypes = [
       "question": "What should I make next?",
       "options": [
         {
-          "id": "crqpxhezgz",
+          "id": "l7uem14u6r",
           "label": "This one"
         },
         {
-          "id": "p3iftxvnyz",
+          "id": "bg6pbemqk6",
           "label": "That one"
         }
       ],
       "showResults": "after-vote",
       "buttonText": "Vote",
       "thanksMessage": "Thanks for voting.",
-      "style": "bars"
+      "style": "bars",
+      "cardColumns": 2,
+      "resultFormat": "percent",
+      "showTotal": true,
+      "highlightWinner": false,
+      "allowChangeVote": false
     }
   },
   {
@@ -4412,6 +8822,10 @@ export const blockTypes = [
               "category": {
                 "type": "string",
                 "maxLength": 40
+              },
+              "defaultOpen": {
+                "type": "boolean",
+                "description": "Starts open."
               }
             },
             "required": [
@@ -4434,6 +8848,36 @@ export const blockTypes = [
         },
         "searchable": {
           "type": "boolean"
+        },
+        "toggleIcon": {
+          "type": "string",
+          "enum": [
+            "plus",
+            "chevron",
+            "none"
+          ],
+          "description": "The open/close mark on each question."
+        },
+        "iconSide": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "openFirst": {
+          "type": "boolean",
+          "description": "The first question starts open."
+        },
+        "tabStyle": {
+          "type": "string",
+          "enum": [
+            "pills",
+            "underline",
+            "segmented",
+            "dropdown"
+          ],
+          "description": "Tab look for the tabs layout (as the Tabs block)."
         }
       },
       "additionalProperties": false
@@ -4443,12 +8887,17 @@ export const blockTypes = [
       "items": [
         {
           "question": "How does this work?",
-          "answer": "Answer the question here."
+          "answer": "Answer the question here.",
+          "defaultOpen": false
         }
       ],
       "singleOpen": true,
       "layout": "accordion",
-      "searchable": false
+      "searchable": false,
+      "toggleIcon": "plus",
+      "iconSide": "right",
+      "openFirst": false,
+      "tabStyle": "pills"
     }
   },
   {
@@ -4462,6 +8911,22 @@ export const blockTypes = [
       "type": "object",
       "properties": {
         "closeLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "previousLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "nextLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "counterText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "showMoreText": {
           "type": "string",
           "maxLength": 80
         },
@@ -4579,6 +9044,50 @@ export const blockTypes = [
                 },
                 "additionalProperties": false,
                 "description": "How videos and images appear while loading: placeholder, reveal (duration/easing/delay ms), background, preload (nearMargin px), keepLastFrame, posterFit."
+              },
+              "focal": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The point that stays in frame when cropped, x/y percent (0 to 100). Unset = centre."
+              },
+              "span": {
+                "type": "string",
+                "enum": [
+                  "1x1",
+                  "2x1",
+                  "1x2",
+                  "2x2"
+                ],
+                "description": "Bento layout: columns x rows this image covers."
+              },
+              "openIn": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "lightbox",
+                  "link"
+                ],
+                "description": "auto = the link when set, else the lightbox when on."
+              },
+              "linkTarget": {
+                "type": "string",
+                "enum": [
+                  "new",
+                  "same"
+                ],
+                "description": "new = opens in a new tab (default), same = replaces this page."
               }
             },
             "required": [
@@ -4592,22 +9101,115 @@ export const blockTypes = [
           "enum": [
             "grid",
             "carousel",
-            "masonry"
-          ]
+            "masonry",
+            "featured",
+            "bento"
+          ],
+          "description": "featured = the first image large; bento = each image covers its own span."
         },
         "columns": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 4
+          "maximum": 6
+        },
+        "columnsDesktop": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6,
+          "description": "Columns on wider screens (1 to 6). Unset = columns."
+        },
+        "gap": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32,
+          "description": "Space between images in px (0 to 32)."
+        },
+        "fit": {
+          "type": "string",
+          "enum": [
+            "cover",
+            "contain"
+          ],
+          "description": "cover = fills the frame and crops (default), contain = shows the whole image inside the frame."
+        },
+        "slideWidth": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 600,
+          "description": "Carousel: slide width in px (100 to 600)."
+        },
+        "snap": {
+          "type": "string",
+          "enum": [
+            "start",
+            "center"
+          ],
+          "description": "Carousel: where a slide settles."
+        },
+        "captionStyle": {
+          "type": "object",
+          "properties": {
+            "color": {
+              "type": "string",
+              "maxLength": 120,
+              "format": "color",
+              "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+              "description": "Caption colour. Unset = the theme text colour."
+            },
+            "lines": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Clamp captions to this many lines (1 to 3). Unset = no clamp."
+            },
+            "position": {
+              "type": "string",
+              "enum": [
+                "below",
+                "overlay",
+                "hover"
+              ],
+              "description": "overlay = on the image; hover = on the image while hovered (always shown on touch)."
+            },
+            "align": {
+              "type": "string",
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ],
+              "description": "Unset = the page text alignment."
+            }
+          },
+          "additionalProperties": false
+        },
+        "initialCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40,
+          "description": "Show this many first, with a Show more button (1 to 40). Unset = all."
+        },
+        "order": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "shuffle"
+          ],
+          "description": "shuffle = a new order on each page render."
         },
         "aspectRatio": {
           "type": "string",
           "enum": [
             "auto",
             "1:1",
-            "4:3",
+            "4:5",
             "3:4",
-            "16:9"
+            "2:3",
+            "4:3",
+            "3:2",
+            "16:9",
+            "9:16",
+            "21:9"
           ]
         },
         "cornerRadius": {
@@ -4618,8 +9220,86 @@ export const blockTypes = [
         "lightbox": {
           "type": "boolean"
         },
+        "lightboxOptions": {
+          "type": "object",
+          "properties": {
+            "navigation": {
+              "type": "boolean",
+              "description": "Previous/next buttons, arrow keys and swipe between images."
+            },
+            "loop": {
+              "type": "boolean",
+              "description": "Next on the last image goes back to the first."
+            },
+            "showCounter": {
+              "type": "boolean",
+              "description": "\"3 / 10\" under the image."
+            },
+            "showCaption": {
+              "type": "string",
+              "enum": [
+                "below",
+                "overlay",
+                "none"
+              ]
+            },
+            "backdropOpacity": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Backdrop opacity % (0 to 100). Unset = the theme lightbox/overlay colour."
+            },
+            "backdropBlur": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24,
+              "description": "Backdrop blur in px (0 to 24). Unset = the theme."
+            },
+            "transition": {
+              "type": "string",
+              "enum": [
+                "none",
+                "fade",
+                "zoom"
+              ],
+              "description": "How an image appears. Reduced motion is always none."
+            }
+          },
+          "additionalProperties": false
+        },
         "autoplay": {
           "type": "boolean"
+        },
+        "autoplayOptions": {
+          "type": "object",
+          "properties": {
+            "intervalMs": {
+              "type": "integer",
+              "minimum": 1500,
+              "maximum": 15000,
+              "description": "Time per step in ms (1500 to 15000)."
+            },
+            "step": {
+              "type": "string",
+              "enum": [
+                "item",
+                "page"
+              ],
+              "description": "Move one image or a whole screenful."
+            },
+            "pauseOnHover": {
+              "type": "boolean"
+            },
+            "end": {
+              "type": "string",
+              "enum": [
+                "rewind",
+                "stop"
+              ],
+              "description": "At the last image: go back to the start, or stop."
+            }
+          },
+          "additionalProperties": false
         },
         "navigation": {
           "type": "object",
@@ -4650,6 +9330,91 @@ export const blockTypes = [
               "minimum": 0,
               "maximum": 96,
               "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            },
+            "autoplay": {
+              "type": "boolean",
+              "description": "Advances on its own (never for visitors who prefer reduced motion)."
+            },
+            "autoplaySeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "Seconds between autoplay steps (1 to 30)."
+            },
+            "pauseOnHover": {
+              "type": "boolean",
+              "description": "Autoplay pauses while the pointer or keyboard focus is on the strip."
+            },
+            "loop": {
+              "type": "string",
+              "enum": [
+                "none",
+                "rewind"
+              ],
+              "description": "rewind = next at the end goes back to the first item (and previous at the start to the last)."
+            },
+            "stepBy": {
+              "type": "string",
+              "enum": [
+                "item",
+                "page"
+              ],
+              "description": "An arrow (or autoplay) moves one item or a full strip width."
+            },
+            "snap": {
+              "type": "string",
+              "enum": [
+                "start",
+                "center",
+                "none"
+              ],
+              "description": "Where items settle after a swipe; none = free scrolling."
+            },
+            "arrowSize": {
+              "type": "integer",
+              "minimum": 24,
+              "maximum": 64,
+              "description": "Arrow button size in px (24 to 64). Unset = theme (components.widgets.arrowSize) or 40."
+            },
+            "arrowPlacement": {
+              "type": "string",
+              "enum": [
+                "overlay",
+                "outside",
+                "below"
+              ],
+              "description": "overlay = over the strip edges, outside = beside the strip, below = centred under it. Unset = the block default (testimonials: below, others: overlay)."
+            },
+            "disabledArrows": {
+              "type": "string",
+              "enum": [
+                "dim",
+                "hide"
+              ],
+              "description": "An arrow with nowhere to go: dimmed, or hidden (its space is kept)."
+            },
+            "dotStyle": {
+              "type": "string",
+              "enum": [
+                "dot",
+                "dash",
+                "number"
+              ],
+              "description": "Dots look: round dots, short dashes, or item numbers."
+            },
+            "edgeFadeSize": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 120,
+              "description": "Edge fade width in px (8 to 120)."
+            },
+            "progressStyle": {
+              "type": "string",
+              "enum": [
+                "bar",
+                "fraction"
+              ],
+              "description": "Progress as a bar or a \"3 / 8\" counter."
             }
           },
           "additionalProperties": false
@@ -4661,15 +9426,46 @@ export const blockTypes = [
       "images": [],
       "layout": "grid",
       "columns": 2,
+      "gap": 8,
+      "fit": "cover",
+      "slideWidth": 160,
+      "snap": "start",
+      "captionStyle": {
+        "position": "below"
+      },
+      "order": "manual",
       "aspectRatio": "1:1",
       "lightbox": false,
+      "lightboxOptions": {
+        "navigation": true,
+        "loop": false,
+        "showCounter": true,
+        "showCaption": "below",
+        "transition": "none"
+      },
       "autoplay": false,
+      "autoplayOptions": {
+        "intervalMs": 3500,
+        "step": "item",
+        "pauseOnHover": true,
+        "end": "rewind"
+      },
       "navigation": {
         "arrows": "auto",
         "dots": false,
         "progress": false,
         "edgeFade": false,
-        "peek": 0
+        "peek": 0,
+        "autoplay": false,
+        "autoplaySeconds": 5,
+        "pauseOnHover": true,
+        "loop": "none",
+        "stepBy": "item",
+        "snap": "start",
+        "disabledArrows": "dim",
+        "dotStyle": "dot",
+        "edgeFadeSize": 32,
+        "progressStyle": "bar"
       }
     }
   },
@@ -4743,6 +9539,91 @@ export const blockTypes = [
               "minimum": 0,
               "maximum": 96,
               "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            },
+            "autoplay": {
+              "type": "boolean",
+              "description": "Advances on its own (never for visitors who prefer reduced motion)."
+            },
+            "autoplaySeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "Seconds between autoplay steps (1 to 30)."
+            },
+            "pauseOnHover": {
+              "type": "boolean",
+              "description": "Autoplay pauses while the pointer or keyboard focus is on the strip."
+            },
+            "loop": {
+              "type": "string",
+              "enum": [
+                "none",
+                "rewind"
+              ],
+              "description": "rewind = next at the end goes back to the first item (and previous at the start to the last)."
+            },
+            "stepBy": {
+              "type": "string",
+              "enum": [
+                "item",
+                "page"
+              ],
+              "description": "An arrow (or autoplay) moves one item or a full strip width."
+            },
+            "snap": {
+              "type": "string",
+              "enum": [
+                "start",
+                "center",
+                "none"
+              ],
+              "description": "Where items settle after a swipe; none = free scrolling."
+            },
+            "arrowSize": {
+              "type": "integer",
+              "minimum": 24,
+              "maximum": 64,
+              "description": "Arrow button size in px (24 to 64). Unset = theme (components.widgets.arrowSize) or 40."
+            },
+            "arrowPlacement": {
+              "type": "string",
+              "enum": [
+                "overlay",
+                "outside",
+                "below"
+              ],
+              "description": "overlay = over the strip edges, outside = beside the strip, below = centred under it. Unset = the block default (testimonials: below, others: overlay)."
+            },
+            "disabledArrows": {
+              "type": "string",
+              "enum": [
+                "dim",
+                "hide"
+              ],
+              "description": "An arrow with nowhere to go: dimmed, or hidden (its space is kept)."
+            },
+            "dotStyle": {
+              "type": "string",
+              "enum": [
+                "dot",
+                "dash",
+                "number"
+              ],
+              "description": "Dots look: round dots, short dashes, or item numbers."
+            },
+            "edgeFadeSize": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 120,
+              "description": "Edge fade width in px (8 to 120)."
+            },
+            "progressStyle": {
+              "type": "string",
+              "enum": [
+                "bar",
+                "fraction"
+              ],
+              "description": "Progress as a bar or a \"3 / 8\" counter."
             }
           },
           "additionalProperties": false
@@ -4761,7 +9642,17 @@ export const blockTypes = [
         "dots": false,
         "progress": false,
         "edgeFade": false,
-        "peek": 0
+        "peek": 0,
+        "autoplay": false,
+        "autoplaySeconds": 5,
+        "pauseOnHover": true,
+        "loop": "none",
+        "stepBy": "item",
+        "snap": "start",
+        "disabledArrows": "dim",
+        "dotStyle": "dot",
+        "edgeFadeSize": 32,
+        "progressStyle": "bar"
       }
     }
   },
@@ -5114,6 +10005,10 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "accordionFallbackText": {
+          "type": "string",
+          "maxLength": 80
+        },
         "heading": {
           "type": "string",
           "maxLength": 120
@@ -5211,6 +10106,96 @@ export const blockTypes = [
         "anchor": {
           "type": "boolean"
         },
+        "anchorLabel": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Short label in the jump menu. Unset = the heading."
+        },
+        "headingAlign": {
+          "type": "string",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "description": "Heading and subheading alignment."
+        },
+        "headerGap": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 48,
+          "description": "Space under the heading in px (0 to 48)."
+        },
+        "toggleIcon": {
+          "type": "string",
+          "enum": [
+            "chevron",
+            "plus",
+            "none"
+          ],
+          "description": "Accordion only: the open/close icon."
+        },
+        "togglePosition": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ],
+          "description": "Accordion only: which side the icon sits on."
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6,
+          "description": "Grid and masonry: items across (1 to 6). Unset = the layout default (grid-2: 2, grid-3: 2 then 3, masonry: 2). Per device via style.responsive."
+        },
+        "backgroundSize": {
+          "type": "string",
+          "enum": [
+            "cover",
+            "contain"
+          ],
+          "description": "How the background image fills the section."
+        },
+        "backgroundPosition": {
+          "type": "string",
+          "enum": [
+            "top-left",
+            "top",
+            "top-right",
+            "left",
+            "center",
+            "right",
+            "bottom-left",
+            "bottom",
+            "bottom-right"
+          ],
+          "description": "Which part of the background image stays in view."
+        },
+        "overlayColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Colour of the image darkening (overlay). Unset = black."
+        },
+        "showMoreStyle": {
+          "type": "string",
+          "enum": [
+            "link",
+            "button"
+          ],
+          "description": "Show-more only: a text link or a button."
+        },
+        "showMoreAlign": {
+          "type": "string",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "description": "Show-more only: where the control sits."
+        },
         "itemWidth": {
           "type": "string",
           "description": "Carousel item width in px (80px to 800px) or % (10% to 100%), like 260px or 80%. Default 80%."
@@ -5257,6 +10242,91 @@ export const blockTypes = [
               "minimum": 0,
               "maximum": 96,
               "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            },
+            "autoplay": {
+              "type": "boolean",
+              "description": "Advances on its own (never for visitors who prefer reduced motion)."
+            },
+            "autoplaySeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "Seconds between autoplay steps (1 to 30)."
+            },
+            "pauseOnHover": {
+              "type": "boolean",
+              "description": "Autoplay pauses while the pointer or keyboard focus is on the strip."
+            },
+            "loop": {
+              "type": "string",
+              "enum": [
+                "none",
+                "rewind"
+              ],
+              "description": "rewind = next at the end goes back to the first item (and previous at the start to the last)."
+            },
+            "stepBy": {
+              "type": "string",
+              "enum": [
+                "item",
+                "page"
+              ],
+              "description": "An arrow (or autoplay) moves one item or a full strip width."
+            },
+            "snap": {
+              "type": "string",
+              "enum": [
+                "start",
+                "center",
+                "none"
+              ],
+              "description": "Where items settle after a swipe; none = free scrolling."
+            },
+            "arrowSize": {
+              "type": "integer",
+              "minimum": 24,
+              "maximum": 64,
+              "description": "Arrow button size in px (24 to 64). Unset = theme (components.widgets.arrowSize) or 40."
+            },
+            "arrowPlacement": {
+              "type": "string",
+              "enum": [
+                "overlay",
+                "outside",
+                "below"
+              ],
+              "description": "overlay = over the strip edges, outside = beside the strip, below = centred under it. Unset = the block default (testimonials: below, others: overlay)."
+            },
+            "disabledArrows": {
+              "type": "string",
+              "enum": [
+                "dim",
+                "hide"
+              ],
+              "description": "An arrow with nowhere to go: dimmed, or hidden (its space is kept)."
+            },
+            "dotStyle": {
+              "type": "string",
+              "enum": [
+                "dot",
+                "dash",
+                "number"
+              ],
+              "description": "Dots look: round dots, short dashes, or item numbers."
+            },
+            "edgeFadeSize": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 120,
+              "description": "Edge fade width in px (8 to 120)."
+            },
+            "progressStyle": {
+              "type": "string",
+              "enum": [
+                "bar",
+                "fraction"
+              ],
+              "description": "Progress as a bar or a \"3 / 8\" counter."
             }
           },
           "additionalProperties": false
@@ -5607,13 +10677,31 @@ export const blockTypes = [
       "startOpen": false,
       "previewCount": 2,
       "anchor": false,
+      "headingAlign": "left",
+      "headerGap": 12,
+      "toggleIcon": "chevron",
+      "togglePosition": "right",
+      "backgroundSize": "cover",
+      "backgroundPosition": "center",
+      "showMoreStyle": "link",
+      "showMoreAlign": "center",
       "itemAspect": "auto",
       "navigation": {
         "arrows": "auto",
         "dots": false,
         "progress": false,
         "edgeFade": false,
-        "peek": 0
+        "peek": 0,
+        "autoplay": false,
+        "autoplaySeconds": 5,
+        "pauseOnHover": true,
+        "loop": "none",
+        "stepBy": "item",
+        "snap": "start",
+        "disabledArrows": "dim",
+        "dotStyle": "dot",
+        "edgeFadeSize": 32,
+        "progressStyle": "bar"
       }
     }
   },
@@ -5645,6 +10733,20 @@ export const blockTypes = [
                 "type": "integer",
                 "minimum": 1,
                 "maximum": 30
+              },
+              "icon": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2048
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                ],
+                "description": "Icon before the label."
               }
             },
             "required": [
@@ -5665,6 +10767,48 @@ export const blockTypes = [
         },
         "sticky": {
           "type": "boolean"
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "left",
+            "center",
+            "stretch"
+          ],
+          "description": "Tab bar alignment; stretch shares the width between the tabs."
+        },
+        "defaultTab": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7,
+          "description": "The tab that is open first (0 = the first tab)."
+        },
+        "syncHash": {
+          "type": "boolean",
+          "description": "Puts the open tab in the address (#tab-label) so a link can open it."
+        },
+        "panelTransition": {
+          "type": "string",
+          "enum": [
+            "none",
+            "fade"
+          ],
+          "description": "How a panel appears when switching (instant for reduced motion)."
+        },
+        "stickyBackground": {
+          "type": "string",
+          "enum": [
+            "blur",
+            "solid",
+            "none"
+          ],
+          "description": "Sticky bar background: frosted, solid page colour, or none."
+        },
+        "stickyOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120,
+          "description": "Sticky bar distance from the top in px (0 to 120), e.g. under a sticky announcement."
         }
       },
       "additionalProperties": false
@@ -5681,7 +10825,13 @@ export const blockTypes = [
         }
       ],
       "style": "pills",
-      "sticky": true
+      "sticky": true,
+      "align": "center",
+      "defaultTab": 0,
+      "syncHash": false,
+      "panelTransition": "none",
+      "stickyBackground": "blur",
+      "stickyOffset": 0
     }
   },
   {
@@ -5759,6 +10909,52 @@ export const blockTypes = [
         },
         "flip": {
           "type": "boolean"
+        },
+        "opacity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Opacity in % when no colour is set (0 to 100)."
+        },
+        "frequency": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Wave and zigzag: how many times the shape repeats (1 to 8)."
+        },
+        "marginY": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 96,
+          "description": "Space above and below in px (0 to 96)."
+        },
+        "ornament": {
+          "type": "string",
+          "enum": [
+            "none",
+            "icon",
+            "text"
+          ],
+          "description": "Something in the middle of the line."
+        },
+        "ornamentIcon": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          ],
+          "description": "ornament = icon: the icon."
+        },
+        "ornamentText": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "ornament = text: the label."
         }
       },
       "additionalProperties": false
@@ -5768,7 +10964,11 @@ export const blockTypes = [
       "thickness": 1,
       "height": 32,
       "width": 100,
-      "flip": false
+      "flip": false,
+      "opacity": 20,
+      "frequency": 1,
+      "marginY": 0,
+      "ornament": "none"
     }
   },
   {
@@ -5781,6 +10981,125 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "dismissRemember": {
+          "type": "string",
+          "enum": [
+            "forever",
+            "for",
+            "session",
+            "reload"
+          ],
+          "description": "After a visitor closes it: forever (in that browser), for a set time (dismissFor + dismissUnit), for this browsing session, or only until the page reloads."
+        },
+        "dismissFor": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "How long it stays closed when dismissRemember is \"for\", in dismissUnit."
+        },
+        "dismissUnit": {
+          "type": "string",
+          "enum": [
+            "minutes",
+            "hours",
+            "days",
+            "weeks"
+          ]
+        },
+        "dismissResetOnChange": {
+          "type": "boolean",
+          "description": "Changing the content brings it back for visitors who closed it."
+        },
+        "dismissResetKey": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Change this to show it again to everyone who closed it, without changing the content."
+        },
+        "closeOnLinkClick": {
+          "type": "boolean",
+          "description": "Clicking its link also closes it (remembered like a close)."
+        },
+        "closePosition": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ],
+          "description": "Which side the close button sits on."
+        },
+        "showDelaySeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600,
+          "description": "Seconds after the page opens before it appears."
+        },
+        "showAfterScrollPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Appears once the visitor has scrolled this far down the page (0 = straight away)."
+        },
+        "showTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "new",
+            "returning"
+          ],
+          "description": "Everyone, only first-time visitors, or only people who have visited before (counted per browser)."
+        },
+        "showFromVisit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "First appears on this visit number (a visit = a browsing session)."
+        },
+        "maxShows": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Stops appearing after this many page views for a visitor (0 = no limit)."
+        },
+        "startAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Hidden before this date and time."
+        },
+        "endAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Hidden after this date and time."
+        },
+        "showOn": {
+          "type": "string",
+          "enum": [
+            "all",
+            "mobile",
+            "desktop"
+          ],
+          "description": "Which screens show it."
+        },
+        "autoHideSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3600,
+          "description": "Hides itself after this many seconds on screen (0 = stays). Not remembered as a close."
+        },
+        "entrance": {
+          "type": "string",
+          "enum": [
+            "none",
+            "fade",
+            "slide"
+          ],
+          "description": "How it comes in when it appears."
+        },
+        "entranceMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000,
+          "description": "Entrance duration in ms (instant for visitors who prefer reduced motion)."
+        },
         "moreText": {
           "type": "string",
           "maxLength": 80
@@ -5833,6 +11152,21 @@ export const blockTypes = [
       "additionalProperties": false
     },
     "defaults": {
+      "dismissRemember": "forever",
+      "dismissFor": 7,
+      "dismissUnit": "days",
+      "dismissResetOnChange": true,
+      "closeOnLinkClick": false,
+      "closePosition": "right",
+      "showDelaySeconds": 0,
+      "showAfterScrollPercent": 0,
+      "showTo": "everyone",
+      "showFromVisit": 1,
+      "maxShows": 0,
+      "showOn": "all",
+      "autoHideSeconds": 0,
+      "entrance": "none",
+      "entranceMs": 250,
       "text": "New drop this Friday",
       "dismissible": true,
       "sticky": false
@@ -5881,6 +11215,64 @@ export const blockTypes = [
           "format": "color",
           "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
           "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+        },
+        "showAfterScrollPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Appears once the visitor has scrolled this far (0 = straight away)."
+        },
+        "hideNearBottom": {
+          "type": "boolean",
+          "description": "Hides near the end of the page (where the footer is)."
+        },
+        "backdrop": {
+          "type": "string",
+          "enum": [
+            "gradient",
+            "solid",
+            "blur",
+            "none"
+          ],
+          "description": "Behind the button: fading page colour, solid, frosted, or nothing."
+        },
+        "width": {
+          "type": "string",
+          "enum": [
+            "narrow",
+            "md",
+            "full"
+          ],
+          "description": "Button width: narrow (20rem), md (28rem) or the full screen."
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          ],
+          "description": "Icon before the label."
+        },
+        "openIn": {
+          "type": "string",
+          "enum": [
+            "new",
+            "same"
+          ],
+          "description": "Open the link in a new tab or this one."
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "bottom",
+            "top"
+          ]
         }
       },
       "required": [
@@ -5892,7 +11284,13 @@ export const blockTypes = [
     "defaults": {
       "label": "Book a call",
       "url": "https://example.com",
-      "showOn": "mobile"
+      "showOn": "mobile",
+      "showAfterScrollPercent": 0,
+      "hideNearBottom": false,
+      "backdrop": "gradient",
+      "width": "md",
+      "openIn": "new",
+      "position": "bottom"
     }
   },
   {
@@ -5959,6 +11357,61 @@ export const blockTypes = [
           "format": "color",
           "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
           "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 40,
+          "maximum": 80,
+          "description": "Button height (and width without a label) in px (40 to 80)."
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "rounded",
+            "square"
+          ]
+        },
+        "offsetX": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64,
+          "description": "Distance from the side in px (0 to 64)."
+        },
+        "offsetY": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 160,
+          "description": "Distance from the bottom in px (0 to 160)."
+        },
+        "textColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Icon and label colour. Unset = the page background colour."
+        },
+        "showAfterScrollPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Appears once the visitor has scrolled this far (0 = straight away)."
+        },
+        "openIn": {
+          "type": "string",
+          "enum": [
+            "new",
+            "same"
+          ],
+          "description": "Open the link in a new tab or this one."
+        },
+        "attention": {
+          "type": "string",
+          "enum": [
+            "none",
+            "pulse"
+          ],
+          "description": "A gentle pulse to draw the eye (off for reduced motion)."
         }
       },
       "required": [
@@ -5972,7 +11425,14 @@ export const blockTypes = [
       "label": "Contact me",
       "url": "https://example.com",
       "position": "right",
-      "showLabel": false
+      "showLabel": false,
+      "size": 56,
+      "shape": "circle",
+      "offsetX": 16,
+      "offsetY": 24,
+      "showAfterScrollPercent": 0,
+      "openIn": "new",
+      "attention": "none"
     }
   },
   {
@@ -6038,6 +11498,31 @@ export const blockTypes = [
           "type": "integer",
           "minimum": 0,
           "maximum": 64
+        },
+        "mediaAspect": {
+          "type": "string",
+          "enum": [
+            "4:5",
+            "1:1",
+            "3:4",
+            "9:16",
+            "16:9"
+          ],
+          "description": "Side media shape (width:height); the phone mockup keeps its own."
+        },
+        "mediaFit": {
+          "type": "string",
+          "enum": [
+            "cover",
+            "contain"
+          ],
+          "description": "cover crops to fill; contain shows all of it."
+        },
+        "stickyOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 160,
+          "description": "Side media distance from the top while scrolling, px (0 to 160)."
         }
       },
       "additionalProperties": false
@@ -6048,7 +11533,10 @@ export const blockTypes = [
       "mediaSide": "left",
       "maxWidth": 448,
       "sidePadding": 20,
-      "blockGap": 16
+      "blockGap": 16,
+      "mediaAspect": "4:5",
+      "mediaFit": "cover",
+      "stickyOffset": 56
     }
   },
   {
@@ -6481,6 +11969,38 @@ export const blockTypes = [
             "plain",
             "cards"
           ]
+        },
+        "numberFormat": {
+          "type": "string",
+          "enum": [
+            "full",
+            "compact"
+          ],
+          "description": "1,200,000 or 1.2M."
+        },
+        "decimals": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "0",
+            "1",
+            "2"
+          ],
+          "description": "Decimal places; auto matches each number as typed (compact: up to 1)."
+        },
+        "locale": {
+          "type": "string",
+          "maxLength": 35,
+          "description": "Number formatting language (en-US, de-DE…); unset = the page language."
+        },
+        "valueSize": {
+          "type": "string",
+          "enum": [
+            "md",
+            "lg",
+            "xl"
+          ],
+          "description": "Size of the numbers."
         }
       },
       "additionalProperties": false
@@ -6505,7 +12025,10 @@ export const blockTypes = [
       "columns": 3,
       "animate": true,
       "duration": 1600,
-      "style": "cards"
+      "style": "cards",
+      "numberFormat": "full",
+      "decimals": "auto",
+      "valueSize": "lg"
     }
   },
   {
@@ -6711,6 +12234,16 @@ export const blockTypes = [
               "source": {
                 "type": "string",
                 "maxLength": 80
+              },
+              "role": {
+                "type": "string",
+                "maxLength": 80,
+                "description": "Job title or who they are, under the name."
+              },
+              "url": {
+                "type": "string",
+                "maxLength": 2048,
+                "description": "Links the source to the original review or post."
               },
               "accent": {
                 "type": "string",
@@ -7103,9 +12636,131 @@ export const blockTypes = [
               "minimum": 0,
               "maximum": 96,
               "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            },
+            "autoplay": {
+              "type": "boolean",
+              "description": "Advances on its own (never for visitors who prefer reduced motion)."
+            },
+            "autoplaySeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "Seconds between autoplay steps (1 to 30)."
+            },
+            "pauseOnHover": {
+              "type": "boolean",
+              "description": "Autoplay pauses while the pointer or keyboard focus is on the strip."
+            },
+            "loop": {
+              "type": "string",
+              "enum": [
+                "none",
+                "rewind"
+              ],
+              "description": "rewind = next at the end goes back to the first item (and previous at the start to the last)."
+            },
+            "stepBy": {
+              "type": "string",
+              "enum": [
+                "item",
+                "page"
+              ],
+              "description": "An arrow (or autoplay) moves one item or a full strip width."
+            },
+            "snap": {
+              "type": "string",
+              "enum": [
+                "start",
+                "center",
+                "none"
+              ],
+              "description": "Where items settle after a swipe; none = free scrolling."
+            },
+            "arrowSize": {
+              "type": "integer",
+              "minimum": 24,
+              "maximum": 64,
+              "description": "Arrow button size in px (24 to 64). Unset = theme (components.widgets.arrowSize) or 40."
+            },
+            "arrowPlacement": {
+              "type": "string",
+              "enum": [
+                "overlay",
+                "outside",
+                "below"
+              ],
+              "description": "overlay = over the strip edges, outside = beside the strip, below = centred under it. Unset = the block default (testimonials: below, others: overlay)."
+            },
+            "disabledArrows": {
+              "type": "string",
+              "enum": [
+                "dim",
+                "hide"
+              ],
+              "description": "An arrow with nowhere to go: dimmed, or hidden (its space is kept)."
+            },
+            "dotStyle": {
+              "type": "string",
+              "enum": [
+                "dot",
+                "dash",
+                "number"
+              ],
+              "description": "Dots look: round dots, short dashes, or item numbers."
+            },
+            "edgeFadeSize": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 120,
+              "description": "Edge fade width in px (8 to 120)."
+            },
+            "progressStyle": {
+              "type": "string",
+              "enum": [
+                "bar",
+                "fraction"
+              ],
+              "description": "Progress as a bar or a \"3 / 8\" counter."
             }
           },
           "additionalProperties": false
+        },
+        "quoteMarks": {
+          "type": "string",
+          "enum": [
+            "curly",
+            "big-glyph",
+            "none"
+          ]
+        },
+        "quoteSize": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "showStars": {
+          "type": "boolean"
+        },
+        "avatarSize": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "marqueeSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120,
+          "description": "Seconds for one marquee loop (0 = by the number of quotes)."
+        },
+        "pauseOnHover": {
+          "type": "boolean",
+          "description": "Pointer or focus pauses the marquee and the autoplay."
         }
       },
       "additionalProperties": false
@@ -7126,8 +12781,24 @@ export const blockTypes = [
         "dots": false,
         "progress": false,
         "edgeFade": false,
-        "peek": 0
-      }
+        "peek": 0,
+        "autoplay": false,
+        "autoplaySeconds": 5,
+        "pauseOnHover": true,
+        "loop": "none",
+        "stepBy": "item",
+        "snap": "start",
+        "disabledArrows": "dim",
+        "dotStyle": "dot",
+        "edgeFadeSize": 32,
+        "progressStyle": "bar"
+      },
+      "quoteMarks": "curly",
+      "quoteSize": "sm",
+      "showStars": true,
+      "avatarSize": "md",
+      "marqueeSeconds": 0,
+      "pauseOnHover": true
     }
   },
   {
@@ -7584,6 +13255,91 @@ export const blockTypes = [
               "minimum": 0,
               "maximum": 96,
               "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            },
+            "autoplay": {
+              "type": "boolean",
+              "description": "Advances on its own (never for visitors who prefer reduced motion)."
+            },
+            "autoplaySeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "Seconds between autoplay steps (1 to 30)."
+            },
+            "pauseOnHover": {
+              "type": "boolean",
+              "description": "Autoplay pauses while the pointer or keyboard focus is on the strip."
+            },
+            "loop": {
+              "type": "string",
+              "enum": [
+                "none",
+                "rewind"
+              ],
+              "description": "rewind = next at the end goes back to the first item (and previous at the start to the last)."
+            },
+            "stepBy": {
+              "type": "string",
+              "enum": [
+                "item",
+                "page"
+              ],
+              "description": "An arrow (or autoplay) moves one item or a full strip width."
+            },
+            "snap": {
+              "type": "string",
+              "enum": [
+                "start",
+                "center",
+                "none"
+              ],
+              "description": "Where items settle after a swipe; none = free scrolling."
+            },
+            "arrowSize": {
+              "type": "integer",
+              "minimum": 24,
+              "maximum": 64,
+              "description": "Arrow button size in px (24 to 64). Unset = theme (components.widgets.arrowSize) or 40."
+            },
+            "arrowPlacement": {
+              "type": "string",
+              "enum": [
+                "overlay",
+                "outside",
+                "below"
+              ],
+              "description": "overlay = over the strip edges, outside = beside the strip, below = centred under it. Unset = the block default (testimonials: below, others: overlay)."
+            },
+            "disabledArrows": {
+              "type": "string",
+              "enum": [
+                "dim",
+                "hide"
+              ],
+              "description": "An arrow with nowhere to go: dimmed, or hidden (its space is kept)."
+            },
+            "dotStyle": {
+              "type": "string",
+              "enum": [
+                "dot",
+                "dash",
+                "number"
+              ],
+              "description": "Dots look: round dots, short dashes, or item numbers."
+            },
+            "edgeFadeSize": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 120,
+              "description": "Edge fade width in px (8 to 120)."
+            },
+            "progressStyle": {
+              "type": "string",
+              "enum": [
+                "bar",
+                "fraction"
+              ],
+              "description": "Progress as a bar or a \"3 / 8\" counter."
             }
           },
           "additionalProperties": false
@@ -7660,7 +13416,17 @@ export const blockTypes = [
         "dots": false,
         "progress": false,
         "edgeFade": false,
-        "peek": 0
+        "peek": 0,
+        "autoplay": false,
+        "autoplaySeconds": 5,
+        "pauseOnHover": true,
+        "loop": "none",
+        "stepBy": "item",
+        "snap": "start",
+        "disabledArrows": "dim",
+        "dotStyle": "dot",
+        "edgeFadeSize": 32,
+        "progressStyle": "bar"
       },
       "style": "cards",
       "alignment": "left",
@@ -7680,6 +13446,22 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "monthlyText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "yearlyText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "billingPeriodLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "notIncludedText": {
+          "type": "string",
+          "maxLength": 80
+        },
         "title": {
           "type": "string",
           "maxLength": 120
@@ -7725,6 +13507,16 @@ export const blockTypes = [
               "badge": {
                 "type": "string",
                 "maxLength": 24
+              },
+              "priceAlt": {
+                "type": "string",
+                "maxLength": 20,
+                "description": "Price on the other billing period (billingToggle), e.g. $190."
+              },
+              "periodAlt": {
+                "type": "string",
+                "maxLength": 20,
+                "description": "Period text for priceAlt, e.g. /year."
               },
               "accent": {
                 "type": "string",
@@ -8077,6 +13869,42 @@ export const blockTypes = [
             "columns",
             "stack"
           ]
+        },
+        "highlightStyle": {
+          "type": "string",
+          "enum": [
+            "ring",
+            "scale",
+            "filled",
+            "shadow"
+          ],
+          "description": "How a highlighted plan stands out."
+        },
+        "badgePosition": {
+          "type": "string",
+          "enum": [
+            "top-right",
+            "top-center",
+            "inline"
+          ],
+          "description": "Plan badge on the top edge (right or centre) or inline after the name."
+        },
+        "featureIcon": {
+          "type": "string",
+          "enum": [
+            "check",
+            "dot",
+            "none"
+          ],
+          "description": "Bullet before each feature."
+        },
+        "billingToggle": {
+          "type": "boolean",
+          "description": "Monthly/yearly switch; plans show priceAlt/periodAlt on the second option."
+        },
+        "markExcluded": {
+          "type": "boolean",
+          "description": "A feature line starting with - is shown as not included (struck, with a cross)."
         }
       },
       "additionalProperties": false
@@ -8103,7 +13931,12 @@ export const blockTypes = [
           "badge": "Popular"
         }
       ],
-      "layout": "columns"
+      "layout": "columns",
+      "highlightStyle": "ring",
+      "badgePosition": "top-right",
+      "featureIcon": "check",
+      "billingToggle": false,
+      "markExcluded": false
     }
   },
   {
@@ -8135,12 +13968,83 @@ export const blockTypes = [
         "showSeconds": {
           "type": "boolean"
         },
+        "showDays": {
+          "type": "boolean",
+          "description": "Off folds days into hours."
+        },
+        "showHours": {
+          "type": "boolean",
+          "description": "Off folds hours into minutes."
+        },
+        "showMinutes": {
+          "type": "boolean"
+        },
+        "labelStyle": {
+          "type": "string",
+          "enum": [
+            "below",
+            "short",
+            "none"
+          ],
+          "description": "Unit names under the numbers, short after them (\"3d 4h\"), or none."
+        },
+        "padDigits": {
+          "type": "boolean",
+          "description": "Two digits (05) rather than one (5)."
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "date",
+            "evergreen",
+            "daily"
+          ],
+          "description": "To the target date, a per-visitor timer from their first visit, or to a time every day."
+        },
+        "evergreenMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 43200,
+          "description": "Evergreen: minutes from a visitor’s first view."
+        },
+        "dailyTime": {
+          "type": "string",
+          "description": "Daily: the time it counts to, 24-hour."
+        },
+        "timezone": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Daily: IANA timezone (Europe/London); unset = the visitor’s."
+        },
         "whenDone": {
           "type": "string",
           "enum": [
             "hide",
-            "message"
+            "message",
+            "redirect",
+            "count-up"
           ]
+        },
+        "doneUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "whenDone \"redirect\": where to send the visitor."
         },
         "doneMessage": {
           "type": "string",
@@ -8164,6 +14068,16 @@ export const blockTypes = [
       "target": "2030-01-01T00:00:00.000Z",
       "style": "flip",
       "showSeconds": true,
+      "showDays": true,
+      "showHours": true,
+      "showMinutes": true,
+      "labelStyle": "below",
+      "padDigits": true,
+      "size": "md",
+      "align": "center",
+      "mode": "date",
+      "evergreenMinutes": 60,
+      "dailyTime": "18:00",
       "whenDone": "message",
       "doneMessage": "It’s live!"
     }
@@ -8254,6 +14168,14 @@ export const blockTypes = [
           "maxLength": 80
         },
         "closeLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "previousLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "nextLabel": {
           "type": "string",
           "maxLength": 80
         },
@@ -8447,6 +14369,37 @@ export const blockTypes = [
           "type": "boolean",
           "description": "A duration chip on each card."
         },
+        "durationPosition": {
+          "type": "string",
+          "enum": [
+            "top-left",
+            "top-right",
+            "bottom-left",
+            "bottom-right"
+          ],
+          "description": "Corner for the duration chip."
+        },
+        "inViewThreshold": {
+          "type": "integer",
+          "minimum": 25,
+          "maximum": 100,
+          "description": "inView: how much of a card must be visible before it plays, % (25 to 100)."
+        },
+        "onePlaying": {
+          "type": "boolean",
+          "description": "Only one reel plays at a time; starting one pauses the others."
+        },
+        "lightboxNavigation": {
+          "type": "boolean",
+          "description": "Opened large: previous/next between the videos."
+        },
+        "lightboxBackground": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Background behind a video opened large. Unset = black."
+        },
         "captionStyle": {
           "type": "object",
           "properties": {
@@ -8502,6 +14455,91 @@ export const blockTypes = [
               "minimum": 0,
               "maximum": 96,
               "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            },
+            "autoplay": {
+              "type": "boolean",
+              "description": "Advances on its own (never for visitors who prefer reduced motion)."
+            },
+            "autoplaySeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "Seconds between autoplay steps (1 to 30)."
+            },
+            "pauseOnHover": {
+              "type": "boolean",
+              "description": "Autoplay pauses while the pointer or keyboard focus is on the strip."
+            },
+            "loop": {
+              "type": "string",
+              "enum": [
+                "none",
+                "rewind"
+              ],
+              "description": "rewind = next at the end goes back to the first item (and previous at the start to the last)."
+            },
+            "stepBy": {
+              "type": "string",
+              "enum": [
+                "item",
+                "page"
+              ],
+              "description": "An arrow (or autoplay) moves one item or a full strip width."
+            },
+            "snap": {
+              "type": "string",
+              "enum": [
+                "start",
+                "center",
+                "none"
+              ],
+              "description": "Where items settle after a swipe; none = free scrolling."
+            },
+            "arrowSize": {
+              "type": "integer",
+              "minimum": 24,
+              "maximum": 64,
+              "description": "Arrow button size in px (24 to 64). Unset = theme (components.widgets.arrowSize) or 40."
+            },
+            "arrowPlacement": {
+              "type": "string",
+              "enum": [
+                "overlay",
+                "outside",
+                "below"
+              ],
+              "description": "overlay = over the strip edges, outside = beside the strip, below = centred under it. Unset = the block default (testimonials: below, others: overlay)."
+            },
+            "disabledArrows": {
+              "type": "string",
+              "enum": [
+                "dim",
+                "hide"
+              ],
+              "description": "An arrow with nowhere to go: dimmed, or hidden (its space is kept)."
+            },
+            "dotStyle": {
+              "type": "string",
+              "enum": [
+                "dot",
+                "dash",
+                "number"
+              ],
+              "description": "Dots look: round dots, short dashes, or item numbers."
+            },
+            "edgeFadeSize": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 120,
+              "description": "Edge fade width in px (8 to 120)."
+            },
+            "progressStyle": {
+              "type": "string",
+              "enum": [
+                "bar",
+                "fraction"
+              ],
+              "description": "Progress as a bar or a \"3 / 8\" counter."
             }
           },
           "additionalProperties": false
@@ -8517,6 +14555,10 @@ export const blockTypes = [
       "clickAction": "auto",
       "aspectRatio": "9:16",
       "showDuration": false,
+      "durationPosition": "bottom-right",
+      "inViewThreshold": 75,
+      "onePlaying": false,
+      "lightboxNavigation": true,
       "captionStyle": {
         "position": "below"
       },
@@ -8525,7 +14567,17 @@ export const blockTypes = [
         "dots": false,
         "progress": false,
         "edgeFade": false,
-        "peek": 0
+        "peek": 0,
+        "autoplay": false,
+        "autoplaySeconds": 5,
+        "pauseOnHover": true,
+        "loop": "none",
+        "stepBy": "item",
+        "snap": "start",
+        "disabledArrows": "dim",
+        "dotStyle": "dot",
+        "edgeFadeSize": 32,
+        "progressStyle": "bar"
       }
     }
   },
@@ -8745,6 +14797,26 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "requiredText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "stepOfText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "anotherText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "closedText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "ratingLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
         "title": {
           "type": "string",
           "maxLength": 120
@@ -8773,7 +14845,14 @@ export const blockTypes = [
                   "textarea",
                   "select",
                   "checkbox",
-                  "date"
+                  "date",
+                  "radio",
+                  "multiselect",
+                  "rating",
+                  "time",
+                  "url",
+                  "hidden",
+                  "consent"
                 ]
               },
               "required": {
@@ -8786,6 +14865,68 @@ export const blockTypes = [
               "placeholder": {
                 "type": "string",
                 "maxLength": 80
+              },
+              "helpText": {
+                "type": "string",
+                "maxLength": 160,
+                "description": "A line under the field."
+              },
+              "errorMessage": {
+                "type": "string",
+                "maxLength": 120,
+                "description": "Shown when the answer is missing or invalid, instead of the browser’s wording."
+              },
+              "minLength": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5000
+              },
+              "maxLength": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5000,
+                "description": "Default 500 (5000 for paragraphs)."
+              },
+              "min": {
+                "type": "number",
+                "description": "Number and rating: lowest allowed (rating: 1)."
+              },
+              "max": {
+                "type": "number",
+                "description": "Number and rating: highest allowed (rating: 5, at most 10)."
+              },
+              "rows": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 12,
+                "description": "Paragraph height in lines."
+              },
+              "width": {
+                "type": "string",
+                "enum": [
+                  "full",
+                  "half"
+                ],
+                "description": "Half sits beside the next half-width field when the form has two columns."
+              },
+              "defaultValue": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Pre-filled answer (the value of a hidden field)."
+              },
+              "fromQuery": {
+                "type": "string",
+                "description": "Pre-fill from this URL query parameter (e.g. utm_source)."
+              },
+              "showIfField": {
+                "type": "string",
+                "maxLength": 80,
+                "description": "Only asked when the field with this label…"
+              },
+              "showIfEquals": {
+                "type": "string",
+                "maxLength": 80,
+                "description": "…has this answer (checkboxes: \"true\"/\"false\"; multiselect: any chosen)."
               }
             },
             "required": [
@@ -8815,6 +14956,102 @@ export const blockTypes = [
           "type": "integer",
           "minimum": 0,
           "maximum": 15
+        },
+        "validationStyle": {
+          "type": "string",
+          "enum": [
+            "native",
+            "inline"
+          ],
+          "description": "Browser tooltips, or messages under each field."
+        },
+        "requiredMarker": {
+          "type": "string",
+          "enum": [
+            "asterisk",
+            "text",
+            "none"
+          ]
+        },
+        "onSuccess": {
+          "type": "string",
+          "enum": [
+            "message",
+            "redirect",
+            "reset"
+          ],
+          "description": "Show the thank-you, go to successRedirectUrl, or clear the form for another entry."
+        },
+        "successRedirectUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Where onSuccess \"redirect\" sends the visitor (a thank-you page, a lead magnet)."
+        },
+        "successCtaLabel": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "A button under the thank-you message."
+        },
+        "successCtaUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Where that button goes."
+        },
+        "allowAnother": {
+          "type": "boolean",
+          "description": "A \"send another\" button under the thank-you."
+        },
+        "submitWidth": {
+          "type": "string",
+          "enum": [
+            "full",
+            "auto"
+          ]
+        },
+        "submitAlign": {
+          "type": "string",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "description": "Where an auto-width button sits."
+        },
+        "closesAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Stops accepting answers at this date and time (the message is the closedText visitor text)."
+        },
+        "container": {
+          "type": "string",
+          "enum": [
+            "card",
+            "plain"
+          ]
+        },
+        "labelPosition": {
+          "type": "string",
+          "enum": [
+            "above",
+            "placeholder-only",
+            "left"
+          ]
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "progressStyle": {
+          "type": "string",
+          "enum": [
+            "steps",
+            "bar",
+            "dots",
+            "fraction",
+            "none"
+          ],
+          "description": "Multi-step progress indicator."
         }
       },
       "additionalProperties": false
@@ -8824,23 +15061,39 @@ export const blockTypes = [
         {
           "label": "Name",
           "type": "text",
-          "required": true
+          "required": true,
+          "rows": 4,
+          "width": "full"
         },
         {
           "label": "Email",
           "type": "email",
-          "required": true
+          "required": true,
+          "rows": 4,
+          "width": "full"
         },
         {
           "label": "Message",
           "type": "textarea",
-          "required": false
+          "required": false,
+          "rows": 4,
+          "width": "full"
         }
       ],
       "submitLabel": "Send",
       "successMessage": "Thanks, I’ll be in touch.",
       "storeSubmissions": true,
-      "perStep": 0
+      "perStep": 0,
+      "validationStyle": "native",
+      "requiredMarker": "asterisk",
+      "onSuccess": "message",
+      "allowAnother": false,
+      "submitWidth": "full",
+      "submitAlign": "left",
+      "container": "card",
+      "labelPosition": "above",
+      "columns": 1,
+      "progressStyle": "steps"
     }
   },
   {
@@ -9020,6 +15273,20 @@ export const blockTypes = [
                     "maxLength": 64
                   }
                 ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "done",
+                  "current",
+                  "upcoming"
+                ],
+                "description": "Roadmap progress: done is filled, current is ringed, upcoming is faded."
+              },
+              "url": {
+                "type": "string",
+                "maxLength": 2048,
+                "description": "Makes the step a link."
               },
               "accent": {
                 "type": "string",
@@ -9387,6 +15654,31 @@ export const blockTypes = [
             "timeline",
             "stepper"
           ]
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "left",
+            "alternate"
+          ],
+          "description": "Line on the left, or centred with steps alternating sides (wide screens)."
+        },
+        "lineStyle": {
+          "type": "string",
+          "enum": [
+            "solid",
+            "dashed",
+            "dotted",
+            "none"
+          ]
+        },
+        "markerSize": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ]
         }
       },
       "additionalProperties": false
@@ -9401,7 +15693,10 @@ export const blockTypes = [
         }
       ],
       "iconTint": "original",
-      "style": "timeline"
+      "style": "timeline",
+      "layout": "left",
+      "lineStyle": "solid",
+      "markerSize": "sm"
     }
   },
   {
@@ -9458,13 +15753,48 @@ export const blockTypes = [
             "left",
             "right"
           ]
+        },
+        "showAfterScreens": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 5,
+          "description": "Appears after scrolling this many screen heights (0.5 to 5)."
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          ]
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 32,
+          "maximum": 64,
+          "description": "Button size in px (32 to 64)."
+        },
+        "offsetY": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 160,
+          "description": "Distance from the bottom in px (0 to 160)."
         }
       },
       "additionalProperties": false
     },
     "defaults": {
       "label": "Back to top",
-      "position": "right"
+      "position": "right",
+      "showAfterScreens": 1,
+      "icon": "↑",
+      "size": 44,
+      "offsetY": 16
     }
   },
   {
@@ -9477,6 +15807,125 @@ export const blockTypes = [
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "dismissRemember": {
+          "type": "string",
+          "enum": [
+            "forever",
+            "for",
+            "session",
+            "reload"
+          ],
+          "description": "After a visitor closes it: forever (in that browser), for a set time (dismissFor + dismissUnit), for this browsing session, or only until the page reloads."
+        },
+        "dismissFor": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "How long it stays closed when dismissRemember is \"for\", in dismissUnit."
+        },
+        "dismissUnit": {
+          "type": "string",
+          "enum": [
+            "minutes",
+            "hours",
+            "days",
+            "weeks"
+          ]
+        },
+        "dismissResetOnChange": {
+          "type": "boolean",
+          "description": "Changing the content brings it back for visitors who closed it."
+        },
+        "dismissResetKey": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Change this to show it again to everyone who closed it, without changing the content."
+        },
+        "closeOnLinkClick": {
+          "type": "boolean",
+          "description": "Clicking its link also closes it (remembered like a close)."
+        },
+        "closePosition": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ],
+          "description": "Which side the close button sits on."
+        },
+        "showDelaySeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600,
+          "description": "Seconds after the page opens before it appears."
+        },
+        "showAfterScrollPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Appears once the visitor has scrolled this far down the page (0 = straight away)."
+        },
+        "showTo": {
+          "type": "string",
+          "enum": [
+            "everyone",
+            "new",
+            "returning"
+          ],
+          "description": "Everyone, only first-time visitors, or only people who have visited before (counted per browser)."
+        },
+        "showFromVisit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "First appears on this visit number (a visit = a browsing session)."
+        },
+        "maxShows": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Stops appearing after this many page views for a visitor (0 = no limit)."
+        },
+        "startAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Hidden before this date and time."
+        },
+        "endAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Hidden after this date and time."
+        },
+        "showOn": {
+          "type": "string",
+          "enum": [
+            "all",
+            "mobile",
+            "desktop"
+          ],
+          "description": "Which screens show it."
+        },
+        "autoHideSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3600,
+          "description": "Hides itself after this many seconds on screen (0 = stays). Not remembered as a close."
+        },
+        "entrance": {
+          "type": "string",
+          "enum": [
+            "none",
+            "fade",
+            "slide"
+          ],
+          "description": "How it comes in when it appears."
+        },
+        "entranceMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000,
+          "description": "Entrance duration in ms (instant for visitors who prefer reduced motion)."
+        },
         "regionLabel": {
           "type": "string",
           "maxLength": 80
@@ -9509,14 +15958,63 @@ export const blockTypes = [
         },
         "mobileOnly": {
           "type": "boolean"
+        },
+        "iosUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Link for iPhone/iPad visitors; others get url."
+        },
+        "androidUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Link for Android visitors; others get url."
+        },
+        "placement": {
+          "type": "string",
+          "enum": [
+            "inline",
+            "top",
+            "bottom"
+          ],
+          "description": "In the page flow, or pinned to the top/bottom of the screen."
+        },
+        "backgroundColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
+        },
+        "textColor": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
         }
       },
       "additionalProperties": false
     },
     "defaults": {
+      "dismissRemember": "forever",
+      "dismissFor": 7,
+      "dismissUnit": "days",
+      "dismissResetOnChange": true,
+      "closeOnLinkClick": false,
+      "closePosition": "right",
+      "showDelaySeconds": 0,
+      "showAfterScrollPercent": 0,
+      "showTo": "everyone",
+      "showFromVisit": 1,
+      "maxShows": 0,
+      "showOn": "all",
+      "autoHideSeconds": 0,
+      "entrance": "none",
+      "entranceMs": 250,
       "appName": "Our app",
       "buttonText": "Open",
-      "mobileOnly": true
+      "mobileOnly": true,
+      "placement": "inline"
     }
   },
   {
@@ -9549,6 +16047,14 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "mailShareText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "shareOnLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
         "buttonText": {
           "type": "string",
           "minLength": 1,
@@ -9556,13 +16062,60 @@ export const blockTypes = [
         },
         "showQr": {
           "type": "boolean"
+        },
+        "shareUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "The link shared. Unset = this page."
+        },
+        "shareText": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Text sent along with the link."
+        },
+        "qrForeground": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "QR code colour as #rrggbb. Unset = black."
+        },
+        "qrBackground": {
+          "type": "string",
+          "maxLength": 120,
+          "format": "color",
+          "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+          "description": "QR code background as #rrggbb. Unset = white."
+        },
+        "networks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "whatsapp",
+              "x",
+              "facebook",
+              "linkedin",
+              "telegram",
+              "email"
+            ]
+          },
+          "description": "One-tap share buttons."
+        },
+        "copiedResetSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Seconds before \"Copied\" turns back to \"Copy link\" (0 = stays)."
         }
       },
       "additionalProperties": false
     },
     "defaults": {
       "buttonText": "Share this page",
-      "showQr": true
+      "showQr": true,
+      "networks": [],
+      "copiedResetSeconds": 2
     }
   },
   {
@@ -9588,6 +16141,10 @@ export const blockTypes = [
           "maxLength": 80
         },
         "addressLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "qrAlt": {
           "type": "string",
           "maxLength": 80
         },
@@ -9628,13 +16185,68 @@ export const blockTypes = [
           "type": "string",
           "minLength": 1,
           "maxLength": 40
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "centered",
+            "horizontal"
+          ],
+          "description": "Photo above the name, or beside it."
+        },
+        "photoShape": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "rounded",
+            "square",
+            "squircle",
+            "hexagon",
+            "blob"
+          ]
+        },
+        "showQr": {
+          "type": "boolean",
+          "description": "A QR code of the contact, for scanning from another phone."
+        },
+        "extraFields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "url": {
+                "type": "string",
+                "maxLength": 2048
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "description": "More rows under the built-in ones."
         }
       },
       "additionalProperties": false
     },
     "defaults": {
       "name": "Your name",
-      "buttonText": "Save contact"
+      "buttonText": "Save contact",
+      "layout": "centered",
+      "photoShape": "circle",
+      "showQr": false,
+      "extraFields": []
     }
   }
 ] as const;

@@ -1,5 +1,9 @@
 # Changelog: @linkyhub/sdk
 
+## 0.9.0 (unreleased)
+
+- Schemas regenerated from current app source: 152 new block and theme settings (config-depth pass).
+
 ## 0.8.2 (2026-12-12)
 
 - Schemas regenerated: `effects.controls` (apply effects to built-in controls such as carousel arrows).

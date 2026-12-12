@@ -79,6 +79,24 @@ export const pageSchemas: Record<string, unknown> = {
             "maximum": 22,
             "description": "Number in px, 12 to 22."
           },
+          "headingSize": {
+            "type": "integer",
+            "minimum": 14,
+            "maximum": 64,
+            "description": "Block titles and section headings (h2, h3). Absent = each one's built-in size."
+          },
+          "bioSize": {
+            "type": "integer",
+            "minimum": 11,
+            "maximum": 24,
+            "description": "Number in px, 11 to 24."
+          },
+          "captionSize": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 18,
+            "description": "Image and media captions."
+          },
           "headingWeight": {
             "type": "string",
             "enum": [
@@ -89,6 +107,70 @@ export const pageSchemas: Record<string, unknown> = {
               "800",
               "900"
             ]
+          },
+          "bodyWeight": {
+            "type": "string",
+            "enum": [
+              "300",
+              "400",
+              "500",
+              "600",
+              "700",
+              "800",
+              "900"
+            ]
+          },
+          "nameWeight": {
+            "type": "string",
+            "enum": [
+              "300",
+              "400",
+              "500",
+              "600",
+              "700",
+              "800",
+              "900"
+            ]
+          },
+          "buttonWeight": {
+            "type": "string",
+            "enum": [
+              "300",
+              "400",
+              "500",
+              "600",
+              "700",
+              "800",
+              "900"
+            ],
+            "description": "Link buttons."
+          },
+          "nameCase": {
+            "type": "string",
+            "enum": [
+              "none",
+              "uppercase",
+              "lowercase",
+              "capitalize"
+            ]
+          },
+          "headingCase": {
+            "type": "string",
+            "enum": [
+              "none",
+              "uppercase",
+              "lowercase",
+              "capitalize"
+            ]
+          },
+          "textWrap": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "balance",
+              "pretty"
+            ],
+            "description": "balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent = auto."
           },
           "lineHeight": {
             "type": "number",
@@ -120,6 +202,20 @@ export const pageSchemas: Record<string, unknown> = {
                   "type": "string",
                   "format": "uri",
                   "maxLength": 2048
+                },
+                "weight": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 900,
+                  "description": "The weight this file is (100 to 900). Upload several files with the same family for regular, bold… Absent = 400."
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "normal",
+                    "italic"
+                  ],
+                  "description": "Absent = normal."
                 }
               },
               "required": [
@@ -127,7 +223,8 @@ export const pageSchemas: Record<string, unknown> = {
                 "url"
               ],
               "additionalProperties": false
-            }
+            },
+            "description": "Uploaded fonts; several files may share a family (one per weight/style)."
           }
         },
         "additionalProperties": false
@@ -200,12 +297,114 @@ export const pageSchemas: Record<string, unknown> = {
             "description": "none turns every effect off; visitors who prefer reduced motion always get none."
           },
           "reveal": {
-            "type": "boolean",
-            "description": "Blocks fade in as they scroll into view."
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "fade",
+                      "up",
+                      "down",
+                      "left",
+                      "right",
+                      "zoom",
+                      "blur"
+                    ],
+                    "description": "How blocks enter: fade, slide from a side (up = rises into place), zoom or blur."
+                  },
+                  "distancePx": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 120,
+                    "description": "Slide distance in px, 0 to 120. Default by level: 10 (subtle), 28 (full)."
+                  },
+                  "durationMs": {
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 2000,
+                    "description": "In ms, 100 to 2000. Default by level: 380 (subtle), 650 (full)."
+                  },
+                  "easing": {
+                    "type": "string",
+                    "enum": [
+                      "ease",
+                      "ease-in",
+                      "ease-out",
+                      "ease-in-out",
+                      "linear"
+                    ]
+                  },
+                  "staggerMs": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 500,
+                    "description": "Delay between blocks that enter together, ms."
+                  },
+                  "thresholdPct": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 50,
+                    "description": "How far (% of the screen height) a block must be inside the view before it enters."
+                  },
+                  "once": {
+                    "type": "boolean",
+                    "description": "false: blocks hide again when scrolled out and re-enter."
+                  }
+                },
+                "additionalProperties": false
+              }
+            ],
+            "description": "Blocks fade in as they scroll into view: true, or { style, distancePx, durationMs, easing, staggerMs, thresholdPct, once }."
           },
           "progressBar": {
             "type": "boolean",
             "description": "A thin bar at the top that fills as the visitor scrolls."
+          },
+          "progress": {
+            "type": "object",
+            "properties": {
+              "position": {
+                "type": "string",
+                "enum": [
+                  "top",
+                  "bottom"
+                ]
+              },
+              "thickness": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12,
+                "description": "Bar height in px, 1 to 12."
+              },
+              "color": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "Default: the theme accent."
+              },
+              "gradientTo": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "Second colour: the bar is a gradient from color to this."
+              },
+              "track": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "Colour behind the bar (the unfilled part). Default: none."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Progress bar look: position, thickness, colours."
           },
           "intro": {
             "type": "string",
@@ -252,6 +451,68 @@ export const pageSchemas: Record<string, unknown> = {
             ],
             "description": "session: once per visit; always: on every page load."
           },
+          "introStyle": {
+            "type": "object",
+            "properties": {
+              "background": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "Default: the page background."
+              },
+              "logoSize": {
+                "type": "integer",
+                "minimum": 48,
+                "maximum": 240,
+                "description": "px, 48 to 240"
+              },
+              "logoShape": {
+                "type": "string",
+                "enum": [
+                  "circle",
+                  "rounded",
+                  "square"
+                ]
+              },
+              "nameSize": {
+                "type": "integer",
+                "minimum": 18,
+                "maximum": 96,
+                "description": "px, 18 to 96"
+              },
+              "entrance": {
+                "type": "string",
+                "enum": [
+                  "zoom",
+                  "fade",
+                  "up",
+                  "blur"
+                ]
+              },
+              "exit": {
+                "type": "string",
+                "enum": [
+                  "fade",
+                  "slide-up",
+                  "zoom-out"
+                ]
+              },
+              "exitMs": {
+                "type": "integer",
+                "minimum": 150,
+                "maximum": 1500,
+                "description": "ms, 150 to 1500"
+              },
+              "tagline": {
+                "type": "string",
+                "maxLength": 80,
+                "description": "A line under the logo or name."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Intro look: background, logo size/shape, name size, entrance, exit, tagline."
+          },
           "cursor": {
             "type": "string",
             "enum": [
@@ -267,9 +528,87 @@ export const pageSchemas: Record<string, unknown> = {
             "type": "string",
             "maxLength": 16
           },
+          "cursorStyle": {
+            "type": "object",
+            "properties": {
+              "size": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 200,
+                "description": "In px. Default per cursor: dot 10, ring 32, glow 160, emoji 24."
+              },
+              "color": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "Default: the theme accent."
+              },
+              "borderWidth": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 6,
+                "description": "Ring border, px."
+              },
+              "smoothing": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 0.9,
+                "description": "How far the ring/glow lags behind the pointer, 0 (none) to 0.9. Dot never lags."
+              },
+              "blendMode": {
+                "type": "string",
+                "enum": [
+                  "normal",
+                  "difference"
+                ],
+                "description": "difference inverts what is underneath."
+              },
+              "hoverScale": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 3,
+                "description": "Grows by this much over links and buttons, 1 to 3."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Custom cursor look: size, colour, ring border, smoothing, blend, hover growth."
+          },
           "cursorTrail": {
             "type": "boolean",
             "description": "Fading dots behind the pointer; full level only."
+          },
+          "trail": {
+            "type": "object",
+            "properties": {
+              "size": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 40,
+                "description": "px, 2 to 40"
+              },
+              "color": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "Default: the theme accent."
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 40,
+                "description": "Most dots on screen at once."
+              },
+              "spacingMs": {
+                "type": "integer",
+                "minimum": 8,
+                "maximum": 100,
+                "description": "Minimum time between dots."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Cursor trail look: dot size, colour, count, spacing."
           },
           "effects": {
             "type": "boolean",
@@ -440,6 +779,18 @@ export const pageSchemas: Record<string, unknown> = {
                         "typewriter"
                       ],
                       "description": "rotatingWords: how each word comes in; default fade."
+                    },
+                    "order": {
+                      "type": "string",
+                      "enum": [
+                        "sequence",
+                        "random"
+                      ],
+                      "description": "rotatingWords: take turns in order or at random; default sequence."
+                    },
+                    "pauseOnHover": {
+                      "type": "boolean",
+                      "description": "rotatingWords: hold the current word while the pointer is over it; default false."
                     }
                   },
                   "required": [
@@ -599,6 +950,18 @@ export const pageSchemas: Record<string, unknown> = {
                         "typewriter"
                       ],
                       "description": "rotatingWords: how each word comes in; default fade."
+                    },
+                    "order": {
+                      "type": "string",
+                      "enum": [
+                        "sequence",
+                        "random"
+                      ],
+                      "description": "rotatingWords: take turns in order or at random; default sequence."
+                    },
+                    "pauseOnHover": {
+                      "type": "boolean",
+                      "description": "rotatingWords: hold the current word while the pointer is over it; default false."
                     }
                   },
                   "required": [
@@ -758,6 +1121,18 @@ export const pageSchemas: Record<string, unknown> = {
                         "typewriter"
                       ],
                       "description": "rotatingWords: how each word comes in; default fade."
+                    },
+                    "order": {
+                      "type": "string",
+                      "enum": [
+                        "sequence",
+                        "random"
+                      ],
+                      "description": "rotatingWords: take turns in order or at random; default sequence."
+                    },
+                    "pauseOnHover": {
+                      "type": "boolean",
+                      "description": "rotatingWords: hold the current word while the pointer is over it; default false."
                     }
                   },
                   "required": [
@@ -917,6 +1292,18 @@ export const pageSchemas: Record<string, unknown> = {
                         "typewriter"
                       ],
                       "description": "rotatingWords: how each word comes in; default fade."
+                    },
+                    "order": {
+                      "type": "string",
+                      "enum": [
+                        "sequence",
+                        "random"
+                      ],
+                      "description": "rotatingWords: take turns in order or at random; default sequence."
+                    },
+                    "pauseOnHover": {
+                      "type": "boolean",
+                      "description": "rotatingWords: hold the current word while the pointer is over it; default false."
                     }
                   },
                   "required": [
@@ -1076,6 +1463,18 @@ export const pageSchemas: Record<string, unknown> = {
                         "typewriter"
                       ],
                       "description": "rotatingWords: how each word comes in; default fade."
+                    },
+                    "order": {
+                      "type": "string",
+                      "enum": [
+                        "sequence",
+                        "random"
+                      ],
+                      "description": "rotatingWords: take turns in order or at random; default sequence."
+                    },
+                    "pauseOnHover": {
+                      "type": "boolean",
+                      "description": "rotatingWords: hold the current word while the pointer is over it; default false."
                     }
                   },
                   "required": [
@@ -1235,6 +1634,18 @@ export const pageSchemas: Record<string, unknown> = {
                         "typewriter"
                       ],
                       "description": "rotatingWords: how each word comes in; default fade."
+                    },
+                    "order": {
+                      "type": "string",
+                      "enum": [
+                        "sequence",
+                        "random"
+                      ],
+                      "description": "rotatingWords: take turns in order or at random; default sequence."
+                    },
+                    "pauseOnHover": {
+                      "type": "boolean",
+                      "description": "rotatingWords: hold the current word while the pointer is over it; default false."
                     }
                   },
                   "required": [
@@ -1394,6 +1805,18 @@ export const pageSchemas: Record<string, unknown> = {
                         "typewriter"
                       ],
                       "description": "rotatingWords: how each word comes in; default fade."
+                    },
+                    "order": {
+                      "type": "string",
+                      "enum": [
+                        "sequence",
+                        "random"
+                      ],
+                      "description": "rotatingWords: take turns in order or at random; default sequence."
+                    },
+                    "pauseOnHover": {
+                      "type": "boolean",
+                      "description": "rotatingWords: hold the current word while the pointer is over it; default false."
                     }
                   },
                   "required": [
@@ -1553,6 +1976,18 @@ export const pageSchemas: Record<string, unknown> = {
                         "typewriter"
                       ],
                       "description": "rotatingWords: how each word comes in; default fade."
+                    },
+                    "order": {
+                      "type": "string",
+                      "enum": [
+                        "sequence",
+                        "random"
+                      ],
+                      "description": "rotatingWords: take turns in order or at random; default sequence."
+                    },
+                    "pauseOnHover": {
+                      "type": "boolean",
+                      "description": "rotatingWords: hold the current word while the pointer is over it; default false."
                     }
                   },
                   "required": [
@@ -1712,6 +2147,18 @@ export const pageSchemas: Record<string, unknown> = {
                         "typewriter"
                       ],
                       "description": "rotatingWords: how each word comes in; default fade."
+                    },
+                    "order": {
+                      "type": "string",
+                      "enum": [
+                        "sequence",
+                        "random"
+                      ],
+                      "description": "rotatingWords: take turns in order or at random; default sequence."
+                    },
+                    "pauseOnHover": {
+                      "type": "boolean",
+                      "description": "rotatingWords: hold the current word while the pointer is over it; default false."
                     }
                   },
                   "required": [
@@ -1871,6 +2318,18 @@ export const pageSchemas: Record<string, unknown> = {
                         "typewriter"
                       ],
                       "description": "rotatingWords: how each word comes in; default fade."
+                    },
+                    "order": {
+                      "type": "string",
+                      "enum": [
+                        "sequence",
+                        "random"
+                      ],
+                      "description": "rotatingWords: take turns in order or at random; default sequence."
+                    },
+                    "pauseOnHover": {
+                      "type": "boolean",
+                      "description": "rotatingWords: hold the current word while the pointer is over it; default false."
                     }
                   },
                   "required": [
@@ -2030,6 +2489,18 @@ export const pageSchemas: Record<string, unknown> = {
                         "typewriter"
                       ],
                       "description": "rotatingWords: how each word comes in; default fade."
+                    },
+                    "order": {
+                      "type": "string",
+                      "enum": [
+                        "sequence",
+                        "random"
+                      ],
+                      "description": "rotatingWords: take turns in order or at random; default sequence."
+                    },
+                    "pauseOnHover": {
+                      "type": "boolean",
+                      "description": "rotatingWords: hold the current word while the pointer is over it; default false."
                     }
                   },
                   "required": [
@@ -2189,6 +2660,873 @@ export const pageSchemas: Record<string, unknown> = {
                         "typewriter"
                       ],
                       "description": "rotatingWords: how each word comes in; default fade."
+                    },
+                    "order": {
+                      "type": "string",
+                      "enum": [
+                        "sequence",
+                        "random"
+                      ],
+                      "description": "rotatingWords: take turns in order or at random; default sequence."
+                    },
+                    "pauseOnHover": {
+                      "type": "boolean",
+                      "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "surface": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "spin",
+                        "wobble",
+                        "jello",
+                        "bounce",
+                        "pulse",
+                        "heartbeat",
+                        "swing",
+                        "shake",
+                        "flipX",
+                        "flipY",
+                        "float",
+                        "tilt3d",
+                        "magnet",
+                        "scalePop",
+                        "rubberBand",
+                        "rotateIn",
+                        "grow",
+                        "lift",
+                        "shrink",
+                        "glow",
+                        "tint",
+                        "shine",
+                        "shimmer",
+                        "gradientShift",
+                        "hueRotate",
+                        "spotlight",
+                        "borderBeam",
+                        "neonFlicker",
+                        "shinyText",
+                        "gradientText",
+                        "splitLetters",
+                        "wave",
+                        "blurIn",
+                        "glitch",
+                        "typewriter",
+                        "scramble",
+                        "countUp",
+                        "rotatingWords",
+                        "spark",
+                        "ripple",
+                        "confetti",
+                        "emoji",
+                        "glowRing",
+                        "orbitRing",
+                        "blob",
+                        "kenBurns"
+                      ]
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "enum": [
+                        "hover",
+                        "inView",
+                        "loop",
+                        "click",
+                        "press",
+                        "load"
+                      ],
+                      "description": "Default depends on the kind (spin: hover, float: loop, blurIn: inView, spark: click). Pointer-follow kinds (tilt3d, magnet, spotlight) always follow the pointer."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 20000,
+                      "description": "ms; default depends on the kind."
+                    },
+                    "delay": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "description": "ms"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 3,
+                      "description": "1 is the default strength; for spin and flips it is the number of turns."
+                    },
+                    "easing": {
+                      "type": "string",
+                      "enum": [
+                        "ease",
+                        "ease-in",
+                        "ease-out",
+                        "ease-in-out",
+                        "linear",
+                        "spring",
+                        "snappy"
+                      ]
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "const": "infinite"
+                        }
+                      ],
+                      "description": "Default: infinite for loop, else 1."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "reverse",
+                        "alternate"
+                      ],
+                      "description": "reverse spins counter-clockwise."
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "For glow, shine, beams, rings, sparks and text effects; default the theme accent."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "description": "emoji kind: what bursts out; default 🎉."
+                    },
+                    "separator": {
+                      "type": "string",
+                      "enum": [
+                        "·",
+                        "|",
+                        "/",
+                        ","
+                      ],
+                      "description": "rotatingWords: splits the text into the words that take turns; default ·."
+                    },
+                    "swap": {
+                      "type": "string",
+                      "enum": [
+                        "fade",
+                        "slide",
+                        "flip",
+                        "typewriter"
+                      ],
+                      "description": "rotatingWords: how each word comes in; default fade."
+                    },
+                    "order": {
+                      "type": "string",
+                      "enum": [
+                        "sequence",
+                        "random"
+                      ],
+                      "description": "rotatingWords: take turns in order or at random; default sequence."
+                    },
+                    "pauseOnHover": {
+                      "type": "boolean",
+                      "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "input": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "spin",
+                        "wobble",
+                        "jello",
+                        "bounce",
+                        "pulse",
+                        "heartbeat",
+                        "swing",
+                        "shake",
+                        "flipX",
+                        "flipY",
+                        "float",
+                        "tilt3d",
+                        "magnet",
+                        "scalePop",
+                        "rubberBand",
+                        "rotateIn",
+                        "grow",
+                        "lift",
+                        "shrink",
+                        "glow",
+                        "tint",
+                        "shine",
+                        "shimmer",
+                        "gradientShift",
+                        "hueRotate",
+                        "spotlight",
+                        "borderBeam",
+                        "neonFlicker",
+                        "shinyText",
+                        "gradientText",
+                        "splitLetters",
+                        "wave",
+                        "blurIn",
+                        "glitch",
+                        "typewriter",
+                        "scramble",
+                        "countUp",
+                        "rotatingWords",
+                        "spark",
+                        "ripple",
+                        "confetti",
+                        "emoji",
+                        "glowRing",
+                        "orbitRing",
+                        "blob",
+                        "kenBurns"
+                      ]
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "enum": [
+                        "hover",
+                        "inView",
+                        "loop",
+                        "click",
+                        "press",
+                        "load"
+                      ],
+                      "description": "Default depends on the kind (spin: hover, float: loop, blurIn: inView, spark: click). Pointer-follow kinds (tilt3d, magnet, spotlight) always follow the pointer."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 20000,
+                      "description": "ms; default depends on the kind."
+                    },
+                    "delay": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "description": "ms"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 3,
+                      "description": "1 is the default strength; for spin and flips it is the number of turns."
+                    },
+                    "easing": {
+                      "type": "string",
+                      "enum": [
+                        "ease",
+                        "ease-in",
+                        "ease-out",
+                        "ease-in-out",
+                        "linear",
+                        "spring",
+                        "snappy"
+                      ]
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "const": "infinite"
+                        }
+                      ],
+                      "description": "Default: infinite for loop, else 1."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "reverse",
+                        "alternate"
+                      ],
+                      "description": "reverse spins counter-clockwise."
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "For glow, shine, beams, rings, sparks and text effects; default the theme accent."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "description": "emoji kind: what bursts out; default 🎉."
+                    },
+                    "separator": {
+                      "type": "string",
+                      "enum": [
+                        "·",
+                        "|",
+                        "/",
+                        ","
+                      ],
+                      "description": "rotatingWords: splits the text into the words that take turns; default ·."
+                    },
+                    "swap": {
+                      "type": "string",
+                      "enum": [
+                        "fade",
+                        "slide",
+                        "flip",
+                        "typewriter"
+                      ],
+                      "description": "rotatingWords: how each word comes in; default fade."
+                    },
+                    "order": {
+                      "type": "string",
+                      "enum": [
+                        "sequence",
+                        "random"
+                      ],
+                      "description": "rotatingWords: take turns in order or at random; default sequence."
+                    },
+                    "pauseOnHover": {
+                      "type": "boolean",
+                      "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "divider": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "spin",
+                        "wobble",
+                        "jello",
+                        "bounce",
+                        "pulse",
+                        "heartbeat",
+                        "swing",
+                        "shake",
+                        "flipX",
+                        "flipY",
+                        "float",
+                        "tilt3d",
+                        "magnet",
+                        "scalePop",
+                        "rubberBand",
+                        "rotateIn",
+                        "grow",
+                        "lift",
+                        "shrink",
+                        "glow",
+                        "tint",
+                        "shine",
+                        "shimmer",
+                        "gradientShift",
+                        "hueRotate",
+                        "spotlight",
+                        "borderBeam",
+                        "neonFlicker",
+                        "shinyText",
+                        "gradientText",
+                        "splitLetters",
+                        "wave",
+                        "blurIn",
+                        "glitch",
+                        "typewriter",
+                        "scramble",
+                        "countUp",
+                        "rotatingWords",
+                        "spark",
+                        "ripple",
+                        "confetti",
+                        "emoji",
+                        "glowRing",
+                        "orbitRing",
+                        "blob",
+                        "kenBurns"
+                      ]
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "enum": [
+                        "hover",
+                        "inView",
+                        "loop",
+                        "click",
+                        "press",
+                        "load"
+                      ],
+                      "description": "Default depends on the kind (spin: hover, float: loop, blurIn: inView, spark: click). Pointer-follow kinds (tilt3d, magnet, spotlight) always follow the pointer."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 20000,
+                      "description": "ms; default depends on the kind."
+                    },
+                    "delay": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "description": "ms"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 3,
+                      "description": "1 is the default strength; for spin and flips it is the number of turns."
+                    },
+                    "easing": {
+                      "type": "string",
+                      "enum": [
+                        "ease",
+                        "ease-in",
+                        "ease-out",
+                        "ease-in-out",
+                        "linear",
+                        "spring",
+                        "snappy"
+                      ]
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "const": "infinite"
+                        }
+                      ],
+                      "description": "Default: infinite for loop, else 1."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "reverse",
+                        "alternate"
+                      ],
+                      "description": "reverse spins counter-clockwise."
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "For glow, shine, beams, rings, sparks and text effects; default the theme accent."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "description": "emoji kind: what bursts out; default 🎉."
+                    },
+                    "separator": {
+                      "type": "string",
+                      "enum": [
+                        "·",
+                        "|",
+                        "/",
+                        ","
+                      ],
+                      "description": "rotatingWords: splits the text into the words that take turns; default ·."
+                    },
+                    "swap": {
+                      "type": "string",
+                      "enum": [
+                        "fade",
+                        "slide",
+                        "flip",
+                        "typewriter"
+                      ],
+                      "description": "rotatingWords: how each word comes in; default fade."
+                    },
+                    "order": {
+                      "type": "string",
+                      "enum": [
+                        "sequence",
+                        "random"
+                      ],
+                      "description": "rotatingWords: take turns in order or at random; default sequence."
+                    },
+                    "pauseOnHover": {
+                      "type": "boolean",
+                      "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "header": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "spin",
+                        "wobble",
+                        "jello",
+                        "bounce",
+                        "pulse",
+                        "heartbeat",
+                        "swing",
+                        "shake",
+                        "flipX",
+                        "flipY",
+                        "float",
+                        "tilt3d",
+                        "magnet",
+                        "scalePop",
+                        "rubberBand",
+                        "rotateIn",
+                        "grow",
+                        "lift",
+                        "shrink",
+                        "glow",
+                        "tint",
+                        "shine",
+                        "shimmer",
+                        "gradientShift",
+                        "hueRotate",
+                        "spotlight",
+                        "borderBeam",
+                        "neonFlicker",
+                        "shinyText",
+                        "gradientText",
+                        "splitLetters",
+                        "wave",
+                        "blurIn",
+                        "glitch",
+                        "typewriter",
+                        "scramble",
+                        "countUp",
+                        "rotatingWords",
+                        "spark",
+                        "ripple",
+                        "confetti",
+                        "emoji",
+                        "glowRing",
+                        "orbitRing",
+                        "blob",
+                        "kenBurns"
+                      ]
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "enum": [
+                        "hover",
+                        "inView",
+                        "loop",
+                        "click",
+                        "press",
+                        "load"
+                      ],
+                      "description": "Default depends on the kind (spin: hover, float: loop, blurIn: inView, spark: click). Pointer-follow kinds (tilt3d, magnet, spotlight) always follow the pointer."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 20000,
+                      "description": "ms; default depends on the kind."
+                    },
+                    "delay": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "description": "ms"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 3,
+                      "description": "1 is the default strength; for spin and flips it is the number of turns."
+                    },
+                    "easing": {
+                      "type": "string",
+                      "enum": [
+                        "ease",
+                        "ease-in",
+                        "ease-out",
+                        "ease-in-out",
+                        "linear",
+                        "spring",
+                        "snappy"
+                      ]
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "const": "infinite"
+                        }
+                      ],
+                      "description": "Default: infinite for loop, else 1."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "reverse",
+                        "alternate"
+                      ],
+                      "description": "reverse spins counter-clockwise."
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "For glow, shine, beams, rings, sparks and text effects; default the theme accent."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "description": "emoji kind: what bursts out; default 🎉."
+                    },
+                    "separator": {
+                      "type": "string",
+                      "enum": [
+                        "·",
+                        "|",
+                        "/",
+                        ","
+                      ],
+                      "description": "rotatingWords: splits the text into the words that take turns; default ·."
+                    },
+                    "swap": {
+                      "type": "string",
+                      "enum": [
+                        "fade",
+                        "slide",
+                        "flip",
+                        "typewriter"
+                      ],
+                      "description": "rotatingWords: how each word comes in; default fade."
+                    },
+                    "order": {
+                      "type": "string",
+                      "enum": [
+                        "sequence",
+                        "random"
+                      ],
+                      "description": "rotatingWords: take turns in order or at random; default sequence."
+                    },
+                    "pauseOnHover": {
+                      "type": "boolean",
+                      "description": "rotatingWords: hold the current word while the pointer is over it; default false."
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "footer": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "spin",
+                        "wobble",
+                        "jello",
+                        "bounce",
+                        "pulse",
+                        "heartbeat",
+                        "swing",
+                        "shake",
+                        "flipX",
+                        "flipY",
+                        "float",
+                        "tilt3d",
+                        "magnet",
+                        "scalePop",
+                        "rubberBand",
+                        "rotateIn",
+                        "grow",
+                        "lift",
+                        "shrink",
+                        "glow",
+                        "tint",
+                        "shine",
+                        "shimmer",
+                        "gradientShift",
+                        "hueRotate",
+                        "spotlight",
+                        "borderBeam",
+                        "neonFlicker",
+                        "shinyText",
+                        "gradientText",
+                        "splitLetters",
+                        "wave",
+                        "blurIn",
+                        "glitch",
+                        "typewriter",
+                        "scramble",
+                        "countUp",
+                        "rotatingWords",
+                        "spark",
+                        "ripple",
+                        "confetti",
+                        "emoji",
+                        "glowRing",
+                        "orbitRing",
+                        "blob",
+                        "kenBurns"
+                      ]
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "enum": [
+                        "hover",
+                        "inView",
+                        "loop",
+                        "click",
+                        "press",
+                        "load"
+                      ],
+                      "description": "Default depends on the kind (spin: hover, float: loop, blurIn: inView, spark: click). Pointer-follow kinds (tilt3d, magnet, spotlight) always follow the pointer."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 20000,
+                      "description": "ms; default depends on the kind."
+                    },
+                    "delay": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "description": "ms"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 3,
+                      "description": "1 is the default strength; for spin and flips it is the number of turns."
+                    },
+                    "easing": {
+                      "type": "string",
+                      "enum": [
+                        "ease",
+                        "ease-in",
+                        "ease-out",
+                        "ease-in-out",
+                        "linear",
+                        "spring",
+                        "snappy"
+                      ]
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "const": "infinite"
+                        }
+                      ],
+                      "description": "Default: infinite for loop, else 1."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "reverse",
+                        "alternate"
+                      ],
+                      "description": "reverse spins counter-clockwise."
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "format": "color",
+                      "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                      "description": "For glow, shine, beams, rings, sparks and text effects; default the theme accent."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "description": "emoji kind: what bursts out; default 🎉."
+                    },
+                    "separator": {
+                      "type": "string",
+                      "enum": [
+                        "·",
+                        "|",
+                        "/",
+                        ","
+                      ],
+                      "description": "rotatingWords: splits the text into the words that take turns; default ·."
+                    },
+                    "swap": {
+                      "type": "string",
+                      "enum": [
+                        "fade",
+                        "slide",
+                        "flip",
+                        "typewriter"
+                      ],
+                      "description": "rotatingWords: how each word comes in; default fade."
+                    },
+                    "order": {
+                      "type": "string",
+                      "enum": [
+                        "sequence",
+                        "random"
+                      ],
+                      "description": "rotatingWords: take turns in order or at random; default sequence."
+                    },
+                    "pauseOnHover": {
+                      "type": "boolean",
+                      "description": "rotatingWords: hold the current word while the pointer is over it; default false."
                     }
                   },
                   "required": [
@@ -2215,9 +3553,73 @@ export const pageSchemas: Record<string, unknown> = {
             "maximum": 2,
             "description": "Multiplies every effect's intensity; 0 turns them off."
           },
+          "effectsSpeed": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 3,
+            "description": "Speeds every effect up (2 = twice as fast) or down (0.5 = half speed)."
+          },
           "colorSchemeToggle": {
             "type": "boolean",
-            "description": "Shows a light/dark switch that sets data-lh-scheme on the page."
+            "description": "Legacy: same as scheme.toggle.enabled."
+          },
+          "scheme": {
+            "type": "object",
+            "properties": {
+              "default": {
+                "type": "string",
+                "enum": [
+                  "system",
+                  "light",
+                  "dark"
+                ],
+                "description": "What a first-time visitor sees; system follows their device."
+              },
+              "toggle": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "placement": {
+                    "type": "string",
+                    "enum": [
+                      "top-left",
+                      "top-right",
+                      "bottom-left",
+                      "bottom-right"
+                    ]
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "icon",
+                      "pill",
+                      "switch"
+                    ],
+                    "description": "icon: sun/moon button; pill: text button; switch: a sliding switch."
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 28,
+                    "maximum": 56,
+                    "description": "px, 28 to 56"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "remember": {
+                "type": "string",
+                "enum": [
+                  "forever",
+                  "session",
+                  "none"
+                ],
+                "description": "How long the visitor's choice is kept on their device."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Light/dark: the default, the visitor switch (placement, style, size) and how long a choice is remembered."
           }
         },
         "additionalProperties": false
@@ -2293,6 +3695,41 @@ export const pageSchemas: Record<string, unknown> = {
                     "description": "Number in × the font size (unitless), 1 to 2.2."
                   },
                   "letterSpacing": {
+                    "type": "number",
+                    "minimum": -0.05,
+                    "maximum": 0.3,
+                    "description": "Number in em, -0.05 to 0.3."
+                  },
+                  "headingSize": {
+                    "type": "integer",
+                    "minimum": 14,
+                    "maximum": 64,
+                    "description": "Block titles and section headings (h2, h3). Absent = each one's built-in size."
+                  },
+                  "bioSize": {
+                    "type": "integer",
+                    "minimum": 11,
+                    "maximum": 24,
+                    "description": "Number in px, 11 to 24."
+                  },
+                  "captionSize": {
+                    "type": "integer",
+                    "minimum": 10,
+                    "maximum": 18,
+                    "description": "Image and media captions."
+                  },
+                  "headingWeight": {
+                    "type": "string",
+                    "enum": [
+                      "400",
+                      "500",
+                      "600",
+                      "700",
+                      "800",
+                      "900"
+                    ]
+                  },
+                  "headingLetterSpacing": {
                     "type": "number",
                     "minimum": -0.05,
                     "maximum": 0.3,
@@ -2384,7 +3821,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 8,
-                        "description": "Border width (px)"
+                        "description": "Border width (px, 0 to 8)"
                       },
                       "borderStyle": {
                         "type": "string",
@@ -2400,19 +3837,19 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 40,
-                        "description": "Radius (px)"
+                        "description": "Radius (px, 0 to 40)"
                       },
                       "paddingY": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 32,
-                        "description": "Padding (vertical) (px)"
+                        "description": "Padding (vertical) (px, 0 to 32)"
                       },
                       "paddingX": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 40,
-                        "description": "Padding (horizontal) (px)"
+                        "description": "Padding (horizontal) (px, 0 to 40)"
                       },
                       "focusColor": {
                         "type": "string",
@@ -2425,13 +3862,13 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 8,
-                        "description": "Focus ring width (px)"
+                        "description": "Focus ring width (px, 0 to 8)"
                       },
                       "focusOffset": {
                         "type": "integer",
                         "minimum": -4,
                         "maximum": 8,
-                        "description": "Focus ring offset (px)"
+                        "description": "Focus ring offset (px, -4 to 8)"
                       },
                       "shadow": {
                         "type": "string",
@@ -2449,7 +3886,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 40,
-                        "description": "Glass blur (px)"
+                        "description": "Glass blur (px, 0 to 40)"
                       },
                       "errorColor": {
                         "type": "string",
@@ -2465,6 +3902,32 @@ export const pageSchemas: Record<string, unknown> = {
                           "dark"
                         ],
                         "description": "Date/time picker scheme"
+                      },
+                      "fontSize": {
+                        "type": "integer",
+                        "minimum": 12,
+                        "maximum": 20,
+                        "description": "Text size (px, 12 to 20)"
+                      },
+                      "hoverBorderColor": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Border colour on hover"
+                      },
+                      "labelColor": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Label colour"
+                      },
+                      "labelSize": {
+                        "type": "integer",
+                        "minimum": 10,
+                        "maximum": 18,
+                        "description": "Label size (px, 10 to 18)"
                       }
                     },
                     "additionalProperties": false
@@ -2504,13 +3967,13 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 12,
                         "maximum": 32,
-                        "description": "Size (px)"
+                        "description": "Size (px, 12 to 32)"
                       },
                       "checkboxRadius": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 16,
-                        "description": "Checkbox radius (px)"
+                        "description": "Checkbox radius (px, 0 to 16)"
                       },
                       "checkStyle": {
                         "type": "string",
@@ -2526,7 +3989,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 16,
-                        "description": "Switch radius (px)"
+                        "description": "Switch radius (px, 0 to 16)"
                       }
                     },
                     "additionalProperties": false
@@ -2559,19 +4022,19 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 2,
                         "maximum": 16,
-                        "description": "Track height (px)"
+                        "description": "Track height (px, 2 to 16)"
                       },
                       "thumbSize": {
                         "type": "integer",
                         "minimum": 8,
                         "maximum": 32,
-                        "description": "Thumb size (px)"
+                        "description": "Thumb size (px, 8 to 32)"
                       },
                       "thumbRadius": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 16,
-                        "description": "Thumb radius (px)"
+                        "description": "Thumb radius (px, 0 to 16)"
                       }
                     },
                     "additionalProperties": false
@@ -2604,25 +4067,33 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 6,
-                        "description": "Border width (px)"
+                        "description": "Border width (px, 0 to 6)"
                       },
                       "radius": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 40,
-                        "description": "Radius (px)"
+                        "description": "Radius (px, 0 to 40)"
                       },
                       "paddingY": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 32,
-                        "description": "Padding (vertical) (px)"
+                        "description": "Padding (vertical) (px, 0 to 32)"
                       },
                       "paddingX": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 48,
-                        "description": "Padding (horizontal) (px)"
+                        "description": "Padding (horizontal) (px, 0 to 48)"
+                      },
+                      "linkPadding": {
+                        "type": "string",
+                        "enum": [
+                          "preset",
+                          "theme"
+                        ],
+                        "description": "Link blocks use this padding"
                       },
                       "shadow": {
                         "type": "string",
@@ -2682,6 +4153,81 @@ export const pageSchemas: Record<string, unknown> = {
                         "format": "color",
                         "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
                         "description": "Ghost text"
+                      },
+                      "autoText": {
+                        "type": "string",
+                        "enum": [
+                          "on",
+                          "off"
+                        ],
+                        "description": "Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text)"
+                      },
+                      "hover": {
+                        "type": "string",
+                        "enum": [
+                          "brighten",
+                          "darken",
+                          "lift",
+                          "scale",
+                          "none"
+                        ],
+                        "description": "Hover"
+                      },
+                      "hoverAmount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 30,
+                        "description": "Hover amount (%, 0 to 30)"
+                      },
+                      "hoverBg": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Primary background on hover"
+                      },
+                      "hoverText": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Primary text on hover"
+                      },
+                      "pressScale": {
+                        "type": "integer",
+                        "minimum": 90,
+                        "maximum": 100,
+                        "description": "Size while pressed (%, 90 to 100)"
+                      },
+                      "transitionMs": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 600,
+                        "description": "Hover/press transition (ms, 0 to 600)"
+                      },
+                      "fontSize": {
+                        "type": "integer",
+                        "minimum": 11,
+                        "maximum": 22,
+                        "description": "Text size (px, 11 to 22)"
+                      },
+                      "gap": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 24,
+                        "description": "Gap between icon and text (px, 0 to 24)"
+                      },
+                      "secondaryBorderWidth": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 6,
+                        "description": "Secondary border width (px, 0 to 6)"
+                      },
+                      "ghostHoverTint": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 30,
+                        "description": "Ghost hover tint (%, 0 to 30)"
                       }
                     },
                     "additionalProperties": false
@@ -2700,13 +4246,13 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 6,
-                        "description": "Focus ring width (px)"
+                        "description": "Focus ring width (px, 0 to 6)"
                       },
                       "focusOffset": {
                         "type": "integer",
                         "minimum": -2,
                         "maximum": 8,
-                        "description": "Focus ring offset (px)"
+                        "description": "Focus ring offset (px, -2 to 8)"
                       },
                       "selectionBg": {
                         "type": "string",
@@ -2742,7 +4288,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 2,
                         "maximum": 20,
-                        "description": "Page scrollbar width (px)"
+                        "description": "Page scrollbar width (px, 2 to 20)"
                       },
                       "scrollbarTrack": {
                         "type": "string",
@@ -2762,7 +4308,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 12,
-                        "description": "Page scrollbar radius (px)"
+                        "description": "Page scrollbar radius (px, 0 to 12)"
                       },
                       "linkColor": {
                         "type": "string",
@@ -2819,7 +4365,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 2,
                         "maximum": 20,
-                        "description": "Strip scrollbar width (px)"
+                        "description": "Strip scrollbar width (px, 2 to 20)"
                       },
                       "scrollbarTrack": {
                         "type": "string",
@@ -2839,7 +4385,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 12,
-                        "description": "Strip scrollbar radius (px)"
+                        "description": "Strip scrollbar radius (px, 0 to 12)"
                       }
                     },
                     "additionalProperties": false
@@ -2859,7 +4405,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 48,
-                        "description": "Corner roundness (px)"
+                        "description": "Corner roundness (px, 0 to 48)"
                       },
                       "cardBg": {
                         "type": "string",
@@ -2879,13 +4425,13 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 8,
-                        "description": "Card border width (px)"
+                        "description": "Card border width (px, 0 to 8)"
                       },
                       "cardRadius": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 48,
-                        "description": "Card radius (px)"
+                        "description": "Card radius (px, 0 to 48)"
                       },
                       "cardShadow": {
                         "type": "string",
@@ -2903,7 +4449,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 40,
-                        "description": "Card glass blur (px)"
+                        "description": "Card glass blur (px, 0 to 40)"
                       },
                       "outlineColor": {
                         "type": "string",
@@ -2961,6 +4507,19 @@ export const pageSchemas: Record<string, unknown> = {
                         ],
                         "description": "Floating element shadow (buttons, popovers)"
                       },
+                      "shadowColor": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Shadow colour (every shadow preset)"
+                      },
+                      "shadowStrength": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 200,
+                        "description": "Shadow strength (%, 0 to 200)"
+                      },
                       "scrimBg": {
                         "type": "string",
                         "maxLength": 120,
@@ -2993,7 +4552,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 8,
-                        "description": "Divider width (px)"
+                        "description": "Divider width (px, 0 to 8)"
                       },
                       "dividerStyle": {
                         "type": "string",
@@ -3036,7 +4595,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 40,
-                        "description": "Chip radius (px)"
+                        "description": "Chip radius (px, 0 to 40)"
                       },
                       "tooltipBg": {
                         "type": "string",
@@ -3056,7 +4615,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 24,
-                        "description": "Tooltip radius (px)"
+                        "description": "Tooltip radius (px, 0 to 24)"
                       },
                       "overlay": {
                         "type": "string",
@@ -3069,7 +4628,20 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 40,
-                        "description": "Modal overlay blur (px)"
+                        "description": "Modal overlay blur (px, 0 to 40)"
+                      },
+                      "lightboxBg": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Full-screen image backdrop (unset = modal overlay)"
+                      },
+                      "lightboxBlur": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 24,
+                        "description": "Full-screen image backdrop blur (px, 0 to 24)"
                       },
                       "modalBg": {
                         "type": "string",
@@ -3089,7 +4661,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 48,
-                        "description": "Modal radius (px)"
+                        "description": "Modal radius (px, 0 to 48)"
                       },
                       "modalAnimation": {
                         "type": "string",
@@ -3119,7 +4691,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 32,
-                        "description": "Toast radius (px)"
+                        "description": "Toast radius (px, 0 to 32)"
                       },
                       "skeletonBase": {
                         "type": "string",
@@ -3139,7 +4711,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 32,
-                        "description": "Loading shimmer radius (px)"
+                        "description": "Loading shimmer radius (px, 0 to 32)"
                       }
                     },
                     "additionalProperties": false
@@ -3172,7 +4744,13 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 32,
-                        "description": "Carousel arrow radius (px)"
+                        "description": "Carousel arrow radius (px, 0 to 32)"
+                      },
+                      "arrowSize": {
+                        "type": "integer",
+                        "minimum": 24,
+                        "maximum": 64,
+                        "description": "Carousel arrow size (px, 24 to 64)"
                       },
                       "dot": {
                         "type": "string",
@@ -3192,7 +4770,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 4,
                         "maximum": 16,
-                        "description": "Carousel dot size (px)"
+                        "description": "Carousel dot size (px, 4 to 16)"
                       },
                       "tabActiveText": {
                         "type": "string",
@@ -3243,13 +4821,13 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 2,
                         "maximum": 24,
-                        "description": "Progress height (px)"
+                        "description": "Progress height (px, 2 to 24)"
                       },
                       "progressRadius": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 24,
-                        "description": "Progress radius (px)"
+                        "description": "Progress radius (px, 0 to 24)"
                       },
                       "handleBg": {
                         "type": "string",
@@ -3286,6 +4864,24 @@ export const pageSchemas: Record<string, unknown> = {
                         "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
                         "description": "Device mockup frame"
                       },
+                      "playButtonSize": {
+                        "type": "string",
+                        "enum": [
+                          "sm",
+                          "md",
+                          "lg"
+                        ],
+                        "description": "Video play button size (unset = each player's own)"
+                      },
+                      "playButtonShape": {
+                        "type": "string",
+                        "enum": [
+                          "circle",
+                          "rounded",
+                          "square"
+                        ],
+                        "description": "Video play button shape"
+                      },
                       "avatarShape": {
                         "type": "string",
                         "enum": [
@@ -3299,7 +4895,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 12,
                         "maximum": 48,
-                        "description": "Icon size (px)"
+                        "description": "Icon size (px, 12 to 48)"
                       },
                       "iconStroke": {
                         "type": "string",
@@ -3315,6 +4911,139 @@ export const pageSchemas: Record<string, unknown> = {
                     },
                     "additionalProperties": false
                   },
+                  "commerce": {
+                    "type": "object",
+                    "properties": {
+                      "moneyLocale": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "en-US",
+                          "en-GB",
+                          "en-CA",
+                          "en-AU",
+                          "en-IN",
+                          "de-DE",
+                          "de-CH",
+                          "fr-FR",
+                          "fr-CA",
+                          "es-ES",
+                          "es-MX",
+                          "it-IT",
+                          "nl-NL",
+                          "pt-PT",
+                          "pt-BR",
+                          "sv-SE",
+                          "da-DK",
+                          "nb-NO",
+                          "fi-FI",
+                          "pl-PL",
+                          "cs-CZ",
+                          "tr-TR",
+                          "ja-JP",
+                          "ko-KR",
+                          "zh-CN",
+                          "zh-TW",
+                          "ar-AE",
+                          "he-IL",
+                          "hi-IN"
+                        ],
+                        "description": "Price number style (locale)"
+                      },
+                      "moneyDisplay": {
+                        "type": "string",
+                        "enum": [
+                          "symbol",
+                          "narrowSymbol",
+                          "code",
+                          "name"
+                        ],
+                        "description": "Currency shown as"
+                      },
+                      "moneyDecimals": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "always",
+                          "never"
+                        ],
+                        "description": "Cents in prices"
+                      },
+                      "chipSelected": {
+                        "type": "string",
+                        "enum": [
+                          "ring",
+                          "fill"
+                        ],
+                        "description": "Selected amount chip"
+                      },
+                      "stepperShape": {
+                        "type": "string",
+                        "enum": [
+                          "circle",
+                          "square"
+                        ],
+                        "description": "Stepper (- / +) buttons"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "overlay": {
+                    "type": "object",
+                    "properties": {
+                      "popupWidth": {
+                        "type": "string",
+                        "enum": [
+                          "sm",
+                          "md",
+                          "lg"
+                        ],
+                        "description": "Popup width"
+                      },
+                      "entranceMs": {
+                        "type": "string",
+                        "enum": [
+                          "0",
+                          "150",
+                          "300",
+                          "500",
+                          "800"
+                        ],
+                        "description": "Entrance duration (ms)"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "feedback": {
+                    "type": "object",
+                    "properties": {
+                      "successColor": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Success colour"
+                      },
+                      "style": {
+                        "type": "string",
+                        "enum": [
+                          "text",
+                          "pill",
+                          "banner"
+                        ],
+                        "description": "Style"
+                      },
+                      "showIcon": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Icon"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
                   "spacing": {
                     "type": "object",
                     "properties": {
@@ -3322,31 +5051,31 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 96,
-                        "description": "Gap between blocks (px)"
+                        "description": "Gap between blocks (px, 0 to 96)"
                       },
                       "sectionPadding": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 128,
-                        "description": "Section padding (px)"
+                        "description": "Section padding (px, 0 to 128)"
                       },
                       "cardPadding": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 64,
-                        "description": "Card padding (px)"
+                        "description": "Card padding (px, 0 to 64)"
                       },
                       "innerGap": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 48,
-                        "description": "Gap inside blocks (px)"
+                        "description": "Gap inside blocks (px, 0 to 48)"
                       },
                       "maxWidth": {
                         "type": "integer",
                         "minimum": 320,
                         "maximum": 1600,
-                        "description": "Content max width (px)"
+                        "description": "Content max width (px, 320 to 1600)"
                       },
                       "align": {
                         "type": "string",
@@ -3356,6 +5085,79 @@ export const pageSchemas: Record<string, unknown> = {
                           "right"
                         ],
                         "description": "Default alignment"
+                      },
+                      "pagePaddingX": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 64,
+                        "description": "Page side padding (px, 0 to 64)"
+                      },
+                      "pagePaddingTop": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 200,
+                        "description": "Page top padding (px, 0 to 200)"
+                      },
+                      "pagePaddingBottom": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 200,
+                        "description": "Page bottom padding (px, 0 to 200)"
+                      },
+                      "contentAlignV": {
+                        "type": "string",
+                        "enum": [
+                          "top",
+                          "center"
+                        ],
+                        "description": "Short pages sit"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "jumpNav": {
+                    "type": "object",
+                    "properties": {
+                      "minSections": {
+                        "type": "string",
+                        "enum": [
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8",
+                          "9",
+                          "10"
+                        ],
+                        "description": "Jump menu: sections needed before it shows"
+                      },
+                      "style": {
+                        "type": "string",
+                        "enum": [
+                          "chips",
+                          "underline",
+                          "text"
+                        ],
+                        "description": "Jump menu style"
+                      },
+                      "sticky": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Jump menu stays on screen while scrolling"
+                      },
+                      "activeHighlight": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Jump menu highlights the section in view"
                       }
                     },
                     "additionalProperties": false
@@ -3601,6 +5403,11 @@ export const pageSchemas: Record<string, unknown> = {
                         "maxLength": 200,
                         "description": "Default: “Made with Linky Hub”"
                       },
+                      "footerText": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: none"
+                      },
                       "language": {
                         "type": "string",
                         "maxLength": 200,
@@ -3625,6 +5432,36 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "string",
                         "maxLength": 200,
                         "description": "Default: “Switch to light mode”"
+                      },
+                      "systemModeOn": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Follow the device setting”"
+                      },
+                      "darkLabel": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Dark”"
+                      },
+                      "lightLabel": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Light”"
+                      },
+                      "colorScheme": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Dark mode”"
+                      },
+                      "soundOn": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Turn sound on”"
+                      },
+                      "soundOff": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Turn sound off”"
                       },
                       "pauseBackground": {
                         "type": "string",
@@ -3750,10 +5587,565 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "string",
                         "maxLength": 200,
                         "description": "Default: “Go to the home page”"
+                      },
+                      "seoTitle": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “{name} | Links”"
+                      },
+                      "seoDescription": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Links from {name} on Linky Hub.”"
+                      },
+                      "comingSoonTitle": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Coming soon”"
+                      },
+                      "comingSoonText": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Launching in”"
+                      },
+                      "waitlistPlaceholder": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Email address”"
+                      },
+                      "waitlistButton": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Notify me”"
+                      },
+                      "waitlistDone": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “You’re on the list.”"
+                      },
+                      "consentText": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “This page uses cookies to measure visits and ads.”"
+                      },
+                      "consentAccept": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Accept”"
+                      },
+                      "consentReject": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Reject”"
+                      },
+                      "motionPause": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Pause motion”"
+                      },
+                      "motionPlay": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Play motion”"
+                      },
+                      "languageSuggest": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “This page is also in {language}.”"
+                      },
+                      "languageSuggestSwitch": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Switch”"
+                      },
+                      "previewBanner": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Draft preview — not live yet. Links work; views, clicks, forms and checkouts aren’t recorded in previews.”"
                       }
                     },
                     "additionalProperties": false,
                     "description": "Page chrome text: footer, toggles, lock screen, 404 (see labels.ts). Translatable."
+                  },
+                  "pageSettings": {
+                    "type": "object",
+                    "properties": {
+                      "consent": {
+                        "type": "object",
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "none",
+                              "banner"
+                            ],
+                            "description": "banner: tracking pixels load only after the visitor accepts. Default none (pixels load at once)."
+                          },
+                          "regions": {
+                            "type": "string",
+                            "enum": [
+                              "all",
+                              "eu-uk"
+                            ],
+                            "description": "Who sees the banner: everyone, or only visitors in the EU/EEA, UK and Switzerland (unknown country counts as EU). Default eu-uk."
+                          },
+                          "rememberDays": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 395,
+                            "description": "Days a choice is remembered. Default 180."
+                          },
+                          "position": {
+                            "type": "string",
+                            "enum": [
+                              "bottom",
+                              "top",
+                              "bottom-left",
+                              "bottom-right"
+                            ],
+                            "description": "Where the banner sits. Default bottom."
+                          },
+                          "style": {
+                            "type": "string",
+                            "enum": [
+                              "bar",
+                              "card"
+                            ],
+                            "description": "Full-width bar or a floating card. Default bar."
+                          },
+                          "showReject": {
+                            "type": "boolean",
+                            "description": "Show a Reject button next to Accept. Default true."
+                          },
+                          "googleConsentMode": {
+                            "type": "boolean",
+                            "description": "Load Google Analytics at once in Consent Mode (no cookies until accepted). Default true."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Cookie consent banner for tracking pixels."
+                      },
+                      "pixelEvents": {
+                        "type": "object",
+                        "properties": {
+                          "pageView": {
+                            "type": "boolean",
+                            "description": "Send the page-view event. Default true."
+                          },
+                          "linkClick": {
+                            "type": "boolean",
+                            "description": "Send a conversion event when a visitor opens a link. Default false."
+                          },
+                          "linkClickEvent": {
+                            "type": "string",
+                            "enum": [
+                              "ViewContent",
+                              "Lead",
+                              "Contact"
+                            ],
+                            "description": "Which standard event a link click sends (mapped to each provider’s name). Default ViewContent."
+                          },
+                          "emailSignup": {
+                            "type": "boolean",
+                            "description": "Send a Lead event when a visitor signs up to the newsletter. Default false."
+                          },
+                          "checkout": {
+                            "type": "boolean",
+                            "description": "Send an InitiateCheckout event when a visitor starts a checkout. Default false."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Which events the tracking pixels send."
+                      },
+                      "shareCard": {
+                        "type": "object",
+                        "properties": {
+                          "layout": {
+                            "type": "string",
+                            "enum": [
+                              "left",
+                              "center"
+                            ],
+                            "description": "Card layout. Default left (avatar beside the name)."
+                          },
+                          "avatarShape": {
+                            "type": "string",
+                            "enum": [
+                              "circle",
+                              "rounded",
+                              "square"
+                            ],
+                            "description": "Default circle."
+                          },
+                          "showAvatar": {
+                            "type": "boolean",
+                            "description": "Default true."
+                          },
+                          "showTagline": {
+                            "type": "boolean",
+                            "description": "Default true."
+                          },
+                          "tagline": {
+                            "type": "string",
+                            "maxLength": 140,
+                            "description": "Line under the name. Default: first line of the bio."
+                          },
+                          "titleSize": {
+                            "type": "integer",
+                            "minimum": 40,
+                            "maximum": 96,
+                            "description": "Name size in px. Default 68."
+                          },
+                          "overlay": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Darkening over the background, 0–1. Default 0."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "The generated share image."
+                      },
+                      "seo": {
+                        "type": "object",
+                        "properties": {
+                          "index": {
+                            "type": "boolean",
+                            "description": "Let search engines list the page. Default true (drafts and locked pages are never indexed)."
+                          },
+                          "follow": {
+                            "type": "boolean",
+                            "description": "Let search engines follow the page’s links. Default true."
+                          },
+                          "noarchive": {
+                            "type": "boolean",
+                            "description": "Ask search engines not to keep a cached copy. Default false."
+                          },
+                          "noimageindex": {
+                            "type": "boolean",
+                            "description": "Ask search engines not to index the page’s images. Default false."
+                          },
+                          "ogType": {
+                            "type": "string",
+                            "enum": [
+                              "profile",
+                              "website"
+                            ],
+                            "description": "Open Graph type. Default profile."
+                          },
+                          "twitterCard": {
+                            "type": "string",
+                            "enum": [
+                              "summary_large_image",
+                              "summary"
+                            ],
+                            "description": "X/Twitter card size. Default summary_large_image."
+                          },
+                          "twitterHandle": {
+                            "type": "string",
+                            "description": "The creator’s X handle (twitter:creator)."
+                          },
+                          "ogImageAlt": {
+                            "type": "string",
+                            "maxLength": 200,
+                            "description": "Alt text of the share image."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Search indexing and share meta. Title and description templates: seoTitle / seoDescription labels."
+                      },
+                      "unpublished": {
+                        "type": "object",
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "notice",
+                              "comingSoon",
+                              "redirect"
+                            ],
+                            "description": "What an unpublished page shows: the notice, a coming-soon page, or a redirect. Default notice."
+                          },
+                          "launchAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "Coming soon: launch time (ISO 8601) for a countdown."
+                          },
+                          "redirectUrl": {
+                            "type": "string",
+                            "maxLength": 2048,
+                            "description": "Redirect: where visitors go instead."
+                          },
+                          "collectEmails": {
+                            "type": "boolean",
+                            "description": "Coming soon: a waitlist form that adds visitors to the creator’s audience. Default false."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "What a not-yet-published page shows."
+                      },
+                      "languageSwitcher": {
+                        "type": "object",
+                        "properties": {
+                          "position": {
+                            "type": "string",
+                            "enum": [
+                              "bottom",
+                              "top",
+                              "under-header",
+                              "top-right",
+                              "floating",
+                              "hidden"
+                            ],
+                            "description": "Default bottom. top: above the header; under-header: between header and blocks; top-right: pinned corner."
+                          },
+                          "style": {
+                            "type": "string",
+                            "enum": [
+                              "pills",
+                              "text",
+                              "dropdown",
+                              "codes"
+                            ],
+                            "description": "Default pills."
+                          },
+                          "label": {
+                            "type": "string",
+                            "enum": [
+                              "native",
+                              "english",
+                              "code"
+                            ],
+                            "description": "How languages are named. Default native (Deutsch)."
+                          },
+                          "autoDetect": {
+                            "type": "string",
+                            "enum": [
+                              "off",
+                              "suggest",
+                              "redirect"
+                            ],
+                            "description": "Match the visitor’s browser language: off, suggest it in a bar, or redirect on the first visit. Default off."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "footer": {
+                        "type": "object",
+                        "properties": {
+                          "align": {
+                            "type": "string",
+                            "enum": [
+                              "start",
+                              "center",
+                              "end"
+                            ],
+                            "description": "Default start."
+                          },
+                          "spacing": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 160,
+                            "description": "Space above the footer in px. Default 56."
+                          },
+                          "opacity": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Footer opacity at full dimming, 0–1. Default 0.5."
+                          },
+                          "links": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 60
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "maxLength": 2048
+                                }
+                              },
+                              "required": [
+                                "label",
+                                "url"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": "Extra links (imprint, privacy). The Report link always stays. Extra line of text: the footerText label."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "favicon": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "enum": [
+                              "avatar",
+                              "upload",
+                              "emoji",
+                              "initial",
+                              "none"
+                            ],
+                            "description": "Tab and home-screen icon. Default avatar."
+                          },
+                          "url": {
+                            "type": "string",
+                            "maxLength": 2048,
+                            "description": "upload: the icon image."
+                          },
+                          "emoji": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 16,
+                            "description": "emoji: the emoji."
+                          },
+                          "shape": {
+                            "type": "string",
+                            "enum": [
+                              "circle",
+                              "rounded",
+                              "square"
+                            ],
+                            "description": "emoji/initial: tile shape. Default square."
+                          },
+                          "background": {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "emoji/initial: tile colour. Default the page accent."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "notFound": {
+                        "type": "object",
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "page",
+                              "redirectHome",
+                              "redirectUrl"
+                            ],
+                            "description": "A missing address on the creator’s domain: the 404 page, or redirect. Default page."
+                          },
+                          "linkUrl": {
+                            "type": "string",
+                            "maxLength": 2048,
+                            "description": "redirectUrl target, and where the 404 page’s button goes. Default the home page."
+                          },
+                          "showCode": {
+                            "type": "boolean",
+                            "description": "Show “404” on the page. Default true."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "accessibility": {
+                        "type": "object",
+                        "properties": {
+                          "reducedMotion": {
+                            "type": "string",
+                            "enum": [
+                              "respect",
+                              "essentialOnly"
+                            ],
+                            "description": "respect: page effects stop for visitors who ask for reduced motion. essentialOnly: for them, every animation and movement on the page stops too, keeping only colour and opacity changes. Default respect."
+                          },
+                          "showMotionToggle": {
+                            "type": "boolean",
+                            "description": "A visible pause-motion switch for visitors. Default false."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "domain": {
+                        "type": "object",
+                        "properties": {
+                          "redirectPlatformUrl": {
+                            "type": "boolean",
+                            "description": "Send visitors of linkyhub.net/{username} to the creator’s own domain. Default false."
+                          },
+                          "wwwPreference": {
+                            "type": "string",
+                            "enum": [
+                              "apex",
+                              "www"
+                            ],
+                            "description": "Canonical form of the own domain. Default apex (as connected)."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "browserChrome": {
+                        "type": "object",
+                        "properties": {
+                          "themeColor": {
+                            "type": "string",
+                            "enum": [
+                              "background",
+                              "accent",
+                              "custom"
+                            ],
+                            "description": "Phone toolbar colour. Default background."
+                          },
+                          "custom": {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "custom: the toolbar colour."
+                          },
+                          "darkThemeColor": {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "Toolbar colour when the visitor’s device is in dark mode."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "emptyState": {
+                        "type": "object",
+                        "properties": {
+                          "show": {
+                            "type": "boolean",
+                            "description": "Show the “no blocks yet” text on an empty page. Default true."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "preview": {
+                        "type": "object",
+                        "properties": {
+                          "banner": {
+                            "type": "string",
+                            "enum": [
+                              "top",
+                              "corner-badge",
+                              "hidden"
+                            ],
+                            "description": "Draft preview links: the banner. Default top."
+                          },
+                          "note": {
+                            "type": "string",
+                            "maxLength": 200,
+                            "description": "A note shown in the preview banner."
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Page-wide behaviour: consent, pixel events, share card, SEO, unpublished/404 pages, language switcher, footer, favicon, motion access, domain, toolbar colour (see page-settings.ts)."
                   }
                 },
                 "additionalProperties": false,
@@ -3834,6 +6226,41 @@ export const pageSchemas: Record<string, unknown> = {
                     "minimum": -0.05,
                     "maximum": 0.3,
                     "description": "Number in em, -0.05 to 0.3."
+                  },
+                  "headingSize": {
+                    "type": "integer",
+                    "minimum": 14,
+                    "maximum": 64,
+                    "description": "Block titles and section headings (h2, h3). Absent = each one's built-in size."
+                  },
+                  "bioSize": {
+                    "type": "integer",
+                    "minimum": 11,
+                    "maximum": 24,
+                    "description": "Number in px, 11 to 24."
+                  },
+                  "captionSize": {
+                    "type": "integer",
+                    "minimum": 10,
+                    "maximum": 18,
+                    "description": "Image and media captions."
+                  },
+                  "headingWeight": {
+                    "type": "string",
+                    "enum": [
+                      "400",
+                      "500",
+                      "600",
+                      "700",
+                      "800",
+                      "900"
+                    ]
+                  },
+                  "headingLetterSpacing": {
+                    "type": "number",
+                    "minimum": -0.05,
+                    "maximum": 0.3,
+                    "description": "Number in em, -0.05 to 0.3."
                   }
                 },
                 "additionalProperties": false
@@ -3921,7 +6348,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 8,
-                        "description": "Border width (px)"
+                        "description": "Border width (px, 0 to 8)"
                       },
                       "borderStyle": {
                         "type": "string",
@@ -3937,19 +6364,19 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 40,
-                        "description": "Radius (px)"
+                        "description": "Radius (px, 0 to 40)"
                       },
                       "paddingY": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 32,
-                        "description": "Padding (vertical) (px)"
+                        "description": "Padding (vertical) (px, 0 to 32)"
                       },
                       "paddingX": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 40,
-                        "description": "Padding (horizontal) (px)"
+                        "description": "Padding (horizontal) (px, 0 to 40)"
                       },
                       "focusColor": {
                         "type": "string",
@@ -3962,13 +6389,13 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 8,
-                        "description": "Focus ring width (px)"
+                        "description": "Focus ring width (px, 0 to 8)"
                       },
                       "focusOffset": {
                         "type": "integer",
                         "minimum": -4,
                         "maximum": 8,
-                        "description": "Focus ring offset (px)"
+                        "description": "Focus ring offset (px, -4 to 8)"
                       },
                       "shadow": {
                         "type": "string",
@@ -3986,7 +6413,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 40,
-                        "description": "Glass blur (px)"
+                        "description": "Glass blur (px, 0 to 40)"
                       },
                       "errorColor": {
                         "type": "string",
@@ -4002,6 +6429,32 @@ export const pageSchemas: Record<string, unknown> = {
                           "dark"
                         ],
                         "description": "Date/time picker scheme"
+                      },
+                      "fontSize": {
+                        "type": "integer",
+                        "minimum": 12,
+                        "maximum": 20,
+                        "description": "Text size (px, 12 to 20)"
+                      },
+                      "hoverBorderColor": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Border colour on hover"
+                      },
+                      "labelColor": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Label colour"
+                      },
+                      "labelSize": {
+                        "type": "integer",
+                        "minimum": 10,
+                        "maximum": 18,
+                        "description": "Label size (px, 10 to 18)"
                       }
                     },
                     "additionalProperties": false
@@ -4041,13 +6494,13 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 12,
                         "maximum": 32,
-                        "description": "Size (px)"
+                        "description": "Size (px, 12 to 32)"
                       },
                       "checkboxRadius": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 16,
-                        "description": "Checkbox radius (px)"
+                        "description": "Checkbox radius (px, 0 to 16)"
                       },
                       "checkStyle": {
                         "type": "string",
@@ -4063,7 +6516,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 16,
-                        "description": "Switch radius (px)"
+                        "description": "Switch radius (px, 0 to 16)"
                       }
                     },
                     "additionalProperties": false
@@ -4096,19 +6549,19 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 2,
                         "maximum": 16,
-                        "description": "Track height (px)"
+                        "description": "Track height (px, 2 to 16)"
                       },
                       "thumbSize": {
                         "type": "integer",
                         "minimum": 8,
                         "maximum": 32,
-                        "description": "Thumb size (px)"
+                        "description": "Thumb size (px, 8 to 32)"
                       },
                       "thumbRadius": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 16,
-                        "description": "Thumb radius (px)"
+                        "description": "Thumb radius (px, 0 to 16)"
                       }
                     },
                     "additionalProperties": false
@@ -4141,25 +6594,33 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 6,
-                        "description": "Border width (px)"
+                        "description": "Border width (px, 0 to 6)"
                       },
                       "radius": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 40,
-                        "description": "Radius (px)"
+                        "description": "Radius (px, 0 to 40)"
                       },
                       "paddingY": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 32,
-                        "description": "Padding (vertical) (px)"
+                        "description": "Padding (vertical) (px, 0 to 32)"
                       },
                       "paddingX": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 48,
-                        "description": "Padding (horizontal) (px)"
+                        "description": "Padding (horizontal) (px, 0 to 48)"
+                      },
+                      "linkPadding": {
+                        "type": "string",
+                        "enum": [
+                          "preset",
+                          "theme"
+                        ],
+                        "description": "Link blocks use this padding"
                       },
                       "shadow": {
                         "type": "string",
@@ -4219,6 +6680,81 @@ export const pageSchemas: Record<string, unknown> = {
                         "format": "color",
                         "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
                         "description": "Ghost text"
+                      },
+                      "autoText": {
+                        "type": "string",
+                        "enum": [
+                          "on",
+                          "off"
+                        ],
+                        "description": "Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text)"
+                      },
+                      "hover": {
+                        "type": "string",
+                        "enum": [
+                          "brighten",
+                          "darken",
+                          "lift",
+                          "scale",
+                          "none"
+                        ],
+                        "description": "Hover"
+                      },
+                      "hoverAmount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 30,
+                        "description": "Hover amount (%, 0 to 30)"
+                      },
+                      "hoverBg": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Primary background on hover"
+                      },
+                      "hoverText": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Primary text on hover"
+                      },
+                      "pressScale": {
+                        "type": "integer",
+                        "minimum": 90,
+                        "maximum": 100,
+                        "description": "Size while pressed (%, 90 to 100)"
+                      },
+                      "transitionMs": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 600,
+                        "description": "Hover/press transition (ms, 0 to 600)"
+                      },
+                      "fontSize": {
+                        "type": "integer",
+                        "minimum": 11,
+                        "maximum": 22,
+                        "description": "Text size (px, 11 to 22)"
+                      },
+                      "gap": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 24,
+                        "description": "Gap between icon and text (px, 0 to 24)"
+                      },
+                      "secondaryBorderWidth": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 6,
+                        "description": "Secondary border width (px, 0 to 6)"
+                      },
+                      "ghostHoverTint": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 30,
+                        "description": "Ghost hover tint (%, 0 to 30)"
                       }
                     },
                     "additionalProperties": false
@@ -4237,13 +6773,13 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 6,
-                        "description": "Focus ring width (px)"
+                        "description": "Focus ring width (px, 0 to 6)"
                       },
                       "focusOffset": {
                         "type": "integer",
                         "minimum": -2,
                         "maximum": 8,
-                        "description": "Focus ring offset (px)"
+                        "description": "Focus ring offset (px, -2 to 8)"
                       },
                       "selectionBg": {
                         "type": "string",
@@ -4279,7 +6815,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 2,
                         "maximum": 20,
-                        "description": "Page scrollbar width (px)"
+                        "description": "Page scrollbar width (px, 2 to 20)"
                       },
                       "scrollbarTrack": {
                         "type": "string",
@@ -4299,7 +6835,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 12,
-                        "description": "Page scrollbar radius (px)"
+                        "description": "Page scrollbar radius (px, 0 to 12)"
                       },
                       "linkColor": {
                         "type": "string",
@@ -4356,7 +6892,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 2,
                         "maximum": 20,
-                        "description": "Strip scrollbar width (px)"
+                        "description": "Strip scrollbar width (px, 2 to 20)"
                       },
                       "scrollbarTrack": {
                         "type": "string",
@@ -4376,7 +6912,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 12,
-                        "description": "Strip scrollbar radius (px)"
+                        "description": "Strip scrollbar radius (px, 0 to 12)"
                       }
                     },
                     "additionalProperties": false
@@ -4396,7 +6932,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 48,
-                        "description": "Corner roundness (px)"
+                        "description": "Corner roundness (px, 0 to 48)"
                       },
                       "cardBg": {
                         "type": "string",
@@ -4416,13 +6952,13 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 8,
-                        "description": "Card border width (px)"
+                        "description": "Card border width (px, 0 to 8)"
                       },
                       "cardRadius": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 48,
-                        "description": "Card radius (px)"
+                        "description": "Card radius (px, 0 to 48)"
                       },
                       "cardShadow": {
                         "type": "string",
@@ -4440,7 +6976,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 40,
-                        "description": "Card glass blur (px)"
+                        "description": "Card glass blur (px, 0 to 40)"
                       },
                       "outlineColor": {
                         "type": "string",
@@ -4498,6 +7034,19 @@ export const pageSchemas: Record<string, unknown> = {
                         ],
                         "description": "Floating element shadow (buttons, popovers)"
                       },
+                      "shadowColor": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Shadow colour (every shadow preset)"
+                      },
+                      "shadowStrength": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 200,
+                        "description": "Shadow strength (%, 0 to 200)"
+                      },
                       "scrimBg": {
                         "type": "string",
                         "maxLength": 120,
@@ -4530,7 +7079,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 8,
-                        "description": "Divider width (px)"
+                        "description": "Divider width (px, 0 to 8)"
                       },
                       "dividerStyle": {
                         "type": "string",
@@ -4573,7 +7122,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 40,
-                        "description": "Chip radius (px)"
+                        "description": "Chip radius (px, 0 to 40)"
                       },
                       "tooltipBg": {
                         "type": "string",
@@ -4593,7 +7142,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 24,
-                        "description": "Tooltip radius (px)"
+                        "description": "Tooltip radius (px, 0 to 24)"
                       },
                       "overlay": {
                         "type": "string",
@@ -4606,7 +7155,20 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 40,
-                        "description": "Modal overlay blur (px)"
+                        "description": "Modal overlay blur (px, 0 to 40)"
+                      },
+                      "lightboxBg": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Full-screen image backdrop (unset = modal overlay)"
+                      },
+                      "lightboxBlur": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 24,
+                        "description": "Full-screen image backdrop blur (px, 0 to 24)"
                       },
                       "modalBg": {
                         "type": "string",
@@ -4626,7 +7188,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 48,
-                        "description": "Modal radius (px)"
+                        "description": "Modal radius (px, 0 to 48)"
                       },
                       "modalAnimation": {
                         "type": "string",
@@ -4656,7 +7218,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 32,
-                        "description": "Toast radius (px)"
+                        "description": "Toast radius (px, 0 to 32)"
                       },
                       "skeletonBase": {
                         "type": "string",
@@ -4676,7 +7238,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 32,
-                        "description": "Loading shimmer radius (px)"
+                        "description": "Loading shimmer radius (px, 0 to 32)"
                       }
                     },
                     "additionalProperties": false
@@ -4709,7 +7271,13 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 32,
-                        "description": "Carousel arrow radius (px)"
+                        "description": "Carousel arrow radius (px, 0 to 32)"
+                      },
+                      "arrowSize": {
+                        "type": "integer",
+                        "minimum": 24,
+                        "maximum": 64,
+                        "description": "Carousel arrow size (px, 24 to 64)"
                       },
                       "dot": {
                         "type": "string",
@@ -4729,7 +7297,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 4,
                         "maximum": 16,
-                        "description": "Carousel dot size (px)"
+                        "description": "Carousel dot size (px, 4 to 16)"
                       },
                       "tabActiveText": {
                         "type": "string",
@@ -4780,13 +7348,13 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 2,
                         "maximum": 24,
-                        "description": "Progress height (px)"
+                        "description": "Progress height (px, 2 to 24)"
                       },
                       "progressRadius": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 24,
-                        "description": "Progress radius (px)"
+                        "description": "Progress radius (px, 0 to 24)"
                       },
                       "handleBg": {
                         "type": "string",
@@ -4823,6 +7391,24 @@ export const pageSchemas: Record<string, unknown> = {
                         "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
                         "description": "Device mockup frame"
                       },
+                      "playButtonSize": {
+                        "type": "string",
+                        "enum": [
+                          "sm",
+                          "md",
+                          "lg"
+                        ],
+                        "description": "Video play button size (unset = each player's own)"
+                      },
+                      "playButtonShape": {
+                        "type": "string",
+                        "enum": [
+                          "circle",
+                          "rounded",
+                          "square"
+                        ],
+                        "description": "Video play button shape"
+                      },
                       "avatarShape": {
                         "type": "string",
                         "enum": [
@@ -4836,7 +7422,7 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 12,
                         "maximum": 48,
-                        "description": "Icon size (px)"
+                        "description": "Icon size (px, 12 to 48)"
                       },
                       "iconStroke": {
                         "type": "string",
@@ -4852,6 +7438,139 @@ export const pageSchemas: Record<string, unknown> = {
                     },
                     "additionalProperties": false
                   },
+                  "commerce": {
+                    "type": "object",
+                    "properties": {
+                      "moneyLocale": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "en-US",
+                          "en-GB",
+                          "en-CA",
+                          "en-AU",
+                          "en-IN",
+                          "de-DE",
+                          "de-CH",
+                          "fr-FR",
+                          "fr-CA",
+                          "es-ES",
+                          "es-MX",
+                          "it-IT",
+                          "nl-NL",
+                          "pt-PT",
+                          "pt-BR",
+                          "sv-SE",
+                          "da-DK",
+                          "nb-NO",
+                          "fi-FI",
+                          "pl-PL",
+                          "cs-CZ",
+                          "tr-TR",
+                          "ja-JP",
+                          "ko-KR",
+                          "zh-CN",
+                          "zh-TW",
+                          "ar-AE",
+                          "he-IL",
+                          "hi-IN"
+                        ],
+                        "description": "Price number style (locale)"
+                      },
+                      "moneyDisplay": {
+                        "type": "string",
+                        "enum": [
+                          "symbol",
+                          "narrowSymbol",
+                          "code",
+                          "name"
+                        ],
+                        "description": "Currency shown as"
+                      },
+                      "moneyDecimals": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "always",
+                          "never"
+                        ],
+                        "description": "Cents in prices"
+                      },
+                      "chipSelected": {
+                        "type": "string",
+                        "enum": [
+                          "ring",
+                          "fill"
+                        ],
+                        "description": "Selected amount chip"
+                      },
+                      "stepperShape": {
+                        "type": "string",
+                        "enum": [
+                          "circle",
+                          "square"
+                        ],
+                        "description": "Stepper (- / +) buttons"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "overlay": {
+                    "type": "object",
+                    "properties": {
+                      "popupWidth": {
+                        "type": "string",
+                        "enum": [
+                          "sm",
+                          "md",
+                          "lg"
+                        ],
+                        "description": "Popup width"
+                      },
+                      "entranceMs": {
+                        "type": "string",
+                        "enum": [
+                          "0",
+                          "150",
+                          "300",
+                          "500",
+                          "800"
+                        ],
+                        "description": "Entrance duration (ms)"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "feedback": {
+                    "type": "object",
+                    "properties": {
+                      "successColor": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "color",
+                        "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                        "description": "Success colour"
+                      },
+                      "style": {
+                        "type": "string",
+                        "enum": [
+                          "text",
+                          "pill",
+                          "banner"
+                        ],
+                        "description": "Style"
+                      },
+                      "showIcon": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Icon"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
                   "spacing": {
                     "type": "object",
                     "properties": {
@@ -4859,31 +7578,31 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 96,
-                        "description": "Gap between blocks (px)"
+                        "description": "Gap between blocks (px, 0 to 96)"
                       },
                       "sectionPadding": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 128,
-                        "description": "Section padding (px)"
+                        "description": "Section padding (px, 0 to 128)"
                       },
                       "cardPadding": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 64,
-                        "description": "Card padding (px)"
+                        "description": "Card padding (px, 0 to 64)"
                       },
                       "innerGap": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 48,
-                        "description": "Gap inside blocks (px)"
+                        "description": "Gap inside blocks (px, 0 to 48)"
                       },
                       "maxWidth": {
                         "type": "integer",
                         "minimum": 320,
                         "maximum": 1600,
-                        "description": "Content max width (px)"
+                        "description": "Content max width (px, 320 to 1600)"
                       },
                       "align": {
                         "type": "string",
@@ -4893,6 +7612,79 @@ export const pageSchemas: Record<string, unknown> = {
                           "right"
                         ],
                         "description": "Default alignment"
+                      },
+                      "pagePaddingX": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 64,
+                        "description": "Page side padding (px, 0 to 64)"
+                      },
+                      "pagePaddingTop": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 200,
+                        "description": "Page top padding (px, 0 to 200)"
+                      },
+                      "pagePaddingBottom": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 200,
+                        "description": "Page bottom padding (px, 0 to 200)"
+                      },
+                      "contentAlignV": {
+                        "type": "string",
+                        "enum": [
+                          "top",
+                          "center"
+                        ],
+                        "description": "Short pages sit"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "jumpNav": {
+                    "type": "object",
+                    "properties": {
+                      "minSections": {
+                        "type": "string",
+                        "enum": [
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "5",
+                          "6",
+                          "7",
+                          "8",
+                          "9",
+                          "10"
+                        ],
+                        "description": "Jump menu: sections needed before it shows"
+                      },
+                      "style": {
+                        "type": "string",
+                        "enum": [
+                          "chips",
+                          "underline",
+                          "text"
+                        ],
+                        "description": "Jump menu style"
+                      },
+                      "sticky": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Jump menu stays on screen while scrolling"
+                      },
+                      "activeHighlight": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Jump menu highlights the section in view"
                       }
                     },
                     "additionalProperties": false
@@ -5138,6 +7930,11 @@ export const pageSchemas: Record<string, unknown> = {
                         "maxLength": 200,
                         "description": "Default: “Made with Linky Hub”"
                       },
+                      "footerText": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: none"
+                      },
                       "language": {
                         "type": "string",
                         "maxLength": 200,
@@ -5162,6 +7959,36 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "string",
                         "maxLength": 200,
                         "description": "Default: “Switch to light mode”"
+                      },
+                      "systemModeOn": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Follow the device setting”"
+                      },
+                      "darkLabel": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Dark”"
+                      },
+                      "lightLabel": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Light”"
+                      },
+                      "colorScheme": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Dark mode”"
+                      },
+                      "soundOn": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Turn sound on”"
+                      },
+                      "soundOff": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Turn sound off”"
                       },
                       "pauseBackground": {
                         "type": "string",
@@ -5287,10 +8114,565 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "string",
                         "maxLength": 200,
                         "description": "Default: “Go to the home page”"
+                      },
+                      "seoTitle": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “{name} | Links”"
+                      },
+                      "seoDescription": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Links from {name} on Linky Hub.”"
+                      },
+                      "comingSoonTitle": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Coming soon”"
+                      },
+                      "comingSoonText": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Launching in”"
+                      },
+                      "waitlistPlaceholder": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Email address”"
+                      },
+                      "waitlistButton": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Notify me”"
+                      },
+                      "waitlistDone": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “You’re on the list.”"
+                      },
+                      "consentText": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “This page uses cookies to measure visits and ads.”"
+                      },
+                      "consentAccept": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Accept”"
+                      },
+                      "consentReject": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Reject”"
+                      },
+                      "motionPause": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Pause motion”"
+                      },
+                      "motionPlay": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Play motion”"
+                      },
+                      "languageSuggest": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “This page is also in {language}.”"
+                      },
+                      "languageSuggestSwitch": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Switch”"
+                      },
+                      "previewBanner": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Draft preview — not live yet. Links work; views, clicks, forms and checkouts aren’t recorded in previews.”"
                       }
                     },
                     "additionalProperties": false,
                     "description": "Page chrome text: footer, toggles, lock screen, 404 (see labels.ts). Translatable."
+                  },
+                  "pageSettings": {
+                    "type": "object",
+                    "properties": {
+                      "consent": {
+                        "type": "object",
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "none",
+                              "banner"
+                            ],
+                            "description": "banner: tracking pixels load only after the visitor accepts. Default none (pixels load at once)."
+                          },
+                          "regions": {
+                            "type": "string",
+                            "enum": [
+                              "all",
+                              "eu-uk"
+                            ],
+                            "description": "Who sees the banner: everyone, or only visitors in the EU/EEA, UK and Switzerland (unknown country counts as EU). Default eu-uk."
+                          },
+                          "rememberDays": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 395,
+                            "description": "Days a choice is remembered. Default 180."
+                          },
+                          "position": {
+                            "type": "string",
+                            "enum": [
+                              "bottom",
+                              "top",
+                              "bottom-left",
+                              "bottom-right"
+                            ],
+                            "description": "Where the banner sits. Default bottom."
+                          },
+                          "style": {
+                            "type": "string",
+                            "enum": [
+                              "bar",
+                              "card"
+                            ],
+                            "description": "Full-width bar or a floating card. Default bar."
+                          },
+                          "showReject": {
+                            "type": "boolean",
+                            "description": "Show a Reject button next to Accept. Default true."
+                          },
+                          "googleConsentMode": {
+                            "type": "boolean",
+                            "description": "Load Google Analytics at once in Consent Mode (no cookies until accepted). Default true."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Cookie consent banner for tracking pixels."
+                      },
+                      "pixelEvents": {
+                        "type": "object",
+                        "properties": {
+                          "pageView": {
+                            "type": "boolean",
+                            "description": "Send the page-view event. Default true."
+                          },
+                          "linkClick": {
+                            "type": "boolean",
+                            "description": "Send a conversion event when a visitor opens a link. Default false."
+                          },
+                          "linkClickEvent": {
+                            "type": "string",
+                            "enum": [
+                              "ViewContent",
+                              "Lead",
+                              "Contact"
+                            ],
+                            "description": "Which standard event a link click sends (mapped to each provider’s name). Default ViewContent."
+                          },
+                          "emailSignup": {
+                            "type": "boolean",
+                            "description": "Send a Lead event when a visitor signs up to the newsletter. Default false."
+                          },
+                          "checkout": {
+                            "type": "boolean",
+                            "description": "Send an InitiateCheckout event when a visitor starts a checkout. Default false."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Which events the tracking pixels send."
+                      },
+                      "shareCard": {
+                        "type": "object",
+                        "properties": {
+                          "layout": {
+                            "type": "string",
+                            "enum": [
+                              "left",
+                              "center"
+                            ],
+                            "description": "Card layout. Default left (avatar beside the name)."
+                          },
+                          "avatarShape": {
+                            "type": "string",
+                            "enum": [
+                              "circle",
+                              "rounded",
+                              "square"
+                            ],
+                            "description": "Default circle."
+                          },
+                          "showAvatar": {
+                            "type": "boolean",
+                            "description": "Default true."
+                          },
+                          "showTagline": {
+                            "type": "boolean",
+                            "description": "Default true."
+                          },
+                          "tagline": {
+                            "type": "string",
+                            "maxLength": 140,
+                            "description": "Line under the name. Default: first line of the bio."
+                          },
+                          "titleSize": {
+                            "type": "integer",
+                            "minimum": 40,
+                            "maximum": 96,
+                            "description": "Name size in px. Default 68."
+                          },
+                          "overlay": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Darkening over the background, 0–1. Default 0."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "The generated share image."
+                      },
+                      "seo": {
+                        "type": "object",
+                        "properties": {
+                          "index": {
+                            "type": "boolean",
+                            "description": "Let search engines list the page. Default true (drafts and locked pages are never indexed)."
+                          },
+                          "follow": {
+                            "type": "boolean",
+                            "description": "Let search engines follow the page’s links. Default true."
+                          },
+                          "noarchive": {
+                            "type": "boolean",
+                            "description": "Ask search engines not to keep a cached copy. Default false."
+                          },
+                          "noimageindex": {
+                            "type": "boolean",
+                            "description": "Ask search engines not to index the page’s images. Default false."
+                          },
+                          "ogType": {
+                            "type": "string",
+                            "enum": [
+                              "profile",
+                              "website"
+                            ],
+                            "description": "Open Graph type. Default profile."
+                          },
+                          "twitterCard": {
+                            "type": "string",
+                            "enum": [
+                              "summary_large_image",
+                              "summary"
+                            ],
+                            "description": "X/Twitter card size. Default summary_large_image."
+                          },
+                          "twitterHandle": {
+                            "type": "string",
+                            "description": "The creator’s X handle (twitter:creator)."
+                          },
+                          "ogImageAlt": {
+                            "type": "string",
+                            "maxLength": 200,
+                            "description": "Alt text of the share image."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Search indexing and share meta. Title and description templates: seoTitle / seoDescription labels."
+                      },
+                      "unpublished": {
+                        "type": "object",
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "notice",
+                              "comingSoon",
+                              "redirect"
+                            ],
+                            "description": "What an unpublished page shows: the notice, a coming-soon page, or a redirect. Default notice."
+                          },
+                          "launchAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "Coming soon: launch time (ISO 8601) for a countdown."
+                          },
+                          "redirectUrl": {
+                            "type": "string",
+                            "maxLength": 2048,
+                            "description": "Redirect: where visitors go instead."
+                          },
+                          "collectEmails": {
+                            "type": "boolean",
+                            "description": "Coming soon: a waitlist form that adds visitors to the creator’s audience. Default false."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "What a not-yet-published page shows."
+                      },
+                      "languageSwitcher": {
+                        "type": "object",
+                        "properties": {
+                          "position": {
+                            "type": "string",
+                            "enum": [
+                              "bottom",
+                              "top",
+                              "under-header",
+                              "top-right",
+                              "floating",
+                              "hidden"
+                            ],
+                            "description": "Default bottom. top: above the header; under-header: between header and blocks; top-right: pinned corner."
+                          },
+                          "style": {
+                            "type": "string",
+                            "enum": [
+                              "pills",
+                              "text",
+                              "dropdown",
+                              "codes"
+                            ],
+                            "description": "Default pills."
+                          },
+                          "label": {
+                            "type": "string",
+                            "enum": [
+                              "native",
+                              "english",
+                              "code"
+                            ],
+                            "description": "How languages are named. Default native (Deutsch)."
+                          },
+                          "autoDetect": {
+                            "type": "string",
+                            "enum": [
+                              "off",
+                              "suggest",
+                              "redirect"
+                            ],
+                            "description": "Match the visitor’s browser language: off, suggest it in a bar, or redirect on the first visit. Default off."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "footer": {
+                        "type": "object",
+                        "properties": {
+                          "align": {
+                            "type": "string",
+                            "enum": [
+                              "start",
+                              "center",
+                              "end"
+                            ],
+                            "description": "Default start."
+                          },
+                          "spacing": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 160,
+                            "description": "Space above the footer in px. Default 56."
+                          },
+                          "opacity": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Footer opacity at full dimming, 0–1. Default 0.5."
+                          },
+                          "links": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 60
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "maxLength": 2048
+                                }
+                              },
+                              "required": [
+                                "label",
+                                "url"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": "Extra links (imprint, privacy). The Report link always stays. Extra line of text: the footerText label."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "favicon": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "enum": [
+                              "avatar",
+                              "upload",
+                              "emoji",
+                              "initial",
+                              "none"
+                            ],
+                            "description": "Tab and home-screen icon. Default avatar."
+                          },
+                          "url": {
+                            "type": "string",
+                            "maxLength": 2048,
+                            "description": "upload: the icon image."
+                          },
+                          "emoji": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 16,
+                            "description": "emoji: the emoji."
+                          },
+                          "shape": {
+                            "type": "string",
+                            "enum": [
+                              "circle",
+                              "rounded",
+                              "square"
+                            ],
+                            "description": "emoji/initial: tile shape. Default square."
+                          },
+                          "background": {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "emoji/initial: tile colour. Default the page accent."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "notFound": {
+                        "type": "object",
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "page",
+                              "redirectHome",
+                              "redirectUrl"
+                            ],
+                            "description": "A missing address on the creator’s domain: the 404 page, or redirect. Default page."
+                          },
+                          "linkUrl": {
+                            "type": "string",
+                            "maxLength": 2048,
+                            "description": "redirectUrl target, and where the 404 page’s button goes. Default the home page."
+                          },
+                          "showCode": {
+                            "type": "boolean",
+                            "description": "Show “404” on the page. Default true."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "accessibility": {
+                        "type": "object",
+                        "properties": {
+                          "reducedMotion": {
+                            "type": "string",
+                            "enum": [
+                              "respect",
+                              "essentialOnly"
+                            ],
+                            "description": "respect: page effects stop for visitors who ask for reduced motion. essentialOnly: for them, every animation and movement on the page stops too, keeping only colour and opacity changes. Default respect."
+                          },
+                          "showMotionToggle": {
+                            "type": "boolean",
+                            "description": "A visible pause-motion switch for visitors. Default false."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "domain": {
+                        "type": "object",
+                        "properties": {
+                          "redirectPlatformUrl": {
+                            "type": "boolean",
+                            "description": "Send visitors of linkyhub.net/{username} to the creator’s own domain. Default false."
+                          },
+                          "wwwPreference": {
+                            "type": "string",
+                            "enum": [
+                              "apex",
+                              "www"
+                            ],
+                            "description": "Canonical form of the own domain. Default apex (as connected)."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "browserChrome": {
+                        "type": "object",
+                        "properties": {
+                          "themeColor": {
+                            "type": "string",
+                            "enum": [
+                              "background",
+                              "accent",
+                              "custom"
+                            ],
+                            "description": "Phone toolbar colour. Default background."
+                          },
+                          "custom": {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "custom: the toolbar colour."
+                          },
+                          "darkThemeColor": {
+                            "type": "string",
+                            "maxLength": 120,
+                            "format": "color",
+                            "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                            "description": "Toolbar colour when the visitor’s device is in dark mode."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "emptyState": {
+                        "type": "object",
+                        "properties": {
+                          "show": {
+                            "type": "boolean",
+                            "description": "Show the “no blocks yet” text on an empty page. Default true."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "preview": {
+                        "type": "object",
+                        "properties": {
+                          "banner": {
+                            "type": "string",
+                            "enum": [
+                              "top",
+                              "corner-badge",
+                              "hidden"
+                            ],
+                            "description": "Draft preview links: the banner. Default top."
+                          },
+                          "note": {
+                            "type": "string",
+                            "maxLength": 200,
+                            "description": "A note shown in the preview banner."
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Page-wide behaviour: consent, pixel events, share card, SEO, unpublished/404 pages, language switcher, footer, favicon, motion access, domain, toolbar colour (see page-settings.ts)."
                   }
                 },
                 "additionalProperties": false,
@@ -5379,7 +8761,7 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 8,
-                "description": "Border width (px)"
+                "description": "Border width (px, 0 to 8)"
               },
               "borderStyle": {
                 "type": "string",
@@ -5395,19 +8777,19 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 40,
-                "description": "Radius (px)"
+                "description": "Radius (px, 0 to 40)"
               },
               "paddingY": {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 32,
-                "description": "Padding (vertical) (px)"
+                "description": "Padding (vertical) (px, 0 to 32)"
               },
               "paddingX": {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 40,
-                "description": "Padding (horizontal) (px)"
+                "description": "Padding (horizontal) (px, 0 to 40)"
               },
               "focusColor": {
                 "type": "string",
@@ -5420,13 +8802,13 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 8,
-                "description": "Focus ring width (px)"
+                "description": "Focus ring width (px, 0 to 8)"
               },
               "focusOffset": {
                 "type": "integer",
                 "minimum": -4,
                 "maximum": 8,
-                "description": "Focus ring offset (px)"
+                "description": "Focus ring offset (px, -4 to 8)"
               },
               "shadow": {
                 "type": "string",
@@ -5444,7 +8826,7 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 40,
-                "description": "Glass blur (px)"
+                "description": "Glass blur (px, 0 to 40)"
               },
               "errorColor": {
                 "type": "string",
@@ -5460,6 +8842,32 @@ export const pageSchemas: Record<string, unknown> = {
                   "dark"
                 ],
                 "description": "Date/time picker scheme"
+              },
+              "fontSize": {
+                "type": "integer",
+                "minimum": 12,
+                "maximum": 20,
+                "description": "Text size (px, 12 to 20)"
+              },
+              "hoverBorderColor": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "Border colour on hover"
+              },
+              "labelColor": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "Label colour"
+              },
+              "labelSize": {
+                "type": "integer",
+                "minimum": 10,
+                "maximum": 18,
+                "description": "Label size (px, 10 to 18)"
               }
             },
             "additionalProperties": false
@@ -5499,13 +8907,13 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 12,
                 "maximum": 32,
-                "description": "Size (px)"
+                "description": "Size (px, 12 to 32)"
               },
               "checkboxRadius": {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 16,
-                "description": "Checkbox radius (px)"
+                "description": "Checkbox radius (px, 0 to 16)"
               },
               "checkStyle": {
                 "type": "string",
@@ -5521,7 +8929,7 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 16,
-                "description": "Switch radius (px)"
+                "description": "Switch radius (px, 0 to 16)"
               }
             },
             "additionalProperties": false
@@ -5554,19 +8962,19 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 2,
                 "maximum": 16,
-                "description": "Track height (px)"
+                "description": "Track height (px, 2 to 16)"
               },
               "thumbSize": {
                 "type": "integer",
                 "minimum": 8,
                 "maximum": 32,
-                "description": "Thumb size (px)"
+                "description": "Thumb size (px, 8 to 32)"
               },
               "thumbRadius": {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 16,
-                "description": "Thumb radius (px)"
+                "description": "Thumb radius (px, 0 to 16)"
               }
             },
             "additionalProperties": false
@@ -5599,25 +9007,33 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 6,
-                "description": "Border width (px)"
+                "description": "Border width (px, 0 to 6)"
               },
               "radius": {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 40,
-                "description": "Radius (px)"
+                "description": "Radius (px, 0 to 40)"
               },
               "paddingY": {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 32,
-                "description": "Padding (vertical) (px)"
+                "description": "Padding (vertical) (px, 0 to 32)"
               },
               "paddingX": {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 48,
-                "description": "Padding (horizontal) (px)"
+                "description": "Padding (horizontal) (px, 0 to 48)"
+              },
+              "linkPadding": {
+                "type": "string",
+                "enum": [
+                  "preset",
+                  "theme"
+                ],
+                "description": "Link blocks use this padding"
               },
               "shadow": {
                 "type": "string",
@@ -5677,6 +9093,81 @@ export const pageSchemas: Record<string, unknown> = {
                 "format": "color",
                 "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
                 "description": "Ghost text"
+              },
+              "autoText": {
+                "type": "string",
+                "enum": [
+                  "on",
+                  "off"
+                ],
+                "description": "Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text)"
+              },
+              "hover": {
+                "type": "string",
+                "enum": [
+                  "brighten",
+                  "darken",
+                  "lift",
+                  "scale",
+                  "none"
+                ],
+                "description": "Hover"
+              },
+              "hoverAmount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 30,
+                "description": "Hover amount (%, 0 to 30)"
+              },
+              "hoverBg": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "Primary background on hover"
+              },
+              "hoverText": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "Primary text on hover"
+              },
+              "pressScale": {
+                "type": "integer",
+                "minimum": 90,
+                "maximum": 100,
+                "description": "Size while pressed (%, 90 to 100)"
+              },
+              "transitionMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 600,
+                "description": "Hover/press transition (ms, 0 to 600)"
+              },
+              "fontSize": {
+                "type": "integer",
+                "minimum": 11,
+                "maximum": 22,
+                "description": "Text size (px, 11 to 22)"
+              },
+              "gap": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 24,
+                "description": "Gap between icon and text (px, 0 to 24)"
+              },
+              "secondaryBorderWidth": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 6,
+                "description": "Secondary border width (px, 0 to 6)"
+              },
+              "ghostHoverTint": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 30,
+                "description": "Ghost hover tint (%, 0 to 30)"
               }
             },
             "additionalProperties": false
@@ -5695,13 +9186,13 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 6,
-                "description": "Focus ring width (px)"
+                "description": "Focus ring width (px, 0 to 6)"
               },
               "focusOffset": {
                 "type": "integer",
                 "minimum": -2,
                 "maximum": 8,
-                "description": "Focus ring offset (px)"
+                "description": "Focus ring offset (px, -2 to 8)"
               },
               "selectionBg": {
                 "type": "string",
@@ -5737,7 +9228,7 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 2,
                 "maximum": 20,
-                "description": "Page scrollbar width (px)"
+                "description": "Page scrollbar width (px, 2 to 20)"
               },
               "scrollbarTrack": {
                 "type": "string",
@@ -5757,7 +9248,7 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 12,
-                "description": "Page scrollbar radius (px)"
+                "description": "Page scrollbar radius (px, 0 to 12)"
               },
               "linkColor": {
                 "type": "string",
@@ -5814,7 +9305,7 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 2,
                 "maximum": 20,
-                "description": "Strip scrollbar width (px)"
+                "description": "Strip scrollbar width (px, 2 to 20)"
               },
               "scrollbarTrack": {
                 "type": "string",
@@ -5834,7 +9325,7 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 12,
-                "description": "Strip scrollbar radius (px)"
+                "description": "Strip scrollbar radius (px, 0 to 12)"
               }
             },
             "additionalProperties": false
@@ -5854,7 +9345,7 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 48,
-                "description": "Corner roundness (px)"
+                "description": "Corner roundness (px, 0 to 48)"
               },
               "cardBg": {
                 "type": "string",
@@ -5874,13 +9365,13 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 8,
-                "description": "Card border width (px)"
+                "description": "Card border width (px, 0 to 8)"
               },
               "cardRadius": {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 48,
-                "description": "Card radius (px)"
+                "description": "Card radius (px, 0 to 48)"
               },
               "cardShadow": {
                 "type": "string",
@@ -5898,7 +9389,7 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 40,
-                "description": "Card glass blur (px)"
+                "description": "Card glass blur (px, 0 to 40)"
               },
               "outlineColor": {
                 "type": "string",
@@ -5956,6 +9447,19 @@ export const pageSchemas: Record<string, unknown> = {
                 ],
                 "description": "Floating element shadow (buttons, popovers)"
               },
+              "shadowColor": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "Shadow colour (every shadow preset)"
+              },
+              "shadowStrength": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 200,
+                "description": "Shadow strength (%, 0 to 200)"
+              },
               "scrimBg": {
                 "type": "string",
                 "maxLength": 120,
@@ -5988,7 +9492,7 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 8,
-                "description": "Divider width (px)"
+                "description": "Divider width (px, 0 to 8)"
               },
               "dividerStyle": {
                 "type": "string",
@@ -6031,7 +9535,7 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 40,
-                "description": "Chip radius (px)"
+                "description": "Chip radius (px, 0 to 40)"
               },
               "tooltipBg": {
                 "type": "string",
@@ -6051,7 +9555,7 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 24,
-                "description": "Tooltip radius (px)"
+                "description": "Tooltip radius (px, 0 to 24)"
               },
               "overlay": {
                 "type": "string",
@@ -6064,7 +9568,20 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 40,
-                "description": "Modal overlay blur (px)"
+                "description": "Modal overlay blur (px, 0 to 40)"
+              },
+              "lightboxBg": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "Full-screen image backdrop (unset = modal overlay)"
+              },
+              "lightboxBlur": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 24,
+                "description": "Full-screen image backdrop blur (px, 0 to 24)"
               },
               "modalBg": {
                 "type": "string",
@@ -6084,7 +9601,7 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 48,
-                "description": "Modal radius (px)"
+                "description": "Modal radius (px, 0 to 48)"
               },
               "modalAnimation": {
                 "type": "string",
@@ -6114,7 +9631,7 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 32,
-                "description": "Toast radius (px)"
+                "description": "Toast radius (px, 0 to 32)"
               },
               "skeletonBase": {
                 "type": "string",
@@ -6134,7 +9651,7 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 32,
-                "description": "Loading shimmer radius (px)"
+                "description": "Loading shimmer radius (px, 0 to 32)"
               }
             },
             "additionalProperties": false
@@ -6167,7 +9684,13 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 32,
-                "description": "Carousel arrow radius (px)"
+                "description": "Carousel arrow radius (px, 0 to 32)"
+              },
+              "arrowSize": {
+                "type": "integer",
+                "minimum": 24,
+                "maximum": 64,
+                "description": "Carousel arrow size (px, 24 to 64)"
               },
               "dot": {
                 "type": "string",
@@ -6187,7 +9710,7 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 4,
                 "maximum": 16,
-                "description": "Carousel dot size (px)"
+                "description": "Carousel dot size (px, 4 to 16)"
               },
               "tabActiveText": {
                 "type": "string",
@@ -6238,13 +9761,13 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 2,
                 "maximum": 24,
-                "description": "Progress height (px)"
+                "description": "Progress height (px, 2 to 24)"
               },
               "progressRadius": {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 24,
-                "description": "Progress radius (px)"
+                "description": "Progress radius (px, 0 to 24)"
               },
               "handleBg": {
                 "type": "string",
@@ -6281,6 +9804,24 @@ export const pageSchemas: Record<string, unknown> = {
                 "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
                 "description": "Device mockup frame"
               },
+              "playButtonSize": {
+                "type": "string",
+                "enum": [
+                  "sm",
+                  "md",
+                  "lg"
+                ],
+                "description": "Video play button size (unset = each player's own)"
+              },
+              "playButtonShape": {
+                "type": "string",
+                "enum": [
+                  "circle",
+                  "rounded",
+                  "square"
+                ],
+                "description": "Video play button shape"
+              },
               "avatarShape": {
                 "type": "string",
                 "enum": [
@@ -6294,7 +9835,7 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 12,
                 "maximum": 48,
-                "description": "Icon size (px)"
+                "description": "Icon size (px, 12 to 48)"
               },
               "iconStroke": {
                 "type": "string",
@@ -6310,6 +9851,139 @@ export const pageSchemas: Record<string, unknown> = {
             },
             "additionalProperties": false
           },
+          "commerce": {
+            "type": "object",
+            "properties": {
+              "moneyLocale": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "en-US",
+                  "en-GB",
+                  "en-CA",
+                  "en-AU",
+                  "en-IN",
+                  "de-DE",
+                  "de-CH",
+                  "fr-FR",
+                  "fr-CA",
+                  "es-ES",
+                  "es-MX",
+                  "it-IT",
+                  "nl-NL",
+                  "pt-PT",
+                  "pt-BR",
+                  "sv-SE",
+                  "da-DK",
+                  "nb-NO",
+                  "fi-FI",
+                  "pl-PL",
+                  "cs-CZ",
+                  "tr-TR",
+                  "ja-JP",
+                  "ko-KR",
+                  "zh-CN",
+                  "zh-TW",
+                  "ar-AE",
+                  "he-IL",
+                  "hi-IN"
+                ],
+                "description": "Price number style (locale)"
+              },
+              "moneyDisplay": {
+                "type": "string",
+                "enum": [
+                  "symbol",
+                  "narrowSymbol",
+                  "code",
+                  "name"
+                ],
+                "description": "Currency shown as"
+              },
+              "moneyDecimals": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "always",
+                  "never"
+                ],
+                "description": "Cents in prices"
+              },
+              "chipSelected": {
+                "type": "string",
+                "enum": [
+                  "ring",
+                  "fill"
+                ],
+                "description": "Selected amount chip"
+              },
+              "stepperShape": {
+                "type": "string",
+                "enum": [
+                  "circle",
+                  "square"
+                ],
+                "description": "Stepper (- / +) buttons"
+              }
+            },
+            "additionalProperties": false
+          },
+          "overlay": {
+            "type": "object",
+            "properties": {
+              "popupWidth": {
+                "type": "string",
+                "enum": [
+                  "sm",
+                  "md",
+                  "lg"
+                ],
+                "description": "Popup width"
+              },
+              "entranceMs": {
+                "type": "string",
+                "enum": [
+                  "0",
+                  "150",
+                  "300",
+                  "500",
+                  "800"
+                ],
+                "description": "Entrance duration (ms)"
+              }
+            },
+            "additionalProperties": false
+          },
+          "feedback": {
+            "type": "object",
+            "properties": {
+              "successColor": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "Success colour"
+              },
+              "style": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "pill",
+                  "banner"
+                ],
+                "description": "Style"
+              },
+              "showIcon": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "on"
+                ],
+                "description": "Icon"
+              }
+            },
+            "additionalProperties": false
+          },
           "spacing": {
             "type": "object",
             "properties": {
@@ -6317,31 +9991,31 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 96,
-                "description": "Gap between blocks (px)"
+                "description": "Gap between blocks (px, 0 to 96)"
               },
               "sectionPadding": {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 128,
-                "description": "Section padding (px)"
+                "description": "Section padding (px, 0 to 128)"
               },
               "cardPadding": {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 64,
-                "description": "Card padding (px)"
+                "description": "Card padding (px, 0 to 64)"
               },
               "innerGap": {
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 48,
-                "description": "Gap inside blocks (px)"
+                "description": "Gap inside blocks (px, 0 to 48)"
               },
               "maxWidth": {
                 "type": "integer",
                 "minimum": 320,
                 "maximum": 1600,
-                "description": "Content max width (px)"
+                "description": "Content max width (px, 320 to 1600)"
               },
               "align": {
                 "type": "string",
@@ -6351,6 +10025,79 @@ export const pageSchemas: Record<string, unknown> = {
                   "right"
                 ],
                 "description": "Default alignment"
+              },
+              "pagePaddingX": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 64,
+                "description": "Page side padding (px, 0 to 64)"
+              },
+              "pagePaddingTop": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 200,
+                "description": "Page top padding (px, 0 to 200)"
+              },
+              "pagePaddingBottom": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 200,
+                "description": "Page bottom padding (px, 0 to 200)"
+              },
+              "contentAlignV": {
+                "type": "string",
+                "enum": [
+                  "top",
+                  "center"
+                ],
+                "description": "Short pages sit"
+              }
+            },
+            "additionalProperties": false
+          },
+          "jumpNav": {
+            "type": "object",
+            "properties": {
+              "minSections": {
+                "type": "string",
+                "enum": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9",
+                  "10"
+                ],
+                "description": "Jump menu: sections needed before it shows"
+              },
+              "style": {
+                "type": "string",
+                "enum": [
+                  "chips",
+                  "underline",
+                  "text"
+                ],
+                "description": "Jump menu style"
+              },
+              "sticky": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "on"
+                ],
+                "description": "Jump menu stays on screen while scrolling"
+              },
+              "activeHighlight": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "on"
+                ],
+                "description": "Jump menu highlights the section in view"
               }
             },
             "additionalProperties": false
@@ -6596,6 +10343,11 @@ export const pageSchemas: Record<string, unknown> = {
                 "maxLength": 200,
                 "description": "Default: “Made with Linky Hub”"
               },
+              "footerText": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: none"
+              },
               "language": {
                 "type": "string",
                 "maxLength": 200,
@@ -6620,6 +10372,36 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "string",
                 "maxLength": 200,
                 "description": "Default: “Switch to light mode”"
+              },
+              "systemModeOn": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Follow the device setting”"
+              },
+              "darkLabel": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Dark”"
+              },
+              "lightLabel": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Light”"
+              },
+              "colorScheme": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Dark mode”"
+              },
+              "soundOn": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Turn sound on”"
+              },
+              "soundOff": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Turn sound off”"
               },
               "pauseBackground": {
                 "type": "string",
@@ -6745,10 +10527,565 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "string",
                 "maxLength": 200,
                 "description": "Default: “Go to the home page”"
+              },
+              "seoTitle": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “{name} | Links”"
+              },
+              "seoDescription": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Links from {name} on Linky Hub.”"
+              },
+              "comingSoonTitle": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Coming soon”"
+              },
+              "comingSoonText": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Launching in”"
+              },
+              "waitlistPlaceholder": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Email address”"
+              },
+              "waitlistButton": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Notify me”"
+              },
+              "waitlistDone": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “You’re on the list.”"
+              },
+              "consentText": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “This page uses cookies to measure visits and ads.”"
+              },
+              "consentAccept": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Accept”"
+              },
+              "consentReject": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Reject”"
+              },
+              "motionPause": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Pause motion”"
+              },
+              "motionPlay": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Play motion”"
+              },
+              "languageSuggest": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “This page is also in {language}.”"
+              },
+              "languageSuggestSwitch": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Switch”"
+              },
+              "previewBanner": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Draft preview — not live yet. Links work; views, clicks, forms and checkouts aren’t recorded in previews.”"
               }
             },
             "additionalProperties": false,
             "description": "Page chrome text: footer, toggles, lock screen, 404 (see labels.ts). Translatable."
+          },
+          "pageSettings": {
+            "type": "object",
+            "properties": {
+              "consent": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "banner"
+                    ],
+                    "description": "banner: tracking pixels load only after the visitor accepts. Default none (pixels load at once)."
+                  },
+                  "regions": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "eu-uk"
+                    ],
+                    "description": "Who sees the banner: everyone, or only visitors in the EU/EEA, UK and Switzerland (unknown country counts as EU). Default eu-uk."
+                  },
+                  "rememberDays": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 395,
+                    "description": "Days a choice is remembered. Default 180."
+                  },
+                  "position": {
+                    "type": "string",
+                    "enum": [
+                      "bottom",
+                      "top",
+                      "bottom-left",
+                      "bottom-right"
+                    ],
+                    "description": "Where the banner sits. Default bottom."
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "bar",
+                      "card"
+                    ],
+                    "description": "Full-width bar or a floating card. Default bar."
+                  },
+                  "showReject": {
+                    "type": "boolean",
+                    "description": "Show a Reject button next to Accept. Default true."
+                  },
+                  "googleConsentMode": {
+                    "type": "boolean",
+                    "description": "Load Google Analytics at once in Consent Mode (no cookies until accepted). Default true."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Cookie consent banner for tracking pixels."
+              },
+              "pixelEvents": {
+                "type": "object",
+                "properties": {
+                  "pageView": {
+                    "type": "boolean",
+                    "description": "Send the page-view event. Default true."
+                  },
+                  "linkClick": {
+                    "type": "boolean",
+                    "description": "Send a conversion event when a visitor opens a link. Default false."
+                  },
+                  "linkClickEvent": {
+                    "type": "string",
+                    "enum": [
+                      "ViewContent",
+                      "Lead",
+                      "Contact"
+                    ],
+                    "description": "Which standard event a link click sends (mapped to each provider’s name). Default ViewContent."
+                  },
+                  "emailSignup": {
+                    "type": "boolean",
+                    "description": "Send a Lead event when a visitor signs up to the newsletter. Default false."
+                  },
+                  "checkout": {
+                    "type": "boolean",
+                    "description": "Send an InitiateCheckout event when a visitor starts a checkout. Default false."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Which events the tracking pixels send."
+              },
+              "shareCard": {
+                "type": "object",
+                "properties": {
+                  "layout": {
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "center"
+                    ],
+                    "description": "Card layout. Default left (avatar beside the name)."
+                  },
+                  "avatarShape": {
+                    "type": "string",
+                    "enum": [
+                      "circle",
+                      "rounded",
+                      "square"
+                    ],
+                    "description": "Default circle."
+                  },
+                  "showAvatar": {
+                    "type": "boolean",
+                    "description": "Default true."
+                  },
+                  "showTagline": {
+                    "type": "boolean",
+                    "description": "Default true."
+                  },
+                  "tagline": {
+                    "type": "string",
+                    "maxLength": 140,
+                    "description": "Line under the name. Default: first line of the bio."
+                  },
+                  "titleSize": {
+                    "type": "integer",
+                    "minimum": 40,
+                    "maximum": 96,
+                    "description": "Name size in px. Default 68."
+                  },
+                  "overlay": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Darkening over the background, 0–1. Default 0."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The generated share image."
+              },
+              "seo": {
+                "type": "object",
+                "properties": {
+                  "index": {
+                    "type": "boolean",
+                    "description": "Let search engines list the page. Default true (drafts and locked pages are never indexed)."
+                  },
+                  "follow": {
+                    "type": "boolean",
+                    "description": "Let search engines follow the page’s links. Default true."
+                  },
+                  "noarchive": {
+                    "type": "boolean",
+                    "description": "Ask search engines not to keep a cached copy. Default false."
+                  },
+                  "noimageindex": {
+                    "type": "boolean",
+                    "description": "Ask search engines not to index the page’s images. Default false."
+                  },
+                  "ogType": {
+                    "type": "string",
+                    "enum": [
+                      "profile",
+                      "website"
+                    ],
+                    "description": "Open Graph type. Default profile."
+                  },
+                  "twitterCard": {
+                    "type": "string",
+                    "enum": [
+                      "summary_large_image",
+                      "summary"
+                    ],
+                    "description": "X/Twitter card size. Default summary_large_image."
+                  },
+                  "twitterHandle": {
+                    "type": "string",
+                    "description": "The creator’s X handle (twitter:creator)."
+                  },
+                  "ogImageAlt": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "Alt text of the share image."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Search indexing and share meta. Title and description templates: seoTitle / seoDescription labels."
+              },
+              "unpublished": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "notice",
+                      "comingSoon",
+                      "redirect"
+                    ],
+                    "description": "What an unpublished page shows: the notice, a coming-soon page, or a redirect. Default notice."
+                  },
+                  "launchAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Coming soon: launch time (ISO 8601) for a countdown."
+                  },
+                  "redirectUrl": {
+                    "type": "string",
+                    "maxLength": 2048,
+                    "description": "Redirect: where visitors go instead."
+                  },
+                  "collectEmails": {
+                    "type": "boolean",
+                    "description": "Coming soon: a waitlist form that adds visitors to the creator’s audience. Default false."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "What a not-yet-published page shows."
+              },
+              "languageSwitcher": {
+                "type": "object",
+                "properties": {
+                  "position": {
+                    "type": "string",
+                    "enum": [
+                      "bottom",
+                      "top",
+                      "under-header",
+                      "top-right",
+                      "floating",
+                      "hidden"
+                    ],
+                    "description": "Default bottom. top: above the header; under-header: between header and blocks; top-right: pinned corner."
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "pills",
+                      "text",
+                      "dropdown",
+                      "codes"
+                    ],
+                    "description": "Default pills."
+                  },
+                  "label": {
+                    "type": "string",
+                    "enum": [
+                      "native",
+                      "english",
+                      "code"
+                    ],
+                    "description": "How languages are named. Default native (Deutsch)."
+                  },
+                  "autoDetect": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "suggest",
+                      "redirect"
+                    ],
+                    "description": "Match the visitor’s browser language: off, suggest it in a bar, or redirect on the first visit. Default off."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "footer": {
+                "type": "object",
+                "properties": {
+                  "align": {
+                    "type": "string",
+                    "enum": [
+                      "start",
+                      "center",
+                      "end"
+                    ],
+                    "description": "Default start."
+                  },
+                  "spacing": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 160,
+                    "description": "Space above the footer in px. Default 56."
+                  },
+                  "opacity": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Footer opacity at full dimming, 0–1. Default 0.5."
+                  },
+                  "links": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 60
+                        },
+                        "url": {
+                          "type": "string",
+                          "maxLength": 2048
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "url"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "description": "Extra links (imprint, privacy). The Report link always stays. Extra line of text: the footerText label."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "favicon": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "avatar",
+                      "upload",
+                      "emoji",
+                      "initial",
+                      "none"
+                    ],
+                    "description": "Tab and home-screen icon. Default avatar."
+                  },
+                  "url": {
+                    "type": "string",
+                    "maxLength": 2048,
+                    "description": "upload: the icon image."
+                  },
+                  "emoji": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16,
+                    "description": "emoji: the emoji."
+                  },
+                  "shape": {
+                    "type": "string",
+                    "enum": [
+                      "circle",
+                      "rounded",
+                      "square"
+                    ],
+                    "description": "emoji/initial: tile shape. Default square."
+                  },
+                  "background": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "emoji/initial: tile colour. Default the page accent."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "notFound": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "page",
+                      "redirectHome",
+                      "redirectUrl"
+                    ],
+                    "description": "A missing address on the creator’s domain: the 404 page, or redirect. Default page."
+                  },
+                  "linkUrl": {
+                    "type": "string",
+                    "maxLength": 2048,
+                    "description": "redirectUrl target, and where the 404 page’s button goes. Default the home page."
+                  },
+                  "showCode": {
+                    "type": "boolean",
+                    "description": "Show “404” on the page. Default true."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "accessibility": {
+                "type": "object",
+                "properties": {
+                  "reducedMotion": {
+                    "type": "string",
+                    "enum": [
+                      "respect",
+                      "essentialOnly"
+                    ],
+                    "description": "respect: page effects stop for visitors who ask for reduced motion. essentialOnly: for them, every animation and movement on the page stops too, keeping only colour and opacity changes. Default respect."
+                  },
+                  "showMotionToggle": {
+                    "type": "boolean",
+                    "description": "A visible pause-motion switch for visitors. Default false."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "domain": {
+                "type": "object",
+                "properties": {
+                  "redirectPlatformUrl": {
+                    "type": "boolean",
+                    "description": "Send visitors of linkyhub.net/{username} to the creator’s own domain. Default false."
+                  },
+                  "wwwPreference": {
+                    "type": "string",
+                    "enum": [
+                      "apex",
+                      "www"
+                    ],
+                    "description": "Canonical form of the own domain. Default apex (as connected)."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "browserChrome": {
+                "type": "object",
+                "properties": {
+                  "themeColor": {
+                    "type": "string",
+                    "enum": [
+                      "background",
+                      "accent",
+                      "custom"
+                    ],
+                    "description": "Phone toolbar colour. Default background."
+                  },
+                  "custom": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "custom: the toolbar colour."
+                  },
+                  "darkThemeColor": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "format": "color",
+                    "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                    "description": "Toolbar colour when the visitor’s device is in dark mode."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "emptyState": {
+                "type": "object",
+                "properties": {
+                  "show": {
+                    "type": "boolean",
+                    "description": "Show the “no blocks yet” text on an empty page. Default true."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "preview": {
+                "type": "object",
+                "properties": {
+                  "banner": {
+                    "type": "string",
+                    "enum": [
+                      "top",
+                      "corner-badge",
+                      "hidden"
+                    ],
+                    "description": "Draft preview links: the banner. Default top."
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "A note shown in the preview banner."
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false,
+            "description": "Page-wide behaviour: consent, pixel events, share card, SEO, unpublished/404 pages, language switcher, footer, favicon, motion access, domain, toolbar colour (see page-settings.ts)."
           }
         },
         "additionalProperties": false
@@ -6893,6 +11230,15 @@ export const pageSchemas: Record<string, unknown> = {
           "type": "string",
           "maxLength": 253
         }
+      },
+      "defaultGate": {
+        "type": "string",
+        "enum": [
+          "none",
+          "sensitive",
+          "age"
+        ],
+        "description": "Mark every link on the page as sensitive or age-restricted (links can override)."
       }
     },
     "additionalProperties": false
