@@ -1,6 +1,6 @@
 # Changelog: @linkyhub/cli
 
-## 0.6.0 (unreleased)
+## 0.6.0 (2026-12-12)
 
 - Bundles SDK 0.9.0 schemas (152 new block and theme settings); `validate`, `plan`, `apply` and `types` cover them.
 

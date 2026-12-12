@@ -1,6 +1,6 @@
 # Changelog: @linkyhub/sdk
 
-## 0.9.0 (unreleased)
+## 0.9.0 (2026-12-12)
 
 - Schemas regenerated from current app source: 152 new block and theme settings (config-depth pass).
 
