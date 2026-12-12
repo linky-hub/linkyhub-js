@@ -7,14 +7,41 @@ export interface LinkyHubOptions {
   token?: string;
   /** Defaults to `https://linkyhub.net/api/v3`. */
   baseUrl?: string;
-  /** Retries for 429, 5xx and network errors. Default 2. */
+  /** Retries for 429, 502, 503, 504 and network errors (reads, and writes carrying an Idempotency-Key). Default 4. */
   maxRetries?: number;
+  /** Total time (ms) a call may spend retrying; a retry that would end past it is not made. Default 90000. */
+  retryBudget?: number;
+  /** Called before each retry wait, e.g. to print "retrying in 4s (502)". */
+  onRetry?: (info: RetryInfo) => void;
   /** Longest `Retry-After` (ms) waited for automatically; a longer one throws the 429 (with `retryAfter`) so you can decide. Default 60000. */
   maxRetryWait?: number;
   /** Per-attempt timeout in ms. Default 30000. */
   timeout?: number;
   fetch?: typeof fetch;
   headers?: Record<string, string>;
+}
+
+export interface RetryInfo {
+  /** 1 for the first retry. */
+  attempt: number;
+  /** Wait before it, ms. */
+  delay: number;
+  /** The HTTP status that caused it; undefined for a network error. */
+  status?: number;
+  error?: Error;
+  method: string;
+  url: string;
+}
+
+export interface Status {
+  up: boolean;
+  /** HTTP status of the health check; 0 when it got no response. */
+  status: number;
+  latencyMs: number;
+  /** e.g. "3.0.0"; null when the server did not say. */
+  apiVersion: string | null;
+  /** The health body (`status`, `checks`, …), or `{ error }` when unreachable. */
+  body: any;
 }
 
 export interface RateLimit {
@@ -24,7 +51,7 @@ export interface RateLimit {
   reset: number | null;
 }
 
-const VERSION = "0.5.0";
+const VERSION = "0.10.0";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const num = (v: string | null) => (v == null || v === "" ? null : Number(v));
 
@@ -89,11 +116,19 @@ export class LinkyHub {
     }
     // Every write carries an Idempotency-Key (yours, or a fresh one), so retrying it can never act twice:
     // the server replays the first response.
-    if (method !== "GET" && !Object.keys(headers).some((h) => h.toLowerCase() === "idempotency-key")) {
-      headers["idempotency-key"] = crypto.randomUUID();
-    }
+    // An empty key opts out: sent without one, and then never retried.
+    const keyName = Object.keys(headers).find((h) => h.toLowerCase() === "idempotency-key");
+    if (keyName && !headers[keyName]) delete headers[keyName];
+    else if (method !== "GET" && !keyName) headers["idempotency-key"] = crypto.randomUUID();
     const replayable = canRetry(method, headers);
-    const maxRetries = this.opts.maxRetries ?? 2;
+    const maxRetries = this.opts.maxRetries ?? 4;
+    const deadline = Date.now() + (this.opts.retryBudget ?? 90_000);
+    const retry = async (attempt: number, delay: number, status?: number, error?: Error) => {
+      if (!replayable || attempt >= maxRetries || Date.now() + delay > deadline) return false;
+      this.opts.onRetry?.({ attempt: attempt + 1, delay, status, error, method, url: String(url) });
+      await sleep(delay);
+      return true;
+    };
 
     for (let attempt = 0; ; attempt++) {
       let res: Response;
@@ -106,10 +141,7 @@ export class LinkyHub {
         });
       } catch (err) {
         if (p.signal?.aborted) throw err;
-        if (replayable && attempt < maxRetries) {
-          await sleep(backoff(attempt));
-          continue;
-        }
+        if (await retry(attempt, backoff(attempt), undefined, err as Error)) continue;
         throw new LinkyHubConnectionError(`${method} ${path}: ${(err as Error).message}`, { cause: err });
       }
       this.rateLimit = {
@@ -124,17 +156,35 @@ export class LinkyHub {
       }
       // Same Idempotency-Key on the retry: the server never keeps an error, so the retry runs fresh.
       const wait = retryDelay(res.headers.get("retry-after"), attempt, Date.now(), Infinity);
-      if (replayable && (res.status === 429 || res.status >= 500) && attempt < maxRetries && wait <= (this.opts.maxRetryWait ?? 60_000)) {
+      if (RETRY_STATUS.includes(res.status) && wait <= (this.opts.maxRetryWait ?? 60_000) && (await retry(attempt, wait, res.status))) {
         await res.body?.cancel();
-        await sleep(wait);
         continue;
       }
+      throw await toError(res, url);
+    }
+  }
+
+  /**
+   * Is the API up? `GET /health` (public, no token, no retries). Never throws: a 503 or no answer is `{ up: false }`.
+   * Falls back to the app's `/api/health` when the API is older than `/api/v3/health`.
+   */
+  async status(opts: { signal?: AbortSignal } = {}): Promise<Status> {
+    const started = Date.now();
+    const get = (u: string) =>
+      (this.opts.fetch ?? fetch)(u, { headers: { accept: "application/json" }, signal: opts.signal ?? AbortSignal.timeout(this.opts.timeout ?? 30_000) });
+    try {
+      let res = await get(this.baseUrl + "/health");
+      if (res.status === 404) res = await get(new URL("/api/health", this.baseUrl).href);
       const text = await res.text();
-      let json: any = text;
+      let body: any;
       try {
-        json = JSON.parse(text);
-      } catch {}
-      throw new LinkyHubError(res.status, json?.error ?? "unknown_error", json?.message ?? (text || res.statusText), res.headers, json);
+        body = JSON.parse(text);
+      } catch {
+        body = { error: httpLine(res, res.url || this.baseUrl) };
+      }
+      return { up: res.ok, status: res.status, latencyMs: Date.now() - started, apiVersion: body?.apiVersion ?? null, body };
+    } catch (err) {
+      return { up: false, status: 0, latencyMs: Date.now() - started, apiVersion: null, body: { error: (err as Error).message } };
     }
   }
 
@@ -184,7 +234,31 @@ export class LinkyHub {
   }
 }
 
-const backoff = (attempt: number) => Math.min(500 * 2 ** attempt, 8000) * (0.75 + Math.random() * 0.5);
+// 2s, 6s, 18s, 54s (±25%): four retries span about 80s, inside the default 90s budget.
+const backoff = (attempt: number) => Math.min(2000 * 3 ** attempt, 60_000) * (0.75 + Math.random() * 0.5);
+const RETRY_STATUS = [429, 502, 503, 504];
+const STATUS_CODE: Record<number, string> = { 500: "internal_error", 502: "bad_gateway", 503: "unavailable", 504: "gateway_timeout" };
+const REASON: Record<number, string> = { 429: "Too Many Requests", 500: "Internal Server Error", 502: "Bad Gateway", 503: "Service Unavailable", 504: "Gateway Timeout" };
+const MAX_BODY = 2000;
+
+/** "502 Bad Gateway from <url> (Cloudflare; the API is down or deploying)": one line, never the page itself. */
+function httpLine(res: Response, url: URL | string, text = ""): string {
+  const cf = /cloudflare/i.test(res.headers.get("server") ?? "") || res.headers.has("cf-ray") || /cloudflare/i.test(text);
+  const hint = [502, 503, 504].includes(res.status) ? "the API is down or deploying" : "";
+  const why = [cf && "Cloudflare", hint].filter(Boolean).join("; ");
+  return `${res.status} ${REASON[res.status] ?? res.statusText ?? ""}`.trim() + ` from ${url}` + (why ? ` (${why})` : "");
+}
+
+async function toError(res: Response, url: URL): Promise<LinkyHubError> {
+  const text = await res.text();
+  try {
+    const json = JSON.parse(text);
+    if (json && typeof json === "object") return new LinkyHubError(res.status, json.error ?? STATUS_CODE[res.status] ?? "unknown_error", json.message ?? httpLine(res, url), res.headers, json);
+  } catch {}
+  // Not JSON (a proxy's HTML error page): a one-line message, the raw body kept separately and truncated.
+  const body = text.length > MAX_BODY ? text.slice(0, MAX_BODY) + "…" : text;
+  return new LinkyHubError(res.status, STATUS_CODE[res.status] ?? "unknown_error", httpLine(res, url, text), res.headers, body || null);
+}
 
 export interface RawParams {
   query?: Record<string, unknown>;

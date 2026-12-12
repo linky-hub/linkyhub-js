@@ -211,3 +211,32 @@ test("prepareVideo trims locally only with ffmpeg, and only when needed", async 
   await prepareVideo("big.mp4", {}, { size: MAX_VIDEO_BYTES + 1, has: yes, run, tmp: "/t" });
   assert.equal(calls.length, 2);
 });
+
+import { errorOutput, retryLine, statusLines } from "../lib.js";
+import { LinkyHub } from "@linkyhub/sdk";
+
+const html502 = async () => {
+  const fetch = async () => new Response("<!DOCTYPE html><html><body>Bad gateway</body></html>", { status: 502, headers: { server: "cloudflare" } });
+  return new LinkyHub({ token: "t", fetch, maxRetries: 0 }).raw("GET", "/me").catch((e) => e);
+};
+
+test("errorOutput: an HTML 502 is one stderr line, nothing on stdout; raw body only with --debug", async () => {
+  const e = await html502();
+  const o = errorOutput(e);
+  assert.equal(o.stdout, undefined);
+  assert.deepEqual(o.stderr, ["linkyhub: 502 Bad Gateway from https://linkyhub.net/api/v3/me (Cloudflare; the API is down or deploying). Try again shortly."]);
+  assert.equal(errorOutput(e, { debug: true }).stderr[1], "<!DOCTYPE html><html><body>Bad gateway</body></html>");
+});
+
+test("errorOutput --json: {error,status,retryable} on stderr; JSON API errors still print their body", async () => {
+  assert.deepEqual(errorOutput(await html502(), { json: true }).stderr.map((l) => JSON.parse(l)), [{ error: "bad_gateway", status: 502, retryable: true }]);
+  const body = { error: "not_found", message: "No such page" };
+  assert.deepEqual(errorOutput({ status: 404, code: "not_found", body }), { stdout: body, stderr: [] });
+});
+
+test("retryLine and statusLines", () => {
+  assert.equal(retryLine({ delay: 4200, status: 502 }), "retrying in 4s (502)…");
+  assert.deepEqual(JSON.parse(retryLine({ delay: 4200, status: 502 }, true)), { retrying: { inSeconds: 4, status: 502, error: null } });
+  assert.equal(statusLines({ up: true, status: 200, latencyMs: 80, apiVersion: "3.0.0", body: { checks: { database: { status: "ok", latencyMs: 2 } } } }), "up  200  80 ms  API 3.0.0\n  database: ok (2 ms)");
+  assert.equal(statusLines({ up: false, status: 0, latencyMs: 5, apiVersion: null, body: { error: "fetch failed" } }), "down  no response  5 ms\n  fetch failed");
+});

@@ -39,7 +39,7 @@ describe("LinkyHub", () => {
   });
 
   it("gives every write an Idempotency-Key and retries it with the same key", async () => {
-    const m = mockFetch({ status: 500, body: { error: "server_error", message: "boom" } }, { body: { id: "p1" } });
+    const m = mockFetch({ status: 502, body: { error: "server_error", message: "boom" }, headers: { "Retry-After": "0" } }, { body: { id: "p1" } });
     await expect(client(m.fn).products.create({ body: {} as never })).resolves.toMatchObject({ id: "p1" });
     expect(m.calls).toHaveLength(2);
     const keys = m.calls.map((c) => new Headers(c.init.headers as HeadersInit).get("idempotency-key"));
@@ -55,7 +55,7 @@ describe("LinkyHub", () => {
 
   it("throws a typed error after retries run out", async () => {
     const m = mockFetch(
-      { status: 503, body: { error: "server_error" } },
+      { status: 503, body: { error: "server_error" }, headers: { "Retry-After": "0" } },
       { status: 404, body: { error: "not_found", message: "No such product" } },
     );
     const err = await client(m.fn, 1).products.get({ path: { productId: "nope" } }).catch((e) => e);

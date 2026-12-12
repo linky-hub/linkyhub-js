@@ -5,7 +5,7 @@ The official TypeScript client for the [Linky Hub](https://linkyhub.net) API v3.
 - Every one of the API's operations, typed from the [OpenAPI spec](https://github.com/linky-hub/linkyhub-openapi) (params, bodies and responses).
 - Resource namespaces named after each `operationId`: `lh.products.list()`, `lh.orders.get()`, `lh.products.files.add()`.
 - Bearer auth with a personal API key (`ak_…`) or an OAuth access token from Atlas.
-- Retries on `429`, `5xx` and network errors, honouring `Retry-After`. Every write carries an `Idempotency-Key` (yours, or a generated UUID), so a retry never acts twice.
+- Retries `429`, `502`, `503`, `504` and network errors (`ECONNRESET`, `fetch failed`) with exponential backoff and jitter (about 2s, 6s, 18s, 54s), honouring `Retry-After`, within a 90s budget. Reads and every write carrying an `Idempotency-Key` are retried; every write gets one (yours, or a generated UUID; pass an empty `Idempotency-Key` to send none, and then it is never retried), so a retry never acts twice.
 - A pagination helper, typed errors, and the `RateLimit-*` headers of the last call.
 - Zero runtime dependencies. ESM. Node 20+, Bun, Deno, Workers.
 
@@ -62,7 +62,11 @@ try {
 }
 ```
 
-`LinkyHubError` carries `status`, `code` (`unauthorized`, `invalid_token`, `insufficient_scope`, `invalid_request`, `not_found`, `conflict`, `rate_limited`, `server_error`), `message`, `headers` and `body`. Network failures throw `LinkyHubConnectionError`.
+`LinkyHubError` carries `status`, `code` (`unauthorized`, `invalid_token`, `insufficient_scope`, `invalid_request`, `not_found`, `conflict`, `rate_limited`, `server_error`), `message`, `headers`, `body` and `retryable` (429/502/503/504). A non-JSON error (a proxy's HTML 502 page) gets a one-line `message` such as `502 Bad Gateway from https://linkyhub.net/api/v3/me (Cloudflare; the API is down or deploying)`, a `code` from the status (`internal_error`, `bad_gateway`, `unavailable`, `gateway_timeout`) and the raw text in `body`, cut to 2000 characters. Network failures throw `LinkyHubConnectionError`.
+
+### Status
+
+`await lh.status()` calls the public `GET /api/v3/health` (no token, no retries) and never throws: `{ up, status, latencyMs, apiVersion, body }`, `up: false` on a 503 or no response.
 
 ### Rate limits
 
@@ -74,7 +78,10 @@ try {
 | --- | --- | --- |
 | `token` | `process.env.LINKYHUB_API_KEY` | Personal API key or OAuth access token |
 | `baseUrl` | `https://linkyhub.net/api/v3` | |
-| `maxRetries` | `2` | For 429, 5xx and network errors |
+| `maxRetries` | `4` | For 429, 502, 503, 504 and network errors |
+| `retryBudget` | `90000` | Total ms a call may spend retrying; a retry that would end later is not made |
+| `maxRetryWait` | `60000` | Longest `Retry-After` waited for; a longer one throws |
+| `onRetry` | | `({ attempt, delay, status, error, method, url }) => void`, before each wait |
 | `timeout` | `30000` | Per attempt, ms |
 | `fetch` | global `fetch` | |
 | `headers` | | Sent with every request |

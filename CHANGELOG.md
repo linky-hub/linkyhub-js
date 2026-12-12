@@ -1,5 +1,11 @@
 # Changelog: @linkyhub/sdk
 
+## 0.10.0 (unreleased)
+
+- A non-JSON error response (e.g. a Cloudflare HTML 502 page) no longer becomes the error message: `message` is one line (`502 Bad Gateway from <url> (Cloudflare; the API is down or deploying)`), `code` comes from the status (`internal_error`, `bad_gateway`, `unavailable`, `gateway_timeout`) and `body` holds the raw text, truncated to 2000 characters. New `LinkyHubError.retryable`.
+- Retries 429/502/503/504 and network errors with exponential backoff and jitter (about 2s, 6s, 18s, 54s) and `Retry-After`, for reads and keyed writes, with the same Idempotency-Key. New options `retryBudget` (default 90s) and `onRetry`; `maxRetries` now defaults to 4. A 500 is no longer retried. An empty `Idempotency-Key` header sends the write without one (never retried).
+- `client.status()`: public `GET /api/v3/health` (falls back to `/api/health`), returns `{ up, status, latencyMs, apiVersion, body }`.
+
 ## 0.9.0 (2026-12-12)
 
 - Schemas regenerated from current app source: 152 new block and theme settings (config-depth pass).

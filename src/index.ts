@@ -1,4 +1,4 @@
-export { LinkyHub, canRetry, retryDelay, type LinkyHubOptions, type RateLimit, type RawParams, type Uploadable, type VideoOptions, type RenderOptions } from "./client.js";
+export { LinkyHub, canRetry, retryDelay, type LinkyHubOptions, type RateLimit, type RetryInfo, type Status, type RawParams, type Uploadable, type VideoOptions, type RenderOptions } from "./client.js";
 export { LinkyHubError, LinkyHubConnectionError } from "./errors.js";
 export { operations, type OperationId, type Resources } from "./operations.js";
 export type { Params, Data, Item, ListOperationId, Operations } from "./types.js";

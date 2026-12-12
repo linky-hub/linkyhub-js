@@ -9,7 +9,7 @@ import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { createInterface } from "node:readline/promises";
 import { LinkyHub, LinkyHubError, validateSpec, blockTypes } from "@linkyhub/sdk";
-import { c, uploadMethod, renderPlan, renderWarnings, appliedLine, openCache, uploadLocalFiles, videoFlags, checkProxy, rateLimitLine, prepareVideo, stripVideoOptions } from "./lib.js";
+import { c, uploadMethod, renderPlan, renderWarnings, appliedLine, openCache, uploadLocalFiles, videoFlags, checkProxy, rateLimitLine, prepareVideo, stripVideoOptions, errorOutput, retryLine, statusLines } from "./lib.js";
 
 const BASE = (process.env.LINKYHUB_API_URL ?? "https://linkyhub.net/api/v3").replace(/\/$/, "");
 const dir = join(homedir(), ".config", "linkyhub");
@@ -22,12 +22,18 @@ const out = (v) => process.stdout.write((typeof v === "string" ? v : JSON.string
 let client;
 const lh = () => {
   if (!key()) die("Not signed in. Run `linkyhub login <api key>` or set LINKYHUB_API_KEY.");
-  return (client ??= new LinkyHub({ token: key(), baseUrl: BASE }));
+  return (client ??= new LinkyHub({ token: key(), baseUrl: BASE, onRetry: (i) => process.stderr.write(c.dim(retryLine(i, values.json)) + "\n") }));
 };
+function fail(e) {
+  const { stdout, stderr } = errorOutput(e, { json: values.json, debug: values.debug });
+  if (stdout !== undefined) out(stdout);
+  for (const line of stderr) process.stderr.write(line + "\n");
+  process.exit(1);
+}
 async function api(method, path, body, query) {
   try { return await lh().raw(method, path, { body, query }); }
   catch (e) {
-    if (e instanceof LinkyHubError) { out(e.body ?? e.message); process.exit(1); }
+    if (e instanceof LinkyHubError) fail(e);
     die(e.message);
   }
 }
@@ -38,7 +44,7 @@ const OPTS = {
   yes: { type: "boolean", short: "y" }, json: { type: "boolean" }, platform: { type: "string" }, path: { type: "string" }, write: { type: "string" },
   "video-start": { type: "string" }, "video-duration": { type: "string" }, "video-width": { type: "string" }, mute: { type: "boolean" },
   out: { type: "string", short: "o" }, width: { type: "string" }, height: { type: "string" }, scheme: { type: "string" }, format: { type: "string" },
-  "no-freeze": { type: "boolean" }, screenshot: { type: "string" }, schema: { type: "string" },
+  "no-freeze": { type: "boolean" }, screenshot: { type: "string" }, schema: { type: "string" }, debug: { type: "boolean" },
 };
 
 // GET /page answers { page: { id } } for the account's main page; fall back to the page list.
@@ -80,7 +86,7 @@ async function uploadFile(p, video) {
         await new Promise((r) => setTimeout(r, e.retryAfter * 1000));
         continue;
       }
-      if (e instanceof LinkyHubError) { out(e.body ?? e.message); process.exit(1); }
+      if (e instanceof LinkyHubError) fail(e);
       die(`${p}: ${e.message}`);
     }
   }
@@ -126,7 +132,7 @@ function renderQuery(draft) {
 async function saveRender(id, draft, path) {
   let bytes;
   try { bytes = await lh().pages.render(decodeURIComponent(id), renderQuery(draft)); }
-  catch (e) { if (e instanceof LinkyHubError) { out(e.body ?? e.message); process.exit(1); } die(e.message); }
+  catch (e) { if (e instanceof LinkyHubError) fail(e); die(e.message); }
   writeFileSync(path, bytes);
   return path;
 }
@@ -172,11 +178,13 @@ Your own domain
 
 Account and raw API
   login <api key> | logout | whoami
+  status                             is the API up? latency and version; exits 1 when down
   get|post|put|patch|delete <path> [json]   any API call, e.g. linkyhub get /links
   docs                               API reference
   version, --version, -v             print the CLI and SDK versions
 
-Add --json for machine-readable output.  API: ${BASE}`;
+Add --json for machine-readable output, --debug to see the raw body of a non-JSON error.
+Reads, and writes (always sent with an Idempotency-Key), retry 429/502/503/504 and network errors for up to ~90s.  API: ${BASE}`;
 
 const argv = process.argv.slice(2);
 const cmd = argv[0];
@@ -201,6 +209,12 @@ switch (cmd) {
     out(await api("GET", "/me"));
     break;
   case "logout": writeFileSync(file, "{}", { mode: 0o600 }); console.log("Signed out."); break;
+  case "status": {
+    const s = await new LinkyHub({ token: key() ?? "none", baseUrl: BASE }).status();
+    out(values.json ? s : statusLines(s));
+    if (!s.up) process.exit(1);
+    break;
+  }
   case "whoami": out(await api("GET", "/me")); break;
   case "get": case "post": case "put": case "patch": case "delete":
     if (!a[0]) die(`Usage: linkyhub ${cmd} <path> [json]`);

@@ -37,4 +37,13 @@ linkyhub get /links
 linkyhub post /links '{"title":"Shop","url":"https://example.com"}'
 ```
 
-Writes carry an `Idempotency-Key`, and safe calls are retried on 429/5xx. Reference: https://linkyhub.net/docs
+Writes carry an `Idempotency-Key`, so every call is retried on 429/502/503/504 and network errors, with backoff, for up to ~90s (`retrying in 6s (502)…` on stderr). A non-JSON error such as a Cloudflare 502 page prints one line (`linkyhub: 502 Bad Gateway from <url> (Cloudflare; the API is down or deploying). Try again shortly.`); `--debug` adds the raw body, and `--json` writes `{"error":"bad_gateway","status":502,"retryable":true}` to stderr instead. Reference: https://linkyhub.net/docs
+
+## Status
+
+```sh
+linkyhub status          # up  200  84 ms  API 3.0.0, plus database and cache checks
+linkyhub status --json   # { up, status, latencyMs, apiVersion, body }
+```
+
+No sign-in needed; exits 1 when the API is down.

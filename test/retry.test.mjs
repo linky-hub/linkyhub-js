@@ -13,7 +13,7 @@ test("retryDelay honours Retry-After seconds and dates, else backs off", () => {
   assert.equal(retryDelay("2", 0), 2000);
   assert.equal(retryDelay(new Date(10_000).toUTCString(), 0, 7_000), 3000);
   const d = retryDelay(null, 1);
-  assert.ok(d >= 750 && d <= 1250, String(d));
+  assert.ok(d >= 4500 && d <= 7500, String(d));
   assert.equal(retryDelay("9999", 0), 60_000);
 });
 
@@ -101,4 +101,82 @@ test("a large video goes as the raw body with options in the query", async () =>
   assert.ok(init.body instanceof Blob && !(init.body instanceof FormData));
   assert.equal(init.headers["content-type"], "video/mp4");
   assert.equal(new URL(url).search, "?start=1&mute=true");
+});
+
+const html = '<!DOCTYPE html><html><head><title>linkyhub.net | 502: Bad gateway</title></head><body>' + "x".repeat(5000) + " cloudflare</body></html>";
+function htmlFetch(n, then = { ok: 1 }) {
+  const calls = [];
+  return {
+    calls,
+    fetch: async (url, init) => {
+      calls.push({ url: String(url), init });
+      if (calls.length <= n) return new Response(html, { status: 502, headers: { "content-type": "text/html", server: "cloudflare", "cf-ray": "1" } });
+      return Response.json(then);
+    },
+  };
+}
+
+test("HTML 502: one-line message, code bad_gateway, body kept separately and truncated", async () => {
+  const m = htmlFetch(9);
+  const lh = new LinkyHub({ token: "t", fetch: m.fetch, maxRetries: 0 });
+  const e = await lh.raw("GET", "/me").catch((x) => x);
+  assert.equal(e.message, "502 Bad Gateway from https://linkyhub.net/api/v3/me (Cloudflare; the API is down or deploying)");
+  assert.equal(e.code, "bad_gateway");
+  assert.equal(e.retryable, true);
+  assert.ok(typeof e.body === "string" && e.body.startsWith("<!DOCTYPE") && e.body.length <= 2001);
+});
+
+test("502 is retried with the same Idempotency-Key, then succeeds; onRetry reports it", async () => {
+  const m = htmlFetch(2);
+  const seen = [];
+  const lh = new LinkyHub({ token: "t", fetch: m.fetch, onRetry: (i) => seen.push([i.attempt, i.status]) });
+  const orig = globalThis.setTimeout;
+  globalThis.setTimeout = (fn) => orig(fn, 0); // skip the real backoff
+  try {
+    assert.deepEqual(await lh.raw("POST", "/links", { body: {}, headers: { "Idempotency-Key": "k" } }), { ok: 1 });
+  } finally {
+    globalThis.setTimeout = orig;
+  }
+  assert.deepEqual(m.calls.map((c) => c.init.headers["Idempotency-Key"]), ["k", "k", "k"]);
+  assert.deepEqual(seen, [[1, 502], [2, 502]]);
+});
+
+test("a POST without an Idempotency-Key is not retried", async () => {
+  const m = htmlFetch(1);
+  const lh = new LinkyHub({ token: "t", fetch: m.fetch });
+  // The SDK keys every write itself; an empty key opts out, and then the POST is sent once.
+  await assert.rejects(lh.raw("POST", "/x", { body: {}, headers: { "idempotency-key": "" } }), { status: 502 });
+  assert.equal(m.calls.length, 1);
+  assert.equal("idempotency-key" in m.calls[0].init.headers, false);
+});
+
+test("the retry budget is respected: no retry that would end past it", async () => {
+  const m = htmlFetch(99);
+  const lh = new LinkyHub({ token: "t", fetch: m.fetch, retryBudget: 10_000, maxRetries: 10 });
+  const orig = globalThis.setTimeout;
+  const now = Date.now;
+  let clock = now();
+  Date.now = () => clock;
+  globalThis.setTimeout = (fn, ms) => { clock += ms; return orig(fn, 0); }; // fake clock: sleeping advances time
+  try {
+    await assert.rejects(lh.raw("GET", "/x"), { status: 502 });
+  } finally {
+    globalThis.setTimeout = orig;
+    Date.now = now;
+  }
+  // backoff 2s, 6s (±25%): the third wait (~18s) would pass 10s, so 2 or 3 calls, never more.
+  assert.ok(m.calls.length >= 2 && m.calls.length <= 3, String(m.calls.length));
+  assert.ok(clock - now() < 10_000 + 1000);
+});
+
+test("status(): up with latency and apiVersion; 503 and unreachable are down; falls back to /api/health on 404", async () => {
+  const ok = new LinkyHub({ token: "t", fetch: async (u) => (assert.equal(String(u), "https://linkyhub.net/api/v3/health"), Response.json({ status: "ok", apiVersion: "3.0.0" })) });
+  const s = await ok.status();
+  assert.deepEqual([s.up, s.status, s.apiVersion], [true, 200, "3.0.0"]);
+  assert.equal(typeof s.latencyMs, "number");
+  const urls = [];
+  const old = new LinkyHub({ token: "t", fetch: async (u) => (urls.push(String(u)), urls.length === 1 ? new Response("nope", { status: 404 }) : Response.json({ status: "down" }, { status: 503 })) });
+  assert.deepEqual([(await old.status()).up, urls[1]], [false, "https://linkyhub.net/api/health"]);
+  const dead = new LinkyHub({ token: "t", fetch: async () => { throw new TypeError("fetch failed"); } });
+  assert.deepEqual(await dead.status().then((x) => [x.up, x.status, x.body.error]), [false, 0, "fetch failed"]);
 });

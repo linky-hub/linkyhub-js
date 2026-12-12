@@ -208,3 +208,26 @@ export async function checkProxy(url, fetchImpl = fetch) {
   }
   return { ok: problems.length === 0, problems, notes };
 }
+
+// An API error as the CLI prints it. A JSON error body goes to stdout as before; anything else (a proxy's HTML page)
+// is one line on stderr, the raw body only with --debug. --json makes that line {"error","status","retryable"}.
+export function errorOutput(e, { json = false, debug = false } = {}) {
+  if (e.body && typeof e.body === "object") return { stdout: e.body, stderr: [] };
+  const stderr = [json ? JSON.stringify({ error: e.code, status: e.status, retryable: !!e.retryable }) : `linkyhub: ${e.message}.${e.retryable ? " Try again shortly." : ""}`];
+  if (debug && e.body) stderr.push(String(e.body));
+  return { stderr };
+}
+
+/** One stderr line before an automatic retry; a JSON line under --json, so stdout stays clean either way. */
+export function retryLine({ delay, status, error }, json = false) {
+  const secs = Math.max(1, Math.round(delay / 1000));
+  if (json) return JSON.stringify({ retrying: { inSeconds: secs, status: status ?? null, error: error?.message ?? null } });
+  return `retrying in ${secs}s (${status ?? error?.message ?? "network error"})…`;
+}
+
+/** `linkyhub status` output from client.status(). */
+export function statusLines(s) {
+  const head = `${s.up ? "up" : "down"}  ${s.status || "no response"}  ${s.latencyMs} ms${s.apiVersion ? `  API ${s.apiVersion}` : ""}`;
+  const checks = Object.entries(s.body?.checks ?? {}).map(([k, v]) => `  ${k}: ${v.status}${v.latencyMs != null ? ` (${v.latencyMs} ms)` : ""}`);
+  return [head, ...checks, ...(s.body?.error ? [`  ${s.body.error}`] : [])].join("\n");
+}

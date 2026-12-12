@@ -1,4 +1,7 @@
-/** Thrown for any non-2xx response. Branch on `code` (`not_found`, `insufficient_scope`, `rate_limited`, …). */
+/** Thrown for any non-2xx response. Branch on `code` (`not_found`, `insufficient_scope`, `rate_limited`, …).
+ * A non-JSON body (say a proxy's HTML 502 page) never becomes the message:
+ * `message` is one line, `body` is the raw text (truncated to 2000 chars) and `code` comes from the status.
+ */
 export class LinkyHubError extends Error {
   override readonly name = "LinkyHubError";
   constructor(
@@ -9,6 +12,11 @@ export class LinkyHubError extends Error {
     readonly body: unknown,
   ) {
     super(message);
+  }
+
+  /** Worth trying again later: 429, 502, 503, 504. */
+  get retryable(): boolean {
+    return [429, 502, 503, 504].includes(this.status);
   }
 
   /** Seconds the server asked to wait (`Retry-After`, or `retryAfter` in a 429 body); null when it did not say. */
