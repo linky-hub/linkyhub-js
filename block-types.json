@@ -127,7 +127,8 @@
           "nameLetterSpacing": {
             "type": "integer",
             "minimum": -10,
-            "maximum": 40
+            "maximum": 40,
+            "description": "Number in hundredths of an em (-5 = -0.05em), -10 to 40."
           },
           "nameEffect": {
             "type": "string",
@@ -876,6 +877,39 @@
               "strict-origin-when-cross-origin",
               "unsafe-url"
             ]
+          },
+          "navigation": {
+            "type": "object",
+            "properties": {
+              "arrows": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "always",
+                  "never"
+                ],
+                "description": "Previous/next buttons. auto = shown on mouse/trackpad (hover + fine pointer), hidden on touch."
+              },
+              "dots": {
+                "type": "boolean",
+                "description": "A dot per item below the strip."
+              },
+              "progress": {
+                "type": "boolean",
+                "description": "A thin scroll-progress bar below the strip."
+              },
+              "edgeFade": {
+                "type": "boolean",
+                "description": "Fade the edge(s) that have more content to scroll to."
+              },
+              "peek": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 96,
+                "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+              }
+            },
+            "additionalProperties": false
           }
         },
         "required": [
@@ -935,7 +969,14 @@
         "relUgc": false,
         "relNoopener": true,
         "relNoreferrer": true,
-        "referrerPolicy": "default"
+        "referrerPolicy": "default",
+        "navigation": {
+          "arrows": "never",
+          "dots": false,
+          "progress": false,
+          "edgeFade": false,
+          "peek": 0
+        }
       }
     },
     {
@@ -1626,6 +1667,39 @@
           },
           "showSteps": {
             "type": "boolean"
+          },
+          "navigation": {
+            "type": "object",
+            "properties": {
+              "arrows": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "always",
+                  "never"
+                ],
+                "description": "Previous/next buttons. auto = shown on mouse/trackpad (hover + fine pointer), hidden on touch."
+              },
+              "dots": {
+                "type": "boolean",
+                "description": "A dot per item below the strip."
+              },
+              "progress": {
+                "type": "boolean",
+                "description": "A thin scroll-progress bar below the strip."
+              },
+              "edgeFade": {
+                "type": "boolean",
+                "description": "Fade the edge(s) that have more content to scroll to."
+              },
+              "peek": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 96,
+                "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+              }
+            },
+            "additionalProperties": false
           }
         },
         "required": [
@@ -1645,7 +1719,14 @@
         "sellVia": "native",
         "layout": "stack",
         "quickView": false,
-        "showSteps": false
+        "showSteps": false,
+        "navigation": {
+          "arrows": "never",
+          "dots": false,
+          "progress": false,
+          "edgeFade": false,
+          "peek": 0
+        }
       }
     },
     {
@@ -2419,6 +2500,39 @@
           },
           "startOpen": {
             "type": "boolean"
+          },
+          "navigation": {
+            "type": "object",
+            "properties": {
+              "arrows": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "always",
+                  "never"
+                ],
+                "description": "Previous/next buttons. auto = shown on mouse/trackpad (hover + fine pointer), hidden on touch."
+              },
+              "dots": {
+                "type": "boolean",
+                "description": "A dot per item below the strip."
+              },
+              "progress": {
+                "type": "boolean",
+                "description": "A thin scroll-progress bar below the strip."
+              },
+              "edgeFade": {
+                "type": "boolean",
+                "description": "Fade the edge(s) that have more content to scroll to."
+              },
+              "peek": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 96,
+                "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+              }
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": false
@@ -2435,7 +2549,14 @@
         "searchable": false,
         "sort": "manual",
         "collapsible": true,
-        "startOpen": false
+        "startOpen": false,
+        "navigation": {
+          "arrows": "never",
+          "dots": false,
+          "progress": false,
+          "edgeFade": false,
+          "peek": 0
+        }
       }
     },
     {
@@ -2519,11 +2640,11 @@
         "question": "What should I make next?",
         "options": [
           {
-            "id": "te53hm0jxy",
+            "id": "ikgh1wwhwz",
             "label": "This one"
           },
           {
-            "id": "ewpwzzh5cl",
+            "id": "aoy31vgip3",
             "label": "That one"
           }
         ],
@@ -2691,6 +2812,39 @@
           },
           "autoplay": {
             "type": "boolean"
+          },
+          "navigation": {
+            "type": "object",
+            "properties": {
+              "arrows": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "always",
+                  "never"
+                ],
+                "description": "Previous/next buttons. auto = shown on mouse/trackpad (hover + fine pointer), hidden on touch."
+              },
+              "dots": {
+                "type": "boolean",
+                "description": "A dot per item below the strip."
+              },
+              "progress": {
+                "type": "boolean",
+                "description": "A thin scroll-progress bar below the strip."
+              },
+              "edgeFade": {
+                "type": "boolean",
+                "description": "Fade the edge(s) that have more content to scroll to."
+              },
+              "peek": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 96,
+                "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+              }
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": false
@@ -2701,7 +2855,14 @@
         "columns": 2,
         "aspectRatio": "1:1",
         "lightbox": false,
-        "autoplay": false
+        "autoplay": false,
+        "navigation": {
+          "arrows": "never",
+          "dots": false,
+          "progress": false,
+          "edgeFade": false,
+          "peek": 0
+        }
       }
     },
     {
@@ -2744,6 +2905,39 @@
           "buttonText": {
             "type": "string",
             "maxLength": 40
+          },
+          "navigation": {
+            "type": "object",
+            "properties": {
+              "arrows": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "always",
+                  "never"
+                ],
+                "description": "Previous/next buttons. auto = shown on mouse/trackpad (hover + fine pointer), hidden on touch."
+              },
+              "dots": {
+                "type": "boolean",
+                "description": "A dot per item below the strip."
+              },
+              "progress": {
+                "type": "boolean",
+                "description": "A thin scroll-progress bar below the strip."
+              },
+              "edgeFade": {
+                "type": "boolean",
+                "description": "Fade the edge(s) that have more content to scroll to."
+              },
+              "peek": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 96,
+                "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+              }
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": false
@@ -2753,7 +2947,14 @@
         "maxItems": 5,
         "layout": "list",
         "showDates": true,
-        "showExcerpts": true
+        "showExcerpts": true,
+        "navigation": {
+          "arrows": "never",
+          "dots": false,
+          "progress": false,
+          "edgeFade": false,
+          "peek": 0
+        }
       }
     },
     {
@@ -3201,6 +3402,56 @@
           },
           "anchor": {
             "type": "boolean"
+          },
+          "itemWidth": {
+            "type": "string",
+            "description": "Carousel item width in px (80px to 800px) or % (10% to 100%), like 260px or 80%. Default 80%."
+          },
+          "itemAspect": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "1:1",
+              "4:5",
+              "3:4",
+              "9:16",
+              "16:9",
+              "4:3"
+            ],
+            "description": "Carousel item aspect ratio (width:height); auto = natural height."
+          },
+          "navigation": {
+            "type": "object",
+            "properties": {
+              "arrows": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "always",
+                  "never"
+                ],
+                "description": "Previous/next buttons. auto = shown on mouse/trackpad (hover + fine pointer), hidden on touch."
+              },
+              "dots": {
+                "type": "boolean",
+                "description": "A dot per item below the strip."
+              },
+              "progress": {
+                "type": "boolean",
+                "description": "A thin scroll-progress bar below the strip."
+              },
+              "edgeFade": {
+                "type": "boolean",
+                "description": "Fade the edge(s) that have more content to scroll to."
+              },
+              "peek": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 96,
+                "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+              }
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": false
@@ -3217,7 +3468,15 @@
         "collapse": "none",
         "startOpen": false,
         "previewCount": 2,
-        "anchor": false
+        "anchor": false,
+        "itemAspect": "auto",
+        "navigation": {
+          "arrows": "never",
+          "dots": false,
+          "progress": false,
+          "edgeFade": false,
+          "peek": 0
+        }
       }
     },
     {
@@ -4002,6 +4261,39 @@
             "type": "integer",
             "minimum": 3,
             "maximum": 20
+          },
+          "navigation": {
+            "type": "object",
+            "properties": {
+              "arrows": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "always",
+                  "never"
+                ],
+                "description": "Previous/next buttons. auto = shown on mouse/trackpad (hover + fine pointer), hidden on touch."
+              },
+              "dots": {
+                "type": "boolean",
+                "description": "A dot per item below the strip."
+              },
+              "progress": {
+                "type": "boolean",
+                "description": "A thin scroll-progress bar below the strip."
+              },
+              "edgeFade": {
+                "type": "boolean",
+                "description": "Fade the edge(s) that have more content to scroll to."
+              },
+              "peek": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 96,
+                "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+              }
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": false
@@ -4016,7 +4308,14 @@
         ],
         "layout": "carousel",
         "autoplay": true,
-        "interval": 6
+        "interval": 6,
+        "navigation": {
+          "arrows": "always",
+          "dots": false,
+          "progress": false,
+          "edgeFade": false,
+          "peek": 0
+        }
       }
     },
     {
@@ -4397,13 +4696,25 @@
     {
       "type": "VIDEO_REELS",
       "label": "Video reels",
-      "description": "Vertical 9:16 videos in a swipeable row.",
+      "description": "Short videos in a swipeable row that play muted as they scroll into view.",
       "group": "media",
       "pro": true,
       "singleton": false,
       "settingsSchema": {
         "type": "object",
         "properties": {
+          "playLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "pauseLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "closeLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
           "title": {
             "type": "string",
             "maxLength": 120
@@ -4428,6 +4739,17 @@
                 "linkUrl": {
                   "type": "string",
                   "maxLength": 2048
+                },
+                "badge": {
+                  "type": "string",
+                  "maxLength": 24,
+                  "description": "Short label over the video, like \"New\"."
+                },
+                "durationSec": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 86400,
+                  "description": "Video length in seconds (0 to 86400), for the duration chip."
                 }
               },
               "required": [
@@ -4448,19 +4770,131 @@
           "cardWidth": {
             "type": "integer",
             "minimum": 120,
-            "maximum": 320
+            "maximum": 320,
+            "description": "Card width in px (120 to 320)."
           },
           "cornerRadius": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 48
+            "maximum": 48,
+            "description": "Corner radius in px (0 to 48). Unset follows the theme."
+          },
+          "playback": {
+            "type": "string",
+            "enum": [
+              "inView",
+              "hover",
+              "tap",
+              "none"
+            ],
+            "description": "inView/hover: muted, looped, no controls; reduced motion and Save-Data fall back to tap. Default tap for saved blocks; new blocks start on inView."
+          },
+          "controls": {
+            "type": "boolean",
+            "description": "Native video controls. Default true for saved blocks; new blocks start without."
+          },
+          "clickAction": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "open",
+              "play",
+              "lightbox"
+            ],
+            "description": "What tapping a card does. auto = open the item link when set, else play."
+          },
+          "aspectRatio": {
+            "type": "string",
+            "enum": [
+              "9:16",
+              "4:5",
+              "1:1"
+            ]
+          },
+          "showDuration": {
+            "type": "boolean",
+            "description": "A duration chip on each card."
+          },
+          "captionStyle": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "string",
+                "maxLength": 120,
+                "format": "color",
+                "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+                "description": "Caption colour. Unset = the theme text colour."
+              },
+              "lines": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3,
+                "description": "Clamp captions to this many lines (1 to 3). Unset = no clamp."
+              },
+              "position": {
+                "type": "string",
+                "enum": [
+                  "below",
+                  "overlay"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "navigation": {
+            "type": "object",
+            "properties": {
+              "arrows": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "always",
+                  "never"
+                ],
+                "description": "Previous/next buttons. auto = shown on mouse/trackpad (hover + fine pointer), hidden on touch."
+              },
+              "dots": {
+                "type": "boolean",
+                "description": "A dot per item below the strip."
+              },
+              "progress": {
+                "type": "boolean",
+                "description": "A thin scroll-progress bar below the strip."
+              },
+              "edgeFade": {
+                "type": "boolean",
+                "description": "Fade the edge(s) that have more content to scroll to."
+              },
+              "peek": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 96,
+                "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+              }
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": false
       },
       "defaults": {
         "items": [],
-        "cardWidth": 180
+        "cardWidth": 180,
+        "playback": "inView",
+        "controls": false,
+        "clickAction": "auto",
+        "aspectRatio": "9:16",
+        "showDuration": false,
+        "captionStyle": {
+          "position": "below"
+        },
+        "navigation": {
+          "arrows": "never",
+          "dots": false,
+          "progress": false,
+          "edgeFade": false,
+          "peek": 0
+        }
       }
     },
     {
@@ -4491,7 +4925,8 @@
           "speed": {
             "type": "number",
             "minimum": 0.25,
-            "maximum": 3
+            "maximum": 3,
+            "description": "Playback speed multiplier, 0.25 to 3 (1 = normal)."
           },
           "height": {
             "type": "integer",

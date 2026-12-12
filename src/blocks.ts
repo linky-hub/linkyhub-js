@@ -121,6 +121,13 @@ export type LinkSettings = {
   relNoopener?: boolean | null;
   relNoreferrer?: boolean | null;
   referrerPolicy?: "default" | "no-referrer" | "origin" | "strict-origin-when-cross-origin" | "unsafe-url" | null;
+  navigation?: {
+    arrows?: "auto" | "always" | "never";
+    dots?: boolean;
+    progress?: boolean;
+    edgeFade?: boolean;
+    peek?: number;
+  } | null;
 };
 
 /** Social icons: A row of icons linking to your other profiles. */
@@ -239,6 +246,13 @@ export type ProductSettings = {
   layout?: "stack" | "grid2" | "grid3" | "carousel" | null;
   quickView?: boolean | null;
   showSteps?: boolean | null;
+  navigation?: {
+    arrows?: "auto" | "always" | "never";
+    dots?: boolean;
+    progress?: boolean;
+    edgeFade?: boolean;
+    peek?: number;
+  } | null;
 };
 
 /** Tip jar: Let people send you any amount they like. */
@@ -398,6 +412,13 @@ export type CollectionSettings = {
   sort?: "manual" | "az" | null;
   collapsible?: boolean | null;
   startOpen?: boolean | null;
+  navigation?: {
+    arrows?: "auto" | "always" | "never";
+    dots?: boolean;
+    progress?: boolean;
+    edgeFade?: boolean;
+    peek?: number;
+  } | null;
 };
 
 /** Poll: Ask a question and show what people chose. */
@@ -447,6 +468,13 @@ export type GallerySettings = {
   cornerRadius?: number | null;
   lightbox?: boolean | null;
   autoplay?: boolean | null;
+  navigation?: {
+    arrows?: "auto" | "always" | "never";
+    dots?: boolean;
+    progress?: boolean;
+    edgeFade?: boolean;
+    peek?: number;
+  } | null;
 };
 
 /** RSS feed: Your latest posts, pulled in automatically. */
@@ -458,6 +486,13 @@ export type RssSettings = {
   showDates?: boolean | null;
   showExcerpts?: boolean | null;
   buttonText?: string | null;
+  navigation?: {
+    arrows?: "auto" | "always" | "never";
+    dots?: boolean;
+    progress?: boolean;
+    edgeFade?: boolean;
+    peek?: number;
+  } | null;
 };
 
 /** Follower counts: Your audience size across platforms. */
@@ -525,6 +560,15 @@ export type SectionSettings = {
   startOpen?: boolean | null;
   previewCount?: number | null;
   anchor?: boolean | null;
+  itemWidth?: string | null;
+  itemAspect?: "auto" | "1:1" | "4:5" | "3:4" | "9:16" | "16:9" | "4:3" | null;
+  navigation?: {
+    arrows?: "auto" | "always" | "never";
+    dots?: boolean;
+    progress?: boolean;
+    edgeFade?: boolean;
+    peek?: number;
+  } | null;
 };
 
 /** Tabs: A tab bar that splits the blocks below it into tabs. */
@@ -652,6 +696,13 @@ export type TestimonialsSettings = {
   layout?: "carousel" | "stack" | "wall" | "marquee" | null;
   autoplay?: boolean | null;
   interval?: number | null;
+  navigation?: {
+    arrows?: "auto" | "always" | "never";
+    dots?: boolean;
+    progress?: boolean;
+    edgeFade?: boolean;
+    peek?: number;
+  } | null;
 };
 
 /** Feature cards: Icon, title and text, in a grid. */
@@ -715,18 +766,40 @@ export type BeforeAfterSettings = {
   cornerRadius?: number | null;
 };
 
-/** Video reels: Vertical 9:16 videos in a swipeable row. */
+/** Video reels: Short videos in a swipeable row that play muted as they scroll into view. */
 export type VideoReelsSettings = {
+  playLabel?: string | null;
+  pauseLabel?: string | null;
+  closeLabel?: string | null;
   title?: string | null;
   items?: Array<{
     url: string;
     posterUrl?: string;
     caption?: string;
     linkUrl?: string;
+    badge?: string;
+    durationSec?: number;
   }> | null;
   autoPosters?: Record<string, string> | null;
   cardWidth?: number | null;
   cornerRadius?: number | null;
+  playback?: "inView" | "hover" | "tap" | "none" | null;
+  controls?: boolean | null;
+  clickAction?: "auto" | "open" | "play" | "lightbox" | null;
+  aspectRatio?: "9:16" | "4:5" | "1:1" | null;
+  showDuration?: boolean | null;
+  captionStyle?: {
+    color?: string;
+    lines?: number;
+    position?: "below" | "overlay";
+  } | null;
+  navigation?: {
+    arrows?: "auto" | "always" | "never";
+    dots?: boolean;
+    progress?: boolean;
+    edgeFade?: boolean;
+    peek?: number;
+  } | null;
 };
 
 /** Lottie animation: A Lottie animation that plays on load, in view or on hover. */
@@ -1067,7 +1140,8 @@ export const blockTypes = [
         "nameLetterSpacing": {
           "type": "integer",
           "minimum": -10,
-          "maximum": 40
+          "maximum": 40,
+          "description": "Number in hundredths of an em (-5 = -0.05em), -10 to 40."
         },
         "nameEffect": {
           "type": "string",
@@ -1816,6 +1890,39 @@ export const blockTypes = [
             "strict-origin-when-cross-origin",
             "unsafe-url"
           ]
+        },
+        "navigation": {
+          "type": "object",
+          "properties": {
+            "arrows": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "always",
+                "never"
+              ],
+              "description": "Previous/next buttons. auto = shown on mouse/trackpad (hover + fine pointer), hidden on touch."
+            },
+            "dots": {
+              "type": "boolean",
+              "description": "A dot per item below the strip."
+            },
+            "progress": {
+              "type": "boolean",
+              "description": "A thin scroll-progress bar below the strip."
+            },
+            "edgeFade": {
+              "type": "boolean",
+              "description": "Fade the edge(s) that have more content to scroll to."
+            },
+            "peek": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 96,
+              "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            }
+          },
+          "additionalProperties": false
         }
       },
       "required": [
@@ -1875,7 +1982,14 @@ export const blockTypes = [
       "relUgc": false,
       "relNoopener": true,
       "relNoreferrer": true,
-      "referrerPolicy": "default"
+      "referrerPolicy": "default",
+      "navigation": {
+        "arrows": "never",
+        "dots": false,
+        "progress": false,
+        "edgeFade": false,
+        "peek": 0
+      }
     }
   },
   {
@@ -2566,6 +2680,39 @@ export const blockTypes = [
         },
         "showSteps": {
           "type": "boolean"
+        },
+        "navigation": {
+          "type": "object",
+          "properties": {
+            "arrows": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "always",
+                "never"
+              ],
+              "description": "Previous/next buttons. auto = shown on mouse/trackpad (hover + fine pointer), hidden on touch."
+            },
+            "dots": {
+              "type": "boolean",
+              "description": "A dot per item below the strip."
+            },
+            "progress": {
+              "type": "boolean",
+              "description": "A thin scroll-progress bar below the strip."
+            },
+            "edgeFade": {
+              "type": "boolean",
+              "description": "Fade the edge(s) that have more content to scroll to."
+            },
+            "peek": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 96,
+              "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            }
+          },
+          "additionalProperties": false
         }
       },
       "required": [
@@ -2585,7 +2732,14 @@ export const blockTypes = [
       "sellVia": "native",
       "layout": "stack",
       "quickView": false,
-      "showSteps": false
+      "showSteps": false,
+      "navigation": {
+        "arrows": "never",
+        "dots": false,
+        "progress": false,
+        "edgeFade": false,
+        "peek": 0
+      }
     }
   },
   {
@@ -3359,6 +3513,39 @@ export const blockTypes = [
         },
         "startOpen": {
           "type": "boolean"
+        },
+        "navigation": {
+          "type": "object",
+          "properties": {
+            "arrows": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "always",
+                "never"
+              ],
+              "description": "Previous/next buttons. auto = shown on mouse/trackpad (hover + fine pointer), hidden on touch."
+            },
+            "dots": {
+              "type": "boolean",
+              "description": "A dot per item below the strip."
+            },
+            "progress": {
+              "type": "boolean",
+              "description": "A thin scroll-progress bar below the strip."
+            },
+            "edgeFade": {
+              "type": "boolean",
+              "description": "Fade the edge(s) that have more content to scroll to."
+            },
+            "peek": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 96,
+              "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
@@ -3375,7 +3562,14 @@ export const blockTypes = [
       "searchable": false,
       "sort": "manual",
       "collapsible": true,
-      "startOpen": false
+      "startOpen": false,
+      "navigation": {
+        "arrows": "never",
+        "dots": false,
+        "progress": false,
+        "edgeFade": false,
+        "peek": 0
+      }
     }
   },
   {
@@ -3459,11 +3653,11 @@ export const blockTypes = [
       "question": "What should I make next?",
       "options": [
         {
-          "id": "te53hm0jxy",
+          "id": "ikgh1wwhwz",
           "label": "This one"
         },
         {
-          "id": "ewpwzzh5cl",
+          "id": "aoy31vgip3",
           "label": "That one"
         }
       ],
@@ -3631,6 +3825,39 @@ export const blockTypes = [
         },
         "autoplay": {
           "type": "boolean"
+        },
+        "navigation": {
+          "type": "object",
+          "properties": {
+            "arrows": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "always",
+                "never"
+              ],
+              "description": "Previous/next buttons. auto = shown on mouse/trackpad (hover + fine pointer), hidden on touch."
+            },
+            "dots": {
+              "type": "boolean",
+              "description": "A dot per item below the strip."
+            },
+            "progress": {
+              "type": "boolean",
+              "description": "A thin scroll-progress bar below the strip."
+            },
+            "edgeFade": {
+              "type": "boolean",
+              "description": "Fade the edge(s) that have more content to scroll to."
+            },
+            "peek": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 96,
+              "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
@@ -3641,7 +3868,14 @@ export const blockTypes = [
       "columns": 2,
       "aspectRatio": "1:1",
       "lightbox": false,
-      "autoplay": false
+      "autoplay": false,
+      "navigation": {
+        "arrows": "never",
+        "dots": false,
+        "progress": false,
+        "edgeFade": false,
+        "peek": 0
+      }
     }
   },
   {
@@ -3684,6 +3918,39 @@ export const blockTypes = [
         "buttonText": {
           "type": "string",
           "maxLength": 40
+        },
+        "navigation": {
+          "type": "object",
+          "properties": {
+            "arrows": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "always",
+                "never"
+              ],
+              "description": "Previous/next buttons. auto = shown on mouse/trackpad (hover + fine pointer), hidden on touch."
+            },
+            "dots": {
+              "type": "boolean",
+              "description": "A dot per item below the strip."
+            },
+            "progress": {
+              "type": "boolean",
+              "description": "A thin scroll-progress bar below the strip."
+            },
+            "edgeFade": {
+              "type": "boolean",
+              "description": "Fade the edge(s) that have more content to scroll to."
+            },
+            "peek": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 96,
+              "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
@@ -3693,7 +3960,14 @@ export const blockTypes = [
       "maxItems": 5,
       "layout": "list",
       "showDates": true,
-      "showExcerpts": true
+      "showExcerpts": true,
+      "navigation": {
+        "arrows": "never",
+        "dots": false,
+        "progress": false,
+        "edgeFade": false,
+        "peek": 0
+      }
     }
   },
   {
@@ -4141,6 +4415,56 @@ export const blockTypes = [
         },
         "anchor": {
           "type": "boolean"
+        },
+        "itemWidth": {
+          "type": "string",
+          "description": "Carousel item width in px (80px to 800px) or % (10% to 100%), like 260px or 80%. Default 80%."
+        },
+        "itemAspect": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "1:1",
+            "4:5",
+            "3:4",
+            "9:16",
+            "16:9",
+            "4:3"
+          ],
+          "description": "Carousel item aspect ratio (width:height); auto = natural height."
+        },
+        "navigation": {
+          "type": "object",
+          "properties": {
+            "arrows": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "always",
+                "never"
+              ],
+              "description": "Previous/next buttons. auto = shown on mouse/trackpad (hover + fine pointer), hidden on touch."
+            },
+            "dots": {
+              "type": "boolean",
+              "description": "A dot per item below the strip."
+            },
+            "progress": {
+              "type": "boolean",
+              "description": "A thin scroll-progress bar below the strip."
+            },
+            "edgeFade": {
+              "type": "boolean",
+              "description": "Fade the edge(s) that have more content to scroll to."
+            },
+            "peek": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 96,
+              "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
@@ -4157,7 +4481,15 @@ export const blockTypes = [
       "collapse": "none",
       "startOpen": false,
       "previewCount": 2,
-      "anchor": false
+      "anchor": false,
+      "itemAspect": "auto",
+      "navigation": {
+        "arrows": "never",
+        "dots": false,
+        "progress": false,
+        "edgeFade": false,
+        "peek": 0
+      }
     }
   },
   {
@@ -4942,6 +5274,39 @@ export const blockTypes = [
           "type": "integer",
           "minimum": 3,
           "maximum": 20
+        },
+        "navigation": {
+          "type": "object",
+          "properties": {
+            "arrows": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "always",
+                "never"
+              ],
+              "description": "Previous/next buttons. auto = shown on mouse/trackpad (hover + fine pointer), hidden on touch."
+            },
+            "dots": {
+              "type": "boolean",
+              "description": "A dot per item below the strip."
+            },
+            "progress": {
+              "type": "boolean",
+              "description": "A thin scroll-progress bar below the strip."
+            },
+            "edgeFade": {
+              "type": "boolean",
+              "description": "Fade the edge(s) that have more content to scroll to."
+            },
+            "peek": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 96,
+              "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
@@ -4956,7 +5321,14 @@ export const blockTypes = [
       ],
       "layout": "carousel",
       "autoplay": true,
-      "interval": 6
+      "interval": 6,
+      "navigation": {
+        "arrows": "always",
+        "dots": false,
+        "progress": false,
+        "edgeFade": false,
+        "peek": 0
+      }
     }
   },
   {
@@ -5337,13 +5709,25 @@ export const blockTypes = [
   {
     "type": "VIDEO_REELS",
     "label": "Video reels",
-    "description": "Vertical 9:16 videos in a swipeable row.",
+    "description": "Short videos in a swipeable row that play muted as they scroll into view.",
     "group": "media",
     "pro": true,
     "singleton": false,
     "settingsSchema": {
       "type": "object",
       "properties": {
+        "playLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "pauseLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "closeLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
         "title": {
           "type": "string",
           "maxLength": 120
@@ -5368,6 +5752,17 @@ export const blockTypes = [
               "linkUrl": {
                 "type": "string",
                 "maxLength": 2048
+              },
+              "badge": {
+                "type": "string",
+                "maxLength": 24,
+                "description": "Short label over the video, like \"New\"."
+              },
+              "durationSec": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 86400,
+                "description": "Video length in seconds (0 to 86400), for the duration chip."
               }
             },
             "required": [
@@ -5388,19 +5783,131 @@ export const blockTypes = [
         "cardWidth": {
           "type": "integer",
           "minimum": 120,
-          "maximum": 320
+          "maximum": 320,
+          "description": "Card width in px (120 to 320)."
         },
         "cornerRadius": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 48
+          "maximum": 48,
+          "description": "Corner radius in px (0 to 48). Unset follows the theme."
+        },
+        "playback": {
+          "type": "string",
+          "enum": [
+            "inView",
+            "hover",
+            "tap",
+            "none"
+          ],
+          "description": "inView/hover: muted, looped, no controls; reduced motion and Save-Data fall back to tap. Default tap for saved blocks; new blocks start on inView."
+        },
+        "controls": {
+          "type": "boolean",
+          "description": "Native video controls. Default true for saved blocks; new blocks start without."
+        },
+        "clickAction": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "open",
+            "play",
+            "lightbox"
+          ],
+          "description": "What tapping a card does. auto = open the item link when set, else play."
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": [
+            "9:16",
+            "4:5",
+            "1:1"
+          ]
+        },
+        "showDuration": {
+          "type": "boolean",
+          "description": "A duration chip on each card."
+        },
+        "captionStyle": {
+          "type": "object",
+          "properties": {
+            "color": {
+              "type": "string",
+              "maxLength": 120,
+              "format": "color",
+              "pattern": "^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-/,\\s]*\\))?)$",
+              "description": "Caption colour. Unset = the theme text colour."
+            },
+            "lines": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Clamp captions to this many lines (1 to 3). Unset = no clamp."
+            },
+            "position": {
+              "type": "string",
+              "enum": [
+                "below",
+                "overlay"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "navigation": {
+          "type": "object",
+          "properties": {
+            "arrows": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "always",
+                "never"
+              ],
+              "description": "Previous/next buttons. auto = shown on mouse/trackpad (hover + fine pointer), hidden on touch."
+            },
+            "dots": {
+              "type": "boolean",
+              "description": "A dot per item below the strip."
+            },
+            "progress": {
+              "type": "boolean",
+              "description": "A thin scroll-progress bar below the strip."
+            },
+            "edgeFade": {
+              "type": "boolean",
+              "description": "Fade the edge(s) that have more content to scroll to."
+            },
+            "peek": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 96,
+              "description": "How much of the previous/next item shows at the edges, in px (0 to 96)."
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
     },
     "defaults": {
       "items": [],
-      "cardWidth": 180
+      "cardWidth": 180,
+      "playback": "inView",
+      "controls": false,
+      "clickAction": "auto",
+      "aspectRatio": "9:16",
+      "showDuration": false,
+      "captionStyle": {
+        "position": "below"
+      },
+      "navigation": {
+        "arrows": "never",
+        "dots": false,
+        "progress": false,
+        "edgeFade": false,
+        "peek": 0
+      }
     }
   },
   {
@@ -5431,7 +5938,8 @@ export const blockTypes = [
         "speed": {
           "type": "number",
           "minimum": 0.25,
-          "maximum": 3
+          "maximum": 3,
+          "description": "Playback speed multiplier, 0.25 to 3 (1 = normal)."
         },
         "height": {
           "type": "integer",
