@@ -25,5 +25,8 @@
     "mcp",
     "model-context-protocol",
     "link-in-bio"
-  ]
+  ],
+  "scripts": {
+    "prepublishOnly": "node ../../scripts/stamp-changelog.mjs"
+  }
 }

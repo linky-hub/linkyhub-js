@@ -1,6 +1,10 @@
 # Changelog: @linkyhub/sdk
 
-## 0.8.0 (unreleased)
+## 0.8.1 (2026-12-12)
+
+- CHANGELOG headings are dated at publish.
+
+## 0.8.0 (2026-12-12)
 - Offline validation covers the whole spec: `theme` (typography, components, look, surfaces, background, motion, responsive), `profile`, `seo`, `linkSettings`, `site`, `hideBranding`, with the server's numeric ranges, enums and colour format. Schemas are generated from the app source (`pageSchemas` export).
 - Unknown fields, settings and block types (newer than this SDK) are warnings, not errors: `validateSpec(spec, { warnings })` collects them and the server decides.
 - `validateSpec(spec, { schemas: { blockTypes, theme } })` validates against live `GET /block-types` and `GET /theme-schema` output instead of the bundled schemas.

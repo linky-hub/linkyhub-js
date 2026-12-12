@@ -1,6 +1,11 @@
 # Changelog: @linkyhub/cli
 
-## 0.5.0 (unreleased)
+## 0.5.1 (2026-12-12)
+
+- `plan` ignores key order inside objects (drafts come back reordered) and no longer prints a section header with no changed fields.
+- CHANGELOG headings are dated at publish.
+
+## 0.5.0 (2026-12-12)
 - `validate`, `plan` and `apply` check theme, profile, SEO and link settings offline too (ranges, enums, colour format), not only blocks (@linkyhub/sdk 0.8.0).
 - Unknown fields, settings and block types only warn (in yellow); the server decides.
 - `--schema live` validates against the API's `GET /block-types` and `GET /theme-schema` instead of the bundled schemas.

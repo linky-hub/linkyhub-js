@@ -17,6 +17,8 @@ function flat(v, p = "", out = {}) {
   return out;
 }
 const show = (v) => (v === undefined ? "(unset)" : JSON.stringify(v));
+// Key order never matters (drafts come back from jsonb reordered); array order does.
+const canon = (v) => JSON.stringify(v, (_k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) : x));
 
 // Server kinds are `block.add`, `block.update`, `block.remove`, `block.move`, `theme`, `profile`, `seo`, `site`, `settings`; older ones were bare verbs.
 const SIGN = { create: ["+", "green"], add: ["+", "green"], delete: ["-", "red"], remove: ["-", "red"], update: ["~", "yellow"], move: [">", "cyan"] };
@@ -30,16 +32,20 @@ export function renderPlan({ changes = [] } = {}, col = c) {
   for (const ch of changes) {
     const [sign, colour] = SIGN[verb(ch.kind)] ?? ["~", "yellow"];
     const label = `${ch.key ?? "(page)"}${ch.type ? ` ${col.dim(ch.type)}` : ""}`;
-    lines.push(col[colour](`${sign} ${ch.kind} `) + label);
-    counts[{ "+": "add", "-": "remove", ">": "move" }[sign] ?? "change"]++;
     const before = flat(ch.before ?? {}), after = flat(ch.after ?? {});
-    if (sign === "+") for (const [k, v] of Object.entries(after)) lines.push(col.green(`    + ${k}: ${show(v)}`));
+    const fields = [];
+    if (sign === "+") for (const [k, v] of Object.entries(after)) fields.push(col.green(`    + ${k}: ${show(v)}`));
     else if (sign === "~")
       for (const k of new Set([...Object.keys(before), ...Object.keys(after)])) {
-        if (JSON.stringify(before[k]) === JSON.stringify(after[k])) continue;
-        lines.push(`    ${col.yellow("~")} ${k}: ${col.red(show(before[k]))} ${col.dim("→")} ${col.green(show(after[k]))}`);
+        if (canon(before[k]) === canon(after[k])) continue;
+        fields.push(`    ${col.yellow("~")} ${k}: ${col.red(show(before[k]))} ${col.dim("→")} ${col.green(show(after[k]))}`);
       }
+    // A "~" whose fields all compare equal is no change: no header, not counted.
+    if (sign === "~" && !fields.length && (ch.before || ch.after)) continue;
+    lines.push(col[colour](`${sign} ${ch.kind} `) + label, ...fields);
+    counts[{ "+": "add", "-": "remove", ">": "move" }[sign] ?? "change"]++;
   }
+  if (!lines.length) return "No changes. The page matches the spec.";
   lines.push("", `Plan: ${counts.add} to add, ${counts.change} to change, ${counts.remove} to remove, ${counts.move} to move.`);
   return lines.join("\n");
 }
