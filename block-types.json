@@ -9344,6 +9344,7 @@
                 "enum": [
                   "none",
                   "bandsintown",
+                  "songkick",
                   "shopify",
                   "amazon",
                   "google",
@@ -9354,7 +9355,7 @@
               "id": {
                 "type": "string",
                 "maxLength": 200,
-                "description": "Artist name, shop domain, Google place ID or Trustpilot business unit ID."
+                "description": "Artist name or Songkick artist ID, shop domain, Google place ID or Trustpilot business unit ID."
               },
               "ids": {
                 "type": "array",
@@ -10436,11 +10437,11 @@
         "question": "What should I make next?",
         "options": [
           {
-            "id": "den4156p3j",
+            "id": "i1l54x1q3j",
             "label": "This one"
           },
           {
-            "id": "ustx8zzl6h",
+            "id": "fxwei2qcs5",
             "label": "That one"
           }
         ],
@@ -16839,6 +16840,7 @@
                 "enum": [
                   "none",
                   "bandsintown",
+                  "songkick",
                   "shopify",
                   "amazon",
                   "google",
@@ -16849,7 +16851,7 @@
               "id": {
                 "type": "string",
                 "maxLength": 200,
-                "description": "Artist name, shop domain, Google place ID or Trustpilot business unit ID."
+                "description": "Artist name or Songkick artist ID, shop domain, Google place ID or Trustpilot business unit ID."
               },
               "ids": {
                 "type": "array",
@@ -23751,6 +23753,7 @@
                 "enum": [
                   "none",
                   "bandsintown",
+                  "songkick",
                   "shopify",
                   "amazon",
                   "google",
@@ -23761,7 +23764,7 @@
               "id": {
                 "type": "string",
                 "maxLength": 200,
-                "description": "Artist name, shop domain, Google place ID or Trustpilot business unit ID."
+                "description": "Artist name or Songkick artist ID, shop domain, Google place ID or Trustpilot business unit ID."
               },
               "ids": {
                 "type": "array",

@@ -1488,7 +1488,7 @@ export type CollectionSettings = {
   searchLabel?: string | null;
   affiliateText?: string | null;
   import?: {
-    source?: "none" | "bandsintown" | "shopify" | "amazon" | "google" | "trustpilot";
+    source?: "none" | "bandsintown" | "songkick" | "shopify" | "amazon" | "google" | "trustpilot";
     id?: string;
     ids?: Array<string>;
     limit?: number;
@@ -2583,7 +2583,7 @@ export type TestimonialsSettings = {
   ratingLabel?: string | null;
   aggregateText?: string | null;
   import?: {
-    source?: "none" | "bandsintown" | "shopify" | "amazon" | "google" | "trustpilot";
+    source?: "none" | "bandsintown" | "songkick" | "shopify" | "amazon" | "google" | "trustpilot";
     id?: string;
     ids?: Array<string>;
     limit?: number;
@@ -3650,7 +3650,7 @@ export type EventsSettings = {
   postponedText?: string | null;
   calendarText?: string | null;
   import?: {
-    source?: "none" | "bandsintown" | "shopify" | "amazon" | "google" | "trustpilot";
+    source?: "none" | "bandsintown" | "songkick" | "shopify" | "amazon" | "google" | "trustpilot";
     id?: string;
     ids?: Array<string>;
     limit?: number;
@@ -13200,6 +13200,7 @@ export const blockTypes = [
               "enum": [
                 "none",
                 "bandsintown",
+                "songkick",
                 "shopify",
                 "amazon",
                 "google",
@@ -13210,7 +13211,7 @@ export const blockTypes = [
             "id": {
               "type": "string",
               "maxLength": 200,
-              "description": "Artist name, shop domain, Google place ID or Trustpilot business unit ID."
+              "description": "Artist name or Songkick artist ID, shop domain, Google place ID or Trustpilot business unit ID."
             },
             "ids": {
               "type": "array",
@@ -14292,11 +14293,11 @@ export const blockTypes = [
       "question": "What should I make next?",
       "options": [
         {
-          "id": "den4156p3j",
+          "id": "i1l54x1q3j",
           "label": "This one"
         },
         {
-          "id": "ustx8zzl6h",
+          "id": "fxwei2qcs5",
           "label": "That one"
         }
       ],
@@ -20695,6 +20696,7 @@ export const blockTypes = [
               "enum": [
                 "none",
                 "bandsintown",
+                "songkick",
                 "shopify",
                 "amazon",
                 "google",
@@ -20705,7 +20707,7 @@ export const blockTypes = [
             "id": {
               "type": "string",
               "maxLength": 200,
-              "description": "Artist name, shop domain, Google place ID or Trustpilot business unit ID."
+              "description": "Artist name or Songkick artist ID, shop domain, Google place ID or Trustpilot business unit ID."
             },
             "ids": {
               "type": "array",
@@ -27607,6 +27609,7 @@ export const blockTypes = [
               "enum": [
                 "none",
                 "bandsintown",
+                "songkick",
                 "shopify",
                 "amazon",
                 "google",
@@ -27617,7 +27620,7 @@ export const blockTypes = [
             "id": {
               "type": "string",
               "maxLength": 200,
-              "description": "Artist name, shop domain, Google place ID or Trustpilot business unit ID."
+              "description": "Artist name or Songkick artist ID, shop domain, Google place ID or Trustpilot business unit ID."
             },
             "ids": {
               "type": "array",

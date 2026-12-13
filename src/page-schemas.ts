@@ -7575,6 +7575,33 @@ export const pageSchemas: Record<string, unknown> = {
                         },
                         "additionalProperties": false,
                         "description": "Automatic emails: welcome on subscribe, abandoned-checkout reminder."
+                      },
+                      "cache": {
+                        "type": "object",
+                        "properties": {
+                          "cdn": {
+                            "type": "boolean",
+                            "description": "Let CDNs (yours or ours) cache this page when nothing on it varies per visitor. Default false."
+                          },
+                          "sMaxAge": {
+                            "type": "integer",
+                            "minimum": 10,
+                            "maximum": 86400,
+                            "description": "Seconds a CDN may serve its copy. Default 300."
+                          },
+                          "staleWhileRevalidate": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 604800,
+                            "description": "Seconds a CDN may serve a stale copy while it refetches. Default 3600."
+                          },
+                          "cloudflarePurge": {
+                            "type": "boolean",
+                            "description": "Purge your own Cloudflare zone (Integrations → Cloudflare) when the page changes. Default false."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "CDN caching of the public page and purging your own Cloudflare zone."
                       }
                     },
                     "additionalProperties": false,
@@ -11331,6 +11358,33 @@ export const pageSchemas: Record<string, unknown> = {
                         },
                         "additionalProperties": false,
                         "description": "Automatic emails: welcome on subscribe, abandoned-checkout reminder."
+                      },
+                      "cache": {
+                        "type": "object",
+                        "properties": {
+                          "cdn": {
+                            "type": "boolean",
+                            "description": "Let CDNs (yours or ours) cache this page when nothing on it varies per visitor. Default false."
+                          },
+                          "sMaxAge": {
+                            "type": "integer",
+                            "minimum": 10,
+                            "maximum": 86400,
+                            "description": "Seconds a CDN may serve its copy. Default 300."
+                          },
+                          "staleWhileRevalidate": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 604800,
+                            "description": "Seconds a CDN may serve a stale copy while it refetches. Default 3600."
+                          },
+                          "cloudflarePurge": {
+                            "type": "boolean",
+                            "description": "Purge your own Cloudflare zone (Integrations → Cloudflare) when the page changes. Default false."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "CDN caching of the public page and purging your own Cloudflare zone."
                       }
                     },
                     "additionalProperties": false,
@@ -14973,6 +15027,33 @@ export const pageSchemas: Record<string, unknown> = {
                 },
                 "additionalProperties": false,
                 "description": "Automatic emails: welcome on subscribe, abandoned-checkout reminder."
+              },
+              "cache": {
+                "type": "object",
+                "properties": {
+                  "cdn": {
+                    "type": "boolean",
+                    "description": "Let CDNs (yours or ours) cache this page when nothing on it varies per visitor. Default false."
+                  },
+                  "sMaxAge": {
+                    "type": "integer",
+                    "minimum": 10,
+                    "maximum": 86400,
+                    "description": "Seconds a CDN may serve its copy. Default 300."
+                  },
+                  "staleWhileRevalidate": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 604800,
+                    "description": "Seconds a CDN may serve a stale copy while it refetches. Default 3600."
+                  },
+                  "cloudflarePurge": {
+                    "type": "boolean",
+                    "description": "Purge your own Cloudflare zone (Integrations → Cloudflare) when the page changes. Default false."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "CDN caching of the public page and purging your own Cloudflare zone."
               }
             },
             "additionalProperties": false,
