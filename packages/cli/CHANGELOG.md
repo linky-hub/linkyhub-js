@@ -1,5 +1,9 @@
 # Changelog: @linkyhub/cli
 
+## 0.14.1 (2026-12-13)
+
+- `preview --consent undecided` with a consent tool (CMP) shows the tool's regional default, as the live page does: opt-out regions load analytics/marketing, opt-in regions block them (the tool's own config decides at runtime). An unconnected tool in an opt-out region falls back after `cmpTimeoutMs`. `consent.lucidaMode: cookieless` loads Lucida cookieless until analytics is granted.
+
 ## 0.14.0 (2026-12-13)
 
 - `linkyhub pixels list|set|remove`; `pixels` section in page specs (pull/plan/apply, `--prune`).

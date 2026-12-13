@@ -291,24 +291,31 @@ export function consentPreview({ settings = {}, pixels = [], choice = "undecided
   const provider = mode === "none" ? "none" : mode === "opt-out" && tool === "builtin" ? "optout" : tool;
   const ALL = { analytics: true, marketing: true }, NONE = { analytics: false, marketing: false };
   const stored = choice === "accepted" ? ALL : choice === "rejected" ? NONE : null;
-  const grants = provider === "none" ? ALL : provider === "builtin" ? stored : provider === "optout" ? stored ?? ALL : stored;
+  const cmp = !["none", "builtin", "optout"].includes(provider);
+  // A CMP gates on its current state, defaults included: before a choice it grants in opt-out regions and denies in opt-in ones.
+  let grants = provider === "none" ? ALL : provider === "optout" ? stored ?? ALL : cmp && !stored && mode === "opt-out" ? ALL : stored;
   let banner = provider === "builtin" && !grants ? "builtin" : null;
-  if (!["none", "builtin", "optout"].includes(provider)) {
+  if (cmp) {
     const row = cmpProvider[provider];
     const connected = row && pixels.some((p) => p.provider === row);
     if (provider === "tcf") banner = "tcf (the page's own IAB TCF CMP)";
     else if (connected) banner = `${provider} (its own banner)`;
-    else notes.push(`Consent tool ${provider} is chosen but ${row ?? "its connector"} is not connected: it never answers, so gated pixels never load.`);
-    if (!connected && provider !== "tcf") return result(null, earlyOf(), () => "Google Consent Mode (no cookies until granted)");
+    else {
+      notes.push(`Consent tool ${provider} is chosen but ${row ?? "its connector"} is not connected: it never answers` + (mode === "opt-out" ? `, so after cmpTimeoutMs (${consent.cmpTimeoutMs ?? 3000}ms) the opt-out fallback loads everything.` : ", so gated pixels never load."));
+      grants = mode === "opt-out" ? ALL : null;
+    }
+    if (choice === "undecided" && (connected || provider === "tcf")) notes.push(`Undecided: shown is ${provider}'s default for an ${mode} region (${mode === "opt-out" ? "granted" : "denied"}); the tool's own config decides at runtime.`);
   }
   if (provider === "optout" && choice === "undecided") notes.push("Opt-out region: pixels load until the visitor refuses.");
   if (consent.respectGpc) notes.push("respectGpc is on: a visitor sending GPC/DNT is treated as rejecting " + (consent.gpcScope === "all" ? "everything." : "marketing."));
-  return result(banner, [...earlyOf(), ...(grants ? tracked.filter((p) => !earlyOf().includes(p) && grants[cat(p)]) : [])], (p) => earlyOf().includes(p) ? "Google Consent Mode (no cookies until granted)" : `${cat(p)} granted`);
+  const early = earlyOf();
+  const why = (p) => p.provider === "LUCIDA" && early.includes(p) ? (grants?.analytics ? "analytics granted" : "cookieless until analytics is granted") : early.includes(p) ? "Google Consent Mode (no cookies until granted)" : `${cat(p)} granted`;
+  return result(banner, [...early, ...(grants ? tracked.filter((p) => !early.includes(p) && grants[cat(p)]) : [])], why);
 
   function earlyOf() {
-    if (mode === "none" || consent.googleConsentMode === false) return [];
-    const tags = consent.googleMode === "advanced" ? googleTags : ["GA4"];
-    return tracked.filter((p) => tags.includes(p.provider));
+    if (mode === "none") return [];
+    const tags = consent.googleConsentMode === false ? [] : consent.googleMode === "advanced" ? googleTags : ["GA4"];
+    return tracked.filter((p) => tags.includes(p.provider) || (consent.lucidaMode === "cookieless" && p.provider === "LUCIDA"));
   }
 }
 

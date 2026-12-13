@@ -297,3 +297,17 @@ test("consent preview: regions, opt-out, per-pixel category, consent tools", () 
   assert.deepEqual(preview({ mode: "banner" }, "undecided", "eu", []).load, []);
   assert.throws(() => preview({}, "maybe", "eu"));
 });
+
+test("consent preview: a CMP's undecided state is its regional default; Lucida cookieless", () => {
+  const crossly = { provider: "cookiemunch", euMode: "opt-in", usMode: "opt-out", respectGpc: true };
+  const px = [{ provider: "COOKIEMUNCH", pixelId: "x" }, { provider: "LUCIDA", pixelId: "pk_1" }, { provider: "META", pixelId: "1" }];
+  const us = preview(crossly, "undecided", "us", px);
+  assert.deepEqual(names(us.load), ["LUCIDA", "META"]);
+  assert.ok(us.notes.some((n) => n.includes("default") && n.includes("decides at runtime")));
+  const eu = preview(crossly, "undecided", "eu", px);
+  assert.deepEqual(names(eu.load), []);
+  assert.deepEqual(names(eu.blocked), ["LUCIDA", "META"]);
+  const cl = preview({ ...crossly, lucidaMode: "cookieless" }, "undecided", "eu", px);
+  assert.deepEqual(cl.load.map((p) => [p.provider, p.why]), [["LUCIDA", "cookieless until analytics is granted"]]);
+  assert.deepEqual(names(preview(crossly, "rejected", "us", px).load), []);
+});
