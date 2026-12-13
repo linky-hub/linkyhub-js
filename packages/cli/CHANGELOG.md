@@ -1,5 +1,9 @@
 # Changelog: @linkyhub/cli
 
+## 0.12.0 (2026-12-13)
+
+- Uses @linkyhub/sdk 0.16.0 schemas.
+
 ## 0.11.0 (2026-12-12)
 
 - Uses @linkyhub/sdk 0.15.0 schemas.

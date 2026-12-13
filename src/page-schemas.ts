@@ -5999,6 +5999,29 @@ export const pageSchemas: Record<string, unknown> = {
                           "contain"
                         ],
                         "description": "Poster fit: cover | contain"
+                      },
+                      "srcset": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Responsive image sizes (srcset): off | on"
+                      },
+                      "quality": {
+                        "type": "integer",
+                        "minimum": 30,
+                        "maximum": 100,
+                        "description": "Image quality with responsive sizes (%, 30 to 100)"
+                      },
+                      "priority": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "high",
+                          "low"
+                        ],
+                        "description": "Fetch priority: auto | high | low"
                       }
                     },
                     "additionalProperties": false,
@@ -6026,6 +6049,11 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "string",
                         "maxLength": 200,
                         "description": "Default: “Language”"
+                      },
+                      "pagesNav": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Pages”"
                       },
                       "unpublished": {
                         "type": "string",
@@ -6866,6 +6894,12 @@ export const pageSchemas: Record<string, unknown> = {
                             "maxLength": 2048,
                             "description": "The canonical when canonical is url."
                           },
+                          "siteRecheckDays": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 90,
+                            "description": "canonical verified: re-run the site check this often (days); a site that no longer serves the page loses the mark. 0 = never. Default 7."
+                          },
                           "aiCrawlers": {
                             "type": "string",
                             "enum": [
@@ -7059,6 +7093,53 @@ export const pageSchemas: Record<string, unknown> = {
                         },
                         "additionalProperties": false
                       },
+                      "pageNav": {
+                        "type": "object",
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean",
+                            "description": "Home page: show a menu of your extra pages. Default false."
+                          },
+                          "position": {
+                            "type": "string",
+                            "enum": [
+                              "top",
+                              "under-header",
+                              "bottom"
+                            ],
+                            "description": "Home page: where the menu sits. Default under-header."
+                          },
+                          "style": {
+                            "type": "string",
+                            "enum": [
+                              "pills",
+                              "text",
+                              "tabs"
+                            ],
+                            "description": "Home page: how the menu looks. Default pills."
+                          },
+                          "align": {
+                            "type": "string",
+                            "enum": [
+                              "left",
+                              "center",
+                              "right"
+                            ],
+                            "description": "Home page: menu alignment. Default center."
+                          },
+                          "showInNav": {
+                            "type": "boolean",
+                            "description": "Extra page: list it in the home page menu. Default true."
+                          },
+                          "label": {
+                            "type": "string",
+                            "maxLength": 40,
+                            "description": "Extra page: its name in the menu. Default its search title, else its address."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "A menu of your extra pages (/{username}/{slug}) on the home page."
+                      },
                       "footer": {
                         "type": "object",
                         "properties": {
@@ -7108,6 +7189,55 @@ export const pageSchemas: Record<string, unknown> = {
                           }
                         },
                         "additionalProperties": false
+                      },
+                      "redirects": {
+                        "type": "object",
+                        "properties": {
+                          "rules": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "from": {
+                                  "type": "string"
+                                },
+                                "to": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "maxLength": 2048
+                                    }
+                                  ]
+                                },
+                                "status": {
+                                  "anyOf": [
+                                    {
+                                      "const": 301
+                                    },
+                                    {
+                                      "const": 302
+                                    },
+                                    {
+                                      "const": 308
+                                    }
+                                  ],
+                                  "description": "Default 301."
+                                }
+                              },
+                              "required": [
+                                "from",
+                                "to"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": "Path redirects under the page (/{username}/from, or /from on a custom domain). Default none."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Creator-defined path redirects (301/302/308)."
                       },
                       "favicon": {
                         "type": "object",
@@ -9625,6 +9755,29 @@ export const pageSchemas: Record<string, unknown> = {
                           "contain"
                         ],
                         "description": "Poster fit: cover | contain"
+                      },
+                      "srcset": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "on"
+                        ],
+                        "description": "Responsive image sizes (srcset): off | on"
+                      },
+                      "quality": {
+                        "type": "integer",
+                        "minimum": 30,
+                        "maximum": 100,
+                        "description": "Image quality with responsive sizes (%, 30 to 100)"
+                      },
+                      "priority": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "high",
+                          "low"
+                        ],
+                        "description": "Fetch priority: auto | high | low"
                       }
                     },
                     "additionalProperties": false,
@@ -9652,6 +9805,11 @@ export const pageSchemas: Record<string, unknown> = {
                         "type": "string",
                         "maxLength": 200,
                         "description": "Default: “Language”"
+                      },
+                      "pagesNav": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Pages”"
                       },
                       "unpublished": {
                         "type": "string",
@@ -10492,6 +10650,12 @@ export const pageSchemas: Record<string, unknown> = {
                             "maxLength": 2048,
                             "description": "The canonical when canonical is url."
                           },
+                          "siteRecheckDays": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 90,
+                            "description": "canonical verified: re-run the site check this often (days); a site that no longer serves the page loses the mark. 0 = never. Default 7."
+                          },
                           "aiCrawlers": {
                             "type": "string",
                             "enum": [
@@ -10685,6 +10849,53 @@ export const pageSchemas: Record<string, unknown> = {
                         },
                         "additionalProperties": false
                       },
+                      "pageNav": {
+                        "type": "object",
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean",
+                            "description": "Home page: show a menu of your extra pages. Default false."
+                          },
+                          "position": {
+                            "type": "string",
+                            "enum": [
+                              "top",
+                              "under-header",
+                              "bottom"
+                            ],
+                            "description": "Home page: where the menu sits. Default under-header."
+                          },
+                          "style": {
+                            "type": "string",
+                            "enum": [
+                              "pills",
+                              "text",
+                              "tabs"
+                            ],
+                            "description": "Home page: how the menu looks. Default pills."
+                          },
+                          "align": {
+                            "type": "string",
+                            "enum": [
+                              "left",
+                              "center",
+                              "right"
+                            ],
+                            "description": "Home page: menu alignment. Default center."
+                          },
+                          "showInNav": {
+                            "type": "boolean",
+                            "description": "Extra page: list it in the home page menu. Default true."
+                          },
+                          "label": {
+                            "type": "string",
+                            "maxLength": 40,
+                            "description": "Extra page: its name in the menu. Default its search title, else its address."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "A menu of your extra pages (/{username}/{slug}) on the home page."
+                      },
                       "footer": {
                         "type": "object",
                         "properties": {
@@ -10734,6 +10945,55 @@ export const pageSchemas: Record<string, unknown> = {
                           }
                         },
                         "additionalProperties": false
+                      },
+                      "redirects": {
+                        "type": "object",
+                        "properties": {
+                          "rules": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "from": {
+                                  "type": "string"
+                                },
+                                "to": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "maxLength": 2048
+                                    }
+                                  ]
+                                },
+                                "status": {
+                                  "anyOf": [
+                                    {
+                                      "const": 301
+                                    },
+                                    {
+                                      "const": 302
+                                    },
+                                    {
+                                      "const": 308
+                                    }
+                                  ],
+                                  "description": "Default 301."
+                                }
+                              },
+                              "required": [
+                                "from",
+                                "to"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": "Path redirects under the page (/{username}/from, or /from on a custom domain). Default none."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Creator-defined path redirects (301/302/308)."
                       },
                       "favicon": {
                         "type": "object",
@@ -13137,6 +13397,29 @@ export const pageSchemas: Record<string, unknown> = {
                   "contain"
                 ],
                 "description": "Poster fit: cover | contain"
+              },
+              "srcset": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "on"
+                ],
+                "description": "Responsive image sizes (srcset): off | on"
+              },
+              "quality": {
+                "type": "integer",
+                "minimum": 30,
+                "maximum": 100,
+                "description": "Image quality with responsive sizes (%, 30 to 100)"
+              },
+              "priority": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "high",
+                  "low"
+                ],
+                "description": "Fetch priority: auto | high | low"
               }
             },
             "additionalProperties": false,
@@ -13164,6 +13447,11 @@ export const pageSchemas: Record<string, unknown> = {
                 "type": "string",
                 "maxLength": 200,
                 "description": "Default: “Language”"
+              },
+              "pagesNav": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Pages”"
               },
               "unpublished": {
                 "type": "string",
@@ -14004,6 +14292,12 @@ export const pageSchemas: Record<string, unknown> = {
                     "maxLength": 2048,
                     "description": "The canonical when canonical is url."
                   },
+                  "siteRecheckDays": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 90,
+                    "description": "canonical verified: re-run the site check this often (days); a site that no longer serves the page loses the mark. 0 = never. Default 7."
+                  },
                   "aiCrawlers": {
                     "type": "string",
                     "enum": [
@@ -14197,6 +14491,53 @@ export const pageSchemas: Record<string, unknown> = {
                 },
                 "additionalProperties": false
               },
+              "pageNav": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean",
+                    "description": "Home page: show a menu of your extra pages. Default false."
+                  },
+                  "position": {
+                    "type": "string",
+                    "enum": [
+                      "top",
+                      "under-header",
+                      "bottom"
+                    ],
+                    "description": "Home page: where the menu sits. Default under-header."
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "pills",
+                      "text",
+                      "tabs"
+                    ],
+                    "description": "Home page: how the menu looks. Default pills."
+                  },
+                  "align": {
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ],
+                    "description": "Home page: menu alignment. Default center."
+                  },
+                  "showInNav": {
+                    "type": "boolean",
+                    "description": "Extra page: list it in the home page menu. Default true."
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 40,
+                    "description": "Extra page: its name in the menu. Default its search title, else its address."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A menu of your extra pages (/{username}/{slug}) on the home page."
+              },
               "footer": {
                 "type": "object",
                 "properties": {
@@ -14246,6 +14587,55 @@ export const pageSchemas: Record<string, unknown> = {
                   }
                 },
                 "additionalProperties": false
+              },
+              "redirects": {
+                "type": "object",
+                "properties": {
+                  "rules": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "from": {
+                          "type": "string"
+                        },
+                        "to": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "string",
+                              "maxLength": 2048
+                            }
+                          ]
+                        },
+                        "status": {
+                          "anyOf": [
+                            {
+                              "const": 301
+                            },
+                            {
+                              "const": 302
+                            },
+                            {
+                              "const": 308
+                            }
+                          ],
+                          "description": "Default 301."
+                        }
+                      },
+                      "required": [
+                        "from",
+                        "to"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "description": "Path redirects under the page (/{username}/from, or /from on a custom domain). Default none."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Creator-defined path redirects (301/302/308)."
               },
               "favicon": {
                 "type": "object",
@@ -14737,6 +15127,12 @@ export const pageSchemas: Record<string, unknown> = {
           "age"
         ],
         "description": "Mark every link on the page as sensitive or age-restricted (links can override)."
+      },
+      "attributionDays": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 90,
+        "description": "Credit a sale to the last link clicked within this many days (0 = off)."
       }
     },
     "additionalProperties": false

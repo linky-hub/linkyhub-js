@@ -478,6 +478,9 @@ export type ImageSettings = {
     nearMargin?: number;
     keepLastFrame?: boolean;
     posterFit?: "cover" | "contain";
+    srcset?: "off" | "on";
+    quality?: number;
+    priority?: "auto" | "high" | "low";
   } | null;
   loading?: "lazy" | "eager" | null;
   fit?: "cover" | "contain" | null;
@@ -526,6 +529,9 @@ export type VideoSettings = {
     nearMargin?: number;
     keepLastFrame?: boolean;
     posterFit?: "cover" | "contain";
+    srcset?: "off" | "on";
+    quality?: number;
+    priority?: "auto" | "high" | "low";
   } | null;
   startSec?: number | null;
   endSec?: number | null;
@@ -575,6 +581,7 @@ export type NewsletterSettings = {
   fullText?: string | null;
   referralsText?: string | null;
   rewardText?: string | null;
+  leaderboardText?: string | null;
   leadMagnetText?: string | null;
   captcha?: "off" | "honeypot" | "turnstile" | "hcaptcha" | null;
   minSubmitSeconds?: number | null;
@@ -644,6 +651,8 @@ export type NewsletterSettings = {
     referralGoal?: number;
     rewardUrl?: string;
     rewardText?: string;
+    leaderboard?: "hidden" | "initials" | "first-name";
+    leaderboardSize?: number;
   } | null;
   titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
@@ -756,6 +765,21 @@ export type ProductSettings = {
   bundleSavesText?: string | null;
   bundleIncludesText?: string | null;
   reviewsText?: string | null;
+  courseHeading?: string | null;
+  coursePrivateText?: string | null;
+  courseEmptyText?: string | null;
+  courseWatchText?: string | null;
+  courseBackText?: string | null;
+  addToCartText?: string | null;
+  addedToCartText?: string | null;
+  cartTitle?: string | null;
+  cartCountText?: string | null;
+  cartCheckoutText?: string | null;
+  cartRemoveLabel?: string | null;
+  cartEmptyText?: string | null;
+  currencyLabel?: string | null;
+  approxPriceText?: string | null;
+  paidDmReplyText?: string | null;
   captcha?: "off" | "honeypot" | "turnstile" | "hcaptcha" | null;
   minSubmitSeconds?: number | null;
   rateLimitPerHour?: number | null;
@@ -900,6 +924,20 @@ export type ProductSettings = {
     count?: number;
     interval?: "week" | "month";
     surchargePercent?: number;
+  } | null;
+  cart?: {
+    enabled?: boolean;
+    position?: "bottom-right" | "bottom-left";
+  } | null;
+  priceOverrides?: Array<{
+    currency: string;
+    priceCents: number;
+  }> | null;
+  currencyDisplay?: "off" | "picker" | "approx" | null;
+  paidDm?: {
+    enabled?: boolean;
+    replyWithinHours?: number;
+    autoRefund?: boolean;
   } | null;
   reviews?: {
     enabled?: boolean;
@@ -1125,6 +1163,10 @@ export type BookingSettings = {
   slotCountOne?: string | null;
   slotCountMany?: string | null;
   seatsLeftText?: string | null;
+  packageText?: string | null;
+  packageButtonText?: string | null;
+  creditsLabel?: string | null;
+  creditsLeftText?: string | null;
   inboxLabel?: string | null;
   inboxPlaceholder?: string | null;
   noteLabel?: string | null;
@@ -1245,6 +1287,10 @@ export type BookingSettings = {
   reminders?: Array<string> | null;
   reminderSubject?: string | null;
   reminderIntro?: string | null;
+  package?: {
+    sessions?: number;
+    priceCents?: number;
+  } | null;
   moneyLocale?: "auto" | "en-US" | "en-GB" | "en-CA" | "en-AU" | "en-IN" | "de-DE" | "de-CH" | "fr-FR" | "fr-CA" | "es-ES" | "es-MX" | "it-IT" | "nl-NL" | "pt-PT" | "pt-BR" | "sv-SE" | "da-DK" | "nb-NO" | "fi-FI" | "pl-PL" | "cs-CZ" | "tr-TR" | "ja-JP" | "ko-KR" | "zh-CN" | "zh-TW" | "ar-AE" | "he-IL" | "hi-IN" | null;
   moneyDisplay?: "symbol" | "narrowSymbol" | "code" | "name" | null;
   moneyDecimals?: "auto" | "always" | "never" | null;
@@ -1331,6 +1377,19 @@ export type MembershipSettings = {
   portalCancelConfirmText?: string | null;
   portalCancelDoneText?: string | null;
   portalCancelErrorText?: string | null;
+  signInHeading?: string | null;
+  signInIntroText?: string | null;
+  signInFieldLabel?: string | null;
+  signInButtonText?: string | null;
+  signInSendingText?: string | null;
+  signInSentText?: string | null;
+  signInInvalidText?: string | null;
+  signInBusyText?: string | null;
+  portalTiersHeading?: string | null;
+  portalSwitchText?: string | null;
+  portalSwitchConfirmText?: string | null;
+  portalSwitchDoneText?: string | null;
+  portalCurrentTierText?: string | null;
   title?: string | null;
   description?: string | null;
   priceCents: number;
@@ -1354,6 +1413,10 @@ export type MembershipSettings = {
     free?: boolean;
     member?: boolean;
   }> | null;
+  tiers?: {
+    blockIds?: Array<string>;
+    proration?: "create_prorations" | "always_invoice" | "none";
+  } | null;
   titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
@@ -1424,6 +1487,15 @@ export type CollectionSettings = {
   searchPlaceholder?: string | null;
   searchLabel?: string | null;
   affiliateText?: string | null;
+  import?: {
+    source?: "none" | "bandsintown" | "shopify" | "amazon" | "google" | "trustpilot";
+    id?: string;
+    ids?: Array<string>;
+    limit?: number;
+    minStars?: number;
+    refreshHours?: number;
+  } | null;
+  importedAt?: string | null;
   title?: string | null;
   description?: string | null;
   items?: Array<{
@@ -1698,6 +1770,9 @@ export type GallerySettings = {
       nearMargin?: number;
       keepLastFrame?: boolean;
       posterFit?: "cover" | "contain";
+      srcset?: "off" | "on";
+      quality?: number;
+      priority?: "auto" | "high" | "low";
     };
     focal?: {
       x?: number;
@@ -2507,6 +2582,15 @@ export type TestimonialsSettings = {
   nextLabel?: string | null;
   ratingLabel?: string | null;
   aggregateText?: string | null;
+  import?: {
+    source?: "none" | "bandsintown" | "shopify" | "amazon" | "google" | "trustpilot";
+    id?: string;
+    ids?: Array<string>;
+    limit?: number;
+    minStars?: number;
+    refreshHours?: number;
+  } | null;
+  importedAt?: string | null;
   title?: string | null;
   items?: Array<{
     quote: string;
@@ -2945,6 +3029,9 @@ export type VideoReelsSettings = {
       nearMargin?: number;
       keepLastFrame?: boolean;
       posterFit?: "cover" | "contain";
+      srcset?: "off" | "on";
+      quality?: number;
+      priority?: "auto" | "high" | "low";
     };
     durationSec?: number;
     hidden?: boolean;
@@ -3562,6 +3649,15 @@ export type EventsSettings = {
   rsvpText?: string | null;
   postponedText?: string | null;
   calendarText?: string | null;
+  import?: {
+    source?: "none" | "bandsintown" | "shopify" | "amazon" | "google" | "trustpilot";
+    id?: string;
+    ids?: Array<string>;
+    limit?: number;
+    minStars?: number;
+    refreshHours?: number;
+  } | null;
+  importedAt?: string | null;
   title?: string | null;
   items?: Array<{
     date: string;
@@ -3667,6 +3763,8 @@ export type AskSettings = {
   errorText?: string | null;
   slaText?: string | null;
   answersTitle?: string | null;
+  payText?: string | null;
+  payEmailPlaceholder?: string | null;
   captcha?: "off" | "honeypot" | "turnstile" | "hcaptcha" | null;
   minSubmitSeconds?: number | null;
   rateLimitPerHour?: number | null;
@@ -3680,6 +3778,13 @@ export type AskSettings = {
   publishedCount?: number | null;
   responseSlaDays?: number | null;
   notifyCreator?: boolean | null;
+  paid?: {
+    enabled?: boolean;
+    priceCents?: number;
+    currency?: string;
+    replyDays?: number;
+    autoRefund?: boolean;
+  } | null;
   titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
@@ -7362,10 +7467,33 @@ export const blockTypes = [
                 "contain"
               ],
               "description": "Poster fit: cover | contain"
+            },
+            "srcset": {
+              "type": "string",
+              "enum": [
+                "off",
+                "on"
+              ],
+              "description": "Responsive image sizes (srcset): off | on"
+            },
+            "quality": {
+              "type": "integer",
+              "minimum": 30,
+              "maximum": 100,
+              "description": "Image quality with responsive sizes (%, 30 to 100)"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "high",
+                "low"
+              ],
+              "description": "Fetch priority: auto | high | low"
             }
           },
           "additionalProperties": false,
-          "description": "How videos and images appear while loading: placeholder, reveal (duration/easing/delay ms), background, preload (nearMargin px), keepLastFrame, posterFit."
+          "description": "How videos and images appear while loading: placeholder, reveal (duration/easing/delay ms), background, preload (nearMargin px), keepLastFrame, posterFit; for images also srcset (off|on), quality (30–100, with srcset) and priority (fetchpriority)."
         },
         "loading": {
           "type": "string",
@@ -7680,10 +7808,33 @@ export const blockTypes = [
                 "contain"
               ],
               "description": "Poster fit: cover | contain"
+            },
+            "srcset": {
+              "type": "string",
+              "enum": [
+                "off",
+                "on"
+              ],
+              "description": "Responsive image sizes (srcset): off | on"
+            },
+            "quality": {
+              "type": "integer",
+              "minimum": 30,
+              "maximum": 100,
+              "description": "Image quality with responsive sizes (%, 30 to 100)"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "high",
+                "low"
+              ],
+              "description": "Fetch priority: auto | high | low"
             }
           },
           "additionalProperties": false,
-          "description": "How videos and images appear while loading: placeholder, reveal (duration/easing/delay ms), background, preload (nearMargin px), keepLastFrame, posterFit."
+          "description": "How videos and images appear while loading: placeholder, reveal (duration/easing/delay ms), background, preload (nearMargin px), keepLastFrame, posterFit; for images also srcset (off|on), quality (30–100, with srcset) and priority (fetchpriority)."
         },
         "startSec": {
           "type": "integer",
@@ -7945,6 +8096,10 @@ export const blockTypes = [
           "maxLength": 80
         },
         "rewardText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "leaderboardText": {
           "type": "string",
           "maxLength": 80
         },
@@ -8392,6 +8547,21 @@ export const blockTypes = [
               "type": "string",
               "maxLength": 200,
               "description": "Text shown with the reward, e.g. a discount code."
+            },
+            "leaderboard": {
+              "type": "string",
+              "enum": [
+                "hidden",
+                "initials",
+                "first-name"
+              ],
+              "description": "Top referrers shown after signup. hidden = off; initials or first name only, never emails."
+            },
+            "leaderboardSize": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 20,
+              "description": "How many top referrers the leaderboard lists."
             }
           },
           "additionalProperties": false
@@ -8512,7 +8682,9 @@ export const blockTypes = [
       "waitlist": {
         "showPosition": true,
         "referralBoost": 1,
-        "referralGoal": 0
+        "referralGoal": 0,
+        "leaderboard": "hidden",
+        "leaderboardSize": 5
       }
     }
   },
@@ -8915,6 +9087,66 @@ export const blockTypes = [
           "maxLength": 80
         },
         "reviewsText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "courseHeading": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "coursePrivateText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "courseEmptyText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "courseWatchText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "courseBackText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "addToCartText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "addedToCartText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "cartTitle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "cartCountText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "cartCheckoutText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "cartRemoveLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "cartEmptyText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "currencyLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "approxPriceText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "paidDmReplyText": {
           "type": "string",
           "maxLength": 80
         },
@@ -9758,6 +9990,77 @@ export const blockTypes = [
           },
           "additionalProperties": false
         },
+        "cart": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Show \"Add to cart\"; the cart drawer checks out every cart product on this page in one payment (same currency, Stripe or PayPal)."
+            },
+            "position": {
+              "type": "string",
+              "enum": [
+                "bottom-right",
+                "bottom-left"
+              ],
+              "description": "Cart button corner."
+            }
+          },
+          "additionalProperties": false
+        },
+        "priceOverrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "currency": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 3
+              },
+              "priceCents": {
+                "type": "integer",
+                "minimum": 50,
+                "maximum": 100000000
+              }
+            },
+            "required": [
+              "currency",
+              "priceCents"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Charge this price when the buyer picks that currency. Variants and pay-what-you-want use the base price."
+        },
+        "currencyDisplay": {
+          "type": "string",
+          "enum": [
+            "off",
+            "picker",
+            "approx"
+          ],
+          "description": "Prices in other currencies: off, a currency picker for the fixed prices above, or the picker plus an approximate local price (needs your exchange-rate key in Settings > Integrations)."
+        },
+        "paidDm": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Sell a paid question: the buyer must write a message, you answer it from Dashboard > Paid DMs."
+            },
+            "replyWithinHours": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 720,
+              "description": "Reply deadline after payment."
+            },
+            "autoRefund": {
+              "type": "boolean",
+              "description": "Refund automatically if the deadline passes without a reply."
+            }
+          },
+          "additionalProperties": false
+        },
         "reviews": {
           "type": "object",
           "properties": {
@@ -9966,6 +10269,17 @@ export const blockTypes = [
       "installments": {
         "interval": "month",
         "surchargePercent": 0
+      },
+      "cart": {
+        "enabled": false,
+        "position": "bottom-right"
+      },
+      "priceOverrides": [],
+      "currencyDisplay": "off",
+      "paidDm": {
+        "enabled": false,
+        "replyWithinHours": 72,
+        "autoRefund": true
       },
       "reviews": {
         "enabled": false,
@@ -11036,6 +11350,22 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "packageText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "packageButtonText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "creditsLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "creditsLeftText": {
+          "type": "string",
+          "maxLength": 80
+        },
         "inboxLabel": {
           "type": "string",
           "maxLength": 80
@@ -11609,6 +11939,24 @@ export const blockTypes = [
           "maxLength": 1000,
           "description": "Reminder first line; {item}, {seller}, {when}. Unset = \"This is a reminder of your booking:\"."
         },
+        "package": {
+          "type": "object",
+          "properties": {
+            "sessions": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Sessions in a package. 0 = no package."
+            },
+            "priceCents": {
+              "type": "integer",
+              "minimum": 50,
+              "maximum": 100000000,
+              "description": "Package price. Unset = sessions × the session price."
+            }
+          },
+          "additionalProperties": false
+        },
         "moneyLocale": {
           "type": "string",
           "enum": [
@@ -11975,6 +12323,9 @@ export const blockTypes = [
       "sendInvite": false,
       "inviteLocation": true,
       "reminders": [],
+      "package": {
+        "sessions": 0
+      },
       "providers": "all",
       "couponField": "link",
       "couponFromUrl": true,
@@ -12131,6 +12482,58 @@ export const blockTypes = [
           "maxLength": 80
         },
         "portalCancelErrorText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "signInHeading": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "signInIntroText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "signInFieldLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "signInButtonText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "signInSendingText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "signInSentText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "signInInvalidText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "signInBusyText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "portalTiersHeading": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "portalSwitchText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "portalSwitchConfirmText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "portalSwitchDoneText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "portalCurrentTierText": {
           "type": "string",
           "maxLength": 80
         },
@@ -12310,6 +12713,30 @@ export const blockTypes = [
             "additionalProperties": false
           }
         },
+        "tiers": {
+          "type": "object",
+          "properties": {
+            "blockIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "description": "Membership blocks members can switch to. None = no plan changes."
+            },
+            "proration": {
+              "type": "string",
+              "enum": [
+                "create_prorations",
+                "always_invoice",
+                "none"
+              ],
+              "description": "Stripe proration on a switch: credit/charge on the next invoice (Stripe's default), invoice the difference now, or none."
+            }
+          },
+          "additionalProperties": false
+        },
         "titleTag": {
           "type": "string",
           "enum": [
@@ -12390,7 +12817,11 @@ export const blockTypes = [
       "savingsBadge": "none",
       "defaultBilling": "MONTH",
       "onSuccess": "message",
-      "compareRows": []
+      "compareRows": [],
+      "tiers": {
+        "blockIds": [],
+        "proration": "create_prorations"
+      }
     }
   },
   {
@@ -12760,6 +13191,60 @@ export const blockTypes = [
         "affiliateText": {
           "type": "string",
           "maxLength": 80
+        },
+        "import": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "none",
+                "bandsintown",
+                "shopify",
+                "amazon",
+                "google",
+                "trustpilot"
+              ],
+              "description": "Where the items come from; none = typed by hand."
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Artist name, shop domain, Google place ID or Trustpilot business unit ID."
+            },
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20
+              },
+              "description": "Amazon ASINs (up to 10)."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "Most items to import."
+            },
+            "minStars": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5,
+              "description": "Reviews: skip ones under this many stars."
+            },
+            "refreshHours": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 168,
+              "description": "Hours between automatic refreshes."
+            }
+          },
+          "additionalProperties": false
+        },
+        "importedAt": {
+          "type": "string",
+          "format": "date-time"
         },
         "title": {
           "type": "string",
@@ -13506,6 +13991,13 @@ export const blockTypes = [
       "additionalProperties": false
     },
     "defaults": {
+      "import": {
+        "source": "none",
+        "ids": [],
+        "limit": 12,
+        "minStars": 0,
+        "refreshHours": 24
+      },
       "title": "Collection",
       "items": [
         {
@@ -13800,11 +14292,11 @@ export const blockTypes = [
       "question": "What should I make next?",
       "options": [
         {
-          "id": "ewbvpwfhqn",
+          "id": "den4156p3j",
           "label": "This one"
         },
         {
-          "id": "s5wa0u45t1",
+          "id": "ustx8zzl6h",
           "label": "That one"
         }
       ],
@@ -14546,10 +15038,33 @@ export const blockTypes = [
                       "contain"
                     ],
                     "description": "Poster fit: cover | contain"
+                  },
+                  "srcset": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "on"
+                    ],
+                    "description": "Responsive image sizes (srcset): off | on"
+                  },
+                  "quality": {
+                    "type": "integer",
+                    "minimum": 30,
+                    "maximum": 100,
+                    "description": "Image quality with responsive sizes (%, 30 to 100)"
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "high",
+                      "low"
+                    ],
+                    "description": "Fetch priority: auto | high | low"
                   }
                 },
                 "additionalProperties": false,
-                "description": "How videos and images appear while loading: placeholder, reveal (duration/easing/delay ms), background, preload (nearMargin px), keepLastFrame, posterFit."
+                "description": "How videos and images appear while loading: placeholder, reveal (duration/easing/delay ms), background, preload (nearMargin px), keepLastFrame, posterFit; for images also srcset (off|on), quality (30–100, with srcset) and priority (fetchpriority)."
               },
               "focal": {
                 "type": "object",
@@ -20172,6 +20687,60 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "import": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "none",
+                "bandsintown",
+                "shopify",
+                "amazon",
+                "google",
+                "trustpilot"
+              ],
+              "description": "Where the items come from; none = typed by hand."
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Artist name, shop domain, Google place ID or Trustpilot business unit ID."
+            },
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20
+              },
+              "description": "Amazon ASINs (up to 10)."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "Most items to import."
+            },
+            "minStars": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5,
+              "description": "Reviews: skip ones under this many stars."
+            },
+            "refreshHours": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 168,
+              "description": "Hours between automatic refreshes."
+            }
+          },
+          "additionalProperties": false
+        },
+        "importedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
         "title": {
           "type": "string",
           "maxLength": 120
@@ -20943,6 +21512,13 @@ export const blockTypes = [
       "additionalProperties": false
     },
     "defaults": {
+      "import": {
+        "source": "none",
+        "ids": [],
+        "limit": 12,
+        "minStars": 0,
+        "refreshHours": 24
+      },
       "items": [
         {
           "quote": "Changed how I work.",
@@ -23064,10 +23640,33 @@ export const blockTypes = [
                       "contain"
                     ],
                     "description": "Poster fit: cover | contain"
+                  },
+                  "srcset": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "on"
+                    ],
+                    "description": "Responsive image sizes (srcset): off | on"
+                  },
+                  "quality": {
+                    "type": "integer",
+                    "minimum": 30,
+                    "maximum": 100,
+                    "description": "Image quality with responsive sizes (%, 30 to 100)"
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "high",
+                      "low"
+                    ],
+                    "description": "Fetch priority: auto | high | low"
                   }
                 },
                 "additionalProperties": false,
-                "description": "How videos and images appear while loading: placeholder, reveal (duration/easing/delay ms), background, preload (nearMargin px), keepLastFrame, posterFit."
+                "description": "How videos and images appear while loading: placeholder, reveal (duration/easing/delay ms), background, preload (nearMargin px), keepLastFrame, posterFit; for images also srcset (off|on), quality (30–100, with srcset) and priority (fetchpriority)."
               },
               "durationSec": {
                 "type": "number",
@@ -27000,6 +27599,60 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "import": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "none",
+                "bandsintown",
+                "shopify",
+                "amazon",
+                "google",
+                "trustpilot"
+              ],
+              "description": "Where the items come from; none = typed by hand."
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Artist name, shop domain, Google place ID or Trustpilot business unit ID."
+            },
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20
+              },
+              "description": "Amazon ASINs (up to 10)."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "Most items to import."
+            },
+            "minStars": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5,
+              "description": "Reviews: skip ones under this many stars."
+            },
+            "refreshHours": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 168,
+              "description": "Hours between automatic refreshes."
+            }
+          },
+          "additionalProperties": false
+        },
+        "importedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
         "title": {
           "type": "string",
           "maxLength": 120
@@ -27171,6 +27824,13 @@ export const blockTypes = [
       "additionalProperties": false
     },
     "defaults": {
+      "import": {
+        "source": "none",
+        "ids": [],
+        "limit": 12,
+        "minStars": 0,
+        "refreshHours": 24
+      },
       "title": "Upcoming dates",
       "items": [],
       "hidePast": true,
@@ -27602,6 +28262,14 @@ export const blockTypes = [
           "type": "string",
           "maxLength": 80
         },
+        "payText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "payEmailPlaceholder": {
+          "type": "string",
+          "maxLength": 80
+        },
         "captcha": {
           "type": "string",
           "enum": [
@@ -27673,6 +28341,37 @@ export const blockTypes = [
         "notifyCreator": {
           "type": "boolean",
           "description": "Email you each new question."
+        },
+        "paid": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Charge for each question."
+            },
+            "priceCents": {
+              "type": "integer",
+              "minimum": 50,
+              "maximum": 1000000,
+              "description": "Price per question, in minor units."
+            },
+            "currency": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3
+            },
+            "replyDays": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60,
+              "description": "Days you have to answer a paid question."
+            },
+            "autoRefund": {
+              "type": "boolean",
+              "description": "Refund paid questions left unanswered past the deadline."
+            }
+          },
+          "additionalProperties": false
         },
         "titleTag": {
           "type": "string",
@@ -27751,7 +28450,14 @@ export const blockTypes = [
       "publishAnswers": false,
       "publishedCount": 10,
       "responseSlaDays": 7,
-      "notifyCreator": false
+      "notifyCreator": false,
+      "paid": {
+        "enabled": false,
+        "priceCents": 500,
+        "currency": "USD",
+        "replyDays": 7,
+        "autoRefund": true
+      }
     }
   }
 ] as const;

@@ -1,5 +1,9 @@
 # Changelog: @linkyhub/sdk
 
+## 0.16.0 (2026-12-13)
+
+- Schemas regenerated: page redirects, siteRecheckDays, media srcset/quality/priority, pages nav, subpages on custom domains; membership tiers, paid DMs, session packages, cart, currency prices; ASK paid questions; EVENTS/COLLECTION/TESTIMONIALS imports (Bandsintown, Shopify, Amazon Creators API, Google reviews, Trustpilot); waitlist leaderboard; linkSettings.attributionDays; short-link open-in-app; consent/analytics vendor fixes.
+
 ## 0.15.0 (2026-12-12)
 
 - Schemas regenerated: share card templates (classic/cover/mini-page/featured), square variant, focal point, safe area, per-block share pages, share image host; canonical `verified` mode; RSS relative dates; MAP OpenStreetMap; per-device spacing; phone-only hero/card images; LINK glow focus; spam protection on POLL/TIP_JAR/PRODUCT; members-only per-plan unlock; subpages and posts.
