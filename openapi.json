@@ -28239,12 +28239,41 @@
             "schema": {
               "type": "string",
               "enum": [
-                "META",
+                "COOKIEMUNCH",
+                "COOKIEBOT",
+                "ONETRUST",
+                "USERCENTRICS",
+                "TERMLY",
+                "IUBENDA",
+                "LUCIDA",
                 "GA4",
+                "GTM",
+                "PLAUSIBLE",
+                "FATHOM",
+                "UMAMI",
+                "POSTHOG",
+                "DATADOG",
+                "MATOMO",
+                "CLARITY",
+                "META",
                 "TIKTOK",
                 "PINTEREST",
                 "SNAP",
-                "LINKEDIN"
+                "LINKEDIN",
+                "X",
+                "REDDIT",
+                "GOOGLE_ADS",
+                "MICROSOFT_ADS",
+                "HOTJAR",
+                "MIXPANEL",
+                "AMPLITUDE",
+                "SEGMENT",
+                "KLAVIYO",
+                "SIMPLE_ANALYTICS",
+                "DIDOMI",
+                "COOKIEYES",
+                "OSANO",
+                "AXEPTIO"
               ]
             }
           },
@@ -28269,7 +28298,15 @@
                 "properties": {
                   "pixelId": {
                     "type": "string",
-                    "maxLength": 64
+                    "maxLength": 96
+                  },
+                  "extra": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "description": "Provider fields (see pixels.list `fields`) and `category`: analytics | marketing."
                   }
                 },
                 "required": [
@@ -28384,12 +28421,41 @@
             "schema": {
               "type": "string",
               "enum": [
-                "META",
+                "COOKIEMUNCH",
+                "COOKIEBOT",
+                "ONETRUST",
+                "USERCENTRICS",
+                "TERMLY",
+                "IUBENDA",
+                "LUCIDA",
                 "GA4",
+                "GTM",
+                "PLAUSIBLE",
+                "FATHOM",
+                "UMAMI",
+                "POSTHOG",
+                "DATADOG",
+                "MATOMO",
+                "CLARITY",
+                "META",
                 "TIKTOK",
                 "PINTEREST",
                 "SNAP",
-                "LINKEDIN"
+                "LINKEDIN",
+                "X",
+                "REDDIT",
+                "GOOGLE_ADS",
+                "MICROSOFT_ADS",
+                "HOTJAR",
+                "MIXPANEL",
+                "AMPLITUDE",
+                "SEGMENT",
+                "KLAVIYO",
+                "SIMPLE_ANALYTICS",
+                "DIDOMI",
+                "COOKIEYES",
+                "OSANO",
+                "AXEPTIO"
               ]
             }
           },

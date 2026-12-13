@@ -2811,7 +2811,7 @@ export interface operations {
                     bio?: string | null;
                     socialLinks?: {
                         /** @enum {string} */
-                        platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "DAILYMOTION" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE" | "EBAY" | "POSHMARK" | "MERCARI" | "DEPOP" | "GRAILED" | "VINTED";
+                        platform: "INSTAGRAM" | "TIKTOK" | "YOUTUBE" | "TWITTER" | "DISCORD" | "GITHUB" | "LINKEDIN" | "SPOTIFY" | "TWITCH" | "FACEBOOK" | "THREADS" | "SNAPCHAT" | "PINTEREST" | "REDDIT" | "TUMBLR" | "BLUESKY" | "MASTODON" | "WHATSAPP" | "TELEGRAM" | "SIGNAL" | "APPLE_MUSIC" | "SOUNDCLOUD" | "BANDCAMP" | "AUDIOMACK" | "DEEZER" | "TIDAL" | "PATREON" | "KOFI" | "BUYMEACOFFEE" | "SUBSTACK" | "MEDIUM" | "BEHANCE" | "DRIBBBLE" | "ETSY" | "SHOPIFY" | "AMAZON" | "KICKSTARTER" | "VIMEO" | "RUMBLE" | "KICK" | "STEAM" | "XBOX" | "PLAYSTATION" | "ROBLOX" | "STRAVA" | "GOODREADS" | "IMDB" | "CAMEO" | "CALENDLY" | "WHOP" | "APP_STORE" | "GOOGLE_PLAY" | "CHROME_EXTENSION" | "EDGE_ADDON" | "FIREFOX_ADDON" | "EMAIL" | "PHONE" | "WEBSITE";
                         url: string;
                     }[];
                 };
@@ -14023,7 +14023,7 @@ export interface operations {
                 "Idempotency-Key"?: string;
             };
             path: {
-                provider: "META" | "GA4" | "TIKTOK" | "PINTEREST" | "SNAP" | "LINKEDIN";
+                provider: "COOKIEMUNCH" | "COOKIEBOT" | "ONETRUST" | "USERCENTRICS" | "TERMLY" | "IUBENDA" | "LUCIDA" | "GA4" | "GTM" | "PLAUSIBLE" | "FATHOM" | "UMAMI" | "POSTHOG" | "DATADOG" | "MATOMO" | "CLARITY" | "META" | "TIKTOK" | "PINTEREST" | "SNAP" | "LINKEDIN" | "X" | "REDDIT" | "GOOGLE_ADS" | "MICROSOFT_ADS" | "HOTJAR" | "MIXPANEL" | "AMPLITUDE" | "SEGMENT" | "KLAVIYO" | "SIMPLE_ANALYTICS" | "DIDOMI" | "COOKIEYES" | "OSANO" | "AXEPTIO";
             };
             cookie?: never;
         };
@@ -14031,6 +14031,10 @@ export interface operations {
             content: {
                 "application/json": {
                     pixelId: string;
+                    /** @description Provider fields (see pixels.list `fields`) and `category`: analytics | marketing. */
+                    extra?: {
+                        [key: string]: string;
+                    };
                 };
             };
         };
@@ -14080,7 +14084,7 @@ export interface operations {
                 "Idempotency-Key"?: string;
             };
             path: {
-                provider: "META" | "GA4" | "TIKTOK" | "PINTEREST" | "SNAP" | "LINKEDIN";
+                provider: "COOKIEMUNCH" | "COOKIEBOT" | "ONETRUST" | "USERCENTRICS" | "TERMLY" | "IUBENDA" | "LUCIDA" | "GA4" | "GTM" | "PLAUSIBLE" | "FATHOM" | "UMAMI" | "POSTHOG" | "DATADOG" | "MATOMO" | "CLARITY" | "META" | "TIKTOK" | "PINTEREST" | "SNAP" | "LINKEDIN" | "X" | "REDDIT" | "GOOGLE_ADS" | "MICROSOFT_ADS" | "HOTJAR" | "MIXPANEL" | "AMPLITUDE" | "SEGMENT" | "KLAVIYO" | "SIMPLE_ANALYTICS" | "DIDOMI" | "COOKIEYES" | "OSANO" | "AXEPTIO";
             };
             cookie?: never;
         };

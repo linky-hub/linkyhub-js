@@ -8,8 +8,8 @@ import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { createInterface } from "node:readline/promises";
-import { LinkyHub, LinkyHubError, validateSpec, blockTypes } from "@linkyhub/sdk";
-import { c, uploadMethod, renderPlan, renderWarnings, appliedLine, openCache, uploadLocalFiles, videoFlags, checkProxy, rateLimitLine, prepareVideo, stripVideoOptions, errorOutput, retryLine, statusLines } from "./lib.js";
+import { LinkyHub, LinkyHubError, validateSpec, blockTypes, pixelProviders, cmpProvider, googleTags } from "@linkyhub/sdk";
+import { c, uploadMethod, renderPlan, renderWarnings, appliedLine, openCache, uploadLocalFiles, videoFlags, checkProxy, rateLimitLine, prepareVideo, stripVideoOptions, errorOutput, retryLine, statusLines, pullSpec, specPixels, pixelChanges, renderPixelChanges, consentPreview, renderConsentPreview } from "./lib.js";
 
 const BASE = (process.env.LINKYHUB_API_URL ?? "https://linkyhub.net/api/v3").replace(/\/$/, "");
 const dir = join(homedir(), ".config", "linkyhub");
@@ -44,7 +44,7 @@ const OPTS = {
   yes: { type: "boolean", short: "y" }, json: { type: "boolean" }, platform: { type: "string" }, path: { type: "string" }, write: { type: "string" },
   "video-start": { type: "string" }, "video-duration": { type: "string" }, "video-width": { type: "string" }, mute: { type: "boolean" },
   out: { type: "string", short: "o" }, width: { type: "string" }, height: { type: "string" }, scheme: { type: "string" }, format: { type: "string" },
-  "no-freeze": { type: "boolean" }, screenshot: { type: "string" }, schema: { type: "string" }, debug: { type: "boolean" },
+  "no-freeze": { type: "boolean" }, consent: { type: "string" }, region: { type: "string" }, extra: { type: "string" }, screenshot: { type: "string" }, schema: { type: "string" }, debug: { type: "boolean" },
 };
 
 // GET /page answers { page: { id } } for the account's main page; fall back to the page list.
@@ -119,6 +119,28 @@ async function prepare(f, json, dryRun = false) {
   if (pending.length && !json) process.stderr.write(c.yellow(`Will upload ${pending.length} file(s) on apply:`) + "\n" + pending.map((p) => `  ${p}\n`).join(""));
   return res;
 }
+// Pixels live on the account's main page (/pixels), outside the server's page spec: the CLI syncs them itself.
+const livePixels = async () => specPixels((await call(() => lh().pixels.list()))?.pixels);
+async function call(fn) {
+  try { return await fn(); } catch (e) { if (e instanceof LinkyHubError) fail(e); die(e.message); }
+}
+function pixelsOf(spec) {
+  if (spec.pixels === undefined || spec.pixels === null) return null;
+  if (values.page) die("The pixels section applies to the account's main page; drop --page or the pixels section.");
+  return spec.pixels;
+}
+const withoutPixels = ({ pixels, ...spec }) => spec;
+async function syncPixels(desired, apply) {
+  if (!desired) return;
+  const current = await livePixels();
+  const changes = pixelChanges(current, desired, !!values.prune);
+  if (!values.json && (changes.set.length || changes.remove.length)) process.stderr.write(renderPixelChanges(changes, current) + "\n");
+  if (!apply) return changes;
+  for (const p of changes.set) await call(() => lh().pixels.set({ path: { provider: p.provider }, body: { pixelId: p.pixelId, ...(p.extra ? { extra: p.extra } : {}) } }));
+  for (const provider of changes.remove) await call(() => lh().pixels.delete({ path: { provider } }));
+  return changes;
+}
+
 // Query flags for plan: prune (blocks without a key) and pruneFields (settings the file leaves out).
 const pruneQuery = () => (values.prune || values["prune-fields"] ? { ...(values.prune ? { prune: "true" } : {}), ...(values["prune-fields"] ? { pruneFields: "true" } : {}) } : undefined);
 const warn = (res) => { if (res?.warnings?.length) process.stderr.write(renderWarnings(res.warnings) + "\n"); };
@@ -167,8 +189,15 @@ Page as code
                                      ({ start, duration, width, mute }, at any depth: reels items, link/cover videos, backgrounds).
                                      With ffmpeg on PATH, trims and videos over 200 MB are cut/scaled locally first.
                                      A long rate limit (e.g. 10 video uploads an hour) is waited out; Ctrl-C and re-run resumes.
+  preview --consent accepted|rejected|undecided [--region eu|us|other] [-f page.json]
+                                     which consent banner shows and which pixel scripts load or are blocked, from the spec's
+                                     theme.components.pageSettings.consent and pixels (else the live page and /pixels)
   preview [--draft] [--page id] --out page.png [--width 390] [--height full|px] [--scheme light|dark] [--format png|webp] [--no-freeze]
   media upload <files…> [--json] [--video-*] [--mute]   upload files and print their URLs
+  pixels list | set <provider> <id> [--extra json] | remove <provider>
+                                     tracking pixels and consent tools on your main page; extra holds provider fields
+                                     and category (analytics|marketing). A "pixels" array in page.json is synced by
+                                     plan/apply (removals only with --prune) and written by pull.
   types [TYPE]                       list block types, or show one's settings schema
 
 Your own domain
@@ -225,7 +254,33 @@ switch (cmd) {
     else out(await api("GET", "/site"));
     break;
 
-  case "pull": out(await api("GET", `/pages/${encodeURIComponent(await pageId(values.page))}/export`)); break;
+  case "pull": {
+    const exported = await api("GET", `/pages/${encodeURIComponent(await pageId(values.page))}/export`);
+    // A key without pages:read on /pixels (or an older server) still pulls the page.
+    const px = values.page ? null : await lh().pixels.list().catch((e) => (process.stderr.write(c.yellow(`pixels not pulled: ${e.message}`) + "\n"), null));
+    out(pullSpec(exported, specPixels(px?.pixels)));
+    break;
+  }
+
+  case "pixels": {
+    if (a[0] === "list" || !a[0]) {
+      const res = await call(() => lh().pixels.list());
+      if (values.json) { out(res); break; }
+      const rows = specPixels(res?.pixels);
+      out(rows.length ? rows.map((p) => `${p.provider.padEnd(16)} ${p.pixelId}${p.extra ? c.dim("  " + JSON.stringify(p.extra)) : ""}`).join("\n") : "No pixels connected.");
+      out(c.dim(`\nProviders: ${pixelProviders.map((p) => p.provider).join(", ")}`));
+    } else if (a[0] === "set") {
+      const provider = a[1]?.toUpperCase();
+      if (!provider || !a[2]) die("Usage: linkyhub pixels set <provider> <id> [--extra '{\"category\":\"analytics\"}']");
+      if (!pixelProviders.some((p) => p.provider === provider)) die(`Unknown provider ${a[1]}. One of: ${pixelProviders.map((p) => p.provider).join(", ")}`);
+      const extra = parseJson(values.extra);
+      out(await call(() => lh().pixels.set({ path: { provider }, body: { pixelId: a[2], ...(extra ? { extra } : {}) } })));
+    } else if (a[0] === "remove") {
+      if (!a[1]) die("Usage: linkyhub pixels remove <provider>");
+      out(await call(() => lh().pixels.delete({ path: { provider: a[1].toUpperCase() } })));
+    } else die("Usage: linkyhub pixels list | set <provider> <id> [--extra json] | remove <provider>");
+    break;
+  }
 
   case "validate": {
     const { errors: errs, warnings } = await check(readSpec(values.file));
@@ -241,8 +296,9 @@ switch (cmd) {
   case "plan": {
     const spec = await prepare(values.file, values.json, true);
     const id = encodeURIComponent(await pageId(values.page));
-    const plan = await api("POST", `/pages/${id}/plan`, spec, pruneQuery());
-    out(values.json ? plan : renderPlan(plan));
+    const plan = await api("POST", `/pages/${id}/plan`, withoutPixels(spec), pruneQuery());
+    const pixels = await syncPixels(pixelsOf(spec), false);
+    out(values.json ? (pixels ? { ...plan, pixels } : plan) : renderPlan(plan));
     if (!values.json) warn(plan);
     break;
   }
@@ -252,10 +308,12 @@ switch (cmd) {
     const id = encodeURIComponent(await pageId(values.page));
     if (!values.yes) {
       // Plan before uploading, so cancelling uploads nothing.
-      const plan = await api("POST", `/pages/${id}/plan`, await prepare(values.file, values.json, true), pruneQuery());
+      const planned = await prepare(values.file, values.json, true);
+      const plan = await api("POST", `/pages/${id}/plan`, withoutPixels(planned), pruneQuery());
       out(renderPlan(plan));
       warn(plan);
-      if (!plan?.changes?.length) break;
+      const px = await syncPixels(pixelsOf(planned), false);
+      if (!plan?.changes?.length && !px?.set.length && !px?.remove.length) break;
       if (!process.stdin.isTTY) die("Not a terminal; pass --yes to apply.");
       const rl = createInterface({ input: process.stdin, output: process.stderr });
       const ok = /^y(es)?$/i.test(await rl.question(`\n${values.draft ? "Save as draft" : "Apply and publish"}? [y/N] `));
@@ -263,9 +321,10 @@ switch (cmd) {
       if (!ok) die("Cancelled.");
     }
     const spec = await prepare(values.file, values.json);
-    const res = await api("POST", `/pages/${id}/apply`, { spec, prune: !!values.prune, pruneFields: !!values["prune-fields"], draft: !!values.draft, publish: !values.draft });
+    const pixels = await syncPixels(pixelsOf(spec), true);
+    const res = await api("POST", `/pages/${id}/apply`, { spec: withoutPixels(spec), prune: !!values.prune, pruneFields: !!values["prune-fields"], draft: !!values.draft, publish: !values.draft });
     const shot = values.screenshot && await saveRender(id, true, values.screenshot);
-    if (values.json) { out(shot ? { ...res, screenshot: shot } : res); break; }
+    if (values.json) { out({ ...res, ...(shot ? { screenshot: shot } : {}), ...(pixels ? { pixels } : {}) }); break; }
     if (values.yes) { out(renderPlan(res)); warn(res); }
     out(c.green(`\n${appliedLine(res ?? {}, !!values.draft)}`));
     if (res?.previewUrl) out(`Preview: ${res.previewUrl}`);
@@ -276,6 +335,15 @@ switch (cmd) {
   }
 
   case "preview": {
+    if (values.consent) {
+      const spec = values.file ? readSpec(values.file) : pullSpec(await api("GET", `/pages/${encodeURIComponent(await pageId(values.page))}/export`));
+      const pixels = spec.pixels ?? await livePixels();
+      let r;
+      try { r = consentPreview({ settings: spec.theme?.components?.pageSettings, pixels, choice: values.consent, region: values.region ?? "eu", providers: pixelProviders, cmpProvider, googleTags }); }
+      catch (e) { die(e.message); }
+      out(values.json ? r : renderConsentPreview(r));
+      break;
+    }
     if (!values.out) die("Usage: linkyhub preview [--draft] [--page id] --out page.png [--width 390] [--height full|px] [--scheme light|dark] [--format png|webp] [--no-freeze]");
     out(`Wrote ${await saveRender(encodeURIComponent(await pageId(values.page)), !!values.draft, values.out)}`);
     break;

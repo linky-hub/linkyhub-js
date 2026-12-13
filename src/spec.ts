@@ -1,10 +1,12 @@
 import { blockTypes, type BlockSettingsMap, type BlockType } from "./blocks.js";
 import { COLOR_HELP, isColor } from "./color.js";
 import { pageSchemas } from "./page-schemas.js";
+import { pixelProviders, type PixelProvider } from "./pixels.js";
 
 export type { BlockSettingsMap, BlockType } from "./blocks.js";
 export { blockTypes } from "./blocks.js";
 export { pageSchemas } from "./page-schemas.js";
+export { pixelProviders, cmpProvider, googleTags, type PixelProvider } from "./pixels.js";
 
 /** One block in a page spec. `type` picks the shape of `settings`. */
 export type Block = {
@@ -30,7 +32,16 @@ export interface PageSpec {
   hideBranding?: boolean;
   site?: Record<string, unknown>;
   linkSettings?: LinkSettings;
+  /** The page's tracking pixels and consent tools (the CLI syncs these through /pixels; the server's spec ignores them). */
+  pixels?: PixelSpec[];
   blocks: Block[];
+}
+
+/** One connected provider: its id and `extra` fields (see `pixels.list` fields), plus `category`: analytics | marketing. */
+export interface PixelSpec {
+  provider: PixelProvider;
+  pixelId: string;
+  extra?: Record<string, string>;
 }
 
 /** Page-wide link settings. UTM values may use the placeholders `{blockKey}`, `{blockId}` and `{title}`. */
@@ -112,7 +123,7 @@ export interface ValidateOptions {
   warnings?: string[];
 }
 
-const TOP = new Set(["username", "profile", "theme", "seo", "hideBranding", "site", "linkSettings", "blocks"]);
+const TOP = new Set(["username", "profile", "theme", "seo", "hideBranding", "site", "linkSettings", "pixels", "blocks"]);
 // null on an optional top-level field clears it on apply (back to the default).
 const dropNulls = (o: unknown, schema: Schema) =>
   o && typeof o === "object" && !Array.isArray(o)
@@ -128,7 +139,9 @@ export function validateSpec(spec: unknown, opts: ValidateOptions = {}): string[
   const errs: string[] = [];
   for (const [k, v] of Object.entries(spec)) {
     if (!TOP.has(k)) warnings.push(`${k}: unknown field (newer than this SDK? the server decides)`);
-    else if (k !== "blocks" && page[k] && v !== undefined) errs.push(...checkSchema(page[k], k === "theme" ? dropNulls(v, page[k]) : v, k, warnings));
+    else if (k === "pixels") errs.push(...checkPixels(v));
+    // null on an optional top-level field (what pull may return) means unset.
+    else if (k !== "blocks" && page[k] && v !== undefined && v !== null) errs.push(...checkSchema(page[k], k === "theme" ? dropNulls(v, page[k]) : v, k, warnings));
   }
   const blocks = (spec as { blocks?: unknown }).blocks;
   if (!Array.isArray(blocks)) return [...errs, "blocks: must be an array"];
@@ -147,7 +160,50 @@ export function validateSpec(spec: unknown, opts: ValidateOptions = {}): string[
     const settings = b.settings && typeof b.settings === "object" ? Object.fromEntries(Object.entries(b.settings).filter(([k, v]) => v !== null || required.has(k))) : (b.settings ?? {});
     const w: string[] = [];
     errs.push(...checkSchema(schema, settings, "settings", w).map((e) => `${at}.${e}`));
-    warnings.push(...w.map((e) => `${at}.${e}`));
+    warnings.push(...w.map((e) => suggest(`${at}.${e}`, [[`${at}.settings`, schema]])));
+  });
+  warnings.splice(0, warnings.length, ...warnings.map((x) => (x.startsWith("blocks[") ? x : suggest(x, Object.entries(page)))));
+  return errs;
+}
+
+const PIXEL_NAMES = new Set<string>(pixelProviders.map((p) => p.provider));
+function checkPixels(v: unknown): string[] {
+  if (v === null) return [];
+  if (!Array.isArray(v)) return ["pixels: must be an array of { provider, pixelId, extra? }"];
+  const errs: string[] = [], seen = new Set<string>();
+  v.forEach((p: any, i) => {
+    const at = `pixels[${i}]`;
+    if (!p || typeof p !== "object") return void errs.push(`${at}: must be an object`);
+    if (!PIXEL_NAMES.has(p.provider)) errs.push(`${at}.provider: must be one of ${[...PIXEL_NAMES].join(", ")}`);
+    else if (seen.has(p.provider)) errs.push(`${at}.provider: duplicate ${p.provider}`);
+    seen.add(p.provider);
+    if (typeof p.pixelId !== "string" || !p.pixelId.trim()) errs.push(`${at}.pixelId: required`);
+    if (p.extra != null && (typeof p.extra !== "object" || Array.isArray(p.extra) || Object.values(p.extra).some((x) => typeof x !== "string")))
+      errs.push(`${at}.extra: must be an object of strings`);
+    if (p.extra?.category != null && !["analytics", "marketing"].includes(p.extra.category)) errs.push(`${at}.extra.category: must be analytics or marketing`);
   });
   return errs;
+}
+
+/** Every path under `s` (prefixed) whose last key is `key`. */
+function keyPaths(s: Schema | undefined, key: string, prefix: string, out: string[] = [], depth = 0): string[] {
+  if (!s || typeof s !== "object" || depth > 12) return out;
+  for (const [k, sub] of Object.entries(s.properties ?? {})) {
+    const p = `${prefix}.${k}`;
+    if (k === key) out.push(p);
+    keyPaths(sub, key, p, out, depth + 1);
+  }
+  if (s.items) keyPaths(s.items, key, `${prefix}[]`, out, depth + 1);
+  if (typeof s.additionalProperties === "object") keyPaths(s.additionalProperties, key, `${prefix}.*`, out, depth + 1);
+  return out;
+}
+
+/** "theme.consent: unknown setting…" → "…; did you mean theme.components.pageSettings.consent?" when the key exists elsewhere. */
+function suggest(warning: string, roots: [string, Schema][]): string {
+  const m = /^(\S+): unknown (?:setting|field)/.exec(warning);
+  if (!m) return warning;
+  const at = m[1]!;
+  const key = at.split(".").pop()!.replace(/\[\d+\].*$/, "");
+  const found = [...new Set(roots.flatMap(([name, s]) => keyPaths(s, key, name)))].filter((p) => p !== at).sort((a, b) => a.length - b.length);
+  return found.length ? `${warning}; did you mean ${found[0]}?` : warning;
 }

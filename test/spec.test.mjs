@@ -67,3 +67,27 @@ test("live schemas replace the bundled ones", () => {
   const errs = validateSpec({ theme: { glow: 2 }, blocks: [{ key: "a", type: "LINK", settings: {} }] }, { schemas });
   assert.ok(errs.some((e) => e.startsWith("theme.glow: at most 1")) && errs.some((e) => e.includes("unknown block type")), errs.join("\n"));
 });
+
+test("null top-level fields (from pull) are unset, not errors", () => {
+  assert.deepEqual(validateSpec({ linkSettings: null, seo: null, site: null, blocks: [] }), []);
+});
+
+test("pixels section: providers from the generated list, ids required, no duplicates", async () => {
+  const { pixelProviders } = await import("../dist/index.js");
+  assert.ok(pixelProviders.some((p) => p.provider === "COOKIEMUNCH" && p.kind === "cmp"));
+  assert.deepEqual(validateSpec({ pixels: [{ provider: "META", pixelId: "123" }, { provider: "GA4", pixelId: "G-1", extra: { category: "marketing" } }], blocks: [] }), []);
+  const errs = validateSpec({ pixels: [{ provider: "NOPE", pixelId: "" }, { provider: "META", pixelId: "1" }, { provider: "META", pixelId: "2", extra: { category: "ads" } }], blocks: [] });
+  assert.ok(errs.some((e) => e.startsWith("pixels[0].provider: must be one of")));
+  assert.ok(errs.includes("pixels[0].pixelId: required"));
+  assert.ok(errs.includes("pixels[2].provider: duplicate META"));
+  assert.ok(errs.includes("pixels[2].extra.category: must be analytics or marketing"));
+});
+
+test("unknown settings suggest where the key exists", () => {
+  const warnings = [];
+  validateSpec({ consent: {}, blocks: [] }, { warnings });
+  assert.ok(warnings.some((w) => w.includes("consent: unknown field") && w.includes("did you mean theme.components.pageSettings.consent?")), warnings.join("\n"));
+  const w2 = [];
+  validateSpec({ blocks: [{ key: "a", type: "LINK", settings: { title: "x", url: "https://x", nopeNope: 1 } }] }, { warnings: w2 });
+  assert.ok(w2.some((w) => w.includes("nopeNope: unknown setting") && !w.includes("did you mean")));
+});

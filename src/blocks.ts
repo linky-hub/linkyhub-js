@@ -14293,11 +14293,11 @@ export const blockTypes = [
       "question": "What should I make next?",
       "options": [
         {
-          "id": "i1l54x1q3j",
+          "id": "hjhj2ufewi",
           "label": "This one"
         },
         {
-          "id": "fxwei2qcs5",
+          "id": "t4jhxdx3i2",
           "label": "That one"
         }
       ],

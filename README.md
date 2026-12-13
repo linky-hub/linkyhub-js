@@ -114,6 +114,30 @@ validateSpec(page); // [] when valid, else ["blocks[0] (shop).settings.title: re
 const warnings = []; validateSpec(page, { warnings }); // unknown (newer) fields land in warnings, never errors
 ```
 
+### Consent and pixels
+
+Tracking pixels and the cookie consent banner work together, so keep both in the spec:
+
+- **Consent** is a page setting at `theme.components.pageSettings.consent` (`mode: "banner"`, `regions`, `euMode`/`usMode`/`otherMode`, `provider: "builtin"` or your own consent tool such as `"cookiebot"`, `googleConsentMode`, `granular`, …). Putting `consent` anywhere else only warns, with a hint: `consent: unknown field …; did you mean theme.components.pageSettings.consent?`
+- **Pixels** are a top-level `pixels` array: `[{ "provider": "META", "pixelId": "123…" }, { "provider": "COOKIEBOT", "pixelId": "<cbid>" }]`. `extra` holds the provider's other fields and `category` (`analytics` | `marketing`) to move a pixel to the other consent category. A consent tool you pick in `consent.provider` must also be connected here. Providers are listed in `pixelProviders` (generated from Linky Hub's own list).
+
+```json
+{
+  "theme": { "components": { "pageSettings": { "consent": { "mode": "banner", "regions": "all", "usMode": "opt-out" } } } },
+  "pixels": [{ "provider": "META", "pixelId": "1234567890" }, { "provider": "GA4", "pixelId": "G-ABC123" }],
+  "blocks": []
+}
+```
+
+```bash
+linkyhub pixels list
+linkyhub pixels set GA4 G-ABC123 --extra '{"category":"analytics"}'
+linkyhub pixels remove META
+linkyhub preview --consent undecided --region eu -f page.json   # banner shown? which scripts load or are blocked
+```
+
+`pull` writes the main page's pixels; `plan`/`apply` sync the array through `/pixels` (pixels missing from the file are removed only with `--prune`). Pixels belong to the account's main page, so a spec with `pixels` can't be used with `--page`. `preview --consent accepted|rejected|undecided [--region eu|us|other]` mirrors the page's gating: the region picks opt-in, opt-out or none; Google tags load at once in Consent Mode; everything else waits for its category.
+
 ### Uploads
 
 ```ts
@@ -142,7 +166,7 @@ pnpm generate ./openapi.json
 
 This rewrites `openapi.json`, `src/schema.d.ts` (openapi-typescript) and `src/operations.ts`.
 
-Block types: `LINKYHUB_API_KEY=ak_… pnpm generate:blocks` (live `GET /block-types`) or `pnpm generate:blocks block-types.json` rewrites `block-types.json` and `src/blocks.ts`.
+Block types: `LINKYHUB_API_KEY=ak_… pnpm generate:blocks` (live `GET /block-types`) or `pnpm generate:blocks block-types.json` rewrites `block-types.json` and `src/blocks.ts`. Pass a pixels dump as the third file (`generate:blocks bt.json page.json pixels.json`) to regenerate `src/pixels.ts` and the `pixels.set`/`pixels.delete` provider enum in `openapi.json` and `src/schema.d.ts`; rerun it after `pnpm generate`, whose published spec may list fewer providers.
 
 ## Develop
 

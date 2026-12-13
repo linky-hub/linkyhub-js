@@ -240,3 +240,60 @@ test("retryLine and statusLines", () => {
   assert.equal(statusLines({ up: true, status: 200, latencyMs: 80, apiVersion: "3.0.0", body: { checks: { database: { status: "ok", latencyMs: 2 } } } }), "up  200  80 ms  API 3.0.0\n  database: ok (2 ms)");
   assert.equal(statusLines({ up: false, status: 0, latencyMs: 5, apiVersion: null, body: { error: "fetch failed" } }), "down  no response  5 ms\n  fetch failed");
 });
+
+import { pullSpec, specPixels, pixelChanges, consentPreview } from "../lib.js";
+import { pixelProviders, cmpProvider, googleTags } from "@linkyhub/sdk";
+
+test("pull drops null top-level fields and adds active pixels; the result validates", () => {
+  const spec = pullSpec({ linkSettings: null, seo: null, blocks: [] }, specPixels([{ provider: "META", pixelId: "1", extra: {}, isActive: true }, { provider: "X", pixelId: "o1", isActive: false }]));
+  assert.deepEqual(spec, { blocks: [], pixels: [{ provider: "META", pixelId: "1" }] });
+  assert.deepEqual(validateSpec(spec), []);
+  assert.deepEqual(pullSpec({ blocks: [] }, []), { blocks: [] });
+});
+
+test("pixelChanges sets new/changed pixels and removes only with prune", () => {
+  const cur = [{ provider: "META", pixelId: "1" }, { provider: "GA4", pixelId: "G-1", extra: { category: "analytics" } }, { provider: "X", pixelId: "o1" }];
+  const want = [{ provider: "META", pixelId: "1" }, { provider: "GA4", pixelId: "G-1", extra: { category: "marketing" } }, { provider: "TIKTOK", pixelId: "T" }];
+  assert.deepEqual(pixelChanges(cur, want).set.map((p) => p.provider), ["GA4", "TIKTOK"]);
+  assert.deepEqual(pixelChanges(cur, want).remove, []);
+  assert.deepEqual(pixelChanges(cur, want, true).remove, ["X"]);
+});
+
+const preview = (consent, choice, region, pixels = [{ provider: "META", pixelId: "1" }, { provider: "GA4", pixelId: "G-1" }, { provider: "PLAUSIBLE", pixelId: "a.com" }]) =>
+  consentPreview({ settings: consent === undefined ? {} : { consent }, pixels, choice, region, providers: pixelProviders, cmpProvider, googleTags });
+const names = (xs) => xs.map((p) => p.provider).sort();
+
+test("consent preview: builtin banner in the EU", () => {
+  const und = preview({ mode: "banner" }, "undecided", "eu");
+  assert.equal(und.banner, "builtin");
+  assert.deepEqual(names(und.load), ["GA4"]); // Consent Mode
+  assert.deepEqual(names(und.blocked), ["META", "PLAUSIBLE"]);
+  assert.deepEqual(names(preview({ mode: "banner" }, "accepted", "eu").load), ["GA4", "META", "PLAUSIBLE"]);
+  assert.deepEqual(names(preview({ mode: "banner", googleConsentMode: false }, "rejected", "eu").load), []);
+});
+
+test("consent preview: regions, opt-out, per-pixel category, consent tools", () => {
+  // eu-uk only (default): everyone else gets everything, no banner.
+  const other = preview({ mode: "banner" }, "undecided", "other");
+  assert.equal(other.banner, null);
+  assert.equal(other.mode, "none");
+  assert.deepEqual(names(other.load), ["GA4", "META", "PLAUSIBLE"]);
+  // US opt-out: loads until refused.
+  assert.deepEqual(names(preview({ mode: "banner", usMode: "opt-out" }, "undecided", "us").load), ["GA4", "META", "PLAUSIBLE"]);
+  assert.deepEqual(names(preview({ mode: "banner", usMode: "opt-out" }, "rejected", "us").load), ["GA4"]);
+  // category override moves META under analytics.
+  const r = preview({ mode: "banner", granular: true }, "rejected", "eu", [{ provider: "META", pixelId: "1", extra: { category: "analytics" } }]);
+  assert.equal(r.blocked[0].category, "analytics");
+  // A consent tool without its connector never answers.
+  const t = preview({ provider: "cookiebot" }, "accepted", "eu");
+  assert.equal(t.banner, null);
+  assert.ok(t.notes.some((n) => n.includes("COOKIEBOT is not connected")));
+  assert.deepEqual(names(t.load), ["GA4"]);
+  const ok = preview({ provider: "cookiebot" }, "accepted", "eu", [{ provider: "COOKIEBOT", pixelId: "x" }, { provider: "META", pixelId: "1" }]);
+  assert.equal(ok.banner, "cookiebot (its own banner)");
+  assert.deepEqual(names(ok.load), ["META"]);
+  // No consent settings: all load; no pixels: nothing.
+  assert.deepEqual(names(preview(undefined, "undecided", "eu").load), ["GA4", "META", "PLAUSIBLE"]);
+  assert.deepEqual(preview({ mode: "banner" }, "undecided", "eu", []).load, []);
+  assert.throws(() => preview({}, "maybe", "eu"));
+});

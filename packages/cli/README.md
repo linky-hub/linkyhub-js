@@ -21,6 +21,18 @@ linkyhub types LINK                   # its settings schema
     linkyhub media upload logo.png clip.mp4 --video-duration 6 --mute   # prints URLs
     linkyhub preview --draft --out page.png --width 390 --height full --scheme dark
 
+## Consent and pixels
+
+```sh
+linkyhub pixels list                                   # connected pixels and consent tools, and every provider
+linkyhub pixels set META 1234567890                    # add or change one
+linkyhub pixels set GA4 G-ABC123 --extra '{"category":"analytics"}'   # provider fields and consent category
+linkyhub pixels remove META
+linkyhub preview --consent undecided --region eu [-f page.json]       # banner shown? which scripts load or are blocked
+```
+
+The consent banner is `theme.components.pageSettings.consent` in the spec; pixels are a top-level `"pixels": [{ "provider", "pixelId", "extra"? }]` array. `pull` writes both (and leaves out top-level fields that are null), `validate` checks both, and `plan`/`apply` sync pixels through `/pixels` (removals only with `--prune`). Pixels belong to the account's main page, so don't combine a `pixels` section with `--page`. `preview --consent accepted|rejected|undecided --region eu|us|other` works offline from the spec (or the live page) using the same rules as the page: the region picks opt-in, opt-out or none, Google tags load at once in Consent Mode, a chosen consent tool must be connected as a pixel, and every other pixel waits for its category (`analytics` or `marketing`). A setting in the wrong place warns with where it belongs: `did you mean theme.components.pageSettings.consent?`
+
 ## Your own domain
 
 ```sh

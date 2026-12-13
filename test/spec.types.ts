@@ -12,3 +12,7 @@ const badType: Block = { key: "c", type: "NOPE", settings: {} };
 // @ts-expect-error enum value checked
 const badEnum: Block = { key: "d", type: "LINK", settings: { title: "x", buttonShape: "blob" } };
 export { noTitle, typo, badType, badEnum };
+
+// pixels.set takes every provider in apps/web/src/lib/pixels.ts, not the old six.
+import type { Params } from "../src/types.js";
+export const cmp: Params<"pixels.set"> = { path: { provider: "COOKIEMUNCH" }, body: { pixelId: "site-id", extra: { category: "analytics" } } };

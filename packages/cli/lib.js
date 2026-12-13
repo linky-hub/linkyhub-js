@@ -231,3 +231,93 @@ export function statusLines(s) {
   const checks = Object.entries(s.body?.checks ?? {}).map(([k, v]) => `  ${k}: ${v.status}${v.latencyMs != null ? ` (${v.latencyMs} ms)` : ""}`);
   return [head, ...checks, ...(s.body?.error ? [`  ${s.body.error}`] : [])].join("\n");
 }
+
+/** What pull writes: the export without top-level nulls (validate and apply treat absent as unset), plus pixels when given. */
+export function pullSpec(exported, pixels) {
+  const spec = Object.fromEntries(Object.entries(exported ?? {}).filter(([, v]) => v !== null));
+  return pixels?.length ? { ...spec, pixels } : spec;
+}
+
+/** GET /pixels rows as spec entries: active ones only, `extra` only when set. */
+export const specPixels = (rows = []) =>
+  rows.filter((r) => r.isActive !== false).map(({ provider, pixelId, extra }) => ({ provider, pixelId, ...(extra && Object.keys(extra).length ? { extra } : {}) }));
+
+/** Pixel calls to make the page match the spec: set what is new or changed; remove the rest only with prune. */
+export function pixelChanges(current, desired, prune = false) {
+  const have = new Map(current.map((p) => [p.provider, p]));
+  const want = new Set(desired.map((p) => p.provider));
+  return {
+    set: desired.filter((p) => { const h = have.get(p.provider); return !h || h.pixelId !== p.pixelId || canon(h.extra ?? {}) !== canon(p.extra ?? {}); }),
+    remove: prune ? current.filter((p) => !want.has(p.provider)).map((p) => p.provider) : [],
+  };
+}
+
+export function renderPixelChanges({ set, remove }, current, col = c) {
+  const had = new Set(current.map((p) => p.provider));
+  return [
+    ...set.map((p) => had.has(p.provider) ? col.yellow(`~ pixel ${p.provider}`) + ` ${p.pixelId}` : col.green(`+ pixel ${p.provider}`) + ` ${p.pixelId}`),
+    ...remove.map((p) => col.red(`- pixel ${p}`)),
+  ].join("\n");
+}
+
+const REGIONS = { eu: "eu", us: "us_states", other: "other" };
+/**
+ * Which consent banner and pixel scripts a visitor would get, mirroring Linky Hub's TrackingPixels/ConsentGate and
+ * consentModeFor. `choice`: the visitor's answer (accepted | rejected | undecided). `providers`: pixelProviders from the SDK.
+ */
+export function consentPreview({ settings = {}, pixels = [], choice = "undecided", region = "eu", providers, cmpProvider = {}, googleTags = [] }) {
+  if (!["accepted", "rejected", "undecided"].includes(choice)) throw new Error("--consent is accepted, rejected or undecided");
+  if (!REGIONS[region]) throw new Error("--region is eu, us or other");
+  const meta = new Map(providers.map((p) => [p.provider, p]));
+  const consent = settings.consent;
+  const cat = (p) => (["analytics", "marketing"].includes(p.extra?.category) ? p.extra.category : meta.get(p.provider)?.category ?? "marketing");
+  const tracked = pixels.filter((p) => meta.get(p.provider)?.kind !== "cmp");
+  const notes = [];
+  let mode = "none";
+  const result = (banner, load, why) => ({
+    region, choice, mode, banner,
+    load: load.map((p) => ({ provider: p.provider, category: cat(p), why: why(p) })),
+    blocked: tracked.filter((p) => !load.includes(p)).map((p) => ({ provider: p.provider, category: cat(p) })),
+    notes,
+  });
+  if (!tracked.length) return (notes.push("No tracking pixels: nothing third-party loads and no banner is shown."), result(null, [], () => ""));
+  if (!consent) return result(null, tracked, () => "no consent settings");
+  // consentModeFor
+  const tool = consent.provider ?? "builtin";
+  if (consent.mode === "banner" || tool !== "builtin") {
+    const other = consent.otherMode ?? (consent.regions === "all" ? "opt-in" : "none");
+    mode = region === "eu" ? consent.euMode ?? "opt-in" : region === "us" ? consent.usMode ?? other : other;
+  }
+  const provider = mode === "none" ? "none" : mode === "opt-out" && tool === "builtin" ? "optout" : tool;
+  const ALL = { analytics: true, marketing: true }, NONE = { analytics: false, marketing: false };
+  const stored = choice === "accepted" ? ALL : choice === "rejected" ? NONE : null;
+  const grants = provider === "none" ? ALL : provider === "builtin" ? stored : provider === "optout" ? stored ?? ALL : stored;
+  let banner = provider === "builtin" && !grants ? "builtin" : null;
+  if (!["none", "builtin", "optout"].includes(provider)) {
+    const row = cmpProvider[provider];
+    const connected = row && pixels.some((p) => p.provider === row);
+    if (provider === "tcf") banner = "tcf (the page's own IAB TCF CMP)";
+    else if (connected) banner = `${provider} (its own banner)`;
+    else notes.push(`Consent tool ${provider} is chosen but ${row ?? "its connector"} is not connected: it never answers, so gated pixels never load.`);
+    if (!connected && provider !== "tcf") return result(null, earlyOf(), () => "Google Consent Mode (no cookies until granted)");
+  }
+  if (provider === "optout" && choice === "undecided") notes.push("Opt-out region: pixels load until the visitor refuses.");
+  if (consent.respectGpc) notes.push("respectGpc is on: a visitor sending GPC/DNT is treated as rejecting " + (consent.gpcScope === "all" ? "everything." : "marketing."));
+  return result(banner, [...earlyOf(), ...(grants ? tracked.filter((p) => !earlyOf().includes(p) && grants[cat(p)]) : [])], (p) => earlyOf().includes(p) ? "Google Consent Mode (no cookies until granted)" : `${cat(p)} granted`);
+
+  function earlyOf() {
+    if (mode === "none" || consent.googleConsentMode === false) return [];
+    const tags = consent.googleMode === "advanced" ? googleTags : ["GA4"];
+    return tracked.filter((p) => tags.includes(p.provider));
+  }
+}
+
+export function renderConsentPreview(r, col = c) {
+  return [
+    `Region ${r.region}, visitor ${r.choice}, consent model ${r.mode}`,
+    `Banner: ${r.banner ? col.yellow(`shown (${r.banner})`) : "not shown"}`,
+    ...(r.load.length ? r.load.map((p) => col.green(`  load    ${p.provider}`) + col.dim(`  ${p.why}`)) : ["  (no pixel scripts load)"]),
+    ...r.blocked.map((p) => col.red(`  blocked ${p.provider}`) + col.dim(`  ${p.category} not granted`)),
+    ...r.notes.map((n) => col.dim(`  note: ${n}`)),
+  ].join("\n");
+}
