@@ -1,5 +1,11 @@
 # Changelog: @linkyhub/cli
 
+## 0.14.0 (2026-12-13)
+
+- `linkyhub pixels list|set|remove`; `pixels` section in page specs (pull/plan/apply, `--prune`).
+- `preview --consent accepted|rejected|undecided [--region eu|us|other]`: banner and loaded/blocked scripts.
+- `pull` omits null fields; `validate` accepts null and suggests the right path for misplaced settings.
+
 ## 0.13.0 (2026-12-13)
 
 - Uses @linkyhub/sdk 0.17.0 schemas.

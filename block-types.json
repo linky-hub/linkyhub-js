@@ -9391,6 +9391,11 @@
             "type": "string",
             "format": "date-time"
           },
+          "importResolved": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Server-set: what a name lookup resolved to (e.g. the Songkick artist and its ID), to pin it."
+          },
           "title": {
             "type": "string",
             "minLength": 1,
@@ -10437,11 +10442,11 @@
         "question": "What should I make next?",
         "options": [
           {
-            "id": "hjhj2ufewi",
+            "id": "ye1vdeqdg9",
             "label": "This one"
           },
           {
-            "id": "t4jhxdx3i2",
+            "id": "dlkr8qrwwc",
             "label": "That one"
           }
         ],
@@ -16886,6 +16891,11 @@
           "importedAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "importResolved": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Server-set: what a name lookup resolved to (e.g. the Songkick artist and its ID), to pin it."
           },
           "title": {
             "type": "string",
@@ -23799,6 +23809,11 @@
           "importedAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "importResolved": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Server-set: what a name lookup resolved to (e.g. the Songkick artist and its ID), to pin it."
           },
           "title": {
             "type": "string",

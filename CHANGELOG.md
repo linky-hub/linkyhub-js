@@ -1,5 +1,10 @@
 # Changelog: @linkyhub/sdk
 
+## 0.18.0 (2026-12-13)
+
+- `pixels.set`/`remove` provider typed from the platform list (all 35, incl. COOKIEMUNCH, LUCIDA, consent tools); `PIXEL_PROVIDERS` export with kind/category.
+- Schemas: consent.lucidaMode, consent.cmpTimeoutMs, cache.cloudflarePurgeMode, Songkick resolved artist (read-only).
+
 ## 0.17.0 (2026-12-13)
 
 - Schemas regenerated: EVENTS import source `songkick` (bring your own Songkick key); pageSettings.cache (cdn, sMaxAge, staleWhileRevalidate, cloudflarePurge).

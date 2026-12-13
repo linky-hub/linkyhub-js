@@ -6538,6 +6538,20 @@ export const pageSchemas: Record<string, unknown> = {
                             "type": "boolean",
                             "description": "In opt-out regions, show “Do not sell or share my personal information” in the footer (label: doNotSell). Default true."
                           },
+                          "cmpTimeoutMs": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 30000,
+                            "description": "With a consent tool: how long to wait for its answer before falling back to our own rule, and only in a detected opt-out region (unknown region stays closed). Default 3000."
+                          },
+                          "lucidaMode": {
+                            "type": "string",
+                            "enum": [
+                              "block",
+                              "cookieless"
+                            ],
+                            "description": "Lucida before analytics consent. block: not loaded until granted; cookieless: loads at once, counting anonymously with no lc_* cookies or replay (needs cookieless mode on in the Lucida project), upgraded to full identity when analytics is granted. Default block."
+                          },
                           "reloadOnWithdraw": {
                             "type": "boolean",
                             "description": "Reload the page after a visitor withdraws consent, as well as revoking at once. Default false."
@@ -7598,6 +7612,14 @@ export const pageSchemas: Record<string, unknown> = {
                           "cloudflarePurge": {
                             "type": "boolean",
                             "description": "Purge your own Cloudflare zone (Integrations → Cloudflare) when the page changes. Default false."
+                          },
+                          "cloudflarePurgeMode": {
+                            "type": "string",
+                            "enum": [
+                              "files",
+                              "prefixes"
+                            ],
+                            "description": "files: every URL of the page (base, each language, ?lang=), any plan. prefixes: also purge by path prefix (Cloudflare Enterprise). Default files."
                           }
                         },
                         "additionalProperties": false,
@@ -10321,6 +10343,20 @@ export const pageSchemas: Record<string, unknown> = {
                             "type": "boolean",
                             "description": "In opt-out regions, show “Do not sell or share my personal information” in the footer (label: doNotSell). Default true."
                           },
+                          "cmpTimeoutMs": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 30000,
+                            "description": "With a consent tool: how long to wait for its answer before falling back to our own rule, and only in a detected opt-out region (unknown region stays closed). Default 3000."
+                          },
+                          "lucidaMode": {
+                            "type": "string",
+                            "enum": [
+                              "block",
+                              "cookieless"
+                            ],
+                            "description": "Lucida before analytics consent. block: not loaded until granted; cookieless: loads at once, counting anonymously with no lc_* cookies or replay (needs cookieless mode on in the Lucida project), upgraded to full identity when analytics is granted. Default block."
+                          },
                           "reloadOnWithdraw": {
                             "type": "boolean",
                             "description": "Reload the page after a visitor withdraws consent, as well as revoking at once. Default false."
@@ -11381,6 +11417,14 @@ export const pageSchemas: Record<string, unknown> = {
                           "cloudflarePurge": {
                             "type": "boolean",
                             "description": "Purge your own Cloudflare zone (Integrations → Cloudflare) when the page changes. Default false."
+                          },
+                          "cloudflarePurgeMode": {
+                            "type": "string",
+                            "enum": [
+                              "files",
+                              "prefixes"
+                            ],
+                            "description": "files: every URL of the page (base, each language, ?lang=), any plan. prefixes: also purge by path prefix (Cloudflare Enterprise). Default files."
                           }
                         },
                         "additionalProperties": false,
@@ -13990,6 +14034,20 @@ export const pageSchemas: Record<string, unknown> = {
                     "type": "boolean",
                     "description": "In opt-out regions, show “Do not sell or share my personal information” in the footer (label: doNotSell). Default true."
                   },
+                  "cmpTimeoutMs": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 30000,
+                    "description": "With a consent tool: how long to wait for its answer before falling back to our own rule, and only in a detected opt-out region (unknown region stays closed). Default 3000."
+                  },
+                  "lucidaMode": {
+                    "type": "string",
+                    "enum": [
+                      "block",
+                      "cookieless"
+                    ],
+                    "description": "Lucida before analytics consent. block: not loaded until granted; cookieless: loads at once, counting anonymously with no lc_* cookies or replay (needs cookieless mode on in the Lucida project), upgraded to full identity when analytics is granted. Default block."
+                  },
                   "reloadOnWithdraw": {
                     "type": "boolean",
                     "description": "Reload the page after a visitor withdraws consent, as well as revoking at once. Default false."
@@ -15050,6 +15108,14 @@ export const pageSchemas: Record<string, unknown> = {
                   "cloudflarePurge": {
                     "type": "boolean",
                     "description": "Purge your own Cloudflare zone (Integrations → Cloudflare) when the page changes. Default false."
+                  },
+                  "cloudflarePurgeMode": {
+                    "type": "string",
+                    "enum": [
+                      "files",
+                      "prefixes"
+                    ],
+                    "description": "files: every URL of the page (base, each language, ?lang=), any plan. prefixes: also purge by path prefix (Cloudflare Enterprise). Default files."
                   }
                 },
                 "additionalProperties": false,

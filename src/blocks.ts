@@ -1496,6 +1496,7 @@ export type CollectionSettings = {
     refreshHours?: number;
   } | null;
   importedAt?: string | null;
+  importResolved?: string | null;
   title?: string | null;
   description?: string | null;
   items?: Array<{
@@ -2591,6 +2592,7 @@ export type TestimonialsSettings = {
     refreshHours?: number;
   } | null;
   importedAt?: string | null;
+  importResolved?: string | null;
   title?: string | null;
   items?: Array<{
     quote: string;
@@ -3658,6 +3660,7 @@ export type EventsSettings = {
     refreshHours?: number;
   } | null;
   importedAt?: string | null;
+  importResolved?: string | null;
   title?: string | null;
   items?: Array<{
     date: string;
@@ -13247,6 +13250,11 @@ export const blockTypes = [
           "type": "string",
           "format": "date-time"
         },
+        "importResolved": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Server-set: what a name lookup resolved to (e.g. the Songkick artist and its ID), to pin it."
+        },
         "title": {
           "type": "string",
           "minLength": 1,
@@ -14293,11 +14301,11 @@ export const blockTypes = [
       "question": "What should I make next?",
       "options": [
         {
-          "id": "hjhj2ufewi",
+          "id": "ye1vdeqdg9",
           "label": "This one"
         },
         {
-          "id": "t4jhxdx3i2",
+          "id": "dlkr8qrwwc",
           "label": "That one"
         }
       ],
@@ -20742,6 +20750,11 @@ export const blockTypes = [
         "importedAt": {
           "type": "string",
           "format": "date-time"
+        },
+        "importResolved": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Server-set: what a name lookup resolved to (e.g. the Songkick artist and its ID), to pin it."
         },
         "title": {
           "type": "string",
@@ -27655,6 +27668,11 @@ export const blockTypes = [
         "importedAt": {
           "type": "string",
           "format": "date-time"
+        },
+        "importResolved": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Server-set: what a name lookup resolved to (e.g. the Songkick artist and its ID), to pin it."
         },
         "title": {
           "type": "string",
