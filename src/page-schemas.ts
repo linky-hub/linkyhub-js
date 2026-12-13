@@ -6232,6 +6232,31 @@ export const pageSchemas: Record<string, unknown> = {
                         "maxLength": 200,
                         "description": "Default: “Go to the home page”"
                       },
+                      "postsTitle": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Posts”"
+                      },
+                      "postsBack": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “← {name}”"
+                      },
+                      "postsNewer": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Newer posts”"
+                      },
+                      "postsOlder": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Older posts”"
+                      },
+                      "postsEmpty": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “No posts yet.”"
+                      },
                       "seoTitle": {
                         "type": "string",
                         "maxLength": 200,
@@ -6629,6 +6654,67 @@ export const pageSchemas: Record<string, unknown> = {
                               "contain"
                             ],
                             "description": "normalize: crop to fill (cover) or fit inside on the page background (contain). Default cover."
+                          },
+                          "focalX": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100,
+                            "description": "Horizontal focal point (%) kept when a picture is cropped to fill (uploaded share image, background, cover). Default 50."
+                          },
+                          "focalY": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100,
+                            "description": "Vertical focal point (%). Default 50."
+                          },
+                          "template": {
+                            "type": "string",
+                            "enum": [
+                              "classic",
+                              "cover",
+                              "miniPage",
+                              "featured"
+                            ],
+                            "description": "classic: avatar and name; cover: the background or avatar full bleed with the name over it; miniPage: a phone-style list of the first links; featured: the first product or link image beside the name. Default classic."
+                          },
+                          "buttons": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 5,
+                            "description": "Link pills drawn on the card (miniPage defaults to 3, others 0)."
+                          },
+                          "taglineLines": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 4,
+                            "description": "Tagline lines before an ellipsis. Unset = no limit."
+                          },
+                          "safeArea": {
+                            "type": "integer",
+                            "minimum": 24,
+                            "maximum": 200,
+                            "description": "Padding (px) around the content. Default 80."
+                          },
+                          "squareSafe": {
+                            "type": "boolean",
+                            "description": "Keep content inside the central 630×630 so square crops (WhatsApp, iMessage) show all of it. Default false."
+                          },
+                          "squareVariant": {
+                            "type": "boolean",
+                            "description": "Also link a 1200×1200 square image (first for the small X card). Default false."
+                          },
+                          "blockPages": {
+                            "type": "string",
+                            "enum": [
+                              "off",
+                              "products",
+                              "all"
+                            ],
+                            "description": "Share links per block (/{username}/s/{blockId}) with their own preview card. Default off."
+                          },
+                          "showPrice": {
+                            "type": "boolean",
+                            "description": "Block share cards show the product price. Default true."
                           }
                         },
                         "additionalProperties": false,
@@ -6695,6 +6781,14 @@ export const pageSchemas: Record<string, unknown> = {
                             ],
                             "description": "Password-protected pages: full shares name and bio as usual; minimal shares only the name. Default full."
                           },
+                          "shareImageHost": {
+                            "type": "string",
+                            "enum": [
+                              "linkyhub",
+                              "site"
+                            ],
+                            "description": "Served through your own site (proxy): site links the share image on your address (needs a proxy snippet copied after this option existed). Default linkyhub."
+                          },
                           "schemaType": {
                             "type": "string",
                             "enum": [
@@ -6760,11 +6854,12 @@ export const pageSchemas: Record<string, unknown> = {
                             "type": "string",
                             "enum": [
                               "auto",
+                              "verified",
                               "linkyhub",
                               "domain",
                               "url"
                             ],
-                            "description": "auto: site URL > custom domain > Linky Hub URL; url: canonicalUrl. Default auto."
+                            "description": "auto: site URL > custom domain > Linky Hub URL; verified: like auto, but the site URL only once the site check has passed; url: canonicalUrl. Default auto."
                           },
                           "canonicalUrl": {
                             "type": "string",
@@ -6816,6 +6911,20 @@ export const pageSchemas: Record<string, unknown> = {
                             "type": "boolean",
                             "description": "Show the SEO checklist in the editor. Default true."
                           },
+                          "publishWarnings": {
+                            "type": "boolean",
+                            "description": "Show the count of open SEO checklist items on the Publish button. Default true."
+                          },
+                          "previewTargets": {
+                            "type": "string",
+                            "enum": [
+                              "all",
+                              "google",
+                              "share",
+                              "none"
+                            ],
+                            "description": "Previews in the SEO tab: all (Google, iMessage, X), google, share (iMessage and X) or none. Default all."
+                          },
                           "structuredData": {
                             "type": "boolean",
                             "description": "One schema.org JSON-LD graph: ProfilePage and its entity, plus FAQ, products, events, reviews, videos, releases and locations from blocks (schemaBlocks; each block can opt out). Default false."
@@ -6823,6 +6932,27 @@ export const pageSchemas: Record<string, unknown> = {
                         },
                         "additionalProperties": false,
                         "description": "Search indexing and share meta. Title and description templates: seoTitle / seoDescription labels."
+                      },
+                      "posts": {
+                        "type": "object",
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean",
+                            "description": "Publish your own articles at /{username}/p (Dashboard → Posts). Default false."
+                          },
+                          "rss": {
+                            "type": "boolean",
+                            "description": "Serve an RSS feed of the posts at /{username}/feed.xml. Default true when posts are on."
+                          },
+                          "perPage": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 50,
+                            "description": "Posts per page on the /{username}/p index. Default 10."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Your own blog: article pages, an index, an RSS feed and sitemap entries."
                       },
                       "ai": {
                         "type": "object",
@@ -7236,9 +7366,10 @@ export const pageSchemas: Record<string, unknown> = {
                             "type": "string",
                             "enum": [
                               "weekly",
+                              "monthly",
                               "off"
                             ],
-                            "description": "The weekly email summary. Default weekly."
+                            "description": "The email summary: weekly (Mondays, last 7 days) or monthly (first Monday, last 28 days). Default weekly."
                           },
                           "digestRecipients": {
                             "type": "string",
@@ -9727,6 +9858,31 @@ export const pageSchemas: Record<string, unknown> = {
                         "maxLength": 200,
                         "description": "Default: “Go to the home page”"
                       },
+                      "postsTitle": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Posts”"
+                      },
+                      "postsBack": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “← {name}”"
+                      },
+                      "postsNewer": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Newer posts”"
+                      },
+                      "postsOlder": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “Older posts”"
+                      },
+                      "postsEmpty": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "Default: “No posts yet.”"
+                      },
                       "seoTitle": {
                         "type": "string",
                         "maxLength": 200,
@@ -10124,6 +10280,67 @@ export const pageSchemas: Record<string, unknown> = {
                               "contain"
                             ],
                             "description": "normalize: crop to fill (cover) or fit inside on the page background (contain). Default cover."
+                          },
+                          "focalX": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100,
+                            "description": "Horizontal focal point (%) kept when a picture is cropped to fill (uploaded share image, background, cover). Default 50."
+                          },
+                          "focalY": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100,
+                            "description": "Vertical focal point (%). Default 50."
+                          },
+                          "template": {
+                            "type": "string",
+                            "enum": [
+                              "classic",
+                              "cover",
+                              "miniPage",
+                              "featured"
+                            ],
+                            "description": "classic: avatar and name; cover: the background or avatar full bleed with the name over it; miniPage: a phone-style list of the first links; featured: the first product or link image beside the name. Default classic."
+                          },
+                          "buttons": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 5,
+                            "description": "Link pills drawn on the card (miniPage defaults to 3, others 0)."
+                          },
+                          "taglineLines": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 4,
+                            "description": "Tagline lines before an ellipsis. Unset = no limit."
+                          },
+                          "safeArea": {
+                            "type": "integer",
+                            "minimum": 24,
+                            "maximum": 200,
+                            "description": "Padding (px) around the content. Default 80."
+                          },
+                          "squareSafe": {
+                            "type": "boolean",
+                            "description": "Keep content inside the central 630×630 so square crops (WhatsApp, iMessage) show all of it. Default false."
+                          },
+                          "squareVariant": {
+                            "type": "boolean",
+                            "description": "Also link a 1200×1200 square image (first for the small X card). Default false."
+                          },
+                          "blockPages": {
+                            "type": "string",
+                            "enum": [
+                              "off",
+                              "products",
+                              "all"
+                            ],
+                            "description": "Share links per block (/{username}/s/{blockId}) with their own preview card. Default off."
+                          },
+                          "showPrice": {
+                            "type": "boolean",
+                            "description": "Block share cards show the product price. Default true."
                           }
                         },
                         "additionalProperties": false,
@@ -10190,6 +10407,14 @@ export const pageSchemas: Record<string, unknown> = {
                             ],
                             "description": "Password-protected pages: full shares name and bio as usual; minimal shares only the name. Default full."
                           },
+                          "shareImageHost": {
+                            "type": "string",
+                            "enum": [
+                              "linkyhub",
+                              "site"
+                            ],
+                            "description": "Served through your own site (proxy): site links the share image on your address (needs a proxy snippet copied after this option existed). Default linkyhub."
+                          },
                           "schemaType": {
                             "type": "string",
                             "enum": [
@@ -10255,11 +10480,12 @@ export const pageSchemas: Record<string, unknown> = {
                             "type": "string",
                             "enum": [
                               "auto",
+                              "verified",
                               "linkyhub",
                               "domain",
                               "url"
                             ],
-                            "description": "auto: site URL > custom domain > Linky Hub URL; url: canonicalUrl. Default auto."
+                            "description": "auto: site URL > custom domain > Linky Hub URL; verified: like auto, but the site URL only once the site check has passed; url: canonicalUrl. Default auto."
                           },
                           "canonicalUrl": {
                             "type": "string",
@@ -10311,6 +10537,20 @@ export const pageSchemas: Record<string, unknown> = {
                             "type": "boolean",
                             "description": "Show the SEO checklist in the editor. Default true."
                           },
+                          "publishWarnings": {
+                            "type": "boolean",
+                            "description": "Show the count of open SEO checklist items on the Publish button. Default true."
+                          },
+                          "previewTargets": {
+                            "type": "string",
+                            "enum": [
+                              "all",
+                              "google",
+                              "share",
+                              "none"
+                            ],
+                            "description": "Previews in the SEO tab: all (Google, iMessage, X), google, share (iMessage and X) or none. Default all."
+                          },
                           "structuredData": {
                             "type": "boolean",
                             "description": "One schema.org JSON-LD graph: ProfilePage and its entity, plus FAQ, products, events, reviews, videos, releases and locations from blocks (schemaBlocks; each block can opt out). Default false."
@@ -10318,6 +10558,27 @@ export const pageSchemas: Record<string, unknown> = {
                         },
                         "additionalProperties": false,
                         "description": "Search indexing and share meta. Title and description templates: seoTitle / seoDescription labels."
+                      },
+                      "posts": {
+                        "type": "object",
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean",
+                            "description": "Publish your own articles at /{username}/p (Dashboard → Posts). Default false."
+                          },
+                          "rss": {
+                            "type": "boolean",
+                            "description": "Serve an RSS feed of the posts at /{username}/feed.xml. Default true when posts are on."
+                          },
+                          "perPage": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 50,
+                            "description": "Posts per page on the /{username}/p index. Default 10."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Your own blog: article pages, an index, an RSS feed and sitemap entries."
                       },
                       "ai": {
                         "type": "object",
@@ -10731,9 +10992,10 @@ export const pageSchemas: Record<string, unknown> = {
                             "type": "string",
                             "enum": [
                               "weekly",
+                              "monthly",
                               "off"
                             ],
-                            "description": "The weekly email summary. Default weekly."
+                            "description": "The email summary: weekly (Mondays, last 7 days) or monthly (first Monday, last 28 days). Default weekly."
                           },
                           "digestRecipients": {
                             "type": "string",
@@ -13108,6 +13370,31 @@ export const pageSchemas: Record<string, unknown> = {
                 "maxLength": 200,
                 "description": "Default: “Go to the home page”"
               },
+              "postsTitle": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Posts”"
+              },
+              "postsBack": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “← {name}”"
+              },
+              "postsNewer": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Newer posts”"
+              },
+              "postsOlder": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “Older posts”"
+              },
+              "postsEmpty": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Default: “No posts yet.”"
+              },
               "seoTitle": {
                 "type": "string",
                 "maxLength": 200,
@@ -13505,6 +13792,67 @@ export const pageSchemas: Record<string, unknown> = {
                       "contain"
                     ],
                     "description": "normalize: crop to fill (cover) or fit inside on the page background (contain). Default cover."
+                  },
+                  "focalX": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Horizontal focal point (%) kept when a picture is cropped to fill (uploaded share image, background, cover). Default 50."
+                  },
+                  "focalY": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Vertical focal point (%). Default 50."
+                  },
+                  "template": {
+                    "type": "string",
+                    "enum": [
+                      "classic",
+                      "cover",
+                      "miniPage",
+                      "featured"
+                    ],
+                    "description": "classic: avatar and name; cover: the background or avatar full bleed with the name over it; miniPage: a phone-style list of the first links; featured: the first product or link image beside the name. Default classic."
+                  },
+                  "buttons": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Link pills drawn on the card (miniPage defaults to 3, others 0)."
+                  },
+                  "taglineLines": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4,
+                    "description": "Tagline lines before an ellipsis. Unset = no limit."
+                  },
+                  "safeArea": {
+                    "type": "integer",
+                    "minimum": 24,
+                    "maximum": 200,
+                    "description": "Padding (px) around the content. Default 80."
+                  },
+                  "squareSafe": {
+                    "type": "boolean",
+                    "description": "Keep content inside the central 630×630 so square crops (WhatsApp, iMessage) show all of it. Default false."
+                  },
+                  "squareVariant": {
+                    "type": "boolean",
+                    "description": "Also link a 1200×1200 square image (first for the small X card). Default false."
+                  },
+                  "blockPages": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "products",
+                      "all"
+                    ],
+                    "description": "Share links per block (/{username}/s/{blockId}) with their own preview card. Default off."
+                  },
+                  "showPrice": {
+                    "type": "boolean",
+                    "description": "Block share cards show the product price. Default true."
                   }
                 },
                 "additionalProperties": false,
@@ -13571,6 +13919,14 @@ export const pageSchemas: Record<string, unknown> = {
                     ],
                     "description": "Password-protected pages: full shares name and bio as usual; minimal shares only the name. Default full."
                   },
+                  "shareImageHost": {
+                    "type": "string",
+                    "enum": [
+                      "linkyhub",
+                      "site"
+                    ],
+                    "description": "Served through your own site (proxy): site links the share image on your address (needs a proxy snippet copied after this option existed). Default linkyhub."
+                  },
                   "schemaType": {
                     "type": "string",
                     "enum": [
@@ -13636,11 +13992,12 @@ export const pageSchemas: Record<string, unknown> = {
                     "type": "string",
                     "enum": [
                       "auto",
+                      "verified",
                       "linkyhub",
                       "domain",
                       "url"
                     ],
-                    "description": "auto: site URL > custom domain > Linky Hub URL; url: canonicalUrl. Default auto."
+                    "description": "auto: site URL > custom domain > Linky Hub URL; verified: like auto, but the site URL only once the site check has passed; url: canonicalUrl. Default auto."
                   },
                   "canonicalUrl": {
                     "type": "string",
@@ -13692,6 +14049,20 @@ export const pageSchemas: Record<string, unknown> = {
                     "type": "boolean",
                     "description": "Show the SEO checklist in the editor. Default true."
                   },
+                  "publishWarnings": {
+                    "type": "boolean",
+                    "description": "Show the count of open SEO checklist items on the Publish button. Default true."
+                  },
+                  "previewTargets": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "google",
+                      "share",
+                      "none"
+                    ],
+                    "description": "Previews in the SEO tab: all (Google, iMessage, X), google, share (iMessage and X) or none. Default all."
+                  },
                   "structuredData": {
                     "type": "boolean",
                     "description": "One schema.org JSON-LD graph: ProfilePage and its entity, plus FAQ, products, events, reviews, videos, releases and locations from blocks (schemaBlocks; each block can opt out). Default false."
@@ -13699,6 +14070,27 @@ export const pageSchemas: Record<string, unknown> = {
                 },
                 "additionalProperties": false,
                 "description": "Search indexing and share meta. Title and description templates: seoTitle / seoDescription labels."
+              },
+              "posts": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean",
+                    "description": "Publish your own articles at /{username}/p (Dashboard → Posts). Default false."
+                  },
+                  "rss": {
+                    "type": "boolean",
+                    "description": "Serve an RSS feed of the posts at /{username}/feed.xml. Default true when posts are on."
+                  },
+                  "perPage": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 50,
+                    "description": "Posts per page on the /{username}/p index. Default 10."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Your own blog: article pages, an index, an RSS feed and sitemap entries."
               },
               "ai": {
                 "type": "object",
@@ -14112,9 +14504,10 @@ export const pageSchemas: Record<string, unknown> = {
                     "type": "string",
                     "enum": [
                       "weekly",
+                      "monthly",
                       "off"
                     ],
-                    "description": "The weekly email summary. Default weekly."
+                    "description": "The email summary: weekly (Mondays, last 7 days) or monthly (first Monday, last 28 days). Default weekly."
                   },
                   "digestRecipients": {
                     "type": "string",

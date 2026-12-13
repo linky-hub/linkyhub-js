@@ -52,6 +52,11 @@
             "type": "string",
             "maxLength": 2048
           },
+          "coverImageMobileUrl": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "A different cover image (e.g. a portrait crop) shown on phones, under 768px. Unset = the same image."
+          },
           "coverVideoUrl": {
             "type": "string",
             "maxLength": 2048
@@ -1124,6 +1129,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -2056,6 +2078,14 @@
             "maximum": 8,
             "description": "Keyboard focus ring offset in px; unset = the theme focus offset (default 3)."
           },
+          "focusStyle": {
+            "type": "string",
+            "enum": [
+              "outline",
+              "glow"
+            ],
+            "description": "Keyboard focus look: outline ring or soft glow; unset = the theme focus style."
+          },
           "clickEmoji": {
             "anyOf": [
               {
@@ -2672,6 +2702,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -3147,6 +3194,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -3364,6 +3428,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -3647,6 +3728,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -3980,6 +4078,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -4574,6 +4689,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -4823,6 +4955,134 @@
             "type": "string",
             "maxLength": 80
           },
+          "orderUpsellButtonText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderPendingText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderRefundedText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderQuantityLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderStatusLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderPaymentsLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderPaymentsText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderGiftLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderInboxLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderDateLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderCancelledText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderCourseHeading": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderCourseHintText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderCourseLinkText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderDownloadsLeftText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderDownloadLeftText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderAvailableUntilText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderNoAccessText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderLicenseHeading": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderActivationsText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderAlsoHeading": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderAlsoItemText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderInvoiceText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderReviewHeading": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderReviewUpdateHeading": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderRatingLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderReviewPlaceholder": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderReviewNamePlaceholder": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderReviewButtonText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderRefundText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderPrivateText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderSellerText": {
+            "type": "string",
+            "maxLength": 80
+          },
           "comingSoonText": {
             "type": "string",
             "maxLength": 80
@@ -4906,6 +5166,28 @@
           "reviewsText": {
             "type": "string",
             "maxLength": 80
+          },
+          "captcha": {
+            "type": "string",
+            "enum": [
+              "off",
+              "honeypot",
+              "turnstile",
+              "hcaptcha"
+            ],
+            "description": "Challenge shown before submitting. The honeypot field is always on."
+          },
+          "minSubmitSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60,
+            "description": "Reject submissions sent faster than this after the block loads (0 = off)."
+          },
+          "rateLimitPerHour": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "description": "Submissions per hour per network for this block (0 = platform default)."
           },
           "name": {
             "type": "string",
@@ -5803,6 +6085,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -5812,6 +6111,9 @@
         "additionalProperties": false
       },
       "defaults": {
+        "captcha": "off",
+        "minSubmitSeconds": 0,
+        "rateLimitPerHour": 0,
         "name": "New product",
         "images": [],
         "priceCents": 1000,
@@ -6105,6 +6407,134 @@
             "type": "string",
             "maxLength": 80
           },
+          "orderUpsellButtonText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderPendingText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderRefundedText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderQuantityLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderStatusLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderPaymentsLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderPaymentsText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderGiftLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderInboxLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderDateLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderCancelledText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderCourseHeading": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderCourseHintText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderCourseLinkText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderDownloadsLeftText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderDownloadLeftText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderAvailableUntilText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderNoAccessText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderLicenseHeading": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderActivationsText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderAlsoHeading": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderAlsoItemText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderInvoiceText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderReviewHeading": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderReviewUpdateHeading": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderRatingLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderReviewPlaceholder": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderReviewNamePlaceholder": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderReviewButtonText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderRefundText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderPrivateText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderSellerText": {
+            "type": "string",
+            "maxLength": 80
+          },
           "raisedText": {
             "type": "string",
             "maxLength": 80
@@ -6144,6 +6574,28 @@
           "cryptoQrAlt": {
             "type": "string",
             "maxLength": 80
+          },
+          "captcha": {
+            "type": "string",
+            "enum": [
+              "off",
+              "honeypot",
+              "turnstile",
+              "hcaptcha"
+            ],
+            "description": "Challenge shown before submitting. The honeypot field is always on."
+          },
+          "minSubmitSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60,
+            "description": "Reject submissions sent faster than this after the block loads (0 = off)."
+          },
+          "rateLimitPerHour": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "description": "Submissions per hour per network for this block (0 = platform default)."
           },
           "title": {
             "type": "string",
@@ -6654,11 +7106,31 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
       },
       "defaults": {
+        "captcha": "off",
+        "minSubmitSeconds": 0,
+        "rateLimitPerHour": 0,
         "title": "Buy me a coffee",
         "currency": "USD",
         "presetCents": [
@@ -6982,6 +7454,134 @@
             "maxLength": 80
           },
           "orderBackText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderUpsellButtonText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderPendingText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderRefundedText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderQuantityLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderStatusLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderPaymentsLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderPaymentsText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderGiftLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderInboxLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderDateLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderCancelledText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderCourseHeading": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderCourseHintText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderCourseLinkText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderDownloadsLeftText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderDownloadLeftText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderAvailableUntilText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderNoAccessText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderLicenseHeading": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderActivationsText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderAlsoHeading": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderAlsoItemText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderInvoiceText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderReviewHeading": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderReviewUpdateHeading": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderRatingLabel": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderReviewPlaceholder": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderReviewNamePlaceholder": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderReviewButtonText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderRefundText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderPrivateText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "orderSellerText": {
             "type": "string",
             "maxLength": 80
           },
@@ -7563,6 +8163,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -7739,6 +8356,30 @@
             "maxLength": 80
           },
           "portalViewPageText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "portalSupportText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "portalPrivateText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "portalCancelText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "portalCancelConfirmText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "portalCancelDoneText": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "portalCancelErrorText": {
             "type": "string",
             "maxLength": 80
           },
@@ -7962,6 +8603,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -8287,6 +8945,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -9058,6 +9733,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -9145,6 +9837,28 @@
           "closedText": {
             "type": "string",
             "maxLength": 80
+          },
+          "captcha": {
+            "type": "string",
+            "enum": [
+              "off",
+              "honeypot",
+              "turnstile",
+              "hcaptcha"
+            ],
+            "description": "Challenge shown before submitting. The honeypot field is always on."
+          },
+          "minSubmitSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60,
+            "description": "Reject submissions sent faster than this after the block loads (0 = off)."
+          },
+          "rateLimitPerHour": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "description": "Submissions per hour per network for this block (0 = platform default)."
           },
           "question": {
             "type": "string",
@@ -9307,19 +10021,39 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
       },
       "defaults": {
+        "captcha": "off",
+        "minSubmitSeconds": 0,
+        "rateLimitPerHour": 0,
         "question": "What should I make next?",
         "options": [
           {
-            "id": "p5wbcxc31p",
+            "id": "ewbvpwfhqn",
             "label": "This one"
           },
           {
-            "id": "3wovbb5ij7",
+            "id": "s5wa0u45t1",
             "label": "That one"
           }
         ],
@@ -9878,6 +10612,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -10536,6 +11287,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -10607,6 +11375,14 @@
           "feedUrl": {
             "type": "string",
             "maxLength": 2048
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "feed",
+              "posts"
+            ],
+            "description": "feed: the feed URL; posts: your own posts (Dashboard → Posts, pageSettings.posts.enabled)."
           },
           "maxItems": {
             "type": "integer",
@@ -10808,9 +11584,10 @@
               "short",
               "long",
               "numeric",
-              "theme"
+              "theme",
+              "relative"
             ],
-            "description": "short = 5 Mar 2024, long = 5 March 2024, numeric = 05/03/2024, in the page language; fixed = English 5 Mar 2024."
+            "description": "short = 5 Mar 2024, long = 5 March 2024, numeric = 05/03/2024, in the page language; fixed = English 5 Mar 2024; relative = 3 days ago."
           },
           "excerptLines": {
             "type": "integer",
@@ -10973,12 +11750,30 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
       },
       "defaults": {
         "title": "Latest posts",
+        "source": "feed",
         "maxItems": 5,
         "layout": "list",
         "showDates": true,
@@ -11607,6 +12402,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -11788,9 +12600,10 @@
               "short",
               "long",
               "numeric",
-              "theme"
+              "theme",
+              "relative"
             ],
-            "description": "fixed = 5 Mar 2024 (English); short/long/numeric use the page language."
+            "description": "fixed = 5 Mar 2024 (English); short/long/numeric/relative (3 days ago) use the page language."
           },
           "count": {
             "type": "integer",
@@ -12017,6 +12830,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -12215,6 +13045,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -12341,6 +13188,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -13100,6 +13964,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -13334,6 +14215,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -13432,6 +14330,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -13584,6 +14499,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -13822,6 +14754,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -14013,6 +14962,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -14210,6 +15176,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -14416,6 +15399,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -15008,6 +16008,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -15318,6 +16335,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -16136,6 +17170,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -16238,6 +17289,11 @@
                   "type": "string",
                   "maxLength": 2048,
                   "description": "Picture shown instead of the icon."
+                },
+                "imageMobile": {
+                  "type": "string",
+                  "maxLength": 2048,
+                  "description": "A different picture shown on phones (under 768px). Unset = the same picture."
                 },
                 "accent": {
                   "type": "string",
@@ -16952,6 +18008,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -17601,6 +18674,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -17820,6 +18910,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -18011,6 +19118,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -18587,6 +19711,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -18751,6 +19892,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -18837,6 +19995,24 @@
               "roadmap",
               "satellite"
             ]
+          },
+          "mapProvider": {
+            "type": "string",
+            "enum": [
+              "google",
+              "osm"
+            ],
+            "description": "osm = OpenStreetMap; needs latitude and longitude, else the map stays Google."
+          },
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
           },
           "directionsProvider": {
             "type": "string",
@@ -18958,6 +20134,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -18972,6 +20165,7 @@
         "height": 260,
         "showDirections": true,
         "mapType": "roadmap",
+        "mapProvider": "google",
         "directionsProvider": "google",
         "directionsStyle": "link",
         "loadOn": "view",
@@ -19159,6 +20353,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -19630,6 +20841,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -19793,6 +21021,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -20063,6 +21308,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -20187,6 +21449,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -20782,6 +22061,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -20979,6 +22275,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -21127,6 +22440,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -21383,6 +22713,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -21595,6 +22942,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -21810,6 +23174,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -22017,6 +23398,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -22221,6 +23619,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -22359,6 +23774,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
@@ -22535,6 +23967,23 @@
               }
             ],
             "description": "Join button link. Unset = the page’s first membership block."
+          },
+          "visibleToPlans": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Members-only: membership block ids whose members see this. Unset/empty = any plan."
+          },
+          "lockedSignIn": {
+            "type": "boolean",
+            "description": "Locked placeholder: show an email sign-in link for existing members."
+          },
+          "lockedSignInText": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "additionalProperties": false
