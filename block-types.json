@@ -6166,6 +6166,11 @@
                   "type": "integer",
                   "minimum": 50,
                   "maximum": 100000000
+                },
+                "variant": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "description": "Option (variant) name this price is for. Unset = the base price, also used by options without their own price."
                 }
               },
               "required": [
@@ -6174,7 +6179,7 @@
               ],
               "additionalProperties": false
             },
-            "description": "Charge this price when the buyer picks that currency. Variants and pay-what-you-want use the base price."
+            "description": "Charge this price when the buyer picks that currency: per option when a row names one, else the base price. Order bumps and cart items use their own block's prices in that currency (a bump keeps its discount). Pay-what-you-want uses the base currency."
           },
           "currencyDisplay": {
             "type": "string",
@@ -9383,6 +9388,10 @@
                 "minimum": 1,
                 "maximum": 168,
                 "description": "Hours between automatic refreshes."
+              },
+              "refreshDrafts": {
+                "type": "boolean",
+                "description": "Also refresh this block in an unpublished draft, not only on the live page."
               }
             },
             "additionalProperties": false
@@ -9672,6 +9681,10 @@
                             "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                           },
                           "description": "Gradient border colours (replaces color)."
+                        },
+                        "gradientMask": {
+                          "type": "boolean",
+                          "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                         }
                       },
                       "additionalProperties": false
@@ -10146,7 +10159,8 @@
           "ids": [],
           "limit": 12,
           "minStars": 0,
-          "refreshHours": 24
+          "refreshHours": 24,
+          "refreshDrafts": false
         },
         "title": "Collection",
         "items": [
@@ -10442,11 +10456,11 @@
         "question": "What should I make next?",
         "options": [
           {
-            "id": "ye1vdeqdg9",
+            "id": "q3zwp4tvng",
             "label": "This one"
           },
           {
-            "id": "dlkr8qrwwc",
+            "id": "w1ly7q74n6",
             "label": "That one"
           }
         ],
@@ -10747,6 +10761,10 @@
                             "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                           },
                           "description": "Gradient border colours (replaces color)."
+                        },
+                        "gradientMask": {
+                          "type": "boolean",
+                          "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                         }
                       },
                       "additionalProperties": false
@@ -11422,6 +11440,14 @@
             ],
             "description": "shuffle = a new order on each page render."
           },
+          "shuffle": {
+            "type": "string",
+            "enum": [
+              "server",
+              "client"
+            ],
+            "description": "With order shuffle: server = a new order per page render (a cached page keeps one until rebuilt); client = shuffled in the visitor’s browser on every visit. Default server."
+          },
           "aspectRatio": {
             "type": "string",
             "enum": [
@@ -11738,6 +11764,7 @@
           "position": "below"
         },
         "order": "manual",
+        "shuffle": "server",
         "aspectRatio": "1:1",
         "lightbox": false,
         "lightboxOptions": {
@@ -12571,6 +12598,10 @@
                             "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                           },
                           "description": "Gradient border colours (replaces color)."
+                        },
+                        "gradientMask": {
+                          "type": "boolean",
+                          "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                         }
                       },
                       "additionalProperties": false
@@ -14209,6 +14240,10 @@
                       "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                     },
                     "description": "Gradient border colours (replaces color)."
+                  },
+                  "gradientMask": {
+                    "type": "boolean",
+                    "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                   }
                 },
                 "additionalProperties": false
@@ -16131,6 +16166,10 @@
                             "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                           },
                           "description": "Gradient border colours (replaces color)."
+                        },
+                        "gradientMask": {
+                          "type": "boolean",
+                          "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                         }
                       },
                       "additionalProperties": false
@@ -16884,6 +16923,10 @@
                 "minimum": 1,
                 "maximum": 168,
                 "description": "Hours between automatic refreshes."
+              },
+              "refreshDrafts": {
+                "type": "boolean",
+                "description": "Also refresh this block in an unpublished draft, not only on the live page."
               }
             },
             "additionalProperties": false
@@ -17166,6 +17209,10 @@
                             "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                           },
                           "description": "Gradient border colours (replaces color)."
+                        },
+                        "gradientMask": {
+                          "type": "boolean",
+                          "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                         }
                       },
                       "additionalProperties": false
@@ -17673,7 +17720,8 @@
           "ids": [],
           "limit": 12,
           "minStars": 0,
-          "refreshHours": 24
+          "refreshHours": 24,
+          "refreshDrafts": false
         },
         "items": [
           {
@@ -18004,6 +18052,10 @@
                             "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                           },
                           "description": "Gradient border colours (replaces color)."
+                        },
+                        "gradientMask": {
+                          "type": "boolean",
+                          "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                         }
                       },
                       "additionalProperties": false
@@ -18871,6 +18923,10 @@
                             "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                           },
                           "description": "Gradient border colours (replaces color)."
+                        },
+                        "gradientMask": {
+                          "type": "boolean",
+                          "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                         }
                       },
                       "additionalProperties": false
@@ -21150,6 +21206,18 @@
           "storeSubmissions": {
             "type": "boolean"
           },
+          "fileLinks": {
+            "type": "string",
+            "enum": [
+              "public",
+              "signed"
+            ]
+          },
+          "fileLinkMinutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10080
+          },
           "perStep": {
             "type": "integer",
             "minimum": 0,
@@ -21410,6 +21478,8 @@
         "submitLabel": "Send",
         "successMessage": "Thanks, I’ll be in touch.",
         "storeSubmissions": true,
+        "fileLinks": "public",
+        "fileLinkMinutes": 60,
         "perStep": 0,
         "validationStyle": "native",
         "requiredMarker": "asterisk",
@@ -22272,6 +22342,10 @@
                             "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                           },
                           "description": "Gradient border colours (replaces color)."
+                        },
+                        "gradientMask": {
+                          "type": "boolean",
+                          "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                         }
                       },
                       "additionalProperties": false
@@ -23802,6 +23876,10 @@
                 "minimum": 1,
                 "maximum": 168,
                 "description": "Hours between automatic refreshes."
+              },
+              "refreshDrafts": {
+                "type": "boolean",
+                "description": "Also refresh this block in an unpublished draft, not only on the live page."
               }
             },
             "additionalProperties": false
@@ -23991,7 +24069,8 @@
           "ids": [],
           "limit": 12,
           "minStars": 0,
-          "refreshHours": 24
+          "refreshHours": 24,
+          "refreshDrafts": false
         },
         "title": "Upcoming dates",
         "items": [],
@@ -24280,6 +24359,12 @@
             "type": "boolean",
             "description": "Member and online counts (Discord; refreshed each time the block is saved)."
           },
+          "countsRefreshMinutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1440,
+            "description": "Also refresh the counts on a schedule, every this many minutes (at least 15); 0 = only on save."
+          },
           "style": {
             "type": "string",
             "enum": [
@@ -24302,6 +24387,11 @@
           "serverIcon": {
             "type": "string",
             "maxLength": 2048
+          },
+          "countsAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Server-set: when the counts were last fetched."
           },
           "titleTag": {
             "type": "string",
@@ -24371,6 +24461,7 @@
       "defaults": {
         "provider": "auto",
         "showCounts": true,
+        "countsRefreshMinutes": 0,
         "style": "card"
       }
     },

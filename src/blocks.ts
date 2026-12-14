@@ -932,6 +932,7 @@ export type ProductSettings = {
   priceOverrides?: Array<{
     currency: string;
     priceCents: number;
+    variant?: string;
   }> | null;
   currencyDisplay?: "off" | "picker" | "approx" | null;
   paidDm?: {
@@ -1494,6 +1495,7 @@ export type CollectionSettings = {
     limit?: number;
     minStars?: number;
     refreshHours?: number;
+    refreshDrafts?: boolean;
   } | null;
   importedAt?: string | null;
   importResolved?: string | null;
@@ -1542,6 +1544,7 @@ export type CollectionSettings = {
         style?: "solid" | "dashed" | "dotted" | "none";
         color?: unknown;
         gradient?: Array<string>;
+        gradientMask?: boolean;
       };
       shadow?: {
         preset?: "none" | "sm" | "md" | "lg" | "xl" | "glow" | "inner" | "hard" | "layered";
@@ -1707,6 +1710,7 @@ export type FaqSettings = {
         style?: "solid" | "dashed" | "dotted" | "none";
         color?: unknown;
         gradient?: Array<string>;
+        gradientMask?: boolean;
       };
       shadow?: {
         preset?: "none" | "sm" | "md" | "lg" | "xl" | "glow" | "inner" | "hard" | "layered";
@@ -1807,6 +1811,7 @@ export type GallerySettings = {
   } | null;
   initialCount?: number | null;
   order?: "manual" | "shuffle" | null;
+  shuffle?: "server" | "client" | null;
   aspectRatio?: "auto" | "1:1" | "4:5" | "3:4" | "2:3" | "4:3" | "3:2" | "16:9" | "9:16" | "21:9" | null;
   cornerRadius?: number | null;
   lightbox?: boolean | null;
@@ -1971,6 +1976,7 @@ export type FollowersSettings = {
         style?: "solid" | "dashed" | "dotted" | "none";
         color?: unknown;
         gradient?: Array<string>;
+        gradientMask?: boolean;
       };
       shadow?: {
         preset?: "none" | "sm" | "md" | "lg" | "xl" | "glow" | "inner" | "hard" | "layered";
@@ -2209,6 +2215,7 @@ export type SectionSettings = {
       style?: "solid" | "dashed" | "dotted" | "none";
       color?: unknown;
       gradient?: Array<string>;
+      gradientMask?: boolean;
     };
     shadow?: {
       preset?: "none" | "sm" | "md" | "lg" | "xl" | "glow" | "inner" | "hard" | "layered";
@@ -2488,6 +2495,7 @@ export type StatsSettings = {
         style?: "solid" | "dashed" | "dotted" | "none";
         color?: unknown;
         gradient?: Array<string>;
+        gradientMask?: boolean;
       };
       shadow?: {
         preset?: "none" | "sm" | "md" | "lg" | "xl" | "glow" | "inner" | "hard" | "layered";
@@ -2590,6 +2598,7 @@ export type TestimonialsSettings = {
     limit?: number;
     minStars?: number;
     refreshHours?: number;
+    refreshDrafts?: boolean;
   } | null;
   importedAt?: string | null;
   importResolved?: string | null;
@@ -2636,6 +2645,7 @@ export type TestimonialsSettings = {
         style?: "solid" | "dashed" | "dotted" | "none";
         color?: unknown;
         gradient?: Array<string>;
+        gradientMask?: boolean;
       };
       shadow?: {
         preset?: "none" | "sm" | "md" | "lg" | "xl" | "glow" | "inner" | "hard" | "layered";
@@ -2760,6 +2770,7 @@ export type FeatureCardsSettings = {
         style?: "solid" | "dashed" | "dotted" | "none";
         color?: unknown;
         gradient?: Array<string>;
+        gradientMask?: boolean;
       };
       shadow?: {
         preset?: "none" | "sm" | "md" | "lg" | "xl" | "glow" | "inner" | "hard" | "layered";
@@ -2890,6 +2901,7 @@ export type PricingSettings = {
         style?: "solid" | "dashed" | "dotted" | "none";
         color?: unknown;
         gradient?: Array<string>;
+        gradientMask?: boolean;
       };
       shadow?: {
         preset?: "none" | "sm" | "md" | "lg" | "xl" | "glow" | "inner" | "hard" | "layered";
@@ -3255,6 +3267,8 @@ export type FormSettings = {
   successMessage?: string | null;
   webhookUrl?: string | null;
   storeSubmissions?: boolean | null;
+  fileLinks?: "public" | "signed" | null;
+  fileLinkMinutes?: number | null;
   perStep?: number | null;
   validationStyle?: "native" | "inline" | null;
   requiredMarker?: "asterisk" | "text" | "none" | null;
@@ -3421,6 +3435,7 @@ export type TimelineSettings = {
         style?: "solid" | "dashed" | "dotted" | "none";
         color?: unknown;
         gradient?: Array<string>;
+        gradientMask?: boolean;
       };
       shadow?: {
         preset?: "none" | "sm" | "md" | "lg" | "xl" | "glow" | "inner" | "hard" | "layered";
@@ -3658,6 +3673,7 @@ export type EventsSettings = {
     limit?: number;
     minStars?: number;
     refreshHours?: number;
+    refreshDrafts?: boolean;
   } | null;
   importedAt?: string | null;
   importResolved?: string | null;
@@ -3738,11 +3754,13 @@ export type CommunitySettings = {
   description?: string | null;
   imageUrl?: string | null;
   showCounts?: boolean | null;
+  countsRefreshMinutes?: number | null;
   style?: "card" | "button" | null;
   memberCount?: number | null;
   onlineCount?: number | null;
   serverName?: string | null;
   serverIcon?: string | null;
+  countsAt?: string | null;
   titleTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | null;
   visibleTo?: "everyone" | "members" | "nonMembers" | null;
   lockedTeaser?: boolean | null;
@@ -10025,6 +10043,11 @@ export const blockTypes = [
                 "type": "integer",
                 "minimum": 50,
                 "maximum": 100000000
+              },
+              "variant": {
+                "type": "string",
+                "maxLength": 80,
+                "description": "Option (variant) name this price is for. Unset = the base price, also used by options without their own price."
               }
             },
             "required": [
@@ -10033,7 +10056,7 @@ export const blockTypes = [
             ],
             "additionalProperties": false
           },
-          "description": "Charge this price when the buyer picks that currency. Variants and pay-what-you-want use the base price."
+          "description": "Charge this price when the buyer picks that currency: per option when a row names one, else the base price. Order bumps and cart items use their own block's prices in that currency (a bump keeps its discount). Pay-what-you-want uses the base currency."
         },
         "currencyDisplay": {
           "type": "string",
@@ -13242,6 +13265,10 @@ export const blockTypes = [
               "minimum": 1,
               "maximum": 168,
               "description": "Hours between automatic refreshes."
+            },
+            "refreshDrafts": {
+              "type": "boolean",
+              "description": "Also refresh this block in an unpublished draft, not only on the live page."
             }
           },
           "additionalProperties": false
@@ -13531,6 +13558,10 @@ export const blockTypes = [
                           "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                         },
                         "description": "Gradient border colours (replaces color)."
+                      },
+                      "gradientMask": {
+                        "type": "boolean",
+                        "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                       }
                     },
                     "additionalProperties": false
@@ -14005,7 +14036,8 @@ export const blockTypes = [
         "ids": [],
         "limit": 12,
         "minStars": 0,
-        "refreshHours": 24
+        "refreshHours": 24,
+        "refreshDrafts": false
       },
       "title": "Collection",
       "items": [
@@ -14301,11 +14333,11 @@ export const blockTypes = [
       "question": "What should I make next?",
       "options": [
         {
-          "id": "ye1vdeqdg9",
+          "id": "q3zwp4tvng",
           "label": "This one"
         },
         {
-          "id": "dlkr8qrwwc",
+          "id": "w1ly7q74n6",
           "label": "That one"
         }
       ],
@@ -14606,6 +14638,10 @@ export const blockTypes = [
                           "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                         },
                         "description": "Gradient border colours (replaces color)."
+                      },
+                      "gradientMask": {
+                        "type": "boolean",
+                        "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                       }
                     },
                     "additionalProperties": false
@@ -15281,6 +15317,14 @@ export const blockTypes = [
           ],
           "description": "shuffle = a new order on each page render."
         },
+        "shuffle": {
+          "type": "string",
+          "enum": [
+            "server",
+            "client"
+          ],
+          "description": "With order shuffle: server = a new order per page render (a cached page keeps one until rebuilt); client = shuffled in the visitor’s browser on every visit. Default server."
+        },
         "aspectRatio": {
           "type": "string",
           "enum": [
@@ -15597,6 +15641,7 @@ export const blockTypes = [
         "position": "below"
       },
       "order": "manual",
+      "shuffle": "server",
       "aspectRatio": "1:1",
       "lightbox": false,
       "lightboxOptions": {
@@ -16430,6 +16475,10 @@ export const blockTypes = [
                           "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                         },
                         "description": "Gradient border colours (replaces color)."
+                      },
+                      "gradientMask": {
+                        "type": "boolean",
+                        "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                       }
                     },
                     "additionalProperties": false
@@ -18068,6 +18117,10 @@ export const blockTypes = [
                     "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                   },
                   "description": "Gradient border colours (replaces color)."
+                },
+                "gradientMask": {
+                  "type": "boolean",
+                  "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                 }
               },
               "additionalProperties": false
@@ -19990,6 +20043,10 @@ export const blockTypes = [
                           "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                         },
                         "description": "Gradient border colours (replaces color)."
+                      },
+                      "gradientMask": {
+                        "type": "boolean",
+                        "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                       }
                     },
                     "additionalProperties": false
@@ -20743,6 +20800,10 @@ export const blockTypes = [
               "minimum": 1,
               "maximum": 168,
               "description": "Hours between automatic refreshes."
+            },
+            "refreshDrafts": {
+              "type": "boolean",
+              "description": "Also refresh this block in an unpublished draft, not only on the live page."
             }
           },
           "additionalProperties": false
@@ -21025,6 +21086,10 @@ export const blockTypes = [
                           "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                         },
                         "description": "Gradient border colours (replaces color)."
+                      },
+                      "gradientMask": {
+                        "type": "boolean",
+                        "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                       }
                     },
                     "additionalProperties": false
@@ -21532,7 +21597,8 @@ export const blockTypes = [
         "ids": [],
         "limit": 12,
         "minStars": 0,
-        "refreshHours": 24
+        "refreshHours": 24,
+        "refreshDrafts": false
       },
       "items": [
         {
@@ -21863,6 +21929,10 @@ export const blockTypes = [
                           "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                         },
                         "description": "Gradient border colours (replaces color)."
+                      },
+                      "gradientMask": {
+                        "type": "boolean",
+                        "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                       }
                     },
                     "additionalProperties": false
@@ -22730,6 +22800,10 @@ export const blockTypes = [
                           "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                         },
                         "description": "Gradient border colours (replaces color)."
+                      },
+                      "gradientMask": {
+                        "type": "boolean",
+                        "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                       }
                     },
                     "additionalProperties": false
@@ -25009,6 +25083,18 @@ export const blockTypes = [
         "storeSubmissions": {
           "type": "boolean"
         },
+        "fileLinks": {
+          "type": "string",
+          "enum": [
+            "public",
+            "signed"
+          ]
+        },
+        "fileLinkMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10080
+        },
         "perStep": {
           "type": "integer",
           "minimum": 0,
@@ -25269,6 +25355,8 @@ export const blockTypes = [
       "submitLabel": "Send",
       "successMessage": "Thanks, I’ll be in touch.",
       "storeSubmissions": true,
+      "fileLinks": "public",
+      "fileLinkMinutes": 60,
       "perStep": 0,
       "validationStyle": "native",
       "requiredMarker": "asterisk",
@@ -26131,6 +26219,10 @@ export const blockTypes = [
                           "description": "Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white."
                         },
                         "description": "Gradient border colours (replaces color)."
+                      },
+                      "gradientMask": {
+                        "type": "boolean",
+                        "description": "Draw the gradient border as a masked ring, so a translucent fill shows what is behind the card, not the gradient. Default false."
                       }
                     },
                     "additionalProperties": false
@@ -27661,6 +27753,10 @@ export const blockTypes = [
               "minimum": 1,
               "maximum": 168,
               "description": "Hours between automatic refreshes."
+            },
+            "refreshDrafts": {
+              "type": "boolean",
+              "description": "Also refresh this block in an unpublished draft, not only on the live page."
             }
           },
           "additionalProperties": false
@@ -27850,7 +27946,8 @@ export const blockTypes = [
         "ids": [],
         "limit": 12,
         "minStars": 0,
-        "refreshHours": 24
+        "refreshHours": 24,
+        "refreshDrafts": false
       },
       "title": "Upcoming dates",
       "items": [],
@@ -28139,6 +28236,12 @@ export const blockTypes = [
           "type": "boolean",
           "description": "Member and online counts (Discord; refreshed each time the block is saved)."
         },
+        "countsRefreshMinutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1440,
+          "description": "Also refresh the counts on a schedule, every this many minutes (at least 15); 0 = only on save."
+        },
         "style": {
           "type": "string",
           "enum": [
@@ -28161,6 +28264,11 @@ export const blockTypes = [
         "serverIcon": {
           "type": "string",
           "maxLength": 2048
+        },
+        "countsAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-set: when the counts were last fetched."
         },
         "titleTag": {
           "type": "string",
@@ -28230,6 +28338,7 @@ export const blockTypes = [
     "defaults": {
       "provider": "auto",
       "showCounts": true,
+      "countsRefreshMinutes": 0,
       "style": "card"
     }
   },

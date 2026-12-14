@@ -239,6 +239,10 @@ export const pixelProviders = [
         "required": false
       },
       {
+        "name": "defaults",
+        "required": false
+      },
+      {
         "name": "ev_ViewContent",
         "required": false
       },

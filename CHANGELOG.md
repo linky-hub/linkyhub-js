@@ -1,5 +1,10 @@
 # Changelog: @linkyhub/sdk
 
+## 0.19.0 (2026-12-14)
+
+- **Changed:** `affiliates.list` now returns per-currency `balances` and a `currency`; `owedCents`/`paidCents` are for the currency with the most owed.
+- Schemas regenerated: per-option currency prices (`priceOverrides[].variant`), form `fileLinks`/`fileLinkMinutes`, community `countsRefreshMinutes`, `import.refreshDrafts`, gallery `shuffle`, `border.gradientMask`, `pageSettings.csp.nonce`, PostHog `defaults`, Datadog us2.ddog-gov site, page-view opt-out for more analytics tools.
+
 ## 0.18.0 (2026-12-13)
 
 - `pixels.set`/`remove` provider typed from the platform list (all 35, incl. COOKIEMUNCH, LUCIDA, consent tools); `PIXEL_PROVIDERS` export with kind/category.
